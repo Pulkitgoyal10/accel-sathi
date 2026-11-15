@@ -1,0 +1,499 @@
+{
+  "metadata": {
+    "generatedAt": "2026-11-15T13:26:19.566Z",
+    "sourceFile": "data/raw/smb_leads.csv (offline aggregate)",
+    "totalLeadsProcessed": 5000,
+    "totalActivated": 368,
+    "totalDrops": 4632,
+    "overallBudgetInr": 5539640,
+    "avgInstallationDays": 17.6,
+    "avgChaseCalls": 3
+  },
+  "funnel": {
+    "totalLeads": 5000,
+    "counts": {
+      "leads": 5000,
+      "contacted": 3406,
+      "needsAssessed": 1974,
+      "quoteAccepted": 861,
+      "kycComplete": 588,
+      "activated": 368
+    },
+    "stepRates": {
+      "leadToContact": 68.12,
+      "contactToNeeds": 57.96,
+      "needsToQuote": 43.62,
+      "quoteToKyc": 68.29,
+      "kycToActive": 62.59
+    },
+    "overallConversionRate": 7.36
+  },
+  "dropReasonsByStage": {
+    "Lead": {
+      "Not interested on first call": 470,
+      "Unreachable after 3 attempts": 805,
+      "Wrong or invalid number": 319
+    },
+    "Contacted": {
+      "Owner had no time for a visit": 531,
+      "Locked in with current provider": 325,
+      "Visit not scheduled by sales": 296,
+      "Only wanted a mobile plan": 280
+    },
+    "Needs assessed": {
+      "Decided to wait": 107,
+      "Competitor offered cheaper plan": 207,
+      "Quote took too long to arrive": 179,
+      "Quote too complex to understand": 206,
+      "Price too high": 414
+    },
+    "Quote accepted": {
+      "Document details did not match": 47,
+      "Found paperwork too long": 79,
+      "Missing GST or Udyam document": 94,
+      "Authorised signatory not available": 53
+    },
+    "KYC complete": {
+      "Installation delayed beyond 21 days": 98,
+      "Site not feasible for fibre": 41,
+      "First payment failed": 28,
+      "Customer cancelled before install": 53
+    }
+  },
+  "avoidableLeaks": {
+    "totalDrops": 4632,
+    "totalAvoidable": 1485,
+    "avoidablePercent": 32.1,
+    "groups": [
+      {
+        "category": "visits",
+        "label": "Physical Sales Visits Bottlenecks",
+        "total": 827,
+        "subReasons": {
+          "Owner had no time for a visit": 531,
+          "Visit not scheduled by sales": 296
+        },
+        "remedy": "Replaced by instant self-serve AI Advisor available 24/7 in Hindi/Punjabi/English."
+      },
+      {
+        "category": "quote",
+        "label": "Slow or Complex Quoting",
+        "total": 385,
+        "subReasons": {
+          "Quote too complex to understand": 206,
+          "Quote took too long to arrive": 179
+        },
+        "remedy": "One transparent all-in monthly bill calculated instantly with rule explanations."
+      },
+      {
+        "category": "kyc_paperwork",
+        "label": "Paperwork Friction at KYC",
+        "total": 273,
+        "subReasons": {
+          "Missing GST or Udyam document": 94,
+          "Found paperwork too long": 79,
+          "Authorised signatory not available": 53,
+          "Document details did not match": 47
+        },
+        "remedy": "Instant OCR extraction, tolerant name matching, DigiLocker fast-track, and e-Sign."
+      }
+    ]
+  },
+  "segmentTable": [
+    {
+      "segment": "Professional offices",
+      "leads": 1247,
+      "shareOfLeadsPercent": 24.9,
+      "activated": 138,
+      "conversionRatePercent": 11.1,
+      "cacInr": 10695,
+      "avgMonthlyBundleInr": 6796,
+      "paybackMonths": 1.6,
+      "withGstin": {
+        "leads": 1074,
+        "activated": 130,
+        "ratePercent": 12.1
+      },
+      "withoutGstin": {
+        "leads": 173,
+        "activated": 8,
+        "ratePercent": 4.6
+      }
+    },
+    {
+      "segment": "Micro retail & services",
+      "leads": 2709,
+      "shareOfLeadsPercent": 54.2,
+      "activated": 110,
+      "conversionRatePercent": 4.1,
+      "cacInr": 20007,
+      "avgMonthlyBundleInr": 2505,
+      "paybackMonths": 8,
+      "withGstin": {
+        "leads": 1431,
+        "activated": 90,
+        "ratePercent": 6.3
+      },
+      "withoutGstin": {
+        "leads": 1278,
+        "activated": 20,
+        "ratePercent": 1.6
+      }
+    },
+    {
+      "segment": "Small multi-site businesses",
+      "leads": 755,
+      "shareOfLeadsPercent": 15.1,
+      "activated": 83,
+      "conversionRatePercent": 11,
+      "cacInr": 15614,
+      "avgMonthlyBundleInr": 31233,
+      "paybackMonths": 0.5,
+      "withGstin": {
+        "leads": 742,
+        "activated": 81,
+        "ratePercent": 10.9
+      },
+      "withoutGstin": {
+        "leads": 13,
+        "activated": 2,
+        "ratePercent": 15.4
+      }
+    },
+    {
+      "segment": "Small manufacturers",
+      "leads": 289,
+      "shareOfLeadsPercent": 5.8,
+      "activated": 37,
+      "conversionRatePercent": 12.8,
+      "cacInr": 15324,
+      "avgMonthlyBundleInr": 19980,
+      "paybackMonths": 0.8,
+      "withGstin": {
+        "leads": 287,
+        "activated": 37,
+        "ratePercent": 12.9
+      },
+      "withoutGstin": {
+        "leads": 2,
+        "activated": 0,
+        "ratePercent": 0
+      }
+    }
+  ],
+  "gstinEffect": {
+    "overall": {
+      "withGstin": {
+        "leads": 3534,
+        "activated": 338,
+        "ratePercent": 9.6
+      },
+      "withoutGstin": {
+        "leads": 1466,
+        "activated": 30,
+        "ratePercent": 2
+      },
+      "liftMultiplier": 4.67
+    },
+    "withinSegments": [
+      {
+        "segment": "Professional offices",
+        "withGstinRate": 12.1,
+        "withoutGstinRate": 4.6,
+        "gapPercentPoints": 7.5
+      },
+      {
+        "segment": "Micro retail & services",
+        "withGstinRate": 6.3,
+        "withoutGstinRate": 1.6,
+        "gapPercentPoints": 4.7
+      },
+      {
+        "segment": "Small multi-site businesses",
+        "withGstinRate": 10.9,
+        "withoutGstinRate": 15.4,
+        "gapPercentPoints": -4.5
+      },
+      {
+        "segment": "Small manufacturers",
+        "withGstinRate": 12.9,
+        "withoutGstinRate": 0,
+        "gapPercentPoints": 12.9
+      }
+    ]
+  },
+  "channelPerformance": [
+    {
+      "channel": "Field sales",
+      "leads": 1720,
+      "activated": 125,
+      "conversionRatePercent": 7.3,
+      "totalSpendInr": 3041870,
+      "cacInr": 24335
+    },
+    {
+      "channel": "Channel partner",
+      "leads": 1010,
+      "activated": 81,
+      "conversionRatePercent": 8,
+      "totalSpendInr": 1688930,
+      "cacInr": 20851
+    },
+    {
+      "channel": "Website form",
+      "leads": 995,
+      "activated": 43,
+      "conversionRatePercent": 4.3,
+      "totalSpendInr": 273120,
+      "cacInr": 6352
+    },
+    {
+      "channel": "Inbound call",
+      "leads": 504,
+      "activated": 48,
+      "conversionRatePercent": 9.5,
+      "totalSpendInr": 245440,
+      "cacInr": 5113
+    },
+    {
+      "channel": "Referral",
+      "leads": 413,
+      "activated": 61,
+      "conversionRatePercent": 14.8,
+      "totalSpendInr": 250020,
+      "cacInr": 4099
+    },
+    {
+      "channel": "WhatsApp campaign",
+      "leads": 358,
+      "activated": 10,
+      "conversionRatePercent": 2.8,
+      "totalSpendInr": 40260,
+      "cacInr": 4026
+    }
+  ],
+  "npsByInstallDays": [
+    {
+      "band": "Under 8 days",
+      "activatedCount": 1,
+      "avgScore": 6,
+      "netNpsScore": -100
+    },
+    {
+      "band": "8 to 14 days",
+      "activatedCount": 85,
+      "avgScore": 7.2,
+      "netNpsScore": -9
+    },
+    {
+      "band": "15 to 21 days",
+      "activatedCount": 222,
+      "avgScore": 7,
+      "netNpsScore": -21
+    },
+    {
+      "band": "Over 21 days",
+      "activatedCount": 60,
+      "avgScore": 6,
+      "netNpsScore": -62
+    }
+  ],
+  "churnByChaseCalls": [
+    {
+      "chaseCalls": 1,
+      "customers": 34,
+      "churned": 2,
+      "churnRatePercent": 5.9
+    },
+    {
+      "chaseCalls": 2,
+      "customers": 84,
+      "churned": 12,
+      "churnRatePercent": 14.3
+    },
+    {
+      "chaseCalls": 3,
+      "customers": 137,
+      "churned": 16,
+      "churnRatePercent": 11.7
+    },
+    {
+      "chaseCalls": 4,
+      "customers": 70,
+      "churned": 14,
+      "churnRatePercent": 20
+    },
+    {
+      "chaseCalls": 5,
+      "customers": 43,
+      "churned": 12,
+      "churnRatePercent": 27.9
+    }
+  ],
+  "languageMix": [
+    {
+      "language": "Hindi",
+      "count": 2137,
+      "sharePercent": 42.7
+    },
+    {
+      "language": "English",
+      "count": 1168,
+      "sharePercent": 23.4
+    },
+    {
+      "language": "Marathi",
+      "count": 505,
+      "sharePercent": 10.1
+    },
+    {
+      "language": "Kannada",
+      "count": 253,
+      "sharePercent": 5.1
+    },
+    {
+      "language": "Gujarati",
+      "count": 233,
+      "sharePercent": 4.7
+    },
+    {
+      "language": "Telugu",
+      "count": 207,
+      "sharePercent": 4.1
+    },
+    {
+      "language": "Tamil",
+      "count": 207,
+      "sharePercent": 4.1
+    },
+    {
+      "language": "Bengali",
+      "count": 111,
+      "sharePercent": 2.2
+    },
+    {
+      "language": "Punjabi",
+      "count": 96,
+      "sharePercent": 1.9
+    },
+    {
+      "language": "Malayalam",
+      "count": 83,
+      "sharePercent": 1.7
+    }
+  ],
+  "scenarioTable": [
+    {
+      "name": "Today",
+      "label": "Today (Baseline)",
+      "ratesString": "68.12 | 57.96 | 43.62 | 68.29 | 62.59",
+      "rates": [
+        68.12,
+        57.96,
+        43.62,
+        68.29,
+        62.59
+      ],
+      "computedCustomers": 368,
+      "deckCustomers": 368,
+      "customerDifference": 0,
+      "computedCacInr": 15051,
+      "deckCacInr": 15053,
+      "cacDifferenceInr": -2,
+      "budgetInr": 5539640,
+      "isTarget": false
+    },
+    {
+      "name": "Conservative",
+      "label": "Conservative Target",
+      "ratesString": "69 | 60 | 45 | 72 | 65",
+      "rates": [
+        69,
+        60,
+        45,
+        72,
+        65
+      ],
+      "computedCustomers": 436,
+      "deckCustomers": 436,
+      "customerDifference": 0,
+      "computedCacInr": 12707,
+      "deckCacInr": 12700,
+      "cacDifferenceInr": 7,
+      "budgetInr": 5539640,
+      "isTarget": true
+    },
+    {
+      "name": "Base",
+      "label": "Base Target",
+      "ratesString": "69 | 61 | 46 | 74 | 66",
+      "rates": [
+        69,
+        61,
+        46,
+        74,
+        66
+      ],
+      "computedCustomers": 473,
+      "deckCustomers": 473,
+      "customerDifference": 0,
+      "computedCacInr": 11717,
+      "deckCacInr": 11700,
+      "cacDifferenceInr": 17,
+      "budgetInr": 5539640,
+      "isTarget": true
+    },
+    {
+      "name": "Stretch",
+      "label": "Stretch Target",
+      "ratesString": "70 | 63 | 47 | 80 | 70",
+      "rates": [
+        70,
+        63,
+        47,
+        80,
+        70
+      ],
+      "computedCustomers": 580,
+      "deckCustomers": 580,
+      "customerDifference": 0,
+      "computedCacInr": 9545,
+      "deckCacInr": 9550,
+      "cacDifferenceInr": -5,
+      "budgetInr": 5539640,
+      "isTarget": true
+    }
+  ],
+  "gates": [
+    {
+      "gateId": "gate_1",
+      "name": "Gate 1 (Day 90 Pilot)",
+      "stage": "Pilot Phase",
+      "timing": "Day 90",
+      "targetMetric": "Digital lead-to-active ≥ 10.0%",
+      "baselineMetric": "Today: 7.4%",
+      "stopThreshold": "< 8.5%",
+      "stopRule": "Stop or pause digital roll-out if digital lead-to-active is below 8.5% after 90 days."
+    },
+    {
+      "gateId": "gate_2",
+      "name": "Gate 2 (Month 6 Scale)",
+      "stage": "Channel Scaling",
+      "timing": "Month 6",
+      "targetMetric": "Digital CAC ≤ ₹10,000",
+      "baselineMetric": "Today: ₹15,053",
+      "stopThreshold": "> ₹12,000",
+      "stopRule": "Stop paid digital acquisition and freeze marketing budget if digital CAC exceeds ₹12,000."
+    },
+    {
+      "gateId": "gate_3",
+      "name": "Gate 3 (Months 9–12 Expansion)",
+      "stage": "Micro-Retail & Ecosystem",
+      "timing": "Months 9 to 12",
+      "targetMetric": "Micro-retail active share ≥ 25.0%, Payback ≤ 7 months",
+      "baselineMetric": "Today: 6.8% active share, 10.1 mo payback",
+      "stopThreshold": "Active share < 20.0% or payback > 7 months",
+      "stopRule": "Cap micro-retail merchant acquisition if active share remains below 20.0% or payback exceeds 7 months."
+    }
+  ]
+}

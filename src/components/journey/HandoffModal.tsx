@@ -31,6 +31,24 @@ export function HandoffModal({ isOpen, onClose, lang = "en" }: HandoffModalProps
           lang,
         }),
       });
+
+      // Save to sessionStorage for /console hand-off queue visibility
+      if (typeof window !== "undefined") {
+        try {
+          const existing = JSON.parse(sessionStorage.getItem("accel_sathi_callbacks") || "[]");
+          const newCb = {
+            id: `CB-${Math.floor(1000 + Math.random() * 9000)}`,
+            timestamp: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+            reason: reason || "Customer requested human advisor assistance",
+            lang: lang.toUpperCase(),
+            channel: "Step 2 Advisor",
+            status: "Pending",
+            slaMinutes: 120,
+          };
+          sessionStorage.setItem("accel_sathi_callbacks", JSON.stringify([newCb, ...existing]));
+        } catch {}
+      }
+
       setSubmitted(true);
     } catch {
       setSubmitted(true);

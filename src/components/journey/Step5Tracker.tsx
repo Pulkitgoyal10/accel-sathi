@@ -160,6 +160,23 @@ export function Step5Tracker({
         })
       });
       if (res.ok) {
+        // Save to sessionStorage for /console hand-off queue
+        if (typeof window !== "undefined") {
+          try {
+            const existing = JSON.parse(sessionStorage.getItem("accel_sathi_callbacks") || "[]");
+            const newCb = {
+              id: `CB-${Math.floor(1000 + Math.random() * 9000)}`,
+              timestamp: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+              reason: "Live Order Tracker Assistance (1-Tap Callback)",
+              lang: "EN",
+              channel: `Tracker (${orderData?.orderId || "Active Order"})`,
+              status: "Pending",
+              slaMinutes: 120,
+            };
+            sessionStorage.setItem("accel_sathi_callbacks", JSON.stringify([newCb, ...existing]));
+          } catch {}
+        }
+
         startTransition(() => {
           setCallbackConfirmed(true);
         });
