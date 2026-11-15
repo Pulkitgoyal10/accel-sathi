@@ -293,7 +293,7 @@ describe("Server Layer & API Routes (Phase P4)", () => {
       const udyamJson = await udyamRes.json();
       expect(Array.isArray(udyamJson)).toBe(false);
 
-      const healthRes = await healthRoute();
+      const healthRes = await healthRoute(createRequest("/api/health", "GET"));
       const healthJson = await healthRes.json();
       expect(Array.isArray(healthJson)).toBe(false);
     });

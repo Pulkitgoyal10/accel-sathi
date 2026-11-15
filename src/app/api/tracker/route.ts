@@ -1,4 +1,5 @@
 import { type NextRequest } from "next/server";
+import { z } from "zod";
 import { jsonResponse } from "@/server/routeHandler";
 import { checkRateLimit, rateLimitResponse, getClientIp } from "@/server/ratelimit";
 import { verifyOrderToken } from "@/server/tokens";
@@ -6,6 +7,11 @@ import { getProductById } from "@/server/data";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { logSafe } from "@/server/logSafe";
 import type { BundleResult } from "@/domain/bundle";
+
+const TrackerQuerySchema = z.object({
+  token: z.string().min(1).max(4096),
+  speed: z.enum(["demo"]).optional(),
+});
 
 export async function GET(request: NextRequest) {
   const start = Date.now();
@@ -18,19 +24,24 @@ export async function GET(request: NextRequest) {
   }
 
   const { searchParams } = new URL(request.url);
-  const token = searchParams.get("token");
-  const speed = searchParams.get("speed"); // "demo" | null
+  const queryParse = TrackerQuerySchema.safeParse({
+    token: searchParams.get("token") || undefined,
+    speed: searchParams.get("speed") || undefined,
+  });
 
-  if (!token) {
+  if (!queryParse.success) {
     return jsonResponse(
       {
         ok: false,
-        code: "TOKEN_MISSING",
+        code: "VALIDATION_FAILED",
         message: "An order token is required to view order tracking.",
+        errors: queryParse.error.issues,
       },
       400
     );
   }
+
+  const { token, speed } = queryParse.data;
 
   const verifyResult = await verifyOrderToken(token);
   if (!verifyResult.valid || !verifyResult.payload) {

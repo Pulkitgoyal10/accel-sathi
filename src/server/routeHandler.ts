@@ -1,7 +1,7 @@
 import "server-only";
 
 import { NextResponse, type NextRequest } from "next/server";
-import { type ZodType, type ZodTypeDef } from "zod";
+import { z } from "zod";
 import { checkRateLimit, rateLimitResponse, getClientIp, type RateLimitCategory } from "./ratelimit";
 import { logSafe } from "./logSafe";
 
@@ -13,11 +13,12 @@ export const NO_STORE_HEADERS = {
 };
 
 /**
- * Validates request size, rate limiting, and Zod input schema.
+ * Validates request size, content-type, rate limiting, and Zod input schema.
  */
 export async function validateRequest<T>(
   request: NextRequest,
-  schema: ZodType<T, ZodTypeDef, unknown>,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  schema: z.ZodType<T, any>,
   rateLimitCategory: RateLimitCategory = "writes"
 ): Promise<{ ok: true; data: T; clientIp: string } | { ok: false; response: NextResponse }> {
   const clientIp = getClientIp(request);
@@ -29,7 +30,22 @@ export async function validateRequest<T>(
     return { ok: false, response: rateLimitResponse(rl) };
   }
 
-  // 2. Check Content-Length header if present
+  // 2. Enforce JSON Content-Type for mutation methods
+  const method = request.method?.toUpperCase() || "GET";
+  if (["POST", "PUT", "PATCH"].includes(method)) {
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return {
+        ok: false,
+        response: NextResponse.json(
+          { ok: false, code: "UNSUPPORTED_MEDIA_TYPE", message: "Content-Type must be application/json." },
+          { status: 415, headers: NO_STORE_HEADERS }
+        ),
+      };
+    }
+  }
+
+  // 3. Check Content-Length header if present
   const contentLength = request.headers.get("content-length");
   if (contentLength && parseInt(contentLength, 10) > MAX_BODY_BYTES) {
     return {
@@ -41,7 +57,7 @@ export async function validateRequest<T>(
     };
   }
 
-  // 3. Read body text and enforce 10 KB limit
+  // 4. Read body text and enforce 10 KB limit
   let text = "";
   try {
     text = await request.text();
@@ -65,7 +81,7 @@ export async function validateRequest<T>(
     };
   }
 
-  // 4. Parse JSON
+  // 5. Parse JSON
   let rawJson: unknown;
   try {
     rawJson = JSON.parse(text || "{}");
@@ -79,7 +95,7 @@ export async function validateRequest<T>(
     };
   }
 
-  // 5. Zod Validate
+  // 6. Zod Validate
   const parseResult = schema.safeParse(rawJson);
   if (!parseResult.success) {
     return {
@@ -89,14 +105,17 @@ export async function validateRequest<T>(
           ok: false,
           code: "VALIDATION_FAILED",
           message: "Input validation failed.",
-          errors: parseResult.error.errors.map(e => ({ path: e.path.join("."), message: e.message })),
+          errors: parseResult.error.issues.map((e) => ({
+            path: e.path.join("."),
+            message: e.message,
+          })),
         },
         { status: 400, headers: NO_STORE_HEADERS }
       ),
     };
   }
 
-  return { ok: true, data: parseResult.data, clientIp };
+  return { ok: true, data: parseResult.data as T, clientIp };
 }
 
 /**
