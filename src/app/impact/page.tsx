@@ -30,6 +30,7 @@ export default function ImpactPage() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    document.title = "Impact & Drop-Off Analytics · Accel Sathi";
     setMounted(true);
   }, []);
 
@@ -105,7 +106,7 @@ export default function ImpactPage() {
       {/* Page Header */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-[var(--color-brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--color-brand)]">
+          <span className="inline-flex items-center rounded-full bg-[var(--color-brand-tint)] px-3 py-1 text-xs font-semibold text-[#9B001D]">
             Airtel SYNC · Track A: Project Udyam Digital
           </span>
           <Pill variant="valid">Audited Synthetic Data</Pill>
@@ -280,14 +281,14 @@ export default function ImpactPage() {
           <Card className="p-5 border-l-4 border-l-emerald-600 space-y-3">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wide">
+                <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wide">
                   Bottleneck 4 · KYC & Signatory Delay
                 </span>
                 <h3 className="text-xl font-bold text-[var(--color-ink)] mt-0.5">
                   132 Leads Dropped
                 </h3>
               </div>
-              <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <span className="p-2 rounded-xl bg-emerald-50 text-emerald-800">
                 <ShieldCheck className="w-5 h-5" />
               </span>
             </div>
@@ -302,7 +303,7 @@ export default function ImpactPage() {
               </div>
             </div>
             <div className="p-3 bg-[var(--color-background)] rounded-xl text-xs text-[var(--color-ink)] flex items-start gap-2">
-              <Zap className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <Zap className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
               <span>
                 <strong>Sathi Remedy:</strong> 10-minute Smart KYC workbench with instant
                 OCR extraction and simulated mobile Aadhaar e-Sign.
@@ -338,7 +339,7 @@ export default function ImpactPage() {
         </div>
 
         {/* Scrollable container on mobile */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Funnel Stage Conversion Chart">
           <div className="min-w-[540px] h-72">
             {mounted ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -397,7 +398,7 @@ export default function ImpactPage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Funnel Stage Conversion Chart">
           <table className="w-full text-left text-xs min-w-[620px]">
             <thead>
               <tr className="border-b border-[var(--color-border)] text-[var(--color-muted)] font-semibold">
@@ -489,7 +490,7 @@ export default function ImpactPage() {
             </p>
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="text-2xl font-black text-emerald-600">6.3%</span>
+                <span className="text-2xl font-black text-emerald-800">6.3%</span>
                 <p className="text-[11px] text-[var(--color-muted)]">With GSTIN (90 / 1,431 active)</p>
               </div>
               <span className="text-sm font-bold text-[var(--color-muted)]">vs</span>
@@ -509,7 +510,7 @@ export default function ImpactPage() {
             </p>
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="text-2xl font-black text-emerald-600">12.1%</span>
+                <span className="text-2xl font-black text-emerald-800">12.1%</span>
                 <p className="text-[11px] text-[var(--color-muted)]">With GSTIN (130 / 1,074 active)</p>
               </div>
               <span className="text-sm font-bold text-[var(--color-muted)]">vs</span>
@@ -525,7 +526,7 @@ export default function ImpactPage() {
         </div>
 
         <div className="p-4 rounded-xl bg-[var(--color-brand-tint)] border border-[#F8B4C0] text-xs text-[var(--color-ink)] space-y-1">
-          <p className="font-bold text-[var(--color-brand)]">The Accel Sathi Architectural Solution:</p>
+          <p className="font-bold text-[#9B001D]">The Accel Sathi Architectural Solution:</p>
           <p className="text-[var(--color-ink)] leading-relaxed">
             Step 1 makes GSTIN strictly optional: <strong>15 of 25 catalogue products</strong> require no GSTIN.
             Merchants can verify identity using Udyam registration, electricity bill, or shop licence,
@@ -550,7 +551,7 @@ export default function ImpactPage() {
           <Pill variant="valid">Zero Paperwork</Pill>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Funnel Stage Conversion Chart">
           <div className="min-w-[500px] h-64">
             {mounted ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -585,7 +586,7 @@ export default function ImpactPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto pt-2">
+        <div className="overflow-x-auto pt-2" tabIndex={0} role="region" aria-label="Channel Performance and Acquisition Cost Table">
           <table className="w-full text-left text-xs min-w-[500px]">
             <thead>
               <tr className="border-b border-[var(--color-border)] text-[var(--color-muted)] font-semibold">
@@ -602,7 +603,7 @@ export default function ImpactPage() {
                   <td className="py-2 px-3 font-medium text-[var(--color-ink)]">{ch.channel}</td>
                   <td className="py-2 px-3 text-right text-[var(--color-muted)]">{ch.leads.toLocaleString("en-IN")}</td>
                   <td className="py-2 px-3 text-right font-semibold text-[var(--color-ink)]">{ch.activated}</td>
-                  <td className="py-2 px-3 text-right font-bold text-emerald-600">{ch.conversionRatePercent}%</td>
+                  <td className="py-2 px-3 text-right font-bold text-emerald-800">{ch.conversionRatePercent}%</td>
                   <td className="py-2 px-3 text-right text-[var(--color-ink)]">₹{ch.cacInr.toLocaleString("en-IN")}</td>
                 </tr>
               ))}
@@ -627,7 +628,7 @@ export default function ImpactPage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Funnel Stage Conversion Chart">
           <table className="w-full text-left text-xs min-w-[620px]">
             <thead>
               <tr className="border-b border-[var(--color-border)] text-[var(--color-muted)] font-semibold">
@@ -718,7 +719,7 @@ export default function ImpactPage() {
                 <div className="p-2.5 bg-[var(--color-background)] rounded-xl space-y-1 text-xs">
                   <div className="flex justify-between">
                     <span className="text-[var(--color-muted)]">Target:</span>
-                    <strong className="text-emerald-600 font-bold">{g.targetMetric}</strong>
+                    <strong className="text-emerald-800 font-bold">{g.targetMetric}</strong>
                   </div>
                   <div className="flex justify-between text-[11px]">
                     <span className="text-[var(--color-muted)]">Baseline:</span>

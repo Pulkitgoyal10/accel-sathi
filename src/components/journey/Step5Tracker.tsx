@@ -260,7 +260,7 @@ export function Step5Tracker({
                 value={simulatedVpa}
                 onChange={(e) => setSimulatedVpa(e.target.value)}
                 placeholder="e.g. yourbusiness@upi"
-                className="w-full text-xs px-3 py-2.5 rounded-xl border border-[#E3E6EC] bg-white text-[#0F1A2E] focus:outline-none focus:ring-2 focus:ring-[#E4002B]"
+                className="w-full text-xs px-3 py-2.5 rounded-xl border border-[#E3E6EC] bg-white text-[#0F1A2E] focus:outline-none focus:ring-2 focus:ring-[#E4002B] min-h-[44px]"
               />
             </div>
 
@@ -271,7 +271,7 @@ export function Step5Tracker({
               <select
                 value={selectedBank}
                 onChange={(e) => setSelectedBank(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-xl border border-[#E3E6EC] bg-white text-[#0F1A2E] focus:outline-none focus:ring-2 focus:ring-[#E4002B]"
+                className="w-full text-xs px-3 py-2 rounded-xl border border-[#E3E6EC] bg-white text-[#0F1A2E] focus:outline-none focus:ring-2 focus:ring-[#E4002B] min-h-[44px]"
               >
                 <option value="HDFC Bank">HDFC Bank · Primary Current Account</option>
                 <option value="State Bank of India">State Bank of India · Current Account</option>
@@ -424,7 +424,7 @@ export function Step5Tracker({
 
           <button
             onClick={handleCopyOrderId}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E3E6EC] bg-white text-xs text-[#0F1A2E] hover:bg-gray-50 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E3E6EC] bg-white text-xs text-[#0F1A2E] hover:bg-gray-50 transition-colors min-h-[44px] min-w-[44px] justify-center"
           >
             {copiedOrderId ? (
               <>
@@ -483,7 +483,7 @@ export function Step5Tracker({
             size="sm"
             onClick={triggerDemoSpeed}
             disabled={isDemoSpeed}
-            className="text-xs font-semibold bg-white border-[#E4002B] text-[#E4002B] hover:bg-[#FDECEF]"
+            className="text-xs font-semibold bg-white border-[#E4002B] text-[#E4002B] hover:bg-[#FDECEF] min-h-[44px]"
           >
             <Sparkles className="w-3.5 h-3.5 mr-1" />
             {t("step5_tracker.demoSpeedBtn")}
@@ -597,7 +597,7 @@ export function Step5Tracker({
       {/* Back to KYC button */}
       <button
         onClick={onBackToKyc}
-        className="w-full py-2.5 text-xs font-semibold text-[#5B6475] hover:text-[#0F1A2E] text-center transition-colors block"
+        className="w-full py-2.5 text-xs font-semibold text-[#5B6475] hover:text-[#0F1A2E] text-center transition-colors min-h-[44px] flex items-center justify-center"
       >
         ← {t("step5_tracker.btnBackKyc")}
       </button>

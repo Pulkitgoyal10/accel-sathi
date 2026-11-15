@@ -7,9 +7,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   outputFileTracingIncludes: {
-    "/api/**/*": [
+    "/**": [
       "./src/server/data/**",
       "./src/server/specimens/**",
+    ],
+  },
+  outputFileTracingExcludes: {
+    "/**": [
+      "./data/raw/**",
+      "./source/**",
+      "./smb_leads.csv",
     ],
   },
 };

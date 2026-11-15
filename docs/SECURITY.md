@@ -38,11 +38,12 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
 - **Requirement:** `GEMINI_API_KEY`, `TOKEN_SECRET`, and `UPSTASH_*` tokens must never appear in `.next/static` client bundles or browser assets.
 - **Verification Evidence:**
   ```powershell
-  # Search all compiled static client bundles in .next/static:
-  Select-String -Path ".next\static\**\*.js" -Pattern "TOKEN_SECRET", "demo-dev-token-secret", "GEMINI_API_KEY", "UPSTASH_REDIS"
-  # Output: (empty - zero occurrences in client bundles)
+  # Run automated secret scanner across .next bundles and git-tracked files:
+  npm run check:secrets
+  # Output: [check:secrets] PASS — no secrets detected in bundles or git-tracked files.
   ```
-- **Architecture Enforcement:** All server files importing credentials start with `import "server-only";`, which causes Next.js build compilation to immediately fail if any server module is accidentally imported into a client component.
+- **Architecture Enforcement:** All server files importing credentials (`src/server/ai.ts`, etc.) start with `import "server-only";`, which causes Next.js build compilation to immediately fail if any server module is accidentally imported into a client component. The `GEMINI_API_KEY` is strictly server-side and never prefixed with `NEXT_PUBLIC_`.
+- **Zero-Audio Voice Privacy:** Voice input uses the browser's native Web Speech API (`SpeechRecognition`). Microphones are governed by HTTP header `Permissions-Policy: microphone=(self)`. Audio is processed locally by the client device / browser vendor—zero voice data or audio streams are ever transmitted to or stored on Accel Sathi servers. Client transcripts are sanitized of phone numbers and PII before dispatch to `/api/advisor`.
 
 ---
 

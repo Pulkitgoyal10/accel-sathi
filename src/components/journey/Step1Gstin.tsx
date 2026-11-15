@@ -116,7 +116,7 @@ export function Step1Gstin({
       {/* View State: Initial Input Form */}
       {viewState === "input" && (
         <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="text-xs font-semibold text-[var(--color-brand)] tracking-wider uppercase">
               {t("stepper.step1")} · {t("stepper.step1_time")}
             </span>
@@ -187,6 +187,7 @@ export function Step1Gstin({
 
             <div className="flex flex-col gap-3">
               <Button
+                id="gstin-verify-btn"
                 type="submit"
                 variant="primary"
                 size="lg"

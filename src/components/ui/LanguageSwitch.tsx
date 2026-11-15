@@ -25,7 +25,7 @@ export function LanguageSwitch({ className }: LanguageSwitchProps) {
           key={l}
           onClick={() => setLocale(l)}
           className={cn(
-            "px-3 py-1.5 text-sm font-medium transition-colors min-h-[44px]",
+            "px-3 py-1.5 text-sm font-medium transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center",
             locale === l
               ? "bg-[var(--color-brand)] text-white"
               : "bg-transparent text-[var(--color-muted)] hover:bg-[var(--color-bg)]"

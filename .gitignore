@@ -11,5 +11,7 @@ data/raw/
 smb_leads.csv
 *.zip
 *.log
+test-results/
+playwright-report/
 .DS_Store
 Thumbs.db

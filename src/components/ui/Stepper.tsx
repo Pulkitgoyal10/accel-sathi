@@ -24,6 +24,8 @@ export function Stepper({ currentStep, className }: StepperProps) {
   return (
     <nav
       aria-label="Journey progress"
+      role="region"
+      tabIndex={0}
       className={cn("w-full overflow-x-auto", className)}
     >
       <ol className="flex min-w-max items-start gap-0">

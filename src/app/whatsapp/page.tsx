@@ -114,6 +114,11 @@ export default function WhatsAppPage() {
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  // Document title
+  useEffect(() => {
+    document.title = "WhatsApp Sathi · Accel Sathi";
+  }, []);
+
   // Auto-scroll to bottom of chat
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -716,7 +721,7 @@ export default function WhatsAppPage() {
                       <button
                         key={opt.value}
                         onClick={() => handleOptionSelect(opt)}
-                        className="px-3 py-1.5 rounded-full bg-white border border-[#128C7E] text-[#075E54] text-xs font-semibold hover:bg-[#E8F5E9] active:scale-95 transition-all shadow-2xs flex items-center gap-1.5"
+                        className="px-3 py-2 rounded-full bg-white border border-[#128C7E] text-[#075E54] text-xs font-semibold hover:bg-[#E8F5E9] active:scale-95 transition-all shadow-2xs flex items-center gap-1.5 min-h-[44px]"
                       >
                         <span>{opt.label}</span>
                       </button>
@@ -784,7 +789,7 @@ export default function WhatsAppPage() {
                       <button
                         key={opt.value}
                         onClick={() => handleOptionSelect(opt)}
-                        className="p-2.5 rounded-xl bg-white border border-[#E3E6EC] hover:border-[#128C7E] text-left text-xs transition-all shadow-2xs hover:bg-[#F9FAFB]"
+                        className="p-2.5 rounded-xl bg-white border border-[#E3E6EC] hover:border-[#128C7E] text-left text-xs transition-all shadow-2xs hover:bg-[#F9FAFB] min-h-[44px] flex flex-col justify-center"
                       >
                         <span className="font-bold text-[#0F1A2E] block">{opt.label.split("·")[0]}</span>
                         <span className="text-[10px] text-[#5B6475] truncate block">{opt.label.split("·")[1]}</span>

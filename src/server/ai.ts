@@ -20,6 +20,24 @@ import { logSafe } from "./logSafe";
 export const AI_TIMEOUT_MS = 8000;
 export const MAX_OUTPUT_TOKENS = 400;
 
+// Default model — overridable via GEMINI_MODEL env var
+const DEFAULT_MODEL = "gemini-3.8-flash";
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+
+// Startup log: log AI mode once at module load (key value never logged)
+(function logAiStartup() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const configured =
+    Boolean(apiKey) &&
+    apiKey !== "dummy_key_for_build" &&
+    apiKey !== "test_key";
+  if (configured) {
+    logSafe.info(`AI: enabled (model: ${process.env.GEMINI_MODEL || DEFAULT_MODEL})`);
+  } else {
+    logSafe.info("AI: disabled (template mode)");
+  }
+})();
+
 export const ExtractedProfileSchema = z.object({
   businessType: z.string().nullable().default(null),
   employees: z.number().int().positive().nullable().default(null),
@@ -111,6 +129,64 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs = AI_TIMEOUT_MS): Promise
       setTimeout(() => reject(new Error(`AI request timed out after ${timeoutMs}ms`)), timeoutMs)
     ),
   ]);
+}
+
+/**
+ * Classify AI error messages into short codes for safe logging.
+ * Never logs the full error message which may contain key hints.
+ */
+export function classifyAiError(msg: string): string {
+  const m = msg.toLowerCase();
+  if (m.includes("403") || m.includes("api_key_invalid") || m.includes("permission_denied") || m.includes("unauthorized")) {
+    return "AUTH_FAILED";
+  }
+  if (m.includes("404") || m.includes("not_found") || m.includes("model")) {
+    return "MODEL_NOT_FOUND";
+  }
+  if (m.includes("429") || m.includes("quota") || m.includes("rate_limit") || m.includes("resource_exhausted")) {
+    return "QUOTA_EXCEEDED";
+  }
+  if (m.includes("timed out") || m.includes("timeout") || m.includes("deadline")) {
+    return "TIMEOUT";
+  }
+  if (m.includes("json") || m.includes("parse") || m.includes("syntax")) {
+    return "INVALID_JSON";
+  }
+  if (m.includes("network") || m.includes("econnreset") || m.includes("enotfound") || m.includes("fetch")) {
+    return "NETWORK_ERROR";
+  }
+  return "UNKNOWN_ERROR";
+}
+
+/**
+ * Generate content with automatic single fallback to gemini-3.5-flash-lite on 404/429
+ */
+async function generateContentWithFallback(
+  ai: GoogleGenAI,
+  primaryModel: string,
+  params: { contents: string; config?: Record<string, unknown> }
+) {
+  try {
+    return await withTimeout(
+      ai.models.generateContent({
+        ...params,
+        model: primaryModel,
+      })
+    );
+  } catch (err: unknown) {
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    const code = classifyAiError(errorMsg);
+    if ((code === "MODEL_NOT_FOUND" || code === "QUOTA_EXCEEDED") && primaryModel !== FALLBACK_MODEL) {
+      logSafe.warn(`AI model ${primaryModel} failed with [${code}]. Retrying once with ${FALLBACK_MODEL}...`);
+      return await withTimeout(
+        ai.models.generateContent({
+          ...params,
+          model: FALLBACK_MODEL,
+        })
+      );
+    }
+    throw err;
+  }
 }
 
 /**
@@ -231,7 +307,7 @@ export async function extractProfile(
 
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
     const systemPrompt = `You are a structured data extractor for Accel Sathi telecom advisor.
 CRITICAL SAFETY & INTEGRITY RULES:
@@ -249,22 +325,30 @@ CRITICAL SAFETY & INTEGRITY RULES:
 4. Never invent numbers or details not present in the user text. Unknown fields must stay null.
 5. Do not include markdown codeblocks or any commentary outside the JSON object.`;
 
-    const response = await withTimeout(
-      ai.models.generateContent({
-        model,
-        contents: `${systemPrompt}\n\nUSER DATA:\n"""\n${scrubbed}\n"""`,
-        config: {
-          maxOutputTokens: MAX_OUTPUT_TOKENS,
-          temperature: 0.1,
-          responseMimeType: "application/json",
-        },
-      })
-    );
+    const response = await generateContentWithFallback(ai, model, {
+      contents: `${systemPrompt}\n\nUSER DATA:\n"""\n${scrubbed}\n"""`,
+      config: {
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
+        temperature: 0.1,
+        responseMimeType: "application/json",
+      },
+    });
 
     const rawText = response.text?.trim() || "";
+    let cleanJson = rawText;
+    if (cleanJson.startsWith("```")) {
+      cleanJson = cleanJson.replace(/^```(?:json)?\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
+    } else {
+      const firstBrace = cleanJson.indexOf("{");
+      const lastBrace = cleanJson.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        cleanJson = cleanJson.slice(firstBrace, lastBrace + 1);
+      }
+    }
+
     let parsedJson: unknown;
     try {
-      parsedJson = JSON.parse(rawText);
+      parsedJson = JSON.parse(cleanJson);
     } catch {
       logSafe.warn("AI returned invalid JSON. Falling back to template extraction.");
       return {
@@ -290,11 +374,12 @@ CRITICAL SAFETY & INTEGRITY RULES:
     };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
-    logSafe.warn(`AI extraction failed (${errorMsg}). Falling back to template.`);
+    const errorCode = classifyAiError(errorMsg);
+    logSafe.warn(`AI extraction failed [${errorCode}]. Falling back to template.`);
     return {
       profile: extractProfileFromRules(scrubbed, languageHint),
       source: "template",
-      templateReason: errorMsg,
+      templateReason: errorCode,
     };
   }
 }
@@ -384,7 +469,7 @@ export async function explainRecommendation(
 
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
 
     const prompt = `You are Accel Sathi, a trusted telecom advisor for small business owners in India.
 Explain why this bundle was recommended in 3 to 5 short, simple sentences in the requested language.
@@ -406,16 +491,13 @@ INSTRUCTIONS:
 3. Highlight the transparent price of ₹${structuredSummary.monthlyTotalInr.toLocaleString("en-IN")} and zero hidden fees.
 4. Output PLAIN TEXT ONLY. Do not output markdown headers, bullet points, asterisks, or quotes.`;
 
-    const response = await withTimeout(
-      ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          maxOutputTokens: MAX_OUTPUT_TOKENS,
-          temperature: 0.2,
-        },
-      })
-    );
+    const response = await generateContentWithFallback(ai, model, {
+      contents: prompt,
+      config: {
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
+        temperature: 0.2,
+      },
+    });
 
     const generatedText = response.text?.trim();
     if (!generatedText || generatedText.length < 20) {
@@ -433,11 +515,12 @@ INSTRUCTIONS:
     };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
-    logSafe.warn(`AI explanation failed (${errorMsg}). Falling back to template.`);
+    const errorCode = classifyAiError(errorMsg);
+    logSafe.warn(`AI explanation failed [${errorCode}]. Falling back to template.`);
     return {
       text: getTemplateExplanation(structuredSummary, language),
       source: "template",
-      templateReason: errorMsg,
+      templateReason: errorCode,
     };
   }
 }

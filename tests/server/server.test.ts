@@ -430,7 +430,7 @@ describe("Server Layer & API Routes (Phase P4)", () => {
 
       const permPolicy = res.headers.get("Permissions-Policy");
       expect(permPolicy).toContain("camera=()");
-      expect(permPolicy).toContain("microphone=()");
+      expect(permPolicy).toContain("microphone=(self)"); // voice input allowed from same origin
       expect(permPolicy).toContain("geolocation=()");
     });
   });

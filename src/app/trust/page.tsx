@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -14,6 +14,10 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 
 export default function TrustPage() {
+  useEffect(() => {
+    document.title = "Zero-Storage Trust & DPDP Architecture · Accel Sathi";
+  }, []);
+
   return (
     <div className="container py-8 max-w-4xl space-y-10">
       {/* Header */}
@@ -50,7 +54,7 @@ export default function TrustPage() {
         </div>
 
         {/* Responsive Diagram Container */}
-        <div className="overflow-x-auto py-2">
+        <div className="overflow-x-auto py-2" tabIndex={0} role="region" aria-label="Architecture Diagram">
           <div className="min-w-[620px] p-4 bg-[var(--color-background)] rounded-2xl border border-[var(--color-border)]">
             <svg
               viewBox="0 0 760 310"
@@ -210,6 +214,9 @@ export default function TrustPage() {
             <li>
               <strong className="text-[var(--color-ink)]">Server Registries:</strong> Server-side registries are strictly read-only reference catalogs for verifying eligibility. They expose zero list, search, or bulk export endpoints.
             </li>
+            <li>
+              <strong className="text-[var(--color-ink)]">Voice &amp; Audio Privacy:</strong> No audio recordings or voice streams ever touch our servers. Voice typing uses the browser&rsquo;s native speech recognition. Transcripts are scrubbed of phone numbers, emails, and GSTINs before sending to our advisor API.
+            </li>
           </ul>
         </div>
 
@@ -344,12 +351,12 @@ export default function TrustPage() {
       </Card>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* D. 14 SECURITY CONTROLS IN PLAIN WORDS */}
+      {/* D. 15 SECURITY CONTROLS IN PLAIN WORDS */}
       {/* ─────────────────────────────────────────────────────────────────── */}
       <Card className="p-6 space-y-4">
         <div>
           <h2 className="text-lg font-bold text-[var(--color-ink)]">
-            Our 14 Security Controls in Plain Words
+            Our 15 Security Controls in Plain Words
           </h2>
           <p className="text-xs text-[var(--color-muted)]">
             Defense-in-depth safeguards engineered across every layer of the application
@@ -425,6 +432,11 @@ export default function TrustPage() {
           <div className="p-3 bg-[var(--color-background)] rounded-xl border border-[var(--color-border)]">
             <strong className="text-[var(--color-ink)] block font-semibold mb-0.5">14. Zero Database at Rest</strong>
             <span className="text-[var(--color-muted)]">No MongoDB, no PostgreSQL, no SQLite. Ephemeral browser storage handles the journey; the server holds zero persistent customer state.</span>
+          </div>
+
+          <div className="p-3 bg-[var(--color-background)] rounded-xl border border-[var(--color-border)]">
+            <strong className="text-[var(--color-ink)] block font-semibold mb-0.5">15. Zero-Audio Voice Privacy</strong>
+            <span className="text-[var(--color-muted)]">Voice typing uses browser-native Web Speech API with same-origin policy <code>microphone=(self)</code>. We never capture, record, or store audio files. In Chrome/Edge speech is handled by the browser vendor; typing is always available as an alternative.</span>
           </div>
         </div>
       </Card>

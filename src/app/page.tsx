@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -21,6 +22,10 @@ import aggregatesData from "@/data/aggregates.json";
 
 export default function LandingPage() {
   const { t } = useLocale();
+
+  useEffect(() => {
+    document.title = "Accel Sathi — Business Telecom, One Sitting";
+  }, []);
 
   // Live values from src/data/aggregates.json (Zero row-level data)
   const { funnel, avoidableLeaks, metadata } = aggregatesData;
@@ -60,7 +65,7 @@ export default function LandingPage() {
         <div className="max-w-3xl mx-auto text-center space-y-4">
           {/* Badge */}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-[var(--color-brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--color-brand)]">
+            <span className="inline-flex items-center rounded-full bg-[var(--color-brand-tint)] px-3 py-1 text-xs font-semibold text-[#9B001D]">
               Airtel SYNC | YTL Hackathon 2026 · Track A &ldquo;Project Udyam Digital&rdquo;
             </span>
             <Pill variant="valid">GSTIN-Optional</Pill>
@@ -124,7 +129,7 @@ export default function LandingPage() {
             {t("landing.leaks")}
           </h2>
           <p className="text-xs sm:text-sm text-[var(--color-muted)]">
-            <strong className="text-[var(--color-brand)]">{avoidableLeaks.totalAvoidable.toLocaleString("en-IN")} of {avoidableLeaks.totalDrops.toLocaleString("en-IN")} drops ({avoidableLeaks.avoidablePercent}%)</strong> are directly avoidable in a digital self-serve journey.
+            <strong className="text-[#B30022]">{avoidableLeaks.totalAvoidable.toLocaleString("en-IN")} of {avoidableLeaks.totalDrops.toLocaleString("en-IN")} drops ({avoidableLeaks.avoidablePercent}%)</strong> are directly avoidable in a digital self-serve journey.
           </p>
         </div>
 
@@ -272,11 +277,7 @@ export default function LandingPage() {
       </section>
 
       {/* Mobile sticky CTA */}
-      <StickyCTA>
-        <Link href="/journey" className="w-full text-center">
-          {t("landing.cta")}
-        </Link>
-      </StickyCTA>
+      <StickyCTA href="/journey" label={t("landing.cta")} />
     </div>
   );
 }

@@ -27,10 +27,33 @@ const notoGurmukhi = Noto_Sans_Gurmukhi({
 });
 
 export const metadata: Metadata = {
-  title: "Accel Sathi — Business Telecom, One Sitting",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://accel-sathi.vercel.app"),
+  title: {
+    default: "Accel Sathi — Business Telecom, One Sitting",
+    template: "%s · Accel Sathi",
+  },
   description:
     "Mobile-first journey for Indian small businesses: find a bundle, see one price, complete KYC and track installation. Hackathon demo with synthetic data.",
   robots: { index: false, follow: false }, // demo — do not index
+  applicationName: "Accel Sathi",
+  appleWebApp: {
+    capable: true,
+    title: "Accel Sathi",
+    statusBarStyle: "default",
+  },
+  openGraph: {
+    title: "Accel Sathi — Business Telecom, One Sitting",
+    description:
+      "Mobile-first, GSTIN-optional digital journey for Indian small businesses. One transparent price, instant Smart KYC, zero hidden charges.",
+    siteName: "Accel Sathi",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Accel Sathi — Business Telecom, One Sitting",
+    description: "Mobile-first, GSTIN-optional digital journey for Indian small businesses.",
+  },
 };
 
 export const viewport: Viewport = {

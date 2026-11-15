@@ -49,6 +49,7 @@ export default function JourneyPage() {
 
   // Restore state from sessionStorage on mount (client only)
   useEffect(() => {
+    document.title = "Customer Journey · Accel Sathi";
     try {
       const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
       if (saved) {

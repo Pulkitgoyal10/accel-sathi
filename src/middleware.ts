@@ -69,7 +69,7 @@ export function middleware(request: NextRequest) {
   response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), screen-wake-lock=()"
+    "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), screen-wake-lock=()"
   );
 
   return response;

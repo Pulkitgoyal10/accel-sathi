@@ -206,6 +206,7 @@ export default function ConsolePage() {
 
   // Load session callbacks from sessionStorage
   useEffect(() => {
+    document.title = "Agent Operations Console · Accel Sathi";
     if (typeof window !== "undefined") {
       try {
         const stored = sessionStorage.getItem("accel_sathi_callbacks");
@@ -314,9 +315,14 @@ export default function ConsolePage() {
           </div>
 
           <div className="space-y-3">
-            {callbacks.map((cb) => (
-              <Card
-                key={cb.id}
+            {callbacks.length === 0 ? (
+              <Card className="p-8 text-center text-sm text-[var(--color-muted)]">
+                No callback requests in queue. Trigger a hand-off from Step 2 or Step 5 to view it here.
+              </Card>
+            ) : (
+              callbacks.map((cb) => (
+                <Card
+                  key={cb.id}
                 className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[var(--color-brand)] transition-colors"
               >
                 <div className="space-y-2 flex-1">
@@ -363,7 +369,7 @@ export default function ConsolePage() {
                   )}
                 </div>
               </Card>
-            ))}
+            )))}
           </div>
 
           <div className="p-4 rounded-xl bg-[var(--color-background)] border border-[var(--color-border)] text-xs text-[var(--color-muted)] space-y-1">
@@ -427,7 +433,7 @@ export default function ConsolePage() {
 
           {/* Leads Table / Cards */}
           <Card className="overflow-hidden p-0">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Customer Hand-off Queue">
               <table className="w-full text-left text-xs min-w-[700px]">
                 <thead className="bg-[var(--color-background)] border-b border-[var(--color-border)] text-[var(--color-muted)] font-semibold">
                   <tr>
@@ -441,7 +447,14 @@ export default function ConsolePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border)]">
-                  {filteredLeads.map((lead) => (
+                  {filteredLeads.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="py-8 text-center text-sm text-[var(--color-muted)]">
+                        No synthetic leads match the selected segment or search query.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredLeads.map((lead) => (
                     <tr
                       key={lead.id}
                       className="hover:bg-slate-50/80 transition-colors"
@@ -518,7 +531,7 @@ export default function ConsolePage() {
                         </ul>
                       </td>
                     </tr>
-                  ))}
+                  )))}
                 </tbody>
               </table>
             </div>

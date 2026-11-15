@@ -21,24 +21,35 @@ const ALL_PRODUCT_IDS = [
   "P21", "P22", "P23", "P24", "P25",
 ];
 
+const AdvisorAnswersSchema = z.object({
+  hasGstin: z.boolean().optional(),
+  gstin: z.string().optional(),
+  businessType: z.string().optional(),
+  segment: z.string().optional(),
+  employees: z.number().int().optional(),
+  employeeCount: z.number().int().optional(),
+  sites: z.number().int().optional(),
+  numSites: z.number().int().optional(),
+  needs: z.array(z.string()).optional(),
+  needsCategories: z.array(z.string()).optional(),
+  currentSetup: z.string().optional(),
+  monthlySpend: z.number().optional(),
+  monthlyTelecomSpendInr: z.number().optional(),
+  city: z.string().optional(),
+  cityTier: z.number().int().optional(),
+});
+
 const AdvisorRequestSchema = z.object({
   text: z.string().max(1000).optional(),
-  answers: z.object({
+  userText: z.string().max(1000).optional(),
+  answers: AdvisorAnswersSchema.optional(),
+  buttonAnswers: AdvisorAnswersSchema.optional(),
+  gstinContext: z.object({
     hasGstin: z.boolean().optional(),
     gstin: z.string().optional(),
-    businessType: z.string().optional(),
-    segment: z.string().optional(),
-    employees: z.number().int().optional(),
-    employeeCount: z.number().int().optional(),
-    sites: z.number().int().optional(),
-    numSites: z.number().int().optional(),
-    needs: z.array(z.string()).optional(),
-    needsCategories: z.array(z.string()).optional(),
-    currentSetup: z.string().optional(),
-    monthlySpend: z.number().optional(),
-    monthlyTelecomSpendInr: z.number().optional(),
-    city: z.string().optional(),
+    tradeName: z.string().optional(),
     cityTier: z.number().int().optional(),
+    status: z.string().optional(),
   }).optional(),
   language: z.enum(["en", "hi", "pa"]).default("en"),
   state: z.object({
@@ -83,25 +94,28 @@ export async function POST(request: NextRequest) {
     return validation.response;
   }
 
-  const { text, answers, language = "en", state } = validation.data;
+  const { text, userText, answers, buttonAnswers, gstinContext, language = "en", state } = validation.data;
+  const effectiveText = text || userText;
+  const effectiveAnswers = answers || buttonAnswers;
+
   let source: "ai" | "template" = "template";
   let templateReason: string | undefined;
 
   // Initialize profile with prior state data if available
   const priorData = state?.data || {};
-  let businessType = answers?.businessType || answers?.segment || priorData.segment || null;
-  let employeeCount = answers?.employees ?? answers?.employeeCount ?? priorData.employeeCount ?? null;
-  let numSites = answers?.sites ?? answers?.numSites ?? priorData.numSites ?? null;
-  let needs: string[] = answers?.needs || answers?.needsCategories || priorData.needsCategories || [];
-  let currentSetup = answers?.currentSetup || priorData.currentProvider || null;
-  const hasGstin: boolean = answers?.hasGstin ?? priorData.hasGstin ?? false;
-  const gstinStatus: string | null = priorData.gstinStatus ?? null;
-  const cityTier: number = answers?.cityTier ?? priorData.cityTier ?? 2;
-  const city: string | undefined = answers?.city || priorData.city || undefined;
+  let businessType = effectiveAnswers?.businessType || effectiveAnswers?.segment || priorData.segment || null;
+  let employeeCount = effectiveAnswers?.employees ?? effectiveAnswers?.employeeCount ?? priorData.employeeCount ?? null;
+  let numSites = effectiveAnswers?.sites ?? effectiveAnswers?.numSites ?? priorData.numSites ?? null;
+  let needs: string[] = effectiveAnswers?.needs || effectiveAnswers?.needsCategories || priorData.needsCategories || [];
+  let currentSetup = effectiveAnswers?.currentSetup || priorData.currentProvider || null;
+  const hasGstin: boolean = effectiveAnswers?.hasGstin ?? gstinContext?.hasGstin ?? priorData.hasGstin ?? false;
+  const gstinStatus: string | null = gstinContext?.status ?? priorData.gstinStatus ?? null;
+  const cityTier: number = effectiveAnswers?.cityTier ?? gstinContext?.cityTier ?? priorData.cityTier ?? 2;
+  const city: string | undefined = effectiveAnswers?.city || priorData.city || undefined;
 
   // If free text is provided, scrub PII and extract profile using AI (or rule fallback)
-  if (text && text.trim().length > 0) {
-    const scrubbedText = scrubPii(text);
+  if (effectiveText && effectiveText.trim().length > 0) {
+    const scrubbedText = scrubPii(effectiveText);
     const extraction = await extractProfile(scrubbedText, language);
 
     source = extraction.source;

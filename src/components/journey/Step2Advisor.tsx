@@ -16,6 +16,7 @@ import {
 import type { BundleResult } from "@/domain/bundle";
 import type { QuoteResult } from "@/domain/quote";
 import type { BusinessProfile } from "@/domain/eligibility";
+import { speechLang, sanitizeVoiceTranscript } from "@/domain/voice";
 
 export interface AdvisorAnswers {
   businessType?: string;
@@ -54,16 +55,39 @@ interface IWindowWithSpeech extends Window {
   webkitSpeechRecognition?: new () => ISpeechRecognitionInstance;
 }
 
+interface ISpeechAlternative {
+  transcript: string;
+}
+
+interface ISpeechResult {
+  0?: ISpeechAlternative;
+  isFinal?: boolean;
+  length: number;
+}
+
+interface ISpeechEvent {
+  results: ArrayLike<ISpeechResult>;
+}
+
 interface ISpeechRecognitionInstance {
   continuous: boolean;
   interimResults: boolean;
   lang: string;
-  onresult: ((event: { results: Array<Array<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onresult: ((event: ISpeechEvent) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
 }
+
+/** Check if Web Speech API is available (SSR-safe) */
+function isSpeechSupported(): boolean {
+  if (typeof window === "undefined") return false;
+  const win = window as unknown as IWindowWithSpeech;
+  return Boolean(win.SpeechRecognition || win.webkitSpeechRecognition);
+}
+
+type VoiceState = "idle" | "listening" | "processing" | "error";
 
 export function Step2Advisor({
   initialAnswers = {},
@@ -87,65 +111,120 @@ export function Step2Advisor({
 
   // Free text & speech input
   const [freeText, setFreeText] = useState(initialAnswers.freeText || "");
-  const [isListening, setIsListening] = useState(false);
-  const [speechNoticeVisible, setSpeechNoticeVisible] = useState(false);
+  const [voiceState, setVoiceState] = useState<VoiceState>("idle");
+  const [voiceError, setVoiceError] = useState<string>("");
+  const [privacyNoticeVisible, setPrivacyNoticeVisible] = useState(false);
   const recognitionRef = useRef<ISpeechRecognitionInstance | null>(null);
+  const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Loading & generation state
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [sourceTag, setSourceTag] = useState<"ai" | "template">("template");
 
-  // Initialize Web Speech API if supported
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const win = window as unknown as IWindowWithSpeech;
-      const SpeechClass = win.SpeechRecognition || win.webkitSpeechRecognition;
-      if (SpeechClass) {
-        const recognition = new SpeechClass();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.lang = locale === "hi" ? "hi-IN" : locale === "pa" ? "pa-IN" : "en-IN";
+  // Determine speech support once on client (SSR-safe)
+  const speechSupported = typeof window !== "undefined" ? isSpeechSupported() : false;
 
-        recognition.onresult = (event) => {
-          const transcript = event.results[0]?.[0]?.transcript;
-          if (transcript) {
-            setFreeText((prev) => (prev ? `${prev} ${transcript}` : transcript));
+  function getVoiceErrorMessage(errorCode: string): string {
+    const key = `voice.error.${errorCode}` as Parameters<typeof t>[0];
+    // Try to get specific message; fall back to unsupported message
+    const msg = t(key);
+    return msg !== key ? msg : t("voice.error.service-not-allowed" as Parameters<typeof t>[0]);
+  }
+
+  function startVoiceRecognition() {
+    if (!isSpeechSupported()) return;
+    const win = window as unknown as IWindowWithSpeech;
+    const SpeechClass = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechClass) return;
+
+    // Create a new instance on each button click (required for some browsers)
+    if (recognitionRef.current) {
+      try { recognitionRef.current.stop(); } catch { /* ignore */ }
+    }
+    const recognition = new SpeechClass();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = speechLang(locale);
+
+    recognition.onresult = (event) => {
+      let finalTranscript = "";
+      let interimTranscript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result[0]) {
+          if (result.isFinal) {
+            finalTranscript += result[0].transcript;
+          } else {
+            interimTranscript += result[0].transcript;
           }
-          setIsListening(false);
-        };
-
-        recognition.onerror = () => {
-          setIsListening(false);
-        };
-
-        recognition.onend = () => {
-          setIsListening(false);
-        };
-
-        recognitionRef.current = recognition;
+        }
       }
-    }
-  }, [locale]);
-
-  function toggleSpeechRecognition() {
-    if (!recognitionRef.current) {
-      alert("Speech recognition is not supported in this browser. Please type your requirements.");
-      return;
-    }
-
-    if (isListening) {
-      recognitionRef.current.stop();
-      setIsListening(false);
-    } else {
-      setSpeechNoticeVisible(true);
-      try {
-        recognitionRef.current.start();
-        setIsListening(true);
-      } catch {
-        setIsListening(false);
+      const transcript = finalTranscript || interimTranscript;
+      if (transcript) {
+        setFreeText((prev) => {
+          const combined = prev ? `${prev} ${transcript}` : transcript;
+          return sanitizeVoiceTranscript(combined);
+        });
       }
+      if (finalTranscript) {
+        setVoiceState("idle");
+        if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      const errorMsg = getVoiceErrorMessage(event.error || "service-not-allowed");
+      setVoiceError(errorMsg);
+      setVoiceState("error");
+      if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    };
+
+    recognition.onend = () => {
+      setVoiceState((prev) => (prev === "listening" ? "idle" : prev));
+      if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    };
+
+    recognitionRef.current = recognition;
+    setVoiceError("");
+    setPrivacyNoticeVisible(true);
+    setVoiceState("listening");
+
+    try {
+      recognition.start();
+      // Auto-stop after 15 seconds
+      stopTimerRef.current = setTimeout(() => {
+        recognition.stop();
+        setVoiceState("idle");
+      }, 15000);
+    } catch {
+      setVoiceState("error");
+      setVoiceError(getVoiceErrorMessage("service-not-allowed"));
     }
   }
+
+  function stopVoiceRecognition() {
+    if (recognitionRef.current) {
+      try { recognitionRef.current.stop(); } catch { /* ignore */ }
+    }
+    if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    setVoiceState("idle");
+  }
+
+  function toggleSpeechRecognition() {
+    if (voiceState === "listening") {
+      stopVoiceRecognition();
+    } else {
+      startVoiceRecognition();
+    }
+  }
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    };
+  }, []);
+
 
   function toggleNeed(category: string) {
     setNeeds((prev) =>
@@ -202,7 +281,7 @@ export function Step2Advisor({
     <div className="w-full max-w-2xl mx-auto animate-fade-in pb-20 md:pb-6">
       {/* Top Header & Language Bar */}
       <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm mb-4">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand)] flex items-center justify-center font-bold">
               <Bot className="w-4 h-4" />
@@ -247,23 +326,53 @@ export function Step2Advisor({
               }}
             />
 
-            <button
-              type="button"
-              onClick={toggleSpeechRecognition}
-              aria-label={isListening ? "Stop microphone" : "Speak requirements"}
-              className={`p-2.5 rounded-xl border flex items-center justify-center transition-colors min-h-[44px] min-w-[44px] ${
-                isListening
-                  ? "bg-red-500 text-white border-red-600 animate-pulse"
-                  : "bg-[var(--color-background)] border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
-              }`}
-            >
-              {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-            </button>
+            {speechSupported ? (
+              <button
+                type="button"
+                onClick={toggleSpeechRecognition}
+                aria-label={voiceState === "listening" ? "Stop microphone" : "Speak requirements"}
+                title={voiceState === "listening" ? "Stop microphone" : "Speak your requirements"}
+                className={`p-2.5 rounded-xl border flex items-center justify-center transition-colors min-h-[44px] min-w-[44px] ${
+                  voiceState === "listening"
+                    ? "bg-red-500 text-white border-red-600 animate-pulse"
+                    : "bg-[var(--color-background)] border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                }`}
+              >
+                {voiceState === "listening" ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled
+                title={t("voice.unsupported" as Parameters<typeof t>[0])}
+                className="p-2.5 rounded-xl border flex items-center justify-center min-h-[44px] min-w-[44px] bg-[var(--color-background)] border-[var(--color-border)] text-[var(--color-muted)] opacity-40 cursor-not-allowed"
+              >
+                <Mic className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
-          {speechNoticeVisible && (
+          {/* aria-live region for screen readers */}
+          <div aria-live="polite" className="sr-only">
+            {voiceState === "listening" ? t("voice.listening" as Parameters<typeof t>[0]) : ""}
+          </div>
+
+          {voiceState === "listening" && (
+            <p className="text-[11px] text-red-600 mt-1.5 font-medium flex items-center gap-1">
+              <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              {t("voice.listening" as Parameters<typeof t>[0])}
+            </p>
+          )}
+
+          {voiceState === "error" && voiceError && (
+            <p className="text-[11px] text-[var(--color-danger)] mt-1.5 leading-normal" role="alert">
+              {voiceError}
+            </p>
+          )}
+
+          {privacyNoticeVisible && voiceState !== "error" && (
             <p className="text-[11px] text-[var(--color-muted)] mt-1.5 leading-normal">
-              Notice: Speech recognition is handled locally by your browser. No voice recordings are stored on our servers.
+              {t("voice.privacy_notice" as Parameters<typeof t>[0])}
             </p>
           )}
         </div>

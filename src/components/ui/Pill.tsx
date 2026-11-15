@@ -9,8 +9,8 @@ export type PillVariant =
   | "simulated";
 
 const PILL_STYLES: Record<PillVariant, string> = {
-  valid:             "bg-[#E6F4EF] text-[var(--color-success)]",
-  incomplete:        "bg-[var(--color-brand-tint)] text-[var(--color-brand)]",
+  valid:             "bg-[#E6F4EF] text-[#0d6347] font-semibold",
+  incomplete:        "bg-[var(--color-brand-tint)] text-[#9B001D] font-medium",
   needs_confirmation:"bg-[#FEF3C7] text-[var(--color-warning)]",
   failed:            "bg-[#FDECEA] text-[var(--color-danger)]",
   human_review:      "bg-[#EDE9FE] text-[#5B21B6]",

@@ -230,5 +230,19 @@
     "upiPrompt": "Please review the simulated UPI AutoPay mandate for your monthly plan:",
     "btnConfirmOrder": "Authorize Mandate & Place Order",
     "orderSuccess": "Congratulations! Your order has been placed successfully."
+  },
+  "voice": {
+    "listening": "Listening...",
+    "processing": "Processing...",
+    "unsupported": "Voice typing works in Chrome, Edge or Safari. You can type instead.",
+    "privacy_notice": "Voice typing uses your browser's speech service. In Chrome and Edge your voice may be sent to the browser provider to convert it to text. We do not receive or store audio. You can type instead.",
+    "error": {
+      "not-allowed": "Microphone access denied. Please allow microphone access in your browser settings.",
+      "no-speech": "No speech detected. Please try again.",
+      "audio-capture": "Could not access microphone. Please check that it is connected.",
+      "network": "Network error during speech recognition. Please try again.",
+      "language-not-supported": "Voice typing is not supported for this language. Please type instead.",
+      "service-not-allowed": "Speech service is not available in this browser. Please type instead."
+    }
   }
 }

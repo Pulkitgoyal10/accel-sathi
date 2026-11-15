@@ -9,8 +9,8 @@
   --color-card:       #FFFFFF;
   --color-muted:      #5B6475;
   --color-border:     #E3E6EC;
-  --color-success:    #12805C;
-  --color-warning:    #B7791F;
+  --color-success:    #0d6347;
+  --color-warning:    #92400E;
   --color-danger:     #C62828;
 
   /* ── Radii ───────────────────────────────────────────────────── */
@@ -58,8 +58,16 @@ body {
 }
 
 /* ── Typography helpers ─────────────────────────────────────────────── */
-[lang="hi"], .lang-hi { font-family: var(--font-devanagari); }
-[lang="pa"], .lang-pa { font-family: var(--font-gurmukhi); }
+[lang="hi"], .lang-hi {
+  font-family: var(--font-devanagari);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+[lang="pa"], .lang-pa {
+  font-family: var(--font-gurmukhi);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
 
 /* ── Container ──────────────────────────────────────────────────────── */
 .container {

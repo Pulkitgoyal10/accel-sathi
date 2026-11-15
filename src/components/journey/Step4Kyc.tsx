@@ -443,17 +443,18 @@ export function Step4Kyc({
         </div>
 
         {/* Applicant Chips */}
-        <div className="flex gap-2 overflow-x-auto pb-2 pt-2 scrollbar-none -mx-1 px-1">
+        <div tabIndex={0} role="region" aria-label="Specimen Applicants List" className="flex gap-2 overflow-x-auto pb-2 pt-2 scrollbar-none -mx-1 px-1">
           {SPECIMEN_APPLICANTS.map((app) => {
             const isSelected = selectedApplicant === app.id;
             return (
               <button
                 key={app.id}
+                id={`specimen-btn-${app.id}`}
                 onClick={() => {
                   setSelectedApplicant(app.id);
                   setDigilockerVerified(false);
                 }}
-                className={`shrink-0 text-left px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
+                className={`shrink-0 text-left px-3 py-2 rounded-xl border text-xs font-medium transition-all min-h-[44px] flex flex-col justify-center ${
                   isSelected
                     ? "bg-[#0F1A2E] text-white border-[#0F1A2E] shadow-sm scale-102"
                     : "bg-[#F4F5F8] text-[#0F1A2E] border-[#E3E6EC] hover:bg-white"
