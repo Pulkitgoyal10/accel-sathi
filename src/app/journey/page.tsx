@@ -6,6 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { Step1Gstin, type GstinConfirmData } from "@/components/journey/Step1Gstin";
 import { Step2Advisor, type AdvisorResultPayload } from "@/components/journey/Step2Advisor";
 import { Step3Quote } from "@/components/journey/Step3Quote";
+import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { HandoffModal } from "@/components/journey/HandoffModal";
 
 const SESSION_STORAGE_KEY = "accel_sathi_journey_state_v1";
@@ -17,11 +18,20 @@ interface QuoteSelectionPayload {
   spreadSetupFee: boolean;
 }
 
+export interface KycSummaryPayload {
+  applicantId: string;
+  tradeName: string;
+  consentToken: string;
+  overallStatus: string;
+  isEsignComplete: boolean;
+}
+
 interface SavedJourneyState {
   currentStep: number;
   gstinData?: GstinConfirmData;
   advisorResult?: AdvisorResultPayload;
   quoteSelection?: QuoteSelectionPayload;
+  kycSummary?: KycSummaryPayload;
 }
 
 export default function JourneyPage() {
@@ -31,6 +41,7 @@ export default function JourneyPage() {
   const [gstinData, setGstinData] = useState<GstinConfirmData | undefined>(undefined);
   const [advisorResult, setAdvisorResult] = useState<AdvisorResultPayload | undefined>(undefined);
   const [quoteSelection, setQuoteSelection] = useState<QuoteSelectionPayload | undefined>(undefined);
+  const [kycSummary, setKycSummary] = useState<KycSummaryPayload | undefined>(undefined);
   const [handoffOpen, setHandoffOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -44,6 +55,7 @@ export default function JourneyPage() {
         if (parsed.gstinData) setGstinData(parsed.gstinData);
         if (parsed.advisorResult) setAdvisorResult(parsed.advisorResult);
         if (parsed.quoteSelection) setQuoteSelection(parsed.quoteSelection);
+        if (parsed.kycSummary) setKycSummary(parsed.kycSummary);
       }
     } catch {
       // Ignore sessionStorage read errors
@@ -61,12 +73,13 @@ export default function JourneyPage() {
         gstinData,
         advisorResult,
         quoteSelection,
+        kycSummary,
       };
       sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(stateToSave));
     } catch {
       // Ignore write errors
     }
-  }, [currentStep, gstinData, advisorResult, quoteSelection, isLoaded]);
+  }, [currentStep, gstinData, advisorResult, quoteSelection, kycSummary, isLoaded]);
 
   // Step 1: GSTIN Confirmed
   function handleGstinConfirm(data: GstinConfirmData) {
@@ -92,8 +105,14 @@ export default function JourneyPage() {
   // Step 3: Quote Accepted
   function handleQuoteProceed(selection: QuoteSelectionPayload) {
     setQuoteSelection(selection);
-    // Move to Step 4 (Smart KYC coming in P7)
     setCurrentStep(4);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Step 4: KYC Completed
+  function handleKycProceed(summary: KycSummaryPayload) {
+    setKycSummary(summary);
+    setCurrentStep(5);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -110,6 +129,11 @@ export default function JourneyPage() {
 
   function handleBackToStep3() {
     setCurrentStep(3);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleBackToStep4() {
+    setCurrentStep(4);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -158,20 +182,35 @@ export default function JourneyPage() {
           />
         )}
 
-        {/* Placeholder for Step 4 (KYC in P7) */}
+        {/* Step 4: Smart KYC */}
         {currentStep === 4 && (
-          <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-8 text-center max-w-lg mx-auto shadow-sm">
-            <h3 className="text-xl font-bold text-[var(--color-ink)] mb-2">
-              Smart KYC (Step 4)
+          <Step4Kyc
+            initialApplicantId={gstinData?.hasGstin ? "K03" : "K01"}
+            bundleNeedsUdyam={false}
+            onProceed={handleKycProceed}
+            onBack={handleBackToStep3}
+          />
+        )}
+
+        {/* Step 5: Order Confirmation & Live Tracker (Coming in P8) */}
+        {currentStep === 5 && (
+          <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-8 text-center max-w-lg mx-auto shadow-sm space-y-4">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[#F0FDF4] text-[#12805C] flex items-center justify-center font-bold text-xl">
+              ✓
+            </div>
+            <h3 className="text-xl font-bold text-[var(--color-ink)]">
+              KYC &amp; Consent Completed
             </h3>
-            <p className="text-sm text-[var(--color-muted)] mb-6">
-              Quote accepted! Smart KYC with OCR and DigiLocker simulation is coming in Phase P7.
+            <p className="text-xs text-[var(--color-muted)] leading-relaxed">
+              Business: <strong className="text-[var(--color-ink)]">{kycSummary?.tradeName}</strong><br />
+              Status: <span className="font-semibold text-[#12805C]">{kycSummary?.overallStatus}</span><br />
+              Digital Consent Token issued under DPDP Act 2023. Live Order Tracker &amp; UPI Setup arrives in Phase P8.
             </p>
             <button
-              onClick={handleBackToStep3}
-              className="text-xs font-semibold text-[var(--color-brand)] hover:underline"
+              onClick={handleBackToStep4}
+              className="text-xs font-semibold text-[var(--color-brand)] hover:underline block mx-auto"
             >
-              ← Back to Quote &amp; Price
+              ← Back to Smart KYC
             </button>
           </div>
         )}

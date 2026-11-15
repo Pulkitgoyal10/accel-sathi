@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Product } from "@/domain/catalogue";
 import { parseCatalogue } from "@/domain/catalogue";
+import type { SpecimenApplicantRecord } from "@/domain/kyc";
 
 export interface GstinRegistryRecord {
   gstin: string;
@@ -58,6 +59,7 @@ const DATA_DIR = path.resolve(process.cwd(), "src/server/data");
 let catalogueMap: Map<string, Product> | null = null;
 let gstinMap: Map<string, GstinRegistryRecord> | null = null;
 let udyamMap: Map<string, UdyamRegistryRecord> | null = null;
+let kycExtractedMap: Map<string, SpecimenApplicantRecord> | null = null;
 
 function ensureDataLoaded() {
   if (!catalogueMap) {
@@ -88,6 +90,23 @@ function ensureDataLoaded() {
       udyamMap.set(r.udyamNumber.toUpperCase(), r);
     }
   }
+
+  if (!kycExtractedMap) {
+    const kycPath = path.join(DATA_DIR, "kyc_extracted.json");
+    if (fs.existsSync(kycPath)) {
+      const rawKyc: Record<string, SpecimenApplicantRecord> = JSON.parse(fs.readFileSync(kycPath, "utf8"));
+      kycExtractedMap = new Map<string, SpecimenApplicantRecord>(Object.entries(rawKyc));
+    }
+  }
+}
+
+/**
+ * Returns extracted KYC specimen data for a specific synthetic applicant (K01 to K12).
+ */
+export function getSpecimenKycData(applicantId: string): SpecimenApplicantRecord | null {
+  ensureDataLoaded();
+  if (!applicantId || typeof applicantId !== "string") return null;
+  return kycExtractedMap?.get(applicantId.trim().toUpperCase()) ?? null;
 }
 
 /**

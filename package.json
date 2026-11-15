@@ -14,7 +14,8 @@
     "data:extract": "node scripts/extract-pack.mjs",
     "data:audit": "node scripts/audit-data.mjs",
     "data:build": "tsx scripts/build-data.ts",
-    "data:aggregates": "tsx scripts/build-aggregates.ts"
+    "data:aggregates": "tsx scripts/build-aggregates.ts",
+    "specimens:build": "tsx scripts/build-specimens.ts"
   },
   "dependencies": {
     "next": "^15.3.3",
