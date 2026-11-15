@@ -7,7 +7,9 @@ import { Step1Gstin, type GstinConfirmData } from "@/components/journey/Step1Gst
 import { Step2Advisor, type AdvisorResultPayload } from "@/components/journey/Step2Advisor";
 import { Step3Quote } from "@/components/journey/Step3Quote";
 import { Step4Kyc } from "@/components/journey/Step4Kyc";
+import { Step5Tracker } from "@/components/journey/Step5Tracker";
 import { HandoffModal } from "@/components/journey/HandoffModal";
+import { maskGstin } from "@/domain/gstin";
 
 const SESSION_STORAGE_KEY = "accel_sathi_journey_state_v1";
 
@@ -192,27 +194,45 @@ export default function JourneyPage() {
           />
         )}
 
-        {/* Step 5: Order Confirmation & Live Tracker (Coming in P8) */}
+        {/* Step 5: Live Installation Tracker & UPI Autopay */}
         {currentStep === 5 && (
-          <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-8 text-center max-w-lg mx-auto shadow-sm space-y-4">
-            <div className="w-12 h-12 mx-auto rounded-full bg-[#F0FDF4] text-[#12805C] flex items-center justify-center font-bold text-xl">
-              ✓
-            </div>
-            <h3 className="text-xl font-bold text-[var(--color-ink)]">
-              KYC &amp; Consent Completed
-            </h3>
-            <p className="text-xs text-[var(--color-muted)] leading-relaxed">
-              Business: <strong className="text-[var(--color-ink)]">{kycSummary?.tradeName}</strong><br />
-              Status: <span className="font-semibold text-[#12805C]">{kycSummary?.overallStatus}</span><br />
-              Digital Consent Token issued under DPDP Act 2023. Live Order Tracker &amp; UPI Setup arrives in Phase P8.
-            </p>
-            <button
-              onClick={handleBackToStep4}
-              className="text-xs font-semibold text-[var(--color-brand)] hover:underline block mx-auto"
-            >
-              ← Back to Smart KYC
-            </button>
-          </div>
+          <Step5Tracker
+            bundle={
+              advisorResult?.bundle || {
+                items: [
+                  {
+                    productId: "P01",
+                    productName: "Biz Fibre 100",
+                    category: "Connectivity",
+                    unit: "per site",
+                    quantity: 1,
+                    unitPriceInr: 1099,
+                    totalMonthlyInr: 1099,
+                    oneTimeSetupInr: 0,
+                    minContractMonths: 12,
+                    typicalInstallDays: 5,
+                    reason: "Base broadband for business",
+                  },
+                ],
+                held: [],
+                additionsForDependency: [],
+                monthlyTotalInr: 1099,
+                oneTimeSetupInr: 0,
+                maxContractMonths: 12,
+                maxTypicalInstallDays: 5,
+              }
+            }
+            consentToken={
+              kycSummary?.consentToken ||
+              (typeof window !== "undefined"
+                ? sessionStorage.getItem("accel_sathi_consent_token") || ""
+                : "")
+            }
+            maskedGstin={gstinData?.gstin ? maskGstin(gstinData.gstin) : undefined}
+            tradeName={kycSummary?.tradeName || gstinData?.tradeName}
+            onBackToKyc={handleBackToStep4}
+            onHandoffClick={() => setHandoffOpen(true)}
+          />
         )}
       </div>
 

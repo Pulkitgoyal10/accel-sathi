@@ -159,3 +159,50 @@ Audit of all localized user strings for human review per AGENTS.md requirements.
 | trust.principleForgetTitle | 3. Forget | 3. भूल जाना (Forget) | 3. ਭੁੱਲ ਜਾਣਾ (Forget) |
 | trust.principleForgetDesc | We store zero personal data. State lives in your browser tab. Orders and consent are signed, expiring tokens. | सर्वर पर कोई निजी डेटा जमा नहीं होता। जानकारी आपके ब्राउज़र टैब में रहती है और टोकन समय सीमा खत्म होते ही मिट जाते हैं। | ਸਰਵਰ ਤੇ ਕੋਈ ਨਿੱਜੀ ਡੇਟਾ ਜਮ੍ਹਾ ਨਹੀਂ ਹੁੰਦਾ। ਜਾਣਕਾਰੀ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਟੋਕਨ ਮਿਆਦ ਮੁੱਕਦੇ ਹੀ ਮਿਟ ਜਾਂਦੇ ਹਨ। |
 | trust.noBillShock | One Transparent Bill: No hidden modem fees, installation surprises, or mid-term hikes. | एक पारदर्शी बिल: कोई छिपा हुआ मॉडम चार्ज, इंस्टॉलेशन का झटका या बीच में बिल बढ़ना नहीं। | ਇੱਕ ਸਾਫ਼ ਬਿੱਲ: ਕੋਈ ਲੁਕਿਆ ਮਾਡਮ ਚਾਰਜ, ਫਿਟਿੰਗ ਦਾ ਝਟਕਾ ਜਾਂ ਵਿਚਕਾਰ ਬਿੱਲ ਵਧਣਾ ਨਹੀਂ। |
+| step5_tracker.title | Live Installation Tracker | लाइव इंस्टॉलेशन ट्रैकर | ਲਾਈਵ ਇੰਸਟਾਲੇਸ਼ਨ ਟ੍ਰੈਕਰ |
+| step5_tracker.subtitle | Real-time updates from order booking to active connection | ऑर्डर प्लेसमेंट से लेकर लाइन एक्टिवेशन तक रियल-टाइम अपडेट | ਆਰਡਰ ਦਰਜ ਹੋਣ ਤੋਂ ਲੈ ਕੇ ਲਾਈਨ ਚਾਲੂ ਹੋਣ ਤੱਕ ਰੀਅਲ-ਟਾਈਮ ਅਪਡੇਟ |
+| step5_tracker.refNumber | Order Reference | ऑर्डर संदर्भ संख्या | ਆਰਡਰ ਹਵਾਲਾ ਨੰਬਰ |
+| step5_tracker.maskedSummary | Order Summary | ऑर्डर सारांश | ਆਰਡਰ ਸਾਰ |
+| step5_tracker.demoSpeedBtn | Simulate Demo Speed (Days → Secs) | डेमो स्पीड सिम्युलेट करें (दिन → सेकंड) | ਡੈਮੋ ਸਪੀਡ ਸਿਮੂਲੇਟ ਕਰੋ (ਦਿਨ → ਸੈਕਿੰਡ) |
+| step5_tracker.demoSpeedActive | Simulating in accelerated demo seconds... | तेज़ डेमो सेकंड में सिम्युलेशन जारी... | ਤੇਜ਼ ਡੈਮੋ ਸੈਕਿੰਡਾਂ ਵਿੱਚ ਸਿਮੂਲੇਸ਼ਨ ਜਾਰੀ... |
+| step5_tracker.milestone1 | Order Placed | ऑर्डर दर्ज हुआ | ਆਰਡਰ ਦਰਜ ਹੋਇਆ |
+| step5_tracker.milestone1_desc | Day 0: Cryptographic order token signed and registered. | दिन 0: सुरक्षित ऑर्डर टोकन पंजीकृत हुआ। | ਦਿਨ 0: ਸੁਰੱਖਿਅਤ ਆਰਡਰ ਟੋਕਨ ਰਜਿਸਟਰ ਹੋਇਆ। |
+| step5_tracker.milestone2 | Docs & Feasibility Verified | दस्तावेज़ एवं लाइन जांच पूरी | ਦਸਤਾਵੇਜ਼ ਅਤੇ ਲਾਈਨ ਜਾਂਚ ਮੁਕੰਮਲ |
+| step5_tracker.milestone2_desc | Day 0–1: Optical line capacity confirmed at your premises. | दिन 0–1: आपके परिसर में ऑप्टिकल लाइन क्षमता की पुष्टि हुई। | ਦਿਨ 0–1: ਤੁਹਾਡੇ ਅਹਾਤੇ ਵਿੱਚ ਆਪਟੀਕਲ ਲਾਈਨ ਸਮਰੱਥਾ ਦੀ ਪੁਸ਼ਟੀ ਹੋਈ। |
+| step5_tracker.milestone3 | Installation Booked | इंजीनियर विज़िट तय हुई | ਇੰਜੀਨੀਅਰ ਮੁਲਾਕਾਤ ਤੈਅ |
+| step5_tracker.milestone3_desc | Day 2: Dedicated enterprise engineer scheduled. | दिन 2: समर्पित एंटरप्राइज इंजीनियर का समय तय हुआ। | ਦਿਨ 2: ਸਮਰਪਿਤ ਐਂਟਰਪ੍ਰਾਈਜ਼ ਇੰਜੀਨੀਅਰ ਦਾ ਸਮਾਂ ਤੈਅ ਹੋਇਆ। |
+| step5_tracker.milestone4 | Line Live & Certified | फाइबर लाइन चालू एवं प्रमाणित | ਫਾਈਬਰ ਲਾਈਨ ਚਾਲੂ ਅਤੇ ਪ੍ਰਮਾਣਿਤ |
+| step5_tracker.milestone4_desc | Day 5–8: Fibre connection activated and verified. | दिन 5–8: फाइबर कनेक्शन सक्रिय और सत्यापित हुआ। | ਦਿਨ 5–8: ਫਾਈਬਰ ਕੁਨੈਕਸ਼ਨ ਚਾਲੂ ਅਤੇ ਤਸਦੀਕ ਹੋਇਆ। |
+| step5_tracker.whatsappUpdateBubble | WhatsApp update sent | व्हाट्सएप अपडेट भेजा गया | ਵਟਸਐਪ ਅਪਡੇਟ ਭੇਜਿਆ ਗਿਆ |
+| step5_tracker.callbackBtn | Need a person? One tap, callback in 2 hours | सलाहकार चाहिए? एक टैप में 2 घंटे में कॉल पाएं | ਸਲਾਹਕਾਰ ਚਾਹੀਦਾ ਹੈ? 2 ਘੰਟਿਆਂ ਵਿੱਚ ਕਾਲ ਪ੍ਰਾਪਤ ਕਰੋ |
+| step5_tracker.callbackRequested | Callback requested! Dedicated advisor will contact you within 2 hours. | कॉल अनुरोध दर्ज! 2 घंटे में सलाहकार संपर्क करेंगे। | ਕਾਲ ਬੇਨਤੀ ਦਰਜ! 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਲਾਹਕਾਰ ਸੰਪਰਕ ਕਰੇਗਾ। |
+| step5_tracker.btnBackKyc | Back to Smart KYC | स्मार्ट केवाईसी पर वापस जाएं | ਸਮਾਰਟ ਕੇਵਾਈਸੀ 'ਤੇ ਵਾਪਸ ਜਾਓ |
+| upi_mandate.title | Set Up UPI AutoPay Mandate | यूपीआई ऑटोपे मैन्डेट सेट करें | ਯੂਪੀਆਈ ਆਟੋਪੇਅ ਮੈਂਡੇਟ ਸੈੱਟ ਕਰੋ |
+| upi_mandate.subtitle | Zero deduction today. First charge triggers only after verified line activation. | आज शून्य कटौती। पहला मासिक भुगतान केवल लाइन चालू होने के बाद कटेगा। | ਅੱਜ ਜ਼ੀਰੋ ਕਟੌਤੀ। ਪਹਿਲੀ ਅਦਾਇਗੀ ਲਾਈਨ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਹੋਵੇਗੀ। |
+| upi_mandate.monthlyAmount | Monthly recurring bill | मासिक प्लान राशि | ਮਾਸਿਕ ਪਲਾਨ ਰਕਮ |
+| upi_mandate.setupAmount | One-time setup & hardware | एकमुश्त सेटअप एवं हार्डवेयर शुल्क | ਇੱਕਮੁਸ਼ਤ ਸੈੱਟਅੱਪ ਅਤੇ ਹਾਰਡਵੇਅਰ ਖਰਚਾ |
+| upi_mandate.termsNote | Simulated Mandate. No real bank accounts or UPI credentials are required. First debit happens on Day 5–8 only after your line is certified live. | सिम्युलेटेड मैन्डेट। किसी वास्तविक बैंक खाते या यूपीआई से कटौती नहीं होगी। पहला बिल 5-8 दिनों बाद लाइन चालू होने पर ही शुरू होगा। | ਸਿਮੂਲੇਟਿਡ ਮੈਂਡੇਟ। ਕਿਸੇ ਅਸਲ ਬੈਂਕ ਖਾਤੇ ਜਾਂ ਯੂਪੀਆਈ ਤੋਂ ਕਟੌਤੀ ਨਹੀਂ ਹੋਵੇਗੀ। ਪਹਿਲਾ ਬਿੱਲ 5-8 ਦਿਨਾਂ ਬਾਅਦ ਲਾਈਨ ਚਾਲੂ ਹੋਣ 'ਤੇ ਹੀ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। |
+| upi_mandate.btnAuthorize | Authorize Mandate & Place Order | मैन्डेट स्वीकार करें और ऑर्डर बुक करें | ਮੈਂਡੇਟ ਮਨਜ਼ੂਰ ਕਰੋ ਅਤੇ ਆਰਡਰ ਬੁੱਕ ਕਰੋ |
+| upi_mandate.simulatedBadge | Simulated Mandate | सिम्युलेटेड मैन्डेट | ਸਿਮੂਲੇਟਿਡ ਮੈਂਡੇਟ |
+| upi_mandate.mandateSuccess | Mandate registered successfully | मैन्डेट सफलतापूर्वक पंजीकृत हुआ | ਮੈਂਡੇਟ ਸਫਲਤਾਪੂਰਵਕ ਰਜਿਸਟਰ ਹੋਇਆ |
+| whatsapp_journey.title | Accel Sathi Business | एक्सेल साथी बिजनेस | ਐਕਸਲ ਸਾਥੀ ਬਿਜ਼ਨਸ |
+| whatsapp_journey.subtitle | Official Airtel SYNC Assistant | आधिकारिक एयरटेल सिंक सहायक | ਅਧਿਕਾਰਤ ਏਅਰਟੈੱਲ ਸਿੰਕ ਸਹਾਇਕ |
+| whatsapp_journey.online | online | ऑनलाइन | ਔਨਲਾਈਨ |
+| whatsapp_journey.disclaimer | Simulated WhatsApp Interface · Synthetic Data Only | सिम्युलेटेड व्हाट्सएप इंटरफेस · केवल डेमो डेटा | ਸਿਮੂਲੇਟਿਡ ਵਟਸਐਪ ਇੰਟਰਫੇਸ · ਕੇਵਲ ਡੈਮੋ ਡੇਟਾ |
+| whatsapp_journey.selectLanguagePrompt | Namaste! Welcome to Accel Sathi. Please choose your language to begin: | नमस्ते! एक्सेल साथी में आपका स्वागत है। शुरू करने के लिए कृपया अपनी भाषा चुनें: | ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਐਕਸਲ ਸਾਥੀ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ: |
+| whatsapp_journey.welcomeMessage | Welcome! I will help you find the best telecom bundle for your business at one transparent price with zero hidden fees. | स्वागत है! मैं आपके व्यवसाय के लिए एक पारदर्शी कीमत पर बिना किसी छिपे शुल्क के सर्वश्रेष्ठ टेलीकॉम और इंटरनेट बंडल ढूंढने में मदद करूंगा। | ਸੁਆਗਤ ਹੈ! ਮੈਂ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ ਬਿਨਾਂ ਕਿਸੇ ਲੁਕਵੇਂ ਖਰਚੇ ਦੇ ਇੱਕ ਪਾਰਦਰਸ਼ੀ ਕੀਮਤ 'ਤੇ ਸਭ ਤੋਂ ਵਧੀਆ ਟੈਲੀਕਾਮ ਅਤੇ ਵਾਈ-ਫਾਈ ਬੰਡਲ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗਾ। |
+| whatsapp_journey.askGstin | Do you have a GSTIN number for your business? | क्या आपके पास अपने व्यापार का जीएसटी नंबर (GSTIN) है? | ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਆਪਣੇ ਕਾਰੋਬਾਰ ਦਾ ਜੀਐਸਟੀ ਨੰਬਰ (GSTIN) ਹੈ? |
+| whatsapp_journey.btnVerifyGstin | Verify GSTIN | जीएसटीआईएन जांचें | ਜੀਐਸਟੀਆਈਐਨ ਜਾਂਚੋ |
+| whatsapp_journey.btnSkipGstin | I don't have a GSTIN | मेरे पास जीएसटी नहीं है | ਮੇਰੇ ਕੋਲ ਜੀਐਸਟੀ ਨਹੀਂ ਹੈ |
+| whatsapp_journey.askBusinessType | What type of business do you run? | आपका व्यापार किस श्रेणी का है? | ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਕਿਸ ਕਿਸਮ ਦਾ ਹੈ? |
+| whatsapp_journey.askStaff | How many staff members work at your location? | आपकी दुकान या कार्यालय में कितने कर्मचारी हैं? | ਤੁਹਾਡੀ ਦੁਕਾਨ ਜਾਂ ਦਫ਼ਤਰ ਵਿੱਚ ਕਿੰਨੇ ਕਰਮਚਾਰੀ ਹਨ? |
+| whatsapp_journey.askSites | How many business sites need connectivity? | आपको कितनी जगहों पर कनेक्शन चाहिए? | ਤੁਹਾਨੂੰ ਕਿੰਨੀਆਂ ਥਾਵਾਂ 'ਤੇ ਕੁਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ? |
+| whatsapp_journey.askNeeds | What telecom & digital services does your business require? | आपके व्यवसाय को किन डिजिटल सेवाओं की आवश्यकता है? | ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਨੂੰ ਕਿਹੜੀਆਂ ਡਿਜੀਟਲ ਸੇਵਾਵਾਂ ਦੀ ਲੋੜ ਹੈ? |
+| whatsapp_journey.calculating | Finding eligible bundles and calculating your transparent quote... | उपयुक्त बंडल खोज रहे हैं और पारदर्शी कोटेशन तैयार कर रहे हैं... | ਢੁਕਵੇਂ ਬੰਡਲ ਲੱਭ ਰਹੇ ਹਾਂ ਅਤੇ ਪਾਰਦਰਸ਼ੀ ਕੋਟੇਸ਼ਨ ਤਿਆਰ ਕਰ ਰਹੇ ਹਾਂ... |
+| whatsapp_journey.quoteReady | Here is your transparent quote with all equipment, installation, and taxes included: | यह रहा आपका पारदर्शी कोटेशन जिसमें सभी उपकरण, इंस्टॉलेशन और टैक्स शामिल हैं: | ਇਹ ਰਿਹਾ ਤੁਹਾਡਾ ਪਾਰਦਰਸ਼ੀ ਕੋਟੇਸ਼ਨ ਜਿਸ ਵਿੱਚ ਸਾਰੇ ਉਪਕਰਨ, ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਟੈਕਸ ਸ਼ਾਮਲ ਹਨ: |
+| whatsapp_journey.btnProceedKyc | Proceed to Smart KYC | स्मार्ट केवाईसी के लिए आगे बढ़ें | ਸਮਾਰਟ ਕੇਵਾਈਸੀ ਲਈ ਅੱਗੇ ਵਧੋ |
+| whatsapp_journey.kycPrompt | Please select a synthetic specimen business profile to simulate document verification: | दस्तावेज़ सत्यापन देखने के लिए कृपया 12 डेमो प्रोफाइल में से एक चुनें: | ਦਸਤਾਵੇਜ਼ ਤਸਦੀਕ ਵੇਖਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ 12 ਡੈਮੋ ਪ੍ਰੋਫਾਈਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ: |
+| whatsapp_journey.kycVerified | Smart KYC verification complete! All documents validated against synthetic registries. | स्मार्ट केवाईसी सत्यापन पूरा हुआ! सभी दस्तावेज़ सरकारी रजिस्ट्री से सत्यापित। | ਸਮਾਰਟ ਕੇਵਾਈਸੀ ਤਸਦੀਕ ਮੁਕੰਮਲ! ਸਾਰੇ ਦਸਤਾਵੇਜ਼ ਸਰਕਾਰੀ ਰਜਿਸਟਰੀ ਨਾਲ ਪ੍ਰਮਾਣਿਤ। |
+| whatsapp_journey.upiPrompt | Please review the simulated UPI AutoPay mandate for your monthly plan: | कृपया अपने मासिक प्लान के लिए सिम्युलेटेड यूपीआई ऑटोपे मैन्डेट की समीक्षा करें: | ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਮਹੀਨਾਵਾਰ ਪਲਾਨ ਲਈ ਸਿਮੂਲੇਟਿਡ ਯੂਪੀਆਈ ਆਟੋਪੇਅ ਮੈਂਡੇਟ ਦੀ ਸਮੀਖਿਆ ਕਰੋ: |
+| whatsapp_journey.btnConfirmOrder | Authorize Mandate & Place Order | मैन्डेट स्वीकृत करें और ऑर्डर बुक करें | ਮੈਂਡੇਟ ਮਨਜ਼ੂਰ ਕਰੋ ਅਤੇ ਆਰਡਰ ਬੁੱਕ ਕਰੋ |
+| whatsapp_journey.orderSuccess | Congratulations! Your order has been placed successfully. | बधाई हो! आपका ऑर्डर सफलतापूर्वक बुक हो गया है। | ਵਧਾਈਆਂ! ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਹੋ ਗਿਆ ਹੈ। |
