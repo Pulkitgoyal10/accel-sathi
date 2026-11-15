@@ -1,0 +1,106 @@
+import "server-only";
+
+const SENSITIVE_KEYS = new Set([
+  "gstin",
+  "udyam",
+  "pan",
+  "aadhaar",
+  "password",
+  "secret",
+  "token",
+  "authorization",
+  "cookie",
+  "email",
+  "phone",
+  "mobile",
+  "body",
+  "requestbody",
+  "reqbody",
+]);
+
+/**
+ * Redacts 9+ digit runs, phone numbers, and potential IDs from string.
+ */
+function redactString(str: string): string {
+  return str
+    .replace(/\b\d{9,}\b/g, "[REDACTED_NUMBER]")
+    .replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gi, "[REDACTED_GSTIN]")
+    .replace(/\bUDYAM-[A-Z]{2}-\d{2}-\d{7}\b/gi, "[REDACTED_UDYAM]");
+}
+
+/**
+ * Recursively redacts sensitive keys and 9+ digit runs from an object.
+ */
+export function sanitizeMeta(obj: unknown, depth = 0): unknown {
+  if (depth > 5) return "[DEPTH_LIMIT]";
+  if (obj === null || obj === undefined) return obj;
+
+  if (typeof obj === "string") {
+    return redactString(obj);
+  }
+
+  if (typeof obj === "number" || typeof obj === "boolean") {
+    return obj;
+  }
+
+  if (Array.isArray(obj)) {
+    return obj.map(item => sanitizeMeta(item, depth + 1));
+  }
+
+  if (typeof obj === "object") {
+    const sanitized: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(obj as Record<string, unknown>)) {
+      if (SENSITIVE_KEYS.has(key.toLowerCase())) {
+        sanitized[key] = "[REDACTED]";
+      } else {
+        sanitized[key] = sanitizeMeta(val, depth + 1);
+      }
+    }
+    return sanitized;
+  }
+
+  return "[UNSUPPORTED_TYPE]";
+}
+
+/**
+ * Safe logger that strictly protects PII and NEVER logs request bodies.
+ */
+export const logSafe = {
+  info(message: string, meta?: Record<string, unknown>): void {
+    const sanitizedMsg = redactString(message);
+    const sanitizedMeta = meta ? sanitizeMeta(meta) : undefined;
+    if (sanitizedMeta) {
+      console.log(`[INFO] ${sanitizedMsg}`, sanitizedMeta);
+    } else {
+      console.log(`[INFO] ${sanitizedMsg}`);
+    }
+  },
+
+  warn(message: string, meta?: Record<string, unknown>): void {
+    const sanitizedMsg = redactString(message);
+    const sanitizedMeta = meta ? sanitizeMeta(meta) : undefined;
+    if (sanitizedMeta) {
+      console.warn(`[WARN] ${sanitizedMsg}`, sanitizedMeta);
+    } else {
+      console.warn(`[WARN] ${sanitizedMsg}`);
+    }
+  },
+
+  error(message: string, error?: unknown, meta?: Record<string, unknown>): void {
+    const sanitizedMsg = redactString(message);
+    const sanitizedMeta = meta ? sanitizeMeta(meta) : {};
+    const errMsg = error instanceof Error ? redactString(error.message) : String(error ?? "");
+    console.error(`[ERROR] ${sanitizedMsg} — ${errMsg}`, sanitizeMeta(sanitizedMeta));
+  },
+
+  /**
+   * Logs API request metadata. NEVER logs request body.
+   */
+  request(method: string, pathname: string, statusCode: number, durationMs?: number): void {
+    console.log(
+      `[HTTP] ${method.toUpperCase()} ${pathname} -> ${statusCode}${
+        durationMs !== undefined ? ` (${durationMs}ms)` : ""
+      }`
+    );
+  },
+};

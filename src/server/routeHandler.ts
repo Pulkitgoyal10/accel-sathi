@@ -1,0 +1,113 @@
+import "server-only";
+
+import { NextResponse, type NextRequest } from "next/server";
+import { type ZodType, type ZodTypeDef } from "zod";
+import { checkRateLimit, rateLimitResponse, getClientIp, type RateLimitCategory } from "./ratelimit";
+import { logSafe } from "./logSafe";
+
+export const MAX_BODY_BYTES = 10 * 1024; // 10 KB limit
+
+export const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+  "Content-Type": "application/json",
+};
+
+/**
+ * Validates request size, rate limiting, and Zod input schema.
+ */
+export async function validateRequest<T>(
+  request: NextRequest,
+  schema: ZodType<T, ZodTypeDef, unknown>,
+  rateLimitCategory: RateLimitCategory = "writes"
+): Promise<{ ok: true; data: T; clientIp: string } | { ok: false; response: NextResponse }> {
+  const clientIp = getClientIp(request);
+
+  // 1. Check Rate Limit
+  const rl = await checkRateLimit(clientIp, rateLimitCategory);
+  if (!rl.success) {
+    logSafe.warn(`Rate limit triggered for category: ${rateLimitCategory}`);
+    return { ok: false, response: rateLimitResponse(rl) };
+  }
+
+  // 2. Check Content-Length header if present
+  const contentLength = request.headers.get("content-length");
+  if (contentLength && parseInt(contentLength, 10) > MAX_BODY_BYTES) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { ok: false, code: "PAYLOAD_TOO_LARGE", message: "Request body exceeds 10 KB limit." },
+        { status: 413, headers: NO_STORE_HEADERS }
+      ),
+    };
+  }
+
+  // 3. Read body text and enforce 10 KB limit
+  let text = "";
+  try {
+    text = await request.text();
+  } catch {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { ok: false, code: "INVALID_REQUEST", message: "Could not read request body." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      ),
+    };
+  }
+
+  if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { ok: false, code: "PAYLOAD_TOO_LARGE", message: "Request body exceeds 10 KB limit." },
+        { status: 413, headers: NO_STORE_HEADERS }
+      ),
+    };
+  }
+
+  // 4. Parse JSON
+  let rawJson: unknown;
+  try {
+    rawJson = JSON.parse(text || "{}");
+  } catch {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { ok: false, code: "INVALID_JSON", message: "Request body must be valid JSON." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      ),
+    };
+  }
+
+  // 5. Zod Validate
+  const parseResult = schema.safeParse(rawJson);
+  if (!parseResult.success) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        {
+          ok: false,
+          code: "VALIDATION_FAILED",
+          message: "Input validation failed.",
+          errors: parseResult.error.errors.map(e => ({ path: e.path.join("."), message: e.message })),
+        },
+        { status: 400, headers: NO_STORE_HEADERS }
+      ),
+    };
+  }
+
+  return { ok: true, data: parseResult.data, clientIp };
+}
+
+/**
+ * Standard JSON response helper with no-store headers.
+ */
+export function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): NextResponse {
+  return NextResponse.json(body, {
+    status,
+    headers: {
+      ...NO_STORE_HEADERS,
+      ...extraHeaders,
+    },
+  });
+}
