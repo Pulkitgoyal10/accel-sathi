@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Noto_Sans_Devanagari, Noto_Sans_Gurmukhi } from "next/font/google";
+import "./globals.css";
+import { LocaleProvider } from "@/context/LocaleContext";
+import { AppShell } from "@/components/AppShell";
+
+// Self-hosted via next/font — no external font requests
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-noto-devanagari",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const notoGurmukhi = Noto_Sans_Gurmukhi({
+  subsets: ["gurmukhi"],
+  variable: "--font-noto-gurmukhi",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "Accel Sathi — Business Telecom, One Sitting",
+  description:
+    "Mobile-first journey for Indian small businesses: find a bundle, see one price, complete KYC and track installation. Hackathon demo with synthetic data.",
+  robots: { index: false, follow: false }, // demo — do not index
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover", // safe-area on notched phones
+  themeColor: "#E4002B",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.variable} ${notoDevanagari.variable} ${notoGurmukhi.variable}`}
+    >
+      <body>
+        <LocaleProvider>
+          <AppShell>{children}</AppShell>
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}
