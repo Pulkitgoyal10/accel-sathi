@@ -1,0 +1,650 @@
+[
+  {
+    "productId": "P01",
+    "category": "Connectivity",
+    "productName": "Biz Fibre 100",
+    "description": "Business fibre broadband, 100 Mbps, unlimited data",
+    "unit": "per site",
+    "priceMinInrPerMonth": 999,
+    "priceMaxInrPerMonth": 1199,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 5,
+    "targetSegments": [
+      "micro",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P02",
+    "category": "Connectivity",
+    "productName": "Biz Fibre 300",
+    "description": "Business fibre broadband, 300 Mbps, unlimited data, static IP optional",
+    "unit": "per site",
+    "priceMinInrPerMonth": 1499,
+    "priceMaxInrPerMonth": 1799,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 5,
+    "targetSegments": [
+      "prof",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P03",
+    "category": "Connectivity",
+    "productName": "Biz Fibre 1G",
+    "description": "Business fibre broadband, 1 Gbps, priority support",
+    "unit": "per site",
+    "priceMinInrPerMonth": 3999,
+    "priceMaxInrPerMonth": 4499,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1
+    ],
+    "minEmployees": 5,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 7,
+    "targetSegments": [
+      "prof",
+      "multi",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P04",
+    "category": "Connectivity",
+    "productName": "Biz 5G AirFiber 100",
+    "description": "Wireless (5G FWA) broadband, 100 Mbps, plug-and-play, for sites without fibre",
+    "unit": "per site",
+    "priceMinInrPerMonth": 899,
+    "priceMaxInrPerMonth": 1099,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 6,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 2,
+    "targetSegments": [
+      "micro",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P05",
+    "category": "Connectivity",
+    "productName": "Internet Leased Line 20",
+    "description": "Dedicated 1:1 internet, 20 Mbps, 99.5% SLA",
+    "unit": "per site",
+    "priceMinInrPerMonth": 8000,
+    "priceMaxInrPerMonth": 12000,
+    "oneTimeSetupInr": 10000,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 10,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 21,
+    "targetSegments": [
+      "mfg",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P06",
+    "category": "Connectivity",
+    "productName": "Internet Leased Line 100",
+    "description": "Dedicated 1:1 internet, 100 Mbps, 99.9% SLA",
+    "unit": "per site",
+    "priceMinInrPerMonth": 25000,
+    "priceMaxInrPerMonth": 35000,
+    "oneTimeSetupInr": 15000,
+    "minContractMonths": 24,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 25,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 30,
+    "targetSegments": [
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P07",
+    "category": "Connectivity",
+    "productName": "Business Postpaid 299",
+    "description": "Business mobile line, 50 GB data, unlimited calls",
+    "unit": "per line",
+    "priceMinInrPerMonth": 299,
+    "priceMaxInrPerMonth": 399,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 1,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "micro",
+      "prof",
+      "multi",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P08",
+    "category": "Connectivity",
+    "productName": "Business Postpaid 599",
+    "description": "Business mobile line, 150 GB data, roaming, priority care",
+    "unit": "per line",
+    "priceMinInrPerMonth": 599,
+    "priceMaxInrPerMonth": 799,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 1,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "prof",
+      "multi",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P09",
+    "category": "Connectivity",
+    "productName": "Backup 4G/5G Failover",
+    "description": "Automatic failover router with data SIM for when the main link is down",
+    "unit": "per site",
+    "priceMinInrPerMonth": 499,
+    "priceMaxInrPerMonth": 599,
+    "oneTimeSetupInr": 1500,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P05",
+      "P06"
+    ],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "multi",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P10",
+    "category": "Connectivity",
+    "productName": "Managed SD-WAN",
+    "description": "Central management of links across sites, app-priority routing",
+    "unit": "per site",
+    "priceMinInrPerMonth": 2500,
+    "priceMaxInrPerMonth": 3500,
+    "oneTimeSetupInr": 5000,
+    "minContractMonths": 24,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 10,
+    "minSites": 3,
+    "requiresGstin": true,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P05",
+      "P06"
+    ],
+    "typicalInstallDays": 14,
+    "targetSegments": [
+      "multi"
+    ]
+  },
+  {
+    "productId": "P11",
+    "category": "Connectivity",
+    "productName": "Static IP",
+    "description": "Fixed public IP for CCTV, servers or remote access",
+    "unit": "per IP",
+    "priceMinInrPerMonth": 200,
+    "priceMaxInrPerMonth": 300,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "prof",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P12",
+    "category": "Communication",
+    "productName": "Cloud Telephony / SIP",
+    "description": "Business phone lines over internet with IVR, call recording",
+    "unit": "per channel",
+    "priceMinInrPerMonth": 1000,
+    "priceMaxInrPerMonth": 1500,
+    "oneTimeSetupInr": 2000,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 3,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "typicalInstallDays": 5,
+    "targetSegments": [
+      "prof",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P13",
+    "category": "Communication",
+    "productName": "Toll-free Number",
+    "description": "1800 number routed to mobile or cloud telephony",
+    "unit": "per number",
+    "priceMinInrPerMonth": 1500,
+    "priceMaxInrPerMonth": 2000,
+    "oneTimeSetupInr": 1000,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "multi",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P14",
+    "category": "Communication",
+    "productName": "Business SMS 10k",
+    "description": "10,000 SMS per month for alerts and promotions, DLT registration assisted",
+    "unit": "per pack",
+    "priceMinInrPerMonth": 1500,
+    "priceMaxInrPerMonth": 2000,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 1,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 4,
+    "targetSegments": [
+      "prof",
+      "multi",
+      "micro"
+    ]
+  },
+  {
+    "productId": "P15",
+    "category": "Communication",
+    "productName": "WhatsApp Business API Starter",
+    "description": "Verified WhatsApp channel, catalogue, 1,000 conversations a month",
+    "unit": "per account",
+    "priceMinInrPerMonth": 999,
+    "priceMaxInrPerMonth": 1499,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 3,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "micro",
+      "prof",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P16",
+    "category": "Cloud & Productivity",
+    "productName": "Cloud Email & Office Suite",
+    "description": "Business email on own domain, documents, video meetings",
+    "unit": "per user",
+    "priceMinInrPerMonth": 125,
+    "priceMaxInrPerMonth": 150,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "prof",
+      "multi",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P17",
+    "category": "Cloud & Productivity",
+    "productName": "Cloud Backup 1 TB",
+    "description": "Automatic backup of PCs and phones, 1 TB",
+    "unit": "per account",
+    "priceMinInrPerMonth": 499,
+    "priceMaxInrPerMonth": 699,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "prof",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P18",
+    "category": "Cloud & Productivity",
+    "productName": "Website + Domain Starter",
+    "description": "Domain, 5-page website builder, hosting, SSL",
+    "unit": "per account",
+    "priceMinInrPerMonth": 299,
+    "priceMaxInrPerMonth": 499,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 2,
+    "targetSegments": [
+      "micro",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P19",
+    "category": "Cloud & Productivity",
+    "productName": "Cloud POS & Billing",
+    "description": "GST-ready billing, inventory, UPI/card acceptance on a tablet",
+    "unit": "per counter",
+    "priceMinInrPerMonth": 599,
+    "priceMaxInrPerMonth": 899,
+    "oneTimeSetupInr": 2500,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "micro",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P20",
+    "category": "Security",
+    "productName": "Endpoint Security",
+    "description": "Antivirus and ransomware protection for PCs and phones",
+    "unit": "per device",
+    "priceMinInrPerMonth": 99,
+    "priceMaxInrPerMonth": 149,
+    "oneTimeSetupInr": 0,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 1,
+    "targetSegments": [
+      "prof",
+      "mfg",
+      "multi"
+    ]
+  },
+  {
+    "productId": "P21",
+    "category": "Security",
+    "productName": "Managed Firewall",
+    "description": "Next-gen firewall at the site, managed by Accel SOC",
+    "unit": "per site",
+    "priceMinInrPerMonth": 1999,
+    "priceMaxInrPerMonth": 2999,
+    "oneTimeSetupInr": 4000,
+    "minContractMonths": 24,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 10,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P05",
+      "P06"
+    ],
+    "typicalInstallDays": 10,
+    "targetSegments": [
+      "mfg",
+      "multi",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P22",
+    "category": "Security",
+    "productName": "Secure Wi-Fi with Guest Network",
+    "description": "Managed Wi-Fi access point with separate customer Wi-Fi and content filtering",
+    "unit": "per site",
+    "priceMinInrPerMonth": 399,
+    "priceMaxInrPerMonth": 599,
+    "oneTimeSetupInr": 1000,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "micro",
+      "multi",
+      "prof"
+    ]
+  },
+  {
+    "productId": "P23",
+    "category": "IoT & Physical",
+    "productName": "Cloud CCTV",
+    "description": "HD camera with 30-day cloud recording and mobile app view",
+    "unit": "per camera",
+    "priceMinInrPerMonth": 199,
+    "priceMaxInrPerMonth": 299,
+    "oneTimeSetupInr": 1800,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "typicalInstallDays": 4,
+    "targetSegments": [
+      "micro",
+      "multi",
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P24",
+    "category": "IoT & Physical",
+    "productName": "Machine Monitoring IoT",
+    "description": "IoT SIM + sensor kit for machine uptime and energy use",
+    "unit": "per device",
+    "priceMinInrPerMonth": 149,
+    "priceMaxInrPerMonth": 249,
+    "oneTimeSetupInr": 3000,
+    "minContractMonths": 24,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 10,
+    "minSites": 1,
+    "requiresGstin": true,
+    "requiresOneOf": [],
+    "typicalInstallDays": 10,
+    "targetSegments": [
+      "mfg"
+    ]
+  },
+  {
+    "productId": "P25",
+    "category": "IoT & Physical",
+    "productName": "Fleet Tracker",
+    "description": "GPS tracker with IoT SIM and live dashboard",
+    "unit": "per vehicle",
+    "priceMinInrPerMonth": 199,
+    "priceMaxInrPerMonth": 299,
+    "oneTimeSetupInr": 1500,
+    "minContractMonths": 12,
+    "availableCityTiers": [
+      1,
+      2
+    ],
+    "minEmployees": 1,
+    "minSites": 1,
+    "requiresGstin": false,
+    "requiresOneOf": [],
+    "typicalInstallDays": 3,
+    "targetSegments": [
+      "multi",
+      "mfg"
+    ]
+  }
+]

@@ -106,11 +106,11 @@ export default function LandingPage() {
           <h3 className="text-base font-bold text-[var(--color-ink)] mb-4">The Sathi journey</h3>
           <div className="flex flex-wrap justify-center gap-3">
             {[
-              { n: 1, label: "Business ID",   time: "< 1 min" },
-              { n: 2, label: "AI Advisor",    time: "~3 min"  },
-              { n: 3, label: "Quote",         time: "~5 min"  },
-              { n: 4, label: "Smart KYC",     time: "~10 min" },
-              { n: 5, label: "Live Tracker",  time: "5–8 days"},
+              { n: 1, label: "Business ID", time: "< 1 min" },
+              { n: 2, label: "AI Advisor", time: "~3 min" },
+              { n: 3, label: "Quote", time: "~5 min" },
+              { n: 4, label: "Smart KYC", time: "~10 min" },
+              { n: 5, label: "Live Tracker", time: "5–8 days" },
             ].map((s) => (
               <div key={s.n} className="flex flex-col items-center gap-1 w-20">
                 <div className="h-10 w-10 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand)] flex items-center justify-center font-bold text-sm">
