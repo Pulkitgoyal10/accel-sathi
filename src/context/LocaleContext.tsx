@@ -7,7 +7,7 @@ import { t, type TranslationKey } from "@/lib/i18n";
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (l: Locale) => void;
-  t: (key: TranslationKey) => string;
+  t: (key: TranslationKey, params?: Record<string, string | number>) => string;
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
@@ -18,7 +18,7 @@ const LocaleContext = createContext<LocaleContextValue>({
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
-  const translate = (key: TranslationKey) => t(locale, key);
+  const translate = (key: TranslationKey, params?: Record<string, string | number>) => t(locale, key, params);
   return (
     <LocaleContext.Provider value={{ locale, setLocale, t: translate }}>
       {children}

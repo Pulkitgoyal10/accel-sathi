@@ -1,0 +1,539 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { useLocale } from "@/context/LocaleContext";
+import { Button } from "@/components/ui/Button";
+import { Pill } from "@/components/ui/Pill";
+import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
+import {
+  Mic,
+  MicOff,
+  Sparkles,
+  Bot,
+  Clock,
+  Check,
+} from "lucide-react";
+import type { BundleResult } from "@/domain/bundle";
+import type { QuoteResult } from "@/domain/quote";
+import type { BusinessProfile } from "@/domain/eligibility";
+
+export interface AdvisorAnswers {
+  businessType?: string;
+  segment?: string;
+  employeeCount?: number;
+  numSites?: number;
+  needsCategories?: string[];
+  currentSetup?: string;
+  monthlySpend?: number;
+  freeText?: string;
+}
+
+export interface AdvisorResultPayload {
+  profile: BusinessProfile & {
+    businessType?: string;
+    needsCategories?: string[];
+    currentSetup?: string | null;
+  };
+  bundle: BundleResult;
+  quote: QuoteResult;
+  explanation: string;
+  source: "ai" | "template";
+  templateReason?: string;
+}
+
+interface Step2AdvisorProps {
+  initialAnswers?: AdvisorAnswers;
+  onProceedToQuote: (result: AdvisorResultPayload) => void;
+  onBack: () => void;
+  onHandoffClick: () => void;
+}
+
+// Minimal browser speech recognition interface to avoid any
+interface IWindowWithSpeech extends Window {
+  SpeechRecognition?: new () => ISpeechRecognitionInstance;
+  webkitSpeechRecognition?: new () => ISpeechRecognitionInstance;
+}
+
+interface ISpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: { results: Array<Array<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+export function Step2Advisor({
+  initialAnswers = {},
+  onProceedToQuote,
+  onBack,
+  onHandoffClick,
+}: Step2AdvisorProps) {
+  const { locale, t } = useLocale();
+
+  // Selected chip answers
+  const [businessType, setBusinessType] = useState<string>(initialAnswers.businessType || "micro");
+  const [employeeCount, setEmployeeCount] = useState<number>(initialAnswers.employeeCount || 2);
+  const [numSites, setNumSites] = useState<number>(initialAnswers.numSites || 1);
+  const [needs, setNeeds] = useState<string[]>(
+    initialAnswers.needsCategories && initialAnswers.needsCategories.length > 0
+      ? initialAnswers.needsCategories
+      : ["connectivity"]
+  );
+  const [currentInternet, setCurrentInternet] = useState<string>(initialAnswers.currentSetup || "none");
+  const [spend, setSpend] = useState<number>(initialAnswers.monthlySpend || 1500);
+
+  // Free text & speech input
+  const [freeText, setFreeText] = useState(initialAnswers.freeText || "");
+  const [isListening, setIsListening] = useState(false);
+  const [speechNoticeVisible, setSpeechNoticeVisible] = useState(false);
+  const recognitionRef = useRef<ISpeechRecognitionInstance | null>(null);
+
+  // Loading & generation state
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [sourceTag, setSourceTag] = useState<"ai" | "template">("template");
+
+  // Initialize Web Speech API if supported
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const win = window as unknown as IWindowWithSpeech;
+      const SpeechClass = win.SpeechRecognition || win.webkitSpeechRecognition;
+      if (SpeechClass) {
+        const recognition = new SpeechClass();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = locale === "hi" ? "hi-IN" : locale === "pa" ? "pa-IN" : "en-IN";
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0]?.[0]?.transcript;
+          if (transcript) {
+            setFreeText((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          }
+          setIsListening(false);
+        };
+
+        recognition.onerror = () => {
+          setIsListening(false);
+        };
+
+        recognition.onend = () => {
+          setIsListening(false);
+        };
+
+        recognitionRef.current = recognition;
+      }
+    }
+  }, [locale]);
+
+  function toggleSpeechRecognition() {
+    if (!recognitionRef.current) {
+      alert("Speech recognition is not supported in this browser. Please type your requirements.");
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current.stop();
+      setIsListening(false);
+    } else {
+      setSpeechNoticeVisible(true);
+      try {
+        recognitionRef.current.start();
+        setIsListening(true);
+      } catch {
+        setIsListening(false);
+      }
+    }
+  }
+
+  function toggleNeed(category: string) {
+    setNeeds((prev) =>
+      prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category]
+    );
+  }
+
+  // Submit to /api/advisor
+  async function handleSubmitAdvisor(overrideText?: string) {
+    setIsAnalyzing(true);
+    const textToSend = overrideText !== undefined ? overrideText : freeText;
+
+    try {
+      const payload = {
+        text: textToSend.trim().length > 0 ? textToSend : undefined,
+        answers: {
+          businessType,
+          segment: businessType,
+          employees: employeeCount,
+          employeeCount,
+          sites: numSites,
+          numSites,
+          needs,
+          needsCategories: needs,
+          currentSetup: currentInternet,
+          monthlySpend: spend,
+        },
+        language: locale,
+      };
+
+      const res = await fetch("/api/advisor", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (data.ok) {
+        setSourceTag(data.source);
+        onProceedToQuote(data);
+      } else {
+        alert(data.message || "Could not generate quote. Please try again.");
+      }
+    } catch {
+      alert("Connection error while consulting Sathi. Please retry.");
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-2xl mx-auto animate-fade-in pb-20 md:pb-6">
+      {/* Top Header & Language Bar */}
+      <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-full bg-[var(--color-brand-tint)] text-[var(--color-brand)] flex items-center justify-center font-bold">
+              <Bot className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-[var(--color-ink)] flex items-center gap-1.5">
+                <span>{t("common.appName")} Advises</span>
+                <Pill variant="simulated" className="text-[10px]">
+                  {sourceTag === "ai" ? t("common.sourceAi") : t("common.sourceTemplate")}
+                </Pill>
+              </h2>
+              <p className="text-xs text-[var(--color-muted)] flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                <span>Takes about 1 minute</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitch />
+          </div>
+        </div>
+
+        {/* Free text / Speech input */}
+        <div className="mt-3 pt-3 border-t border-[var(--color-border)]">
+          <label htmlFor="freetext-input" className="block text-xs font-semibold text-[var(--color-ink)] mb-1.5">
+            {t("advisorQuestions.q6_free_text_title")}
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="freetext-input"
+              type="text"
+              value={freeText}
+              onChange={(e) => setFreeText(e.target.value)}
+              placeholder={t("advisorQuestions.q6_free_text_placeholder")}
+              className="flex-1 text-sm rounded-xl border border-[var(--color-border)] px-3.5 py-2.5 bg-white text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-1 focus:ring-[var(--color-brand)]"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleSubmitAdvisor();
+                }
+              }}
+            />
+
+            <button
+              type="button"
+              onClick={toggleSpeechRecognition}
+              aria-label={isListening ? "Stop microphone" : "Speak requirements"}
+              className={`p-2.5 rounded-xl border flex items-center justify-center transition-colors min-h-[44px] min-w-[44px] ${
+                isListening
+                  ? "bg-red-500 text-white border-red-600 animate-pulse"
+                  : "bg-[var(--color-background)] border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+              }`}
+            >
+              {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {speechNoticeVisible && (
+            <p className="text-[11px] text-[var(--color-muted)] mt-1.5 leading-normal">
+              Notice: Speech recognition is handled locally by your browser. No voice recordings are stored on our servers.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Six Quick Questions with Tappable Chips */}
+      <div className="space-y-4">
+        {/* Q1: Business Type */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            1. {t("advisorQuestions.q2_business_title")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            {t("advisorQuestions.q2_business_desc")}
+          </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {[
+              { id: "micro", label: t("advisorQuestions.q2_opt_micro") },
+              { id: "prof", label: t("advisorQuestions.q2_opt_prof") },
+              { id: "multi", label: t("advisorQuestions.q2_opt_multi") },
+              { id: "mfg", label: t("advisorQuestions.q2_opt_mfg") },
+              { id: "restaurant", label: "Restaurant / Cafe / Food" },
+              { id: "other", label: "Other Business" },
+            ].map((opt) => {
+              const selected = businessType === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setBusinessType(opt.id)}
+                  className={`text-left text-xs p-3 rounded-xl border-2 transition-all min-h-[48px] flex items-center justify-between ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold shadow-sm"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  <span className="line-clamp-2">{opt.label}</span>
+                  {selected && <Check className="w-3.5 h-3.5 flex-shrink-0 ml-1" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Q2: Staff Count */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            2. {t("advisorQuestions.q3_lbl_employees")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            How many people work across your shops or offices?
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { val: 2, label: "1–2 staff" },
+              { val: 5, label: "3–5 staff" },
+              { val: 8, label: "6–10 staff" },
+              { val: 15, label: "11–25 staff" },
+              { val: 30, label: "25+ staff" },
+            ].map((opt) => {
+              const selected = employeeCount === opt.val;
+              return (
+                <button
+                  key={opt.val}
+                  type="button"
+                  onClick={() => setEmployeeCount(opt.val)}
+                  className={`text-xs px-3.5 py-2.5 rounded-full border-2 transition-all min-h-[44px] flex items-center gap-1.5 ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  {opt.label}
+                  {selected && <Check className="w-3 h-3" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Q3: Number of Sites */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            3. {t("advisorQuestions.q3_lbl_sites")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            Centralized billing connects all your sites seamlessly.
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { val: 1, label: "1 shop / location" },
+              { val: 2, label: "2 locations" },
+              { val: 4, label: "3+ locations" },
+            ].map((opt) => {
+              const selected = numSites === opt.val;
+              return (
+                <button
+                  key={opt.val}
+                  type="button"
+                  onClick={() => setNumSites(opt.val)}
+                  className={`text-xs px-3.5 py-2.5 rounded-full border-2 transition-all min-h-[44px] flex items-center gap-1.5 ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  {opt.label}
+                  {selected && <Check className="w-3 h-3" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Q4: Telecom Services Needed (Multi-select) */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            4. {t("advisorQuestions.q4_needs_title")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            {t("advisorQuestions.q4_needs_desc")} (Choose all that apply)
+          </p>
+
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { id: "connectivity", label: t("advisorQuestions.q4_opt_connectivity") },
+              { id: "mobile", label: t("advisorQuestions.q4_opt_mobile") },
+              { id: "calling", label: t("advisorQuestions.q4_opt_calling") },
+              { id: "cctv", label: t("advisorQuestions.q4_opt_cctv") },
+              { id: "cloud", label: t("advisorQuestions.q4_opt_cloud") },
+              { id: "iot", label: t("advisorQuestions.q4_opt_iot") },
+            ].map((opt) => {
+              const selected = needs.includes(opt.id);
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => toggleNeed(opt.id)}
+                  className={`text-left text-xs p-3 rounded-xl border-2 transition-all min-h-[48px] flex items-center justify-between ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold shadow-sm"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  <span className="line-clamp-2">{opt.label}</span>
+                  {selected && <Check className="w-3.5 h-3.5 flex-shrink-0 ml-1" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Q5: Current Internet Connection */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            5. {t("advisorQuestions.q5_setup_title")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            {t("advisorQuestions.q5_setup_desc")}
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: "none", label: t("advisorQuestions.q5_opt_none") },
+              { id: "local", label: t("advisorQuestions.q5_opt_local") },
+              { id: "airtel", label: t("advisorQuestions.q5_opt_airtel") },
+              { id: "jio", label: t("advisorQuestions.q5_opt_jio") },
+              { id: "bsnl", label: t("advisorQuestions.q5_opt_bsnl") },
+            ].map((opt) => {
+              const selected = currentInternet === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setCurrentInternet(opt.id)}
+                  className={`text-xs px-3.5 py-2.5 rounded-full border-2 transition-all min-h-[44px] flex items-center gap-1.5 ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  {opt.label}
+                  {selected && <Check className="w-3 h-3" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Q6: Monthly Spend / Budget */}
+        <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm">
+          <label className="block text-sm font-bold text-[var(--color-ink)] mb-1">
+            6. {t("advisorQuestions.q6_spend_title")}
+          </label>
+          <p className="text-xs text-[var(--color-muted)] mb-3">
+            {t("advisorQuestions.q6_spend_desc")}
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {[
+              { val: 800, label: "Under ₹1,000/mo" },
+              { val: 1500, label: "₹1,000 – ₹2,500/mo" },
+              { val: 3500, label: "₹2,500 – ₹5,000/mo" },
+              { val: 6500, label: "₹5,000+/mo" },
+            ].map((opt) => {
+              const selected = spend === opt.val;
+              return (
+                <button
+                  key={opt.val}
+                  type="button"
+                  onClick={() => setSpend(opt.val)}
+                  className={`text-xs px-3.5 py-2.5 rounded-full border-2 transition-all min-h-[44px] flex items-center gap-1.5 ${
+                    selected
+                      ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)] font-bold"
+                      : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
+                  }`}
+                >
+                  {opt.label}
+                  {selected && <Check className="w-3 h-3" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Typing indicator / analysis banner */}
+      {isAnalyzing && (
+        <div className="mt-4 p-4 rounded-xl bg-[var(--color-brand-tint)] border border-[var(--color-brand)] text-center animate-pulse flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-brand)]">
+          <Sparkles className="w-4 h-4 animate-spin" />
+          <span>Sathi is evaluating 25 catalogue products against pure domain rules...</span>
+        </div>
+      )}
+
+      {/* Primary CTA and Navigation */}
+      <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          onClick={onBack}
+          disabled={isAnalyzing}
+          className="w-full sm:w-auto min-h-[48px] px-6"
+        >
+          {t("common.back")}
+        </Button>
+
+        <Button
+          type="button"
+          variant="primary"
+          size="lg"
+          loading={isAnalyzing}
+          onClick={() => handleSubmitAdvisor()}
+          className="w-full sm:flex-1 min-h-[48px] flex items-center justify-center gap-2"
+        >
+          <Sparkles className="w-4 h-4" />
+          <span>{t("advisorQuestions.q6_btn_submit")}</span>
+        </Button>
+
+        <button
+          type="button"
+          onClick={onHandoffClick}
+          className="text-xs text-[var(--color-muted)] hover:text-[var(--color-brand)] underline py-2 sm:py-0"
+        >
+          {t("handoff.title")}
+        </button>
+      </div>
+    </div>
+  );
+}

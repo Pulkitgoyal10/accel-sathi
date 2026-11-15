@@ -4,7 +4,7 @@
 > All translations use the natural, respectful register of a Kirana store or small business owner.
 > Status: `reviewed: no` for native speaker audit.
 
-**Total localized strings**: 123
+**Total localized strings**: 128
 
 | Key | English | Hindi | Punjabi | Reviewed |
 |:---|:---|:---|:---|:---:|
@@ -52,6 +52,11 @@
 | `advisorQuestions.q1_gstin_placeholder` | e.g. 03PJNXS4821G1ZB | जैसे: 03PJNXS4821G1ZB | ਜਿਵੇਂ: 03PJNXS4821G1ZB | no |
 | `advisorQuestions.q1_gstin_btn_verify` | Verify GSTIN | जीएसटी जांचें | ਜੀਐੱਸਟੀ ਜਾਂਚੋ | no |
 | `advisorQuestions.q1_gstin_btn_skip` | I don't have a GSTIN | मेरे पास जीएसटी नहीं है | ਮੇਰੇ ਕੋਲ ਜੀਐੱਸਟੀ ਨਹੀਂ ਹੈ | no |
+| `advisorQuestions.q1_gstin_btn_confirm` | Yes, this is my business | हाँ, यह मेरा व्यापार है | ਹਾਂ, ਇਹ ਮੇਰਾ ਕਾਰੋਬਾਰ ਹੈ | no |
+| `advisorQuestions.q1_gstin_verified_badge` | GSTIN Verified in Registry | रजिस्ट्री में जीएसटी सत्यापित | ਰਜਿਸਟਰੀ ਵਿੱਚ ਜੀਐੱਸਟੀ ਤਸਦੀਕ | no |
+| `advisorQuestions.q1_gstin_not_blocked` | No GSTIN? You are not blocked! | जीएसटी नहीं है? कोई रुकावट नहीं! | ਜੀਐੱਸਟੀ ਨਹੀਂ ਹੈ? ਕੋਈ ਰੁਕਾਵਟ ਨਹੀਂ! | no |
+| `advisorQuestions.q1_gstin_free_products` | 15 out of 25 products require no GST registration. Nobody is blocked. | 25 में से 15 प्लान बिना जीएसटी नंबर के मिलते हैं। किसी का काम नहीं रुकेगा। | 25 ਵਿੱਚੋਂ 15 ਪਲਾਨ ਬਿਨਾਂ ਜੀਐੱਸਟੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੇ ਮਿਲਦੇ ਹਨ। ਕਿਸੇ ਦਾ ਕੰਮ ਨਹੀਂ ਰੁਕੇਗਾ। | no |
+| `advisorQuestions.q1_gstin_continue_advisor` | Continue to Advisor | सलाहकार के पास बढ़ें | ਸਲਾਹਕਾਰ ਵੱਲ ਵਧੋ | no |
 | `advisorQuestions.q2_business_title` | What type of business do you run? | आप किस प्रकार का काम या व्यापार करते हैं? | ਤੁਸੀਂ ਕਿਸ ਤਰ੍ਹਾਂ ਦਾ ਕਾਰੋਬਾਰ ਕਰਦੇ ਹੋ? | no |
 | `advisorQuestions.q2_business_desc` | Choose the category that matches your daily operations. | अपनी दुकान या ऑफिस के हिसाब से सही विकल्प चुनें। | ਆਪਣੀ ਦੁਕਾਨ ਜਾਂ ਦਫ਼ਤਰ ਮੁਤਾਬਕ ਸਹੀ ਚੋਣ ਕਰੋ। | no |
 | `advisorQuestions.q2_opt_micro` | Retail Store / Kirana / Local Shop | किराना दुकान / रिटेल स्टोर / स्थानीय दुकान | ਕਰਿਆਨਾ ਦੁਕਾਨ / ਰਿਟੇਲ ਸਟੋਰ / ਲੋਕਲ ਦੁਕਾਨ | no |

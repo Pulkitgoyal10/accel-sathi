@@ -29,10 +29,11 @@ const PILL_LABELS: Record<PillVariant, string> = {
 interface PillProps {
   variant: PillVariant;
   label?: string;
+  children?: React.ReactNode;
   className?: string;
 }
 
-export function Pill({ variant, label, className }: PillProps) {
+export function Pill({ variant, label, children, className }: PillProps) {
   return (
     <span
       className={cn(
@@ -41,7 +42,7 @@ export function Pill({ variant, label, className }: PillProps) {
         className
       )}
     >
-      {label ?? PILL_LABELS[variant]}
+      {children ?? label ?? PILL_LABELS[variant]}
     </span>
   );
 }
