@@ -322,7 +322,10 @@
     "rulesUpdated": "Updated by rules: {rules}",
     "rulesUnchanged": "Re-quoted by the rules; no rule outcome changed",
     "addonError": "Could not update the quote. Your previous bundle is unchanged.",
-    "addonsEmpty": "No add-ons are available for this profile."
+    "addonsEmpty": "No add-ons are available for this profile.",
+    "verifyLink": "Verify this price",
+    "verifyNote": "Open or scan: the server re-runs the same rules and checks this price.",
+    "verifyQrAlt": "QR code that opens the verify page for this price"
   },
   "trustRegistry": {
     "rulesTitle": "Rule registry",
@@ -441,5 +444,33 @@
     "listenStopAria": "Stop reading aloud",
     "listenCaption": "Spoken by your browser's speech service; we send nothing to our server.",
     "listenSentence": "Your total is {total} per month. It includes: {items}."
+  },
+  "verifyUi": {
+    "title": "Verify a Sathi price",
+    "intro": "Paste a price link or token. The server checks the signature, re-runs the same pure rules on today's catalogue, and says whether they match. Nothing is stored.",
+    "pasteLabel": "Price link or token",
+    "pastePlaceholder": "Paste the link from the quote screen",
+    "verifyButton": "Verify",
+    "checking": "Checking with the rules…",
+    "pillGenuine": "Genuine signature",
+    "pillRecomputed": "Recomputed by rules",
+    "pillMatches": "Matches",
+    "yes": "yes",
+    "no": "no",
+    "code_VERIFIED": "This price is genuine: the rules give the same items and the same total today.",
+    "code_MISMATCH": "The signature is genuine, but today's catalogue gives a different result. Ask for a fresh quote.",
+    "code_NOT_RECOMPUTABLE": "The signature is genuine, but this older order cannot be recomputed.",
+    "code_TOKEN_INVALID": "Not genuine: this token was changed or was not issued by Accel Sathi. No price from it is shown.",
+    "code_TOKEN_EXPIRED": "This price has expired. Ask for a fresh quote.",
+    "itemsTitle": "Items, as the rules price them today",
+    "itemQty": "Qty {qty}",
+    "totalLabel": "Monthly total (before any yearly discount, excl. GST)",
+    "rulesTitle": "Rules applied",
+    "rulesLink": "What each rule checks",
+    "expiresAt": "Valid until {time}",
+    "privacyNote": "The token travels after the # in the link, so it is never sent in a page request or written to server logs.",
+    "empty": "Paste a link to check it, or open one from the quote screen.",
+    "error": "Could not check right now. Please try again.",
+    "rateLimited": "Too many checks. Please wait a minute and try again."
   }
 }

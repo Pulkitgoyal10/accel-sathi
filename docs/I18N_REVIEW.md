@@ -416,3 +416,39 @@ Hindi/Punjabi strings for the demo path (S2–S5) and the read-aloud receipt. `{
 | step5_tracker.needSpeak | Need to speak with our enterprise team? | हमारी टीम से बात करनी है? | ਸਾਡੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ? | pending review (R2b) |
 | step5_tracker.dedicatedCallback | Dedicated Advisor Callback | सलाहकार का कॉलबैक | ਸਲਾਹਕਾਰ ਦਾ ਕਾਲਬੈਕ | pending review (R2b) |
 | step5_tracker.hourTarget | {hours}-hour target | {hours} घंटे का लक्ष्य | {hours} ਘੰਟੇ ਦਾ ਟੀਚਾ | pending review (R2b) |
+
+## R5 changes — pending review
+
+Strings for the S3 "Verify this price" link/QR and the `/verify` page. `{qty}` and `{time}` are filled at runtime.
+
+| Key | English (EN) | Hindi (हिन्दी) | Punjabi (ਪੰਜਾਬੀ) | Status |
+| --- | --- | --- | --- | --- |
+| receipt.verifyLink | Verify this price | यह कीमत जांचें | ਇਹ ਕੀਮਤ ਜਾਂਚੋ | pending review (R5) |
+| receipt.verifyNote | Open or scan: the server re-runs the same rules and checks this price. | खोलें या स्कैन करें: सर्वर वही नियम दोबारा चलाकर इस कीमत की जांच करता है। | ਖੋਲ੍ਹੋ ਜਾਂ ਸਕੈਨ ਕਰੋ: ਸਰਵਰ ਉਹੀ ਨਿਯਮ ਦੁਬਾਰਾ ਚਲਾ ਕੇ ਇਸ ਕੀਮਤ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ। | pending review (R5) |
+| receipt.verifyQrAlt | QR code that opens the verify page for this price | इस कीमत का जांच पेज खोलने वाला QR कोड | ਇਸ ਕੀਮਤ ਦਾ ਜਾਂਚ ਪੰਨਾ ਖੋਲ੍ਹਣ ਵਾਲਾ QR ਕੋਡ | pending review (R5) |
+| verifyUi.title | Verify a Sathi price | साथी कीमत की जांच करें | ਸਾਥੀ ਕੀਮਤ ਦੀ ਜਾਂਚ ਕਰੋ | pending review (R5) |
+| verifyUi.intro | Paste a price link or token. The server checks the signature, re-runs the same pure rules on today's catalogue, and says whether they match. Nothing is stored. | कीमत का लिंक या टोकन चिपकाएं। सर्वर हस्ताक्षर जांचता है, आज के कैटलॉग पर वही नियम दोबारा चलाता है, और बताता है कि नतीजा मेल खाता है या नहीं। कुछ भी सेव नहीं होता। | ਕੀਮਤ ਦਾ ਲਿੰਕ ਜਾਂ ਟੋਕਨ ਚਿਪਕਾਓ। ਸਰਵਰ ਦਸਤਖ਼ਤ ਜਾਂਚਦਾ ਹੈ, ਅੱਜ ਦੇ ਕੈਟਾਲਾਗ 'ਤੇ ਉਹੀ ਨਿਯਮ ਦੁਬਾਰਾ ਚਲਾਉਂਦਾ ਹੈ, ਅਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਨਤੀਜਾ ਮੇਲ ਖਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ। | pending review (R5) |
+| verifyUi.pasteLabel | Price link or token | कीमत का लिंक या टोकन | ਕੀਮਤ ਦਾ ਲਿੰਕ ਜਾਂ ਟੋਕਨ | pending review (R5) |
+| verifyUi.pastePlaceholder | Paste the link from the quote screen | कोटेशन स्क्रीन से लिंक चिपकाएं | ਕੋਟੇਸ਼ਨ ਸਕ੍ਰੀਨ ਤੋਂ ਲਿੰਕ ਚਿਪਕਾਓ | pending review (R5) |
+| verifyUi.verifyButton | Verify | जांचें | ਜਾਂਚੋ | pending review (R5) |
+| verifyUi.checking | Checking with the rules… | नियमों से जांच हो रही है… | ਨਿਯਮਾਂ ਨਾਲ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ… | pending review (R5) |
+| verifyUi.pillGenuine | Genuine signature | असली हस्ताक्षर | ਅਸਲੀ ਦਸਤਖ਼ਤ | pending review (R5) |
+| verifyUi.pillRecomputed | Recomputed by rules | नियमों से दोबारा गणना | ਨਿਯਮਾਂ ਨਾਲ ਦੁਬਾਰਾ ਗਣਨਾ | pending review (R5) |
+| verifyUi.pillMatches | Matches | मेल खाता है | ਮੇਲ ਖਾਂਦਾ ਹੈ | pending review (R5) |
+| verifyUi.yes | yes | हां | ਹਾਂ | pending review (R5) |
+| verifyUi.no | no | नहीं | ਨਹੀਂ | pending review (R5) |
+| verifyUi.code_VERIFIED | This price is genuine: the rules give the same items and the same total today. | यह कीमत असली है: आज भी नियम वही सामान और वही कुल राशि देते हैं। | ਇਹ ਕੀਮਤ ਅਸਲੀ ਹੈ: ਅੱਜ ਵੀ ਨਿਯਮ ਉਹੀ ਸਮਾਨ ਅਤੇ ਉਹੀ ਕੁੱਲ ਰਕਮ ਦਿੰਦੇ ਹਨ। | pending review (R5) |
+| verifyUi.code_MISMATCH | The signature is genuine, but today's catalogue gives a different result. Ask for a fresh quote. | हस्ताक्षर असली है, पर आज का कैटलॉग अलग नतीजा देता है। नया कोटेशन लें। | ਦਸਤਖ਼ਤ ਅਸਲੀ ਹੈ, ਪਰ ਅੱਜ ਦਾ ਕੈਟਾਲਾਗ ਵੱਖਰਾ ਨਤੀਜਾ ਦਿੰਦਾ ਹੈ। ਨਵਾਂ ਕੋਟੇਸ਼ਨ ਲਓ। | pending review (R5) |
+| verifyUi.code_NOT_RECOMPUTABLE | The signature is genuine, but this older order cannot be recomputed. | हस्ताक्षर असली है, पर इस पुराने ऑर्डर की दोबारा गणना नहीं हो सकती। | ਦਸਤਖ਼ਤ ਅਸਲੀ ਹੈ, ਪਰ ਇਸ ਪੁਰਾਣੇ ਆਰਡਰ ਦੀ ਦੁਬਾਰਾ ਗਣਨਾ ਨਹੀਂ ਹੋ ਸਕਦੀ। | pending review (R5) |
+| verifyUi.code_TOKEN_INVALID | Not genuine: this token was changed or was not issued by Accel Sathi. No price from it is shown. | असली नहीं: यह टोकन बदला गया है या Accel Sathi ने जारी नहीं किया। इसकी कोई कीमत नहीं दिखाई जाती। | ਅਸਲੀ ਨਹੀਂ: ਇਹ ਟੋਕਨ ਬਦਲਿਆ ਗਿਆ ਹੈ ਜਾਂ Accel Sathi ਨੇ ਜਾਰੀ ਨਹੀਂ ਕੀਤਾ। ਇਸ ਦੀ ਕੋਈ ਕੀਮਤ ਨਹੀਂ ਦਿਖਾਈ ਜਾਂਦੀ। | pending review (R5) |
+| verifyUi.code_TOKEN_EXPIRED | This price has expired. Ask for a fresh quote. | इस कीमत की समय-सीमा खत्म हो गई है। नया कोटेशन लें। | ਇਸ ਕੀਮਤ ਦੀ ਮਿਆਦ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਨਵਾਂ ਕੋਟੇਸ਼ਨ ਲਓ। | pending review (R5) |
+| verifyUi.itemsTitle | Items, as the rules price them today | सामान, आज के नियमों के हिसाब से कीमत | ਸਮਾਨ, ਅੱਜ ਦੇ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਕੀਮਤ | pending review (R5) |
+| verifyUi.itemQty | Qty {qty} | मात्रा {qty} | ਮਾਤਰਾ {qty} | pending review (R5) |
+| verifyUi.totalLabel | Monthly total (before any yearly discount, excl. GST) | मासिक कुल (सालाना छूट से पहले, GST अलग) | ਮਾਸਿਕ ਕੁੱਲ (ਸਾਲਾਨਾ ਛੋਟ ਤੋਂ ਪਹਿਲਾਂ, GST ਵੱਖਰਾ) | pending review (R5) |
+| verifyUi.rulesTitle | Rules applied | लागू नियम | ਲਾਗੂ ਨਿਯਮ | pending review (R5) |
+| verifyUi.rulesLink | What each rule checks | हर नियम क्या जांचता है | ਹਰ ਨਿਯਮ ਕੀ ਜਾਂਚਦਾ ਹੈ | pending review (R5) |
+| verifyUi.expiresAt | Valid until {time} | {time} तक मान्य | {time} ਤੱਕ ਮੰਨਣਯੋਗ | pending review (R5) |
+| verifyUi.privacyNote | The token travels after the # in the link, so it is never sent in a page request or written to server logs. | टोकन लिंक में # के बाद रहता है, इसलिए यह पेज अनुरोध में नहीं जाता और सर्वर लॉग में नहीं लिखा जाता। | ਟੋਕਨ ਲਿੰਕ ਵਿੱਚ # ਤੋਂ ਬਾਅਦ ਰਹਿੰਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਪੰਨੇ ਦੀ ਬੇਨਤੀ ਵਿੱਚ ਨਹੀਂ ਜਾਂਦਾ ਅਤੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਨਹੀਂ ਲਿਖਿਆ ਜਾਂਦਾ। | pending review (R5) |
+| verifyUi.empty | Paste a link to check it, or open one from the quote screen. | जांचने के लिए लिंक चिपकाएं, या कोटेशन स्क्रीन से खोलें। | ਜਾਂਚਣ ਲਈ ਲਿੰਕ ਚਿਪਕਾਓ, ਜਾਂ ਕੋਟੇਸ਼ਨ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਲ੍ਹੋ। | pending review (R5) |
+| verifyUi.error | Could not check right now. Please try again. | अभी जांच नहीं हो सकी। कृपया फिर कोशिश करें। | ਹੁਣੇ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R5) |
+| verifyUi.rateLimited | Too many checks. Please wait a minute and try again. | बहुत ज़्यादा जांचें। एक मिनट रुककर फिर कोशिश करें। | ਬਹੁਤ ਜ਼ਿਆਦਾ ਜਾਂਚਾਂ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R5) |

@@ -24,6 +24,7 @@ import type { EligibilityReason } from "@/domain/eligibility";
 import type { AdvisorResultPayload } from "./Step2Advisor";
 import aggregates from "@/data/aggregates.json";
 import { ReadAloud } from "./ReadAloud";
+import { VerifyPriceLink } from "./VerifyPriceLink";
 
 /** Profile segment code -> segmentTable.segment label in aggregates.json. */
 const SEGMENT_TABLE_LABEL: Record<string, string> = {
@@ -256,6 +257,8 @@ export function Step3Quote({
               {t("quoteUi.noHidden")}
             </span>
           </div>
+
+          {quoteToken && <VerifyPriceLink quoteToken={quoteToken} />}
         </div>
 
         {/* Pricing Toggles */}

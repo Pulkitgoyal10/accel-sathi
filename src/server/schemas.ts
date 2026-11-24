@@ -136,3 +136,6 @@ export const TrackerQuerySchema = z.object({
   token: z.string().min(1).max(4096),
   speed: z.enum(["demo"]).optional(),
 });
+
+/** POST /api/verify (R5). Defined with its response schema in src/lib/verifyContract.ts. */
+export { VerifyRequestSchema } from "@/lib/verifyContract";

@@ -9,6 +9,7 @@ import {
   OrderRequestSchema,
   QuoteRequestSchema,
   TrackerQuerySchema,
+  VerifyRequestSchema,
 } from "@/server/schemas";
 
 export interface ApiDocEntry {
@@ -75,6 +76,12 @@ export function buildApiDocs(): ApiDocEntry[] {
       summary: "Place a simulated order from a signed quote token (from /api/quote or /api/advisor). The server re-verifies it and recomputes every price from the catalogue; it never reads a price from the request. Accepts an optional Idempotency-Key header (UUID v4), bound to the request body: the same key with a different body returns 409 IDEMPOTENCY_KEY_REUSED, and a replay is only served after both tokens verify. Returns a signed order token.",
       schema: toSchema(OrderRequestSchema),
       example: { consentToken: "DEMO-CONSENT-TOKEN", quoteToken: "DEMO-QUOTE-TOKEN", yearly: false, segment: "micro" },
+    },
+    {
+      method: "POST", path: "/api/verify", inputIn: "body",
+      summary: "Verify a signed quote or order token: checks the signature and expiry, then re-runs the same recompute /api/order uses and says whether today's rules give the same items and totals. Returns only { genuine, recomputed, matches, code, items, monthlyTotalInr, ruleCodes, expiresAt }; a tampered token returns no items. Stores nothing.",
+      schema: toSchema(VerifyRequestSchema),
+      example: { token: "DEMO-QUOTE-TOKEN.PAYLOAD.SIGNATURE" },
     },
     {
       method: "GET", path: "/api/tracker", inputIn: "query",

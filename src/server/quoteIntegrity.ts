@@ -10,6 +10,7 @@ import {
   QUOTE_GSTIN_STATUSES,
   QUOTE_SEGMENTS,
   signQuoteToken,
+  type OrderTokenPayload,
   type QuoteTokenPayload,
   type QuoteTokenProfile,
 } from "@/server/tokens";
@@ -80,11 +81,33 @@ function itemKey(items: { id: string; qty: number }[]): string {
   return items.map((i) => `${i.id}x${i.qty}`).sort().join(",");
 }
 
+/** The signed fields a recompute needs. A full QuoteTokenPayload satisfies it. */
+export type RecomputeInput = Pick<
+  QuoteTokenPayload,
+  "profile" | "items" | "monthlyTotalInr" | "oneTimeSetupInr" | "contractMonths"
+>;
+
+/**
+ * Maps a verified order token onto the recompute input (R5 /api/verify). Order tokens
+ * signed before R5 carry no profile, so they cannot be recomputed: returns null.
+ */
+export function recomputeInputFromOrder(order: OrderTokenPayload): RecomputeInput | null {
+  if (!order.profile || order.bundleSummary.length === 0) return null;
+  return {
+    profile: order.profile,
+    items: order.bundleSummary.map((i) => ({ id: i.id, qty: i.qty })),
+    monthlyTotalInr: order.monthlyTotalInr,
+    oneTimeSetupInr: order.setupFeeInr,
+    contractMonths: order.contractMonths,
+  };
+}
+
 /**
  * Re-runs the pure rules on a verified quote token. Prices, names and quantities all come
  * from the catalogue and the token's profile; nothing comes from a request body.
+ * /api/order and /api/verify both call this one function, so they can never disagree.
  */
-export function recomputeFromQuoteToken(token: QuoteTokenPayload): RecomputeResult {
+export function recomputeFromQuoteToken(token: RecomputeInput): RecomputeResult {
   const productIds = token.items.map((i) => i.id);
   const catalogue: Product[] = productIds
     .map((id) => getProductById(id))

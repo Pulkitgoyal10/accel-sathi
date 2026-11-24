@@ -23,6 +23,10 @@ export interface OrderTokenPayload {
   contractMonths: number;
   orderDateIso: string;
   billing: "monthly" | "yearly";
+  /** Enums-only profile from the quote token, so /api/verify can recompute an order (R5). */
+  profile?: QuoteTokenProfile;
+  /** Rule IDs the quote carried; signed, so /api/verify can show them. */
+  ruleCodes?: string[];
 }
 
 // --- Quote token ------------------------------------------------------------
@@ -43,6 +47,8 @@ export const QuoteTokenProfileSchema = z.object({
   segment: z.enum(QUOTE_SEGMENTS).optional(),
 }).strict();
 
+export const RuleCodesSchema = z.array(z.string().regex(/^R_[A-Z]+$/)).max(20);
+
 export const QuoteTokenPayloadSchema = z.object({
   v: z.literal(1),
   profile: QuoteTokenProfileSchema,
@@ -54,7 +60,7 @@ export const QuoteTokenPayloadSchema = z.object({
   oneTimeSetupInr: z.number().int().min(0),
   contractMonths: z.number().int().min(0).max(120),
   maxTypicalInstallDays: z.number().int().min(0).max(365),
-  ruleCodes: z.array(z.string().regex(/^R_[A-Z]+$/)).max(20),
+  ruleCodes: RuleCodesSchema,
   traceId: z.string().regex(/^[A-Za-z0-9-]{1,64}$/),
 }).strict();
 
@@ -147,6 +153,8 @@ export async function signOrderToken(payload: OrderTokenPayload): Promise<string
     contractMonths: payload.contractMonths,
     orderDateIso: payload.orderDateIso,
     billing: payload.billing,
+    ...(payload.profile ? { profile: QuoteTokenProfileSchema.parse(payload.profile) } : {}),
+    ...(payload.ruleCodes ? { ruleCodes: RuleCodesSchema.parse(payload.ruleCodes) } : {}),
     typ: "order",
   })
     .setProtectedHeader({ alg: "HS256" })
@@ -173,7 +181,19 @@ export async function verifyOrderToken(
 
     return {
       valid: true,
-      payload: {
+      payload: orderPayloadFrom(payload),
+    };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Verification failed";
+    return { valid: false, error: message };
+  }
+}
+
+/** Reads the order claims of an already-verified JWT payload. */
+function orderPayloadFrom(payload: Record<string, unknown>): OrderTokenPayload {
+  const profile = QuoteTokenProfileSchema.safeParse(payload.profile);
+  const ruleCodes = RuleCodesSchema.safeParse(payload.ruleCodes);
+  return {
         orderId: String(payload.orderId ?? ""),
         bundleSummary: Array.isArray(payload.bundleSummary)
           ? (payload.bundleSummary as OrderItemSummary[])
@@ -183,12 +203,9 @@ export async function verifyOrderToken(
         contractMonths: Number(payload.contractMonths ?? 12),
         orderDateIso: String(payload.orderDateIso ?? ""),
         billing: payload.billing === "yearly" ? "yearly" : "monthly",
-      },
-    };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Verification failed";
-    return { valid: false, error: message };
-  }
+        ...(profile.success ? { profile: profile.data } : {}),
+        ...(ruleCodes.success ? { ruleCodes: ruleCodes.data } : {}),
+  };
 }
 
 /**
@@ -227,5 +244,40 @@ export async function verifyQuoteToken(
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Verification failed";
     return { valid: false, error: message };
+  }
+}
+
+// --- Receipt verification (R5) ----------------------------------------------
+
+export type ReceiptTokenCheck =
+  | { status: "ok"; kind: "quote"; payload: QuoteTokenPayload; expiresAt: string }
+  | { status: "ok"; kind: "order"; payload: OrderTokenPayload; expiresAt: string }
+  | { status: "expired" }
+  | { status: "invalid" };
+
+/**
+ * Verifies a quote OR order token for /api/verify. One signature check; the caller learns
+ * only ok / expired / invalid. jose checks the signature before the expiry, so "expired"
+ * means the token was ours but is no longer valid. A tampered token is always "invalid",
+ * and none of its claims are returned.
+ */
+export async function verifyReceiptToken(token: string): Promise<ReceiptTokenCheck> {
+  try {
+    const key = getSecretKey();
+    const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] });
+    if (typeof payload.exp !== "number") return { status: "invalid" };
+    const expiresAt = new Date(payload.exp * 1000).toISOString();
+    if (payload.typ === "quote") {
+      const { typ: _typ, iat: _iat, exp: _exp, ...rest } = payload;
+      const parsed = QuoteTokenPayloadSchema.safeParse(rest);
+      return parsed.success ? { status: "ok", kind: "quote", payload: parsed.data, expiresAt } : { status: "invalid" };
+    }
+    if (payload.typ === "order") {
+      return { status: "ok", kind: "order", payload: orderPayloadFrom(payload), expiresAt };
+    }
+    return { status: "invalid" };
+  } catch (err: unknown) {
+    const code = (err as { code?: unknown } | null)?.code;
+    return code === "ERR_JWT_EXPIRED" ? { status: "expired" } : { status: "invalid" };
   }
 }

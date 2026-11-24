@@ -25,7 +25,8 @@ export function RegistryTables() {
 
   return (
     <>
-      <Card className="p-6 space-y-4" data-testid="rule-registry">
+      {/* id="rules" and id="rule-<ID>": /verify links each rule code here (R5). */}
+      <Card className="p-6 space-y-4 scroll-mt-20" id="rules" data-testid="rule-registry">
         <div>
           <h2 className="text-lg font-bold text-[var(--color-ink)]">{t("trustRegistry.rulesTitle")}</h2>
           <p className="text-xs text-[var(--color-muted)]">{t("trustRegistry.generated")}</p>
@@ -44,7 +45,7 @@ export function RegistryTables() {
             </thead>
             <tbody>
               {RULE_REGISTRY.map((r) => (
-                <tr key={r.id} className="border-b border-[var(--color-border)] align-top">
+                <tr key={r.id} id={`rule-${r.id}`} className="border-b border-[var(--color-border)] align-top scroll-mt-20 target:bg-[var(--color-brand-tint)]">
                   <td className="py-2 pr-3">
                     <code className="font-semibold text-[var(--color-ink)]">{r.id}</code>
                     <div className="text-[var(--color-muted)]">{r.title}</div>

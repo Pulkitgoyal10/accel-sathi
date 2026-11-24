@@ -117,6 +117,9 @@ export async function POST(request: NextRequest) {
     contractMonths: recomputed.quote.contractMonths,
     orderDateIso,
     billing: yearly ? "yearly" : "monthly",
+    // Enums-only profile + rule IDs so /api/verify can recompute this order (R5).
+    profile: quoteResult.payload.profile,
+    ruleCodes: quoteResult.payload.ruleCodes,
   });
 
   // 6. Generate initial tracker timeline from the recomputed bundle
