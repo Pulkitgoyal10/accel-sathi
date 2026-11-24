@@ -28,6 +28,8 @@ const CRITERIA = Object.keys(TOPSIS_WEIGHTS) as Criterion[];
 /** Raw criterion values for one alternative. */
 export interface RankingInput {
   productId: string;
+  /** Display name, passed through untouched so the UI can label losing alternatives. */
+  productName?: string;
   /** Unit monthly price x quantity, in INR. */
   price: number;
   /** 1 if the product targets the profile segment, else 0. */
@@ -40,6 +42,7 @@ export interface RankingInput {
 
 export interface RankedAlternative {
   productId: string;
+  productName?: string;
   closeness: number;
   rank: number;
   breakdown: Record<Criterion, { raw: number; weighted: number }>;
@@ -100,7 +103,7 @@ export function rankAlternatives(alternatives: RankingInput[]): RankedAlternativ
     for (const c of CRITERIA) {
       breakdown[c] = { raw: a[c], weighted: weighted[i][c] };
     }
-    return { productId: a.productId, closeness, breakdown };
+    return { productId: a.productId, ...(a.productName !== undefined ? { productName: a.productName } : {}), closeness, breakdown };
   });
 
   scored.sort((x, y) => y.closeness - x.closeness || (x.productId < y.productId ? -1 : x.productId > y.productId ? 1 : 0));

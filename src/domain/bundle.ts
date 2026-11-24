@@ -246,6 +246,7 @@ export function buildBundle(
 
       const inputs = group.map(product => ({
         productId: product.productId,
+        productName: product.productName,
         price: getProductPrice(product, priceMode) * calculateQuantity(product, profile, quantities),
         segmentFit: segmentFitOf(product, profile.segment),
         installSpeed: product.typicalInstallDays,

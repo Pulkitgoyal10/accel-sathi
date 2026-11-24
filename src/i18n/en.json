@@ -244,5 +244,20 @@
       "language-not-supported": "Voice typing is not supported for this language. Please type instead.",
       "service-not-allowed": "Speech service is not available in this browser. Please type instead."
     }
+  },
+  "receipt": {
+    "whyThisOne": "Why this one?",
+    "winnerScore": "Match score {score} out of 1.00 (highest of {count} options)",
+    "otherOptions": "Other options we compared",
+    "optionLine": "{name}: {price}/month · {days}-day install · {fit} · score {score}",
+    "fitYes": "fits your business type",
+    "fitNo": "not aimed at your business type",
+    "notPickedTitle": "Not picked for your business type",
+    "notPickedNote": "You can still add it.",
+    "spendLine": "Typical monthly spend for {segment} businesses: {amount} (from our 5,000-lead audit)",
+    "segment_micro": "Micro retail & services",
+    "segment_prof": "Professional offices",
+    "segment_multi": "Small multi-site businesses",
+    "segment_mfg": "Small manufacturers"
   }
 }

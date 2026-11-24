@@ -38,7 +38,7 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await submitAdvisorBtn.click();
 
     // Step 3: Quote & Price
-    await expect(page.locator("body")).toContainText("Biz Fibre 100", { timeout: 10000 });
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 10000 });
 
     // Accept price & proceed to Smart KYC (Step 4)
     const proceedToKycBtn = page.locator("button", { hasText: "Continue to Smart KYC (Step 4) →" }).first();
@@ -163,8 +163,8 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await page.locator("button", { hasText: "Calculate Transparent Quote" }).click();
 
     // Extract monthly price from journey
-    await expect(page.locator("body")).toContainText("Biz Fibre 100");
-    await expect(page.locator("body")).toContainText("₹6,642/month");
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100");
+    await expect(page.locator("body")).toContainText("₹1,697/month");
 
     // 2. Complete WhatsApp flow for same inputs
     await page.goto("/whatsapp");
@@ -182,8 +182,8 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await page.locator("button", { hasText: "Broadband Wi-Fi only" }).click();
 
     // WhatsApp shows quote card
-    await expect(page.locator("body")).toContainText("Biz Fibre 100", { timeout: 10000 });
-    await expect(page.locator("body")).toContainText("₹6,642/mo");
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 10000 });
+    await expect(page.locator("body")).toContainText("₹1,697/mo");
   });
 
   // Test e: Language switch keeps state; Back button keeps state

@@ -12,10 +12,11 @@
 |---|---|
 | Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
 | Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
-| Unit tests | **VALIDATED** — 187/187 passing, 19 files (run 2026-11-24, after T2) |
-| E2E tests | **VALIDATED** — 33/33 passing on 2026-11-24 (11 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800). Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency |
+| Unit tests | **VALIDATED** — 191/191 passing, 20 files (run 2026-11-24, after T3) |
+| E2E tests | **VALIDATED** — 33/33 passing on 2026-11-24, re-run after T3 (11 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800). Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency. Two assertions in `e2e/quality-gate.spec.ts` (a, d) were updated after T2 changed the bundle |
 | Secret scanner | **VALIDATED** — `check:secrets` passes on 2026-11-24; the long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
 | Ranking | **VALIDATED** — TOPSIS (price 0.35, segment fit 0.30, install speed 0.20, popularity 0.15) picks one product per catalogue slot in category mode; unit tests in `tests/domain/ranking.test.ts` (A/B/C matrix, edge cases) and `tests/domain/bundle.test.ts` ("category mode: one product per slot"). Bundle prices changed for category-mode requests (the advisor), so **deck prices must be re-reconciled** against the live site. Recipes and explicit product IDs are unchanged |
+| Receipt explainability | **VALIDATED** — S3 receipt shows a collapsible "Why this one?" row per slot with 2+ options (winner score plus the other options' price, install days, segment fit, all read from `bundle.ranking`), a "Not picked for your business type" list from `bundle.notSelected`, and a segment spend line from `aggregates.json` `segmentTable`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review). Tested in `tests/components/Step3Quote.test.tsx`; no horizontal scroll at 360 px (Mobile 360x800 E2E) |
 | Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
 | Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
 

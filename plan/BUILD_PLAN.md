@@ -39,7 +39,7 @@ npm.cmd run check:secrets
 |---|---|---|---|---|---|
 | T1 | Gate zero: secret scanner + E2E on mobile | MUST | — | 1–2 h | [x] |
 | T2 | Fix bundle selection with TOPSIS ranking | MUST | T1 | 2–3 h | [x] |
-| T3 | "Why this one" receipt + segment spend context | MUST | T2 | 1–2 h | [ ] |
+| T3 | "Why this one" receipt + segment spend context | MUST | T2 | 1–2 h | [x] |
 | T4 | Rule registry, RuleOutcome, import boundary, decision trace | MUST | T1 | 2–3 h | [ ] |
 | T5 | Deploy checkpoint + production smoke test | MUST | T2, T3, T4 | 0.5–1 h | [ ] |
 | T6 | GST-free quick browse (`/browse`) | SHOULD | T4 | 1–2 h | [ ] |

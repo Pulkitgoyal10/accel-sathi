@@ -206,3 +206,16 @@ Audit of all localized user strings for human review per AGENTS.md requirements.
 | whatsapp_journey.upiPrompt | Please review the simulated UPI AutoPay mandate for your monthly plan: | कृपया अपने मासिक प्लान के लिए सिम्युलेटेड यूपीआई ऑटोपे मैन्डेट की समीक्षा करें: | ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਮਹੀਨਾਵਾਰ ਪਲਾਨ ਲਈ ਸਿਮੂਲੇਟਿਡ ਯੂਪੀਆਈ ਆਟੋਪੇਅ ਮੈਂਡੇਟ ਦੀ ਸਮੀਖਿਆ ਕਰੋ: |
 | whatsapp_journey.btnConfirmOrder | Authorize Mandate & Place Order | मैन्डेट स्वीकृत करें और ऑर्डर बुक करें | ਮੈਂਡੇਟ ਮਨਜ਼ੂਰ ਕਰੋ ਅਤੇ ਆਰਡਰ ਬੁੱਕ ਕਰੋ |
 | whatsapp_journey.orderSuccess | Congratulations! Your order has been placed successfully. | बधाई हो! आपका ऑर्डर सफलतापूर्वक बुक हो गया है। | ਵਧਾਈਆਂ! ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਹੋ ਗਿਆ ਹੈ। |
+| receipt.whyThisOne | Why this one? | यही क्यों? | ਇਹੀ ਕਿਉਂ? |
+| receipt.winnerScore | Match score {score} out of 1.00 (highest of {count} options) | मिलान स्कोर {score} (1.00 में से), {count} विकल्पों में सबसे ऊँचा | ਮਿਲਾਨ ਸਕੋਰ {score} (1.00 ਵਿੱਚੋਂ), {count} ਵਿਕਲਪਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਚਾ |
+| receipt.otherOptions | Other options we compared | तुलना किए गए अन्य विकल्प | ਤੁਲਨਾ ਕੀਤੇ ਹੋਰ ਵਿਕਲਪ |
+| receipt.optionLine | {name}: {price}/month · {days}-day install · {fit} · score {score} | {name}: {price}/माह · {days} दिन में इंस्टॉल · {fit} · स्कोर {score} | {name}: {price}/ਮਹੀਨਾ · {days} ਦਿਨਾਂ ਵਿੱਚ ਇੰਸਟਾਲ · {fit} · ਸਕੋਰ {score} |
+| receipt.fitYes | fits your business type | आपके व्यवसाय के प्रकार के अनुकूल | ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਲਈ ਢੁਕਵਾਂ |
+| receipt.fitNo | not aimed at your business type | आपके व्यवसाय के प्रकार के लिए नहीं | ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਲਈ ਨਹੀਂ |
+| receipt.notPickedTitle | Not picked for your business type | आपके व्यवसाय के प्रकार के लिए नहीं चुने गए | ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਲਈ ਨਹੀਂ ਚੁਣੇ ਗਏ |
+| receipt.notPickedNote | You can still add it. | आप इसे फिर भी जोड़ सकते हैं। | ਤੁਸੀਂ ਇਸਨੂੰ ਫਿਰ ਵੀ ਜੋੜ ਸਕਦੇ ਹੋ। |
+| receipt.spendLine | Typical monthly spend for {segment} businesses: {amount} (from our 5,000-lead audit) | {segment} व्यवसायों का सामान्य मासिक खर्च: {amount} (हमारे 5,000 लीड के ऑडिट से) | {segment} ਕਾਰੋਬਾਰਾਂ ਦਾ ਆਮ ਮਹੀਨਾਵਾਰ ਖਰਚਾ: {amount} (ਸਾਡੇ 5,000 ਲੀਡ ਦੇ ਆਡਿਟ ਤੋਂ) |
+| receipt.segment_micro | Micro retail & services | छोटी दुकानें और सेवाएँ | ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸੇਵਾਵਾਂ |
+| receipt.segment_prof | Professional offices | पेशेवर कार्यालय | ਪੇਸ਼ੇਵਰ ਦਫ਼ਤਰ |
+| receipt.segment_multi | Small multi-site businesses | छोटे बहु-स्थान व्यवसाय | ਛੋਟੇ ਬਹੁ-ਥਾਂ ਕਾਰੋਬਾਰ |
+| receipt.segment_mfg | Small manufacturers | छोटे निर्माता | ਛੋਟੇ ਨਿਰਮਾਤਾ |

@@ -17,9 +17,19 @@ import {
   Minus,
 } from "lucide-react";
 import type { BundleResult, BundleItem, HeldProduct } from "@/domain/bundle";
+import type { RankedAlternative } from "@/domain/ranking";
 import type { QuoteResult } from "@/domain/quote";
 import type { EligibilityReason } from "@/domain/eligibility";
 import type { AdvisorResultPayload } from "./Step2Advisor";
+import aggregates from "@/data/aggregates.json";
+
+/** Profile segment code -> segmentTable.segment label in aggregates.json. */
+const SEGMENT_TABLE_LABEL: Record<string, string> = {
+  micro: "Micro retail & services",
+  prof: "Professional offices",
+  multi: "Small multi-site businesses",
+  mfg: "Small manufacturers",
+};
 
 interface QuoteSelectionPayload {
   bundle: BundleResult;
@@ -55,6 +65,8 @@ export function Step3Quote({
   // Accordion expands
   const [heldExpanded, setHeldExpanded] = useState(false);
   const [reasonsExpanded, setReasonsExpanded] = useState(true);
+  const [whyOpen, setWhyOpen] = useState<Record<string, boolean>>({});
+  const [notPickedExpanded, setNotPickedExpanded] = useState(false);
 
   // Currency formatter
   const formatInr = (n: number) =>
@@ -79,6 +91,19 @@ export function Step3Quote({
       : 0;
 
   const finalMonthlyDisplay = effectiveMonthly + spreadMonthlyAddition;
+
+  // Segment spend context (aggregates.json segmentTable)
+  const segmentCode = initialResult.profile?.segment;
+  const segmentRow = segmentCode
+    ? aggregates.segmentTable.find((r) => r.segment === SEGMENT_TABLE_LABEL[segmentCode])
+    : undefined;
+
+  // "Why this one?": ranking slots whose winner is in this bundle (all numbers from bundle.ranking)
+  const rankingByWinner = new Map<string, RankedAlternative[]>();
+  for (const ranked of Object.values(bundle.ranking ?? {})) {
+    if (ranked.length >= 2) rankingByWinner.set(ranked[0].productId, ranked);
+  }
+  const notSelected = bundle.notSelected ?? [];
 
   // Available add-on catalogue items for demonstration
   const availableAddons = [
@@ -178,6 +203,15 @@ export function Step3Quote({
               </span>
             )}
           </div>
+
+          {segmentCode && segmentRow && (
+            <p className="mt-1 text-xs text-[var(--color-muted)]" data-testid="segment-spend">
+              {t("receipt.spendLine", {
+                segment: t(`receipt.segment_${segmentCode}`),
+                amount: formatInr(segmentRow.avgMonthlyBundleInr),
+              })}
+            </p>
+          )}
 
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-3xl sm:text-4xl font-extrabold text-[var(--color-ink)]">
@@ -279,6 +313,16 @@ export function Step3Quote({
                       <p className="text-xs text-[var(--color-muted)] mt-0.5 leading-normal">
                         {item.reason}
                       </p>
+                      {rankingByWinner.has(item.productId) && (
+                        <WhyThisOne
+                          ranked={rankingByWinner.get(item.productId)!}
+                          open={!!whyOpen[item.productId]}
+                          onToggle={() =>
+                            setWhyOpen((prev) => ({ ...prev, [item.productId]: !prev[item.productId] }))
+                          }
+                          formatInr={formatInr}
+                        />
+                      )}
                     </div>
                   </div>
 
@@ -290,6 +334,35 @@ export function Step3Quote({
             </ul>
           )}
         </div>
+
+        {/* Not picked for your business type */}
+        {notSelected.length > 0 && (
+          <div className="p-4 sm:p-5 border-t border-[var(--color-border)]">
+            <button
+              type="button"
+              onClick={() => setNotPickedExpanded(!notPickedExpanded)}
+              aria-expanded={notPickedExpanded}
+              className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]"
+            >
+              <span>
+                {t("receipt.notPickedTitle")} ({notSelected.length})
+              </span>
+              {notPickedExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+            {notPickedExpanded && (
+              <ul className="mt-2 space-y-2 text-xs">
+                {notSelected.map((n) => (
+                  <li key={n.productId} className="p-2.5 rounded-lg bg-[var(--color-background)] border border-[var(--color-border)]">
+                    <span className="font-semibold text-[var(--color-ink)] block">{n.productName}</span>
+                    <span className="text-[var(--color-muted)] block mt-0.5">
+                      {n.reason.replace(/\s*You can still add it\.?$/i, "")} {t("receipt.notPickedNote")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
         {/* Held Back Products Accordion */}
         {bundle.held && bundle.held.length > 0 && (
@@ -416,6 +489,57 @@ export function Step3Quote({
         label="Continue to Smart KYC (Step 4) →"
         onClick={() => onProceedToKyc({ bundle, quote: quoteData, payYearly, spreadSetupFee })}
       />
+    </div>
+  );
+}
+
+interface WhyThisOneProps {
+  ranked: RankedAlternative[];
+  open: boolean;
+  onToggle: () => void;
+  formatInr: (n: number) => string;
+}
+
+/** Collapsible "Why this one?" row. Every number is read from bundle.ranking; no AI. */
+function WhyThisOne({ ranked, open, onToggle, formatInr }: WhyThisOneProps) {
+  const { t } = useLocale();
+  const winner = ranked[0];
+  const others = ranked.slice(1);
+  const panelId = `why-${winner.productId}`;
+
+  return (
+    <div className="mt-1">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="min-h-[44px] inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-brand)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)]"
+      >
+        {t("receipt.whyThisOne")}
+        {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+      </button>
+      {open && (
+        <div id={panelId} className="pb-2 text-xs text-[var(--color-muted)]">
+          <p className="font-semibold text-[var(--color-ink)]">
+            {t("receipt.winnerScore", { score: winner.closeness.toFixed(2), count: ranked.length })}
+          </p>
+          <p className="mt-1.5 font-semibold">{t("receipt.otherOptions")}</p>
+          <ul className="mt-1 space-y-1">
+            {others.map((alt) => (
+              <li key={alt.productId}>
+                {t("receipt.optionLine", {
+                  name: alt.productName ?? alt.productId,
+                  price: formatInr(alt.breakdown.price.raw),
+                  days: alt.breakdown.installSpeed.raw,
+                  fit: t(alt.breakdown.segmentFit.raw === 1 ? "receipt.fitYes" : "receipt.fitNo"),
+                  score: alt.closeness.toFixed(2),
+                })}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
