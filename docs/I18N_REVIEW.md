@@ -304,3 +304,115 @@ Added or changed in task R2a (2026-11-25). Hindi and Punjabi below are machine-d
 | src/domain/kyc.ts name-mismatch reason | Business name difference detected across documents. Simulated: a person would verify within 2 hours. | दस्तावेज़ों में व्यावसायिक नाम का अंतर मिला। सिम्युलेटेड: 2 घंटे में एक अधिकारी जांच करता। | ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਵਪਾਰਕ ਨਾਮ ਦਾ ਫਰਕ ਪਾਇਆ ਗਿਆ। ਸਿਮੂਲੇਟਿਡ: 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਮੀਖਿਆ ਹੁੰਦੀ। | pending review |
 | src/domain/kyc.ts Human review summary | Simulated: a person would check this within 2 hours. Your order is not blocked. | सिम्युलेटेड: एक अधिकारी 2 घंटे के भीतर इसकी समीक्षा करता। आपका ऑर्डर रुका नहीं है। | ਸਿਮੂਲੇਟਿਡ: ਇੱਕ ਅਧਿਕਾਰੀ 2 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਇਸਦੀ ਸਮੀਖਿਆ ਕਰਦਾ। ਤੁਹਾਡਾ ਆਰਡਰ ਰੁਕਿਆ ਨਹੀਂ ਹੈ। | pending review |
 | src/server/ai.ts template install sentence (from computeTrackerTimeline; omitted when no range) | Estimated installation time is {min} to {max} days. | अनुमानित इंस्टॉलेशन समय {min} से {max} दिन है। | ਅੰਦਾਜ਼ਨ ਇੰਸਟਾਲੇਸ਼ਨ ਸਮਾਂ {min} ਤੋਂ {max} ਦਿਨ ਹੈ। | pending review |
+
+## R2b changes — pending review
+
+Hindi/Punjabi strings for the demo path (S2–S5) and the read-aloud receipt. `{name}` placeholders are filled at runtime; numbers are never typed into a translation.
+
+| Key | English (EN) | Hindi (हिन्दी) | Punjabi (ਪੰਜਾਬੀ) | Status |
+| --- | --- | --- | --- | --- |
+| advisorUi.title | {app} Advises | {app} की सलाह | {app} ਦੀ ਸਲਾਹ | pending review (R2b) |
+| advisorUi.takesTime | Takes about {minutes} minute | लगभग {minutes} मिनट लगता है | ਲਗਭਗ {minutes} ਮਿੰਟ ਲੱਗਦਾ ਹੈ | pending review (R2b) |
+| advisorUi.micStart | Speak requirements | अपनी ज़रूरत बोलें | ਆਪਣੀ ਲੋੜ ਬੋਲੋ | pending review (R2b) |
+| advisorUi.micStartTitle | Speak your requirements | अपनी ज़रूरतें बोलकर बताएं | ਆਪਣੀਆਂ ਲੋੜਾਂ ਬੋਲ ਕੇ ਦੱਸੋ | pending review (R2b) |
+| advisorUi.micStop | Stop microphone | माइक बंद करें | ਮਾਈਕ ਬੰਦ ਕਰੋ | pending review (R2b) |
+| advisorUi.optRestaurant | Restaurant / Cafe / Food | रेस्टोरेंट / कैफ़े / खाना | ਰੈਸਟੋਰੈਂਟ / ਕੈਫ਼ੇ / ਖਾਣਾ | pending review (R2b) |
+| advisorUi.optOther | Other Business | अन्य व्यापार | ਹੋਰ ਕਾਰੋਬਾਰ | pending review (R2b) |
+| advisorUi.staffDesc | How many people work across your shops or offices? | आपकी दुकानों या दफ़्तरों में कुल कितने लोग काम करते हैं? | ਤੁਹਾਡੀਆਂ ਦੁਕਾਨਾਂ ਜਾਂ ਦਫ਼ਤਰਾਂ ਵਿੱਚ ਕੁੱਲ ਕਿੰਨੇ ਲੋਕ ਕੰਮ ਕਰਦੇ ਹਨ? | pending review (R2b) |
+| advisorUi.staffRange | {min}–{max} staff | {min}–{max} कर्मचारी | {min}–{max} ਕਰਮਚਾਰੀ | pending review (R2b) |
+| advisorUi.staffPlus | {min}+ staff | {min}+ कर्मचारी | {min}+ ਕਰਮਚਾਰੀ | pending review (R2b) |
+| advisorUi.sitesDesc | Centralized billing connects all your sites seamlessly. | एक ही बिल में आपकी सभी जगहें जुड़ जाती हैं। | ਇੱਕੋ ਬਿੱਲ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਥਾਵਾਂ ਜੁੜ ਜਾਂਦੀਆਂ ਹਨ। | pending review (R2b) |
+| advisorUi.siteOne | {n} shop / location | {n} दुकान / जगह | {n} ਦੁਕਾਨ / ਥਾਂ | pending review (R2b) |
+| advisorUi.siteMany | {n} locations | {n} जगहें | {n} ਥਾਵਾਂ | pending review (R2b) |
+| advisorUi.sitePlus | {n}+ locations | {n}+ जगहें | {n}+ ਥਾਵਾਂ | pending review (R2b) |
+| advisorUi.chooseAll | (Choose all that apply) | (जितने लागू हों, सब चुनें) | (ਜਿੰਨੇ ਲਾਗੂ ਹੋਣ, ਸਾਰੇ ਚੁਣੋ) | pending review (R2b) |
+| advisorUi.spendUnder | Under {amount}/mo | {amount}/माह से कम | {amount}/ਮਹੀਨਾ ਤੋਂ ਘੱਟ | pending review (R2b) |
+| advisorUi.spendRange | {min} – {max}/mo | {min} – {max}/माह | {min} – {max}/ਮਹੀਨਾ | pending review (R2b) |
+| advisorUi.spendPlus | {amount}+/mo | {amount}+/माह | {amount}+/ਮਹੀਨਾ | pending review (R2b) |
+| advisorUi.analyzing | Sathi is checking the catalogue against the pricing rules... | साथी कैटलॉग को कीमत के नियमों से जाँच रहा है... | ਸਾਥੀ ਕੈਟਾਲਾਗ ਨੂੰ ਕੀਮਤ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਜਾਂਚ ਰਿਹਾ ਹੈ... | pending review (R2b) |
+| advisorUi.errorQuote | Could not generate quote. Please try again. | कोटेशन नहीं बन सका। कृपया फिर से कोशिश करें। | ਕੋਟੇਸ਼ਨ ਨਹੀਂ ਬਣ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R2b) |
+| advisorUi.errorNetwork | Connection error while consulting Sathi. Please retry. | साथी से जुड़ने में दिक्कत आई। कृपया फिर से कोशिश करें। | ਸਾਥੀ ਨਾਲ ਜੁੜਨ ਵਿੱਚ ਦਿੱਕਤ ਆਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R2b) |
+| quoteUi.title | Your Recommended Sathi Bundle | साथी का सुझाया हुआ आपका बंडल | ਸਾਥੀ ਦਾ ਸੁਝਾਇਆ ਤੁਹਾਡਾ ਬੰਡਲ | pending review (R2b) |
+| quoteUi.priceLabel | One Transparent Price (excl. GST) | एक साफ़ कीमत (जीएसटी अलग) | ਇੱਕ ਸਾਫ਼ ਕੀਮਤ (ਜੀਐੱਸਟੀ ਵੱਖਰਾ) | pending review (R2b) |
+| quoteUi.yearlyBadge | {percent}% Annual Savings | सालाना {percent}% बचत | ਸਾਲਾਨਾ {percent}% ਬੱਚਤ | pending review (R2b) |
+| quoteUi.perMonth | /month | /महीना | /ਮਹੀਨਾ | pending review (R2b) |
+| quoteUi.perMo | {amount}/mo | {amount}/माह | {amount}/ਮਹੀਨਾ | pending review (R2b) |
+| quoteUi.setupUpfront | {amount} setup fee upfront | पहले {amount} सेटअप शुल्क | ਪਹਿਲਾਂ {amount} ਸੈੱਟਅੱਪ ਫੀਸ | pending review (R2b) |
+| quoteUi.setupOneTime | + {amount} one-time setup | + {amount} एक बार का सेटअप | + {amount} ਇੱਕ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ | pending review (R2b) |
+| quoteUi.term | {months}-month term commitment | {months} महीने का अनुबंध | {months} ਮਹੀਨਿਆਂ ਦਾ ਕੰਟਰੈਕਟ | pending review (R2b) |
+| quoteUi.noHidden | Zero hidden charges | कोई छिपा शुल्क नहीं | ਕੋਈ ਲੁਕਿਆ ਖਰਚਾ ਨਹੀਂ | pending review (R2b) |
+| quoteUi.payYearly | Pay annually (Save {percent}%) | सालाना भुगतान करें ({percent}% बचाएं) | ਸਾਲਾਨਾ ਭੁਗਤਾਨ ਕਰੋ ({percent}% ਬਚਾਓ) | pending review (R2b) |
+| quoteUi.payYearlyNote | Discounted to {amount}/mo (pricing to confirm) | छूट के बाद {amount}/माह (कीमत की पुष्टि बाकी) | ਛੋਟ ਤੋਂ ਬਾਅਦ {amount}/ਮਹੀਨਾ (ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਬਾਕੀ) | pending review (R2b) |
+| quoteUi.spreadTitle | Spread setup fee across contract | सेटअप शुल्क को अनुबंध में बाँटें | ਸੈੱਟਅੱਪ ਫੀਸ ਨੂੰ ਕੰਟਰੈਕਟ ਵਿੱਚ ਵੰਡੋ | pending review (R2b) |
+| quoteUi.spreadNote | Add {monthly}/mo instead of {amount} upfront | पहले {amount} की जगह {monthly}/माह जोड़ें | ਪਹਿਲਾਂ {amount} ਦੀ ਥਾਂ {monthly}/ਮਹੀਨਾ ਜੋੜੋ | pending review (R2b) |
+| quoteUi.includedTitle | Included Products & Why Recommended ({count}) | शामिल प्रोडक्ट और क्यों सुझाए गए ({count}) | ਸ਼ਾਮਲ ਪ੍ਰੋਡਕਟ ਅਤੇ ਕਿਉਂ ਸੁਝਾਏ ਗਏ ({count}) | pending review (R2b) |
+| quoteUi.autoAdded | Auto-added (R_DEP) | अपने-आप जुड़ा (R_DEP) | ਆਪਣੇ-ਆਪ ਜੁੜਿਆ (R_DEP) | pending review (R2b) |
+| quoteUi.heldTitle | Held Back Products ({count}) | रोके गए प्रोडक्ट ({count}) | ਰੋਕੇ ਗਏ ਪ੍ਰੋਡਕਟ ({count}) | pending review (R2b) |
+| quoteUi.heldFallback | Product held by domain eligibility rules | पात्रता नियमों ने यह प्रोडक्ट रोका है | ਯੋਗਤਾ ਨਿਯਮਾਂ ਨੇ ਇਹ ਪ੍ਰੋਡਕਟ ਰੋਕਿਆ ਹੈ | pending review (R2b) |
+| quoteUi.addonsTitle | Customize with Add-ons | ऐड-ऑन से अपना बंडल बनाएं | ਐਡ-ਆਨ ਨਾਲ ਆਪਣਾ ਬੰਡਲ ਬਣਾਓ | pending review (R2b) |
+| quoteUi.addonsDesc | Toggling an add-on re-runs the quote through pure rules. Base dependencies are auto-resolved. | ऐड-ऑन चुनते ही नियम कोटेशन दोबारा बनाते हैं। ज़रूरी बेस कनेक्शन अपने-आप जुड़ जाता है। | ਐਡ-ਆਨ ਚੁਣਦੇ ਹੀ ਨਿਯਮ ਕੋਟੇਸ਼ਨ ਦੁਬਾਰਾ ਬਣਾਉਂਦੇ ਹਨ। ਲੋੜੀਂਦਾ ਬੇਸ ਕਨੈਕਸ਼ਨ ਆਪਣੇ-ਆਪ ਜੁੜ ਜਾਂਦਾ ਹੈ। | pending review (R2b) |
+| quoteUi.cta | Continue to Smart KYC (Step {step}) → | स्मार्ट केवाईसी पर जाएं (चरण {step}) → | ਸਮਾਰਟ KYC ਵੱਲ ਵਧੋ (ਕਦਮ {step}) → | pending review (R2b) |
+| quoteUi.wantPerson | I want a person | मुझे किसी व्यक्ति से बात करनी है | ਮੈਨੂੰ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ | pending review (R2b) |
+| quoteUi.listen | Listen | सुनें | ਸੁਣੋ | pending review (R2b) |
+| quoteUi.listenStop | Stop | रोकें | ਰੋਕੋ | pending review (R2b) |
+| quoteUi.listenAria | Read the monthly price and the items aloud | महीने की कीमत और प्रोडक्ट ज़ोर से सुनें | ਮਹੀਨੇ ਦੀ ਕੀਮਤ ਅਤੇ ਪ੍ਰੋਡਕਟ ਉੱਚੀ ਸੁਣੋ | pending review (R2b) |
+| quoteUi.listenStopAria | Stop reading aloud | पढ़ना बंद करें | ਪੜ੍ਹਨਾ ਬੰਦ ਕਰੋ | pending review (R2b) |
+| quoteUi.listenCaption | Spoken by your browser's speech service; we send nothing to our server. | आपके ब्राउज़र की स्पीच सेवा बोलती है; हम अपने सर्वर पर कुछ नहीं भेजते। | ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਸਪੀਚ ਸੇਵਾ ਬੋਲਦੀ ਹੈ; ਅਸੀਂ ਆਪਣੇ ਸਰਵਰ 'ਤੇ ਕੁਝ ਨਹੀਂ ਭੇਜਦੇ। | pending review (R2b) |
+| quoteUi.listenSentence | Your total is {total} per month. It includes: {items}. | आपका कुल बिल {total} प्रति माह है। इसमें शामिल हैं: {items}। | ਤੁਹਾਡਾ ਕੁੱਲ ਬਿੱਲ {total} ਪ੍ਰਤੀ ਮਹੀਨਾ ਹੈ। ਇਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: {items}। | pending review (R2b) |
+| step4_kyc.principleForget | Principle: Forget. | सिद्धांत: भूल जाओ। | ਸਿਧਾਂਤ: ਭੁੱਲ ਜਾਓ। | pending review (R2b) |
+| step4_kyc.purposeTitle | Purpose {n}: {name} | उद्देश्य {n}: {name} | ਮਕਸਦ {n}: {name} | pending review (R2b) |
+| step4_kyc.purposeName_eligibility | Telecom Eligibility & Identity Check | टेलीकॉम पात्रता और पहचान जाँच | ਟੈਲੀਕਾਮ ਯੋਗਤਾ ਅਤੇ ਪਛਾਣ ਜਾਂਚ | pending review (R2b) |
+| step4_kyc.purposeName_delivery | Service Delivery & Tracking | सेवा पहुँचाना और ट्रैकिंग | ਸੇਵਾ ਪਹੁੰਚਾਉਣਾ ਅਤੇ ਟਰੈਕਿੰਗ | pending review (R2b) |
+| step4_kyc.purposeName_regulatory | DoT & Statutory Compliance | दूरसंचार विभाग (DoT) और कानूनी अनुपालन | ਦੂਰਸੰਚਾਰ ਵਿਭਾਗ (DoT) ਅਤੇ ਕਾਨੂੰਨੀ ਪਾਲਣਾ | pending review (R2b) |
+| step4_kyc.issuingToken | Issuing Cryptographic Token... | सुरक्षित टोकन जारी हो रहा है... | ਸੁਰੱਖਿਅਤ ਟੋਕਨ ਜਾਰੀ ਹੋ ਰਿਹਾ ਹੈ... | pending review (R2b) |
+| step4_kyc.consentFailed | Failed to issue consent token. Please retry. | सहमति टोकन जारी नहीं हो सका। कृपया फिर से कोशिश करें। | ਸਹਿਮਤੀ ਟੋਕਨ ਜਾਰੀ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R2b) |
+| step4_kyc.networkError | Network error. Please check your connection and retry. | नेटवर्क में दिक्कत। कृपया कनेक्शन जाँचकर फिर से कोशिश करें। | ਨੈੱਟਵਰਕ ਵਿੱਚ ਦਿੱਕਤ। ਕਿਰਪਾ ਕਰਕੇ ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R2b) |
+| step4_kyc.specimenListAria | Specimen Applicants List | नमूना आवेदकों की सूची | ਨਮੂਨਾ ਬਿਨੈਕਾਰਾਂ ਦੀ ਸੂਚੀ | pending review (R2b) |
+| step4_kyc.scanningLine | Applicant {id} • Extracting identifiers & checksums | आवेदक {id} • पहचान नंबर और चेकसम निकाले जा रहे हैं | ਬਿਨੈਕਾਰ {id} • ਪਛਾਣ ਨੰਬਰ ਅਤੇ ਚੈੱਕਸਮ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ | pending review (R2b) |
+| step4_kyc.docsExtracted | Extracted Specimen Documents ({count}) | निकाले गए नमूना दस्तावेज़ ({count}) | ਕੱਢੇ ਗਏ ਨਮੂਨਾ ਦਸਤਾਵੇਜ਼ ({count}) | pending review (R2b) |
+| step4_kyc.tapToInspect | Tap thumbnail to inspect | देखने के लिए तस्वीर पर टैप करें | ਵੇਖਣ ਲਈ ਤਸਵੀਰ 'ਤੇ ਟੈਪ ਕਰੋ | pending review (R2b) |
+| step4_kyc.docMissing | Missing | नहीं है | ਨਹੀਂ ਹੈ | pending review (R2b) |
+| step4_kyc.thumb_gst | GSTIN | जीएसटीआईएन | ਜੀਐੱਸਟੀਆਈਐੱਨ | pending review (R2b) |
+| step4_kyc.thumb_udyam | Udyam | उद्यम | ਉਦਯਮ | pending review (R2b) |
+| step4_kyc.thumb_address | Address | पता | ਪਤਾ | pending review (R2b) |
+| step4_kyc.thumb_signatory | Signatory | हस्ताक्षरकर्ता | ਦਸਤਖ਼ਤਕਾਰ | pending review (R2b) |
+| step4_kyc.statusVerified | KYC Verification Complete | केवाईसी सत्यापन पूरा | KYC ਤਸਦੀਕ ਪੂਰੀ | pending review (R2b) |
+| step4_kyc.statusHumanReview | Routing to {hours}-Hour Human Review | {hours} घंटे की मानवीय समीक्षा को भेजा जा रहा है | {hours} ਘੰਟੇ ਦੀ ਮਨੁੱਖੀ ਸਮੀਖਿਆ ਨੂੰ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ | pending review (R2b) |
+| step4_kyc.statusGstCancelled | GSTIN Status: Cancelled in Registry | जीएसटीआईएन स्थिति: रजिस्ट्री में रद्द | ਜੀਐੱਸਟੀਆਈਐੱਨ ਸਥਿਤੀ: ਰਜਿਸਟਰੀ ਵਿੱਚ ਰੱਦ | pending review (R2b) |
+| step4_kyc.statusAction | Document Action Required | दस्तावेज़ पर कार्रवाई ज़रूरी | ਦਸਤਾਵੇਜ਼ 'ਤੇ ਕਾਰਵਾਈ ਜ਼ਰੂਰੀ | pending review (R2b) |
+| step4_kyc.gstFreeLabel | GST-Free Continuity: | बिना जीएसटी भी जारी: | ਬਿਨਾਂ ਜੀਐੱਸਟੀ ਵੀ ਜਾਰੀ: | pending review (R2b) |
+| step4_kyc.rulesTitle | Automated Verification Rules | स्वचालित सत्यापन नियम | ਸਵੈਚਲਿਤ ਤਸਦੀਕ ਨਿਯਮ | pending review (R2b) |
+| step4_kyc.checksCount | {count} checks performed | {count} जाँचें हुईं | {count} ਜਾਂਚਾਂ ਹੋਈਆਂ | pending review (R2b) |
+| step4_kyc.maskedId | Masked Identifier: | छिपाया गया नंबर: | ਲੁਕਾਇਆ ਨੰਬਰ: | pending review (R2b) |
+| step4_kyc.fixLabel | Fix: | सुधार: | ਸੁਧਾਰ: | pending review (R2b) |
+| step4_kyc.digilockerDone | DigiLocker Verified ✓ | डिजिलॉकर से सत्यापित ✓ | ਡਿਜੀਲੌਕਰ ਨਾਲ ਤਸਦੀਕ ✓ | pending review (R2b) |
+| step4_kyc.esignDone | e-Sign Completed ✓ | ई-हस्ताक्षर पूरा ✓ | ਈ-ਦਸਤਖ਼ਤ ਪੂਰਾ ✓ | pending review (R2b) |
+| step4_kyc.closePreview | Close Preview | पूर्वावलोकन बंद करें | ਝਲਕ ਬੰਦ ਕਰੋ | pending review (R2b) |
+| step4_kyc.signatoryLabel | Signatory Name (as on ID) | हस्ताक्षरकर्ता का नाम (आईडी के अनुसार) | ਦਸਤਖ਼ਤਕਾਰ ਦਾ ਨਾਮ (ਆਈਡੀ ਅਨੁਸਾਰ) | pending review (R2b) |
+| step5_tracker.quoteExpired | This price has expired. Please go back to your quote (Step {step}) to refresh it. | यह कीमत पुरानी हो गई है। कृपया अपने कोटेशन (चरण {step}) पर वापस जाकर उसे ताज़ा करें। | ਇਹ ਕੀਮਤ ਪੁਰਾਣੀ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਕੋਟੇਸ਼ਨ (ਕਦਮ {step}) 'ਤੇ ਵਾਪਸ ਜਾ ਕੇ ਇਸਨੂੰ ਤਾਜ਼ਾ ਕਰੋ। | pending review (R2b) |
+| step5_tracker.orderFailed | Failed to place order. Please review consent and retry. | ऑर्डर नहीं हो सका। कृपया सहमति देखकर फिर से कोशिश करें। | ਆਰਡਰ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਸਹਿਮਤੀ ਵੇਖ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (R2b) |
+| step5_tracker.networkError | Network error while registering order. Please check connection. | ऑर्डर दर्ज करते समय नेटवर्क में दिक्कत। कृपया कनेक्शन जाँचें। | ਆਰਡਰ ਦਰਜ ਕਰਦੇ ਸਮੇਂ ਨੈੱਟਵਰਕ ਵਿੱਚ ਦਿੱਕਤ। ਕਿਰਪਾ ਕਰਕੇ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ। | pending review (R2b) |
+| step5_tracker.waived | {amount} (Waived) | {amount} (माफ़) | {amount} (ਮੁਆਫ਼) | pending review (R2b) |
+| step5_tracker.contractPeriod | Contract Period | अनुबंध अवधि | ਕੰਟਰੈਕਟ ਦੀ ਮਿਆਦ | pending review (R2b) |
+| step5_tracker.monthsCount | {n} Months | {n} महीने | {n} ਮਹੀਨੇ | pending review (R2b) |
+| step5_tracker.upiLabel | Virtual Payment Address (UPI ID) | यूपीआई आईडी | ਯੂਪੀਆਈ ਆਈਡੀ | pending review (R2b) |
+| step5_tracker.issuingBank | Issuing Bank | बैंक | ਬੈਂਕ | pending review (R2b) |
+| step5_tracker.noBillShock | No Bill Shock Guarantee. | बिल में कोई झटका नहीं। | ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਝਟਕਾ ਨਹੀਂ। | pending review (R2b) |
+| step5_tracker.authorizeLine | I authorize Accel Business to register a monthly recurring mandate of {amount} starting only after verified activation. | मैं Accel Business को {amount} का मासिक मैन्डेट दर्ज करने की अनुमति देता/देती हूँ, जो सत्यापित चालू होने के बाद ही शुरू होगा। | ਮੈਂ Accel Business ਨੂੰ {amount} ਦਾ ਮਹੀਨਾਵਾਰ ਮੈਂਡੇਟ ਦਰਜ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ/ਦਿੰਦੀ ਹਾਂ, ਜੋ ਤਸਦੀਕਸ਼ੁਦਾ ਚਾਲੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। | pending review (R2b) |
+| step5_tracker.registering | Registering Order & Token... | ऑर्डर और टोकन दर्ज हो रहे हैं... | ਆਰਡਰ ਅਤੇ ਟੋਕਨ ਦਰਜ ਹੋ ਰਹੇ ਹਨ... | pending review (R2b) |
+| step5_tracker.simulatedTracker | Simulated Tracker | सिम्युलेटेड ट्रैकर | ਸਿਮੂਲੇਟਡ ਟਰੈਕਰ | pending review (R2b) |
+| step5_tracker.active | Active | सक्रिय | ਸਰਗਰਮ | pending review (R2b) |
+| step5_tracker.copy | Copy | कॉपी करें | ਕਾਪੀ ਕਰੋ | pending review (R2b) |
+| step5_tracker.copied | Copied | कॉपी हो गया | ਕਾਪੀ ਹੋ ਗਿਆ | pending review (R2b) |
+| step5_tracker.yourEnterprise | Your Enterprise | आपका व्यापार | ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ | pending review (R2b) |
+| step5_tracker.gstFreeProduct | GST-Free Product | बिना जीएसटी वाला प्रोडक्ट | ਬਿਨਾਂ ਜੀਐੱਸਟੀ ਵਾਲਾ ਪ੍ਰੋਡਕਟ | pending review (R2b) |
+| step5_tracker.productsTermOne | {count} Product · {months}m Term | {count} प्रोडक्ट · {months} महीने का अनुबंध | {count} ਪ੍ਰੋਡਕਟ · {months} ਮਹੀਨਿਆਂ ਦਾ ਕੰਟਰੈਕਟ | pending review (R2b) |
+| step5_tracker.productsTermMany | {count} Products · {months}m Term | {count} प्रोडक्ट · {months} महीने का अनुबंध | {count} ਪ੍ਰੋਡਕਟ · {months} ਮਹੀਨਿਆਂ ਦਾ ਕੰਟਰੈਕਟ | pending review (R2b) |
+| step5_tracker.accelerated | Accelerated Simulation | तेज़ सिमुलेशन | ਤੇਜ਼ ਸਿਮੂਲੇਸ਼ਨ | pending review (R2b) |
+| step5_tracker.compresses | Compresses the installation days into seconds for the live demo. | लाइव डेमो के लिए इंस्टॉलेशन के दिनों को सेकंडों में दिखाता है। | ਲਾਈਵ ਡੈਮੋ ਲਈ ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਦਿਨਾਂ ਨੂੰ ਸਕਿੰਟਾਂ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ। | pending review (R2b) |
+| step5_tracker.milestonesTitle | Installation Milestones | इंस्टॉलेशन के पड़ाव | ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਪੜਾਅ | pending review (R2b) |
+| step5_tracker.target | Target: {range} | लक्ष्य: {range} | ਟੀਚਾ: {range} | pending review (R2b) |
+| step5_tracker.justNow | Just now | अभी | ਹੁਣੇ | pending review (R2b) |
+| step5_tracker.needSpeak | Need to speak with our enterprise team? | हमारी टीम से बात करनी है? | ਸਾਡੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ? | pending review (R2b) |
+| step5_tracker.dedicatedCallback | Dedicated Advisor Callback | सलाहकार का कॉलबैक | ਸਲਾਹਕਾਰ ਦਾ ਕਾਲਬੈਕ | pending review (R2b) |
+| step5_tracker.hourTarget | {hours}-hour target | {hours} घंटे का लक्ष्य | {hours} ਘੰਟੇ ਦਾ ਟੀਚਾ | pending review (R2b) |

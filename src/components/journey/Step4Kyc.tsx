@@ -217,10 +217,10 @@ export function Step4Kyc({
           setHasConsented(true);
         });
       } else {
-        setConsentError(data.message || data.error || "Failed to issue consent token. Please retry.");
+        setConsentError(data.message || data.error || t("step4_kyc.consentFailed"));
       }
     } catch {
-      setConsentError("Network error. Please check your connection and retry.");
+      setConsentError(t("step4_kyc.networkError"));
     } finally {
       setIsSubmittingConsent(false);
     }
@@ -298,7 +298,7 @@ export function Step4Kyc({
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#12805C] shrink-0 mt-0.5" />
               <p className="text-xs text-[#0F1A2E] leading-relaxed">
-                <strong className="font-semibold text-[#0F1A2E]">Principle: Forget. </strong>
+                <strong className="font-semibold text-[#0F1A2E]">{t("step4_kyc.principleForget")} </strong>
                 {t("step4_kyc.retention_note")}
               </p>
             </div>
@@ -324,7 +324,7 @@ export function Step4Kyc({
               />
               <div className="text-xs text-[#0F1A2E]">
                 <strong className="block font-semibold mb-0.5 text-[#0F1A2E]">
-                  Purpose 1: Telecom Eligibility & Identity Check
+                  {t("step4_kyc.purposeTitle", { n: 1, name: t("step4_kyc.purposeName_eligibility") })}
                 </strong>
                 <span className="text-[#5B6475]">
                   {t("step4_kyc.purpose_eligibility")}
@@ -347,7 +347,7 @@ export function Step4Kyc({
               />
               <div className="text-xs text-[#0F1A2E]">
                 <strong className="block font-semibold mb-0.5 text-[#0F1A2E]">
-                  Purpose 2: Service Delivery & Tracking
+                  {t("step4_kyc.purposeTitle", { n: 2, name: t("step4_kyc.purposeName_delivery") })}
                 </strong>
                 <span className="text-[#5B6475]">
                   {t("step4_kyc.purpose_delivery")}
@@ -370,7 +370,7 @@ export function Step4Kyc({
               />
               <div className="text-xs text-[#0F1A2E]">
                 <strong className="block font-semibold mb-0.5 text-[#0F1A2E]">
-                  Purpose 3: DoT & Statutory Compliance
+                  {t("step4_kyc.purposeTitle", { n: 3, name: t("step4_kyc.purposeName_regulatory") })}
                 </strong>
                 <span className="text-[#5B6475]">
                   {t("step4_kyc.purpose_regulatory")}
@@ -397,7 +397,7 @@ export function Step4Kyc({
               {isSubmittingConsent ? (
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Issuing Cryptographic Token...
+                  {t("step4_kyc.issuingToken")}
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
@@ -439,11 +439,11 @@ export function Step4Kyc({
               {t("step4_kyc.specimen_subtitle")}
             </p>
           </div>
-          <Pill variant="simulated" label="Simulated" />
+          <Pill variant="simulated" label={t("common.simulatedTag")} />
         </div>
 
         {/* Applicant Chips */}
-        <div tabIndex={0} role="region" aria-label="Specimen Applicants List" className="flex gap-2 overflow-x-auto pb-2 pt-2 scrollbar-none -mx-1 px-1">
+        <div tabIndex={0} role="region" aria-label={t("step4_kyc.specimenListAria")} className="flex gap-2 overflow-x-auto pb-2 pt-2 scrollbar-none -mx-1 px-1">
           {SPECIMEN_APPLICANTS.map((app) => {
             const isSelected = selectedApplicant === app.id;
             return (
@@ -488,7 +488,7 @@ export function Step4Kyc({
               {t("step4_kyc.reading_docs")}
             </p>
             <p className="text-[11px] text-[#5B6475] mt-0.5">
-              Applicant {selectedApplicant} • Extracting identifiers & checksums
+              {t("step4_kyc.scanningLine", { id: selectedApplicant })}
             </p>
           </div>
           <div className="w-full bg-[#F4F5F8] h-2 rounded-full overflow-hidden max-w-xs mx-auto">
@@ -504,10 +504,10 @@ export function Step4Kyc({
           <div className="bg-white rounded-2xl border border-[#E3E6EC] p-3.5 sm:p-4 shadow-sm">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-[#0F1A2E]">
-                Extracted Specimen Documents (4)
+                {t("step4_kyc.docsExtracted", { count: DOC_KEYS.length })}
               </span>
               <span className="text-[11px] text-[#5B6475]">
-                Tap thumbnail to inspect
+                {t("step4_kyc.tapToInspect")}
               </span>
             </div>
             <div className="grid grid-cols-4 gap-2">
@@ -554,18 +554,18 @@ export function Step4Kyc({
                       ) : (
                         <div className="text-center p-2 text-[#5B6475]">
                           <FileText className="w-5 h-5 mx-auto mb-1 opacity-50" />
-                          <span className="text-[9px] font-semibold block">Missing</span>
+                          <span className="text-[9px] font-semibold block">{t("step4_kyc.docMissing")}</span>
                         </div>
                       )}
                     </div>
                     <p className="text-[10px] font-medium text-[#0F1A2E] truncate mt-1 text-center">
                       {docDef.type === "gst_certificate"
-                        ? "GSTIN"
+                        ? t("step4_kyc.thumb_gst")
                         : docDef.type === "udyam_certificate"
-                        ? "Udyam"
+                        ? t("step4_kyc.thumb_udyam")
                         : docDef.type === "address_proof"
-                        ? "Address"
-                        : "Signatory"}
+                        ? t("step4_kyc.thumb_address")
+                        : t("step4_kyc.thumb_signatory")}
                     </p>
                   </button>
                 );
@@ -597,12 +597,12 @@ export function Step4Kyc({
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-bold text-sm text-[#0F1A2E]">
                     {evalResult.overallStatus === "Verified"
-                      ? "KYC Verification Complete"
+                      ? t("step4_kyc.statusVerified")
                       : evalResult.overallStatus === "Human review"
-                      ? <>Routing to 2-Hour Human Review <Pill variant="simulated">{t("common.simulatedTag")}</Pill></>
+                      ? <>{t("step4_kyc.statusHumanReview", { hours: 2 })} <Pill variant="simulated">{t("common.simulatedTag")}</Pill></>
                       : evalResult.overallStatus === "Blocked for GST products"
-                      ? "GSTIN Status: Cancelled in Registry"
-                      : "Document Action Required"}
+                      ? t("step4_kyc.statusGstCancelled")
+                      : t("step4_kyc.statusAction")}
                   </h3>
                   <Pill variant={toPillVariant(evalResult.statusPill)} label={evalResult.statusPill} />
                 </div>
@@ -612,7 +612,7 @@ export function Step4Kyc({
 
                 {evalResult.overallStatus === "Blocked for GST products" && (
                   <div className="mt-2.5 p-2 rounded-xl bg-white/80 border border-[#1E40AF]/20 text-[11px] text-[#1E40AF]">
-                    <strong className="font-bold">GST-Free Continuity: </strong>
+                    <strong className="font-bold">{t("step4_kyc.gstFreeLabel")} </strong>
                     15 out of 25 products do not require GST registration. You can still proceed without interruption.
                   </div>
                 )}
@@ -638,10 +638,10 @@ export function Step4Kyc({
           <div className="bg-white rounded-2xl border border-[#E3E6EC] divide-y divide-[#E3E6EC] overflow-hidden shadow-sm">
             <div className="p-3 bg-[#F4F5F8] flex items-center justify-between">
               <span className="text-xs font-bold text-[#0F1A2E]">
-                Automated Verification Rules
+                {t("step4_kyc.rulesTitle")}
               </span>
               <span className="text-[11px] text-[#5B6475]">
-                {evalResult.documentChecks.length} checks performed
+                {t("step4_kyc.checksCount", { count: evalResult.documentChecks.length })}
               </span>
             </div>
 
@@ -658,7 +658,7 @@ export function Step4Kyc({
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-[#5B6475]">
-                  <span>Masked Identifier:</span>
+                  <span>{t("step4_kyc.maskedId")}</span>
                   <span className="font-mono font-semibold text-[#0F1A2E]">
                     {chk.maskedValue}
                   </span>
@@ -670,7 +670,7 @@ export function Step4Kyc({
 
                 {chk.fix && (
                   <div className="mt-1 p-2 rounded-xl bg-[#FDECEF] border border-[#E4002B]/20 text-[11px] text-[#E4002B]">
-                    <strong>Fix: </strong>
+                    <strong>{t("step4_kyc.fixLabel")} </strong>
                     {chk.fix[locale] || chk.fix.en}
                   </div>
                 )}
@@ -692,7 +692,7 @@ export function Step4Kyc({
               }`}
             >
               <ShieldCheck className="w-4 h-4 mr-1.5 text-[#12805C]" />
-              {digilockerVerified ? "DigiLocker Verified ✓" : t("step4_kyc.btn_digilocker")}
+              {digilockerVerified ? t("step4_kyc.digilockerDone") : t("step4_kyc.btn_digilocker")}
             </Button>
 
             <Button
@@ -706,7 +706,7 @@ export function Step4Kyc({
               }`}
             >
               <FileCheck className="w-4 h-4 mr-1.5 text-[#E4002B]" />
-              {isEsignComplete ? "e-Sign Completed ✓" : t("step4_kyc.btn_esign")}
+              {isEsignComplete ? t("step4_kyc.esignDone") : t("step4_kyc.btn_esign")}
             </Button>
           </div>
 
@@ -773,7 +773,7 @@ export function Step4Kyc({
             </div>
             <div className="p-3 bg-white border-t border-[#E3E6EC] text-right">
               <Button size="sm" variant="primary" onClick={() => setPreviewDoc(null)}>
-                Close Preview
+                {t("step4_kyc.closePreview")}
               </Button>
             </div>
           </div>
@@ -812,7 +812,7 @@ export function Step4Kyc({
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-[#0F1A2E] mb-1">
-                  Signatory Name (as on ID)
+                  {t("step4_kyc.signatoryLabel")}
                 </label>
                 <input
                   type="text"
@@ -843,7 +843,7 @@ export function Step4Kyc({
                 onClick={() => setIsEsignModalOpen(false)}
                 className="flex-1 text-xs"
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button
                 variant="primary"

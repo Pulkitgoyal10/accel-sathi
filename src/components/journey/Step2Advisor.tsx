@@ -106,6 +106,8 @@ export function Step2Advisor({
   onHandoffClick,
 }: Step2AdvisorProps) {
   const { locale, t } = useLocale();
+  const formatInr = (n: number) =>
+    new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 
   // Selected chip answers
   const [businessType, setBusinessType] = useState<string>(initialAnswers.businessType || "micro");
@@ -279,10 +281,10 @@ export function Step2Advisor({
         setSourceTag(data.source);
         onProceedToQuote(data);
       } else {
-        alert(data.message || "Could not generate quote. Please try again.");
+        alert(data.message || t("advisorUi.errorQuote"));
       }
     } catch {
-      alert("Connection error while consulting Sathi. Please retry.");
+      alert(t("advisorUi.errorNetwork"));
     } finally {
       setIsAnalyzing(false);
     }
@@ -299,14 +301,14 @@ export function Step2Advisor({
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-bold text-[var(--color-ink)] flex items-center gap-1.5">
-                <span>{t("common.appName")} Advises</span>
+                <span>{t("advisorUi.title", { app: t("common.appName") })}</span>
                 <Pill variant="simulated" className="text-[10px]">
                   {sourceTag === "ai" ? t("common.sourceAi") : t("common.sourceTemplate")}
                 </Pill>
               </h2>
               <p className="text-xs text-[var(--color-muted)] flex items-center gap-1">
                 <Clock className="w-3 h-3" />
-                <span>Takes about 1 minute</span>
+                <span>{t("advisorUi.takesTime", { minutes: 1 })}</span>
               </p>
             </div>
           </div>
@@ -341,8 +343,8 @@ export function Step2Advisor({
               <button
                 type="button"
                 onClick={toggleSpeechRecognition}
-                aria-label={voiceState === "listening" ? "Stop microphone" : "Speak requirements"}
-                title={voiceState === "listening" ? "Stop microphone" : "Speak your requirements"}
+                aria-label={voiceState === "listening" ? t("advisorUi.micStop") : t("advisorUi.micStart")}
+                title={voiceState === "listening" ? t("advisorUi.micStop") : t("advisorUi.micStartTitle")}
                 className={`p-2.5 rounded-xl border flex items-center justify-center transition-colors min-h-[44px] min-w-[44px] ${
                   voiceState === "listening"
                     ? "bg-red-500 text-white border-red-600 animate-pulse"
@@ -418,8 +420,8 @@ export function Step2Advisor({
               { id: "prof", label: t("advisorQuestions.q2_opt_prof") },
               { id: "multi", label: t("advisorQuestions.q2_opt_multi") },
               { id: "mfg", label: t("advisorQuestions.q2_opt_mfg") },
-              { id: "restaurant", label: "Restaurant / Cafe / Food" },
-              { id: "other", label: "Other Business" },
+              { id: "restaurant", label: t("advisorUi.optRestaurant") },
+              { id: "other", label: t("advisorUi.optOther") },
             ].map((opt) => {
               const selected = businessType === opt.id;
               return (
@@ -447,16 +449,16 @@ export function Step2Advisor({
             2. {t("advisorQuestions.q3_lbl_employees")}
           </label>
           <p className="text-xs text-[var(--color-muted)] mb-3">
-            How many people work across your shops or offices?
+            {t("advisorUi.staffDesc")}
           </p>
 
           <div className="flex flex-wrap gap-2">
             {[
-              { val: 2, label: "1–2 staff" },
-              { val: 5, label: "3–5 staff" },
-              { val: 8, label: "6–10 staff" },
-              { val: 15, label: "11–25 staff" },
-              { val: 30, label: "25+ staff" },
+              { val: 2, label: t("advisorUi.staffRange", { min: 1, max: 2 }) },
+              { val: 5, label: t("advisorUi.staffRange", { min: 3, max: 5 }) },
+              { val: 8, label: t("advisorUi.staffRange", { min: 6, max: 10 }) },
+              { val: 15, label: t("advisorUi.staffRange", { min: 11, max: 25 }) },
+              { val: 30, label: t("advisorUi.staffPlus", { min: 25 }) },
             ].map((opt) => {
               const selected = employeeCount === opt.val;
               return (
@@ -484,14 +486,14 @@ export function Step2Advisor({
             3. {t("advisorQuestions.q3_lbl_sites")}
           </label>
           <p className="text-xs text-[var(--color-muted)] mb-3">
-            Centralized billing connects all your sites seamlessly.
+            {t("advisorUi.sitesDesc")}
           </p>
 
           <div className="flex flex-wrap gap-2">
             {[
-              { val: 1, label: "1 shop / location" },
-              { val: 2, label: "2 locations" },
-              { val: 4, label: "3+ locations" },
+              { val: 1, label: t("advisorUi.siteOne", { n: 1 }) },
+              { val: 2, label: t("advisorUi.siteMany", { n: 2 }) },
+              { val: 4, label: t("advisorUi.sitePlus", { n: 3 }) },
             ].map((opt) => {
               const selected = numSites === opt.val;
               return (
@@ -519,7 +521,7 @@ export function Step2Advisor({
             4. {t("advisorQuestions.q4_needs_title")}
           </label>
           <p className="text-xs text-[var(--color-muted)] mb-3">
-            {t("advisorQuestions.q4_needs_desc")} (Choose all that apply)
+            {t("advisorQuestions.q4_needs_desc")} {t("advisorUi.chooseAll")}
           </p>
 
           <div className="grid grid-cols-2 gap-2">
@@ -599,10 +601,10 @@ export function Step2Advisor({
 
           <div className="flex flex-wrap gap-2">
             {[
-              { val: 800, label: "Under ₹1,000/mo" },
-              { val: 1500, label: "₹1,000 – ₹2,500/mo" },
-              { val: 3500, label: "₹2,500 – ₹5,000/mo" },
-              { val: 6500, label: "₹5,000+/mo" },
+              { val: 800, label: t("advisorUi.spendUnder", { amount: formatInr(1000) }) },
+              { val: 1500, label: t("advisorUi.spendRange", { min: formatInr(1000), max: formatInr(2500) }) },
+              { val: 3500, label: t("advisorUi.spendRange", { min: formatInr(2500), max: formatInr(5000) }) },
+              { val: 6500, label: t("advisorUi.spendPlus", { amount: formatInr(5000) }) },
             ].map((opt) => {
               const selected = spend === opt.val;
               return (
@@ -629,7 +631,7 @@ export function Step2Advisor({
       {isAnalyzing && (
         <div className="mt-4 p-4 rounded-xl bg-[var(--color-brand-tint)] border border-[var(--color-brand)] text-center animate-pulse flex items-center justify-center gap-2 text-sm font-semibold text-[var(--color-brand)]">
           <Sparkles className="w-4 h-4 animate-spin" />
-          <span>Sathi is evaluating 25 catalogue products against pure domain rules...</span>
+          <span>{t("advisorUi.analyzing")}</span>
         </div>
       )}
 

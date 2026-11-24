@@ -23,6 +23,7 @@ import type { QuoteResult } from "@/domain/quote";
 import type { EligibilityReason } from "@/domain/eligibility";
 import type { AdvisorResultPayload } from "./Step2Advisor";
 import aggregates from "@/data/aggregates.json";
+import { ReadAloud } from "./ReadAloud";
 
 /** Profile segment code -> segmentTable.segment label in aggregates.json. */
 const SEGMENT_TABLE_LABEL: Record<string, string> = {
@@ -184,7 +185,7 @@ export function Step3Quote({
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[var(--color-brand)]" />
             <h2 className="text-base sm:text-lg font-bold text-[var(--color-ink)]">
-              Your Recommended Sathi Bundle
+              {t("quoteUi.title")}
             </h2>
           </div>
           <Pill variant="simulated" className="text-[10px]">
@@ -205,11 +206,11 @@ export function Step3Quote({
         <div className="bg-[var(--color-brand-tint)] px-5 py-4 border-b border-[var(--color-border)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[var(--color-muted)] uppercase tracking-wider">
-              One Transparent Price (excl. GST)
+              {t("quoteUi.priceLabel")}
             </span>
             {payYearly && (
               <span className="text-[11px] font-bold text-[var(--color-brand)] bg-white px-2 py-0.5 rounded-full border border-[var(--color-brand)]">
-                {yearlyPlan.discountPercent}% Annual Savings
+                {t("quoteUi.yearlyBadge", { percent: yearlyPlan.discountPercent })}
               </span>
             )}
           </div>
@@ -227,8 +228,13 @@ export function Step3Quote({
             <span className="text-3xl sm:text-4xl font-extrabold text-[var(--color-ink)]" data-testid="monthly-total">
               {formatInr(finalMonthlyDisplay)}
             </span>
-            <span className="text-sm text-[var(--color-muted)] font-medium">/month</span>
+            <span className="text-sm text-[var(--color-muted)] font-medium">{t("quoteUi.perMonth")}</span>
           </div>
+
+          <ReadAloud
+            total={formatInr(finalMonthlyDisplay)}
+            items={(bundle.items || []).map((i: BundleItem) => i.productName)}
+          />
 
           {traceId && (
             <p className="mt-1 text-[11px] text-[var(--color-muted)]" data-testid="decision-trace">
@@ -239,15 +245,15 @@ export function Step3Quote({
           <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[var(--color-muted)]">
             <span>
               {oneTimeSetup === 0 || spreadSetupFee
-                ? "₹0 setup fee upfront"
-                : `+ ${formatInr(oneTimeSetup)} one-time setup`}
+                ? t("quoteUi.setupUpfront", { amount: formatInr(0) })
+                : t("quoteUi.setupOneTime", { amount: formatInr(oneTimeSetup) })}
             </span>
             <span>·</span>
-            <span>{contractMonths}-month term commitment</span>
+            <span>{t("quoteUi.term", { months: contractMonths })}</span>
             <span>·</span>
             <span className="text-[var(--color-success)] font-semibold flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Zero hidden charges
+              {t("quoteUi.noHidden")}
             </span>
           </div>
         </div>
@@ -258,10 +264,10 @@ export function Step3Quote({
           <label className="flex items-center justify-between cursor-pointer">
             <div className="pr-4">
               <span className="text-sm font-semibold text-[var(--color-ink)] block">
-                Pay annually (Save {yearlyPlan.discountPercent}%)
+                {t("quoteUi.payYearly", { percent: yearlyPlan.discountPercent })}
               </span>
               <span className="text-xs text-[var(--color-muted)] block">
-                Discounted to {formatInr(yearlyPlan.monthlyEquivalentInr)}/mo (pricing to confirm)
+                {t("quoteUi.payYearlyNote", { amount: formatInr(yearlyPlan.monthlyEquivalentInr) })}
               </span>
             </div>
             <input
@@ -277,10 +283,13 @@ export function Step3Quote({
             <label className="flex items-center justify-between cursor-pointer pt-2 border-t border-[var(--color-border)]">
               <div className="pr-4">
                 <span className="text-sm font-semibold text-[var(--color-ink)] block">
-                  Spread setup fee across contract
+                  {t("quoteUi.spreadTitle")}
                 </span>
                 <span className="text-xs text-[var(--color-muted)] block">
-                  Add {formatInr(Math.round(oneTimeSetup / contractMonths))}/mo instead of {formatInr(oneTimeSetup)} upfront
+                  {t("quoteUi.spreadNote", {
+                    monthly: formatInr(Math.round(oneTimeSetup / contractMonths)),
+                    amount: formatInr(oneTimeSetup),
+                  })}
                 </span>
               </div>
               <input
@@ -300,7 +309,7 @@ export function Step3Quote({
             onClick={() => setReasonsExpanded(!reasonsExpanded)}
             className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--color-muted)] mb-3"
           >
-            <span>Included Products &amp; Why Recommended ({bundle?.items?.length || 0})</span>
+            <span>{t("quoteUi.includedTitle", { count: bundle?.items?.length || 0 })}</span>
             {reasonsExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
 
@@ -322,7 +331,7 @@ export function Step3Quote({
                         )}
                         {item.isDependencyAddition && (
                           <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-1.5 py-0.5 rounded">
-                            Auto-added (R_DEP)
+                            {t("quoteUi.autoAdded")}
                           </span>
                         )}
                       </div>
@@ -343,7 +352,7 @@ export function Step3Quote({
                   </div>
 
                   <span className="text-sm font-bold text-[var(--color-ink)] whitespace-nowrap" data-testid="line-amount">
-                    {formatInr(item.totalMonthlyInr)}/mo
+                    {t("quoteUi.perMo", { amount: formatInr(item.totalMonthlyInr) })}
                   </span>
                 </li>
               ))}
@@ -390,7 +399,7 @@ export function Step3Quote({
             >
               <span className="flex items-center gap-1.5 text-amber-800">
                 <AlertCircle className="w-3.5 h-3.5" />
-                Held Back Products ({bundle.held.length})
+                {t("quoteUi.heldTitle", { count: bundle.held.length })}
               </span>
               {heldExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
@@ -405,7 +414,7 @@ export function Step3Quote({
                     <span className="font-semibold text-gray-900 block">{item.productName}</span>
                     <span className="text-amber-700 block mt-0.5">
                       {item.reasons?.map((r: EligibilityReason) => `${r.ruleId}: ${r.message}`).join(", ") ||
-                        "Product held by domain eligibility rules"}
+                        t("quoteUi.heldFallback")}
                     </span>
                   </li>
                 ))}
@@ -418,10 +427,10 @@ export function Step3Quote({
       {/* Add-ons Selector */}
       <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm mb-6">
         <h3 className="text-sm font-bold text-[var(--color-ink)] mb-1">
-          Customize with Add-ons
+          {t("quoteUi.addonsTitle")}
         </h3>
         <p className="text-xs text-[var(--color-muted)] mb-3">
-          Toggling an add-on re-runs the quote through pure rules. Base dependencies are auto-resolved.
+          {t("quoteUi.addonsDesc")}
         </p>
 
         {ruleChange && (
@@ -507,7 +516,7 @@ export function Step3Quote({
           onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
           className="w-full sm:flex-1 min-h-[48px]"
         >
-          Continue to Smart KYC (Step 4) →
+          {t("quoteUi.cta", { step: 4 })}
         </Button>
 
         <button
@@ -517,13 +526,13 @@ export function Step3Quote({
           className="text-xs text-[var(--color-muted)] hover:text-[var(--color-brand)] underline py-2 sm:py-0 flex items-center gap-1"
         >
           <PhoneCall className="w-3 h-3" />
-          <span>I want a person</span>
+          <span>{t("quoteUi.wantPerson")}</span>
         </button>
       </div>
 
       {/* Mobile Sticky CTA */}
       <StickyCTA
-        label="Continue to Smart KYC (Step 4) →"
+        label={t("quoteUi.cta", { step: 4 })}
         onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
       />
     </div>

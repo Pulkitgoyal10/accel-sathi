@@ -118,7 +118,7 @@ export function Step5Tracker({
     setOrderError(null);
 
     if (!quoteToken) {
-      setOrderError("This price has expired. Please go back to your quote (Step 3) to refresh it.");
+      setOrderError(t("step5_tracker.quoteExpired", { step: 3 }));
       setIsPlacingOrder(false);
       return;
     }
@@ -148,10 +148,10 @@ export function Step5Tracker({
           sessionStorage.setItem("accel_sathi_order", JSON.stringify(orderSummary));
         }
       } else {
-        setOrderError(data.message || "Failed to place order. Please review consent and retry.");
+        setOrderError(data.message || t("step5_tracker.orderFailed"));
       }
     } catch {
-      setOrderError("Network error while registering order. Please check connection.");
+      setOrderError(t("step5_tracker.networkError"));
     } finally {
       setIsPlacingOrder(false);
     }
@@ -230,7 +230,7 @@ export function Step5Tracker({
                 </p>
               </div>
             </div>
-            <Pill variant="simulated" label="Simulated" />
+            <Pill variant="simulated" label={t("common.simulatedTag")} />
           </div>
 
           {/* Amount Breakdown Card */}
@@ -240,21 +240,21 @@ export function Step5Tracker({
                 {t("upi_mandate.monthlyAmount")}
               </span>
               <strong className="text-base font-bold text-[#0F1A2E]">
-                ₹{bundle.monthlyTotalInr.toLocaleString("en-IN")}/mo
+                {t("quoteUi.perMo", { amount: `₹${bundle.monthlyTotalInr.toLocaleString("en-IN")}` })}
               </strong>
             </div>
 
             <div className="flex items-center justify-between text-xs text-[#5B6475] pt-2 border-t border-[#E3E6EC]">
               <span>{t("upi_mandate.setupAmount")}</span>
               <span className="font-semibold text-[#12805C]">
-                {bundle.oneTimeSetupInr === 0 ? "₹0 (Waived)" : `₹${bundle.oneTimeSetupInr}`}
+                {bundle.oneTimeSetupInr === 0 ? t("step5_tracker.waived", { amount: "₹0" }) : `₹${bundle.oneTimeSetupInr}`}
               </span>
             </div>
 
             <div className="flex items-center justify-between text-xs text-[#5B6475]">
-              <span>Contract Period</span>
+              <span>{t("step5_tracker.contractPeriod")}</span>
               <span className="font-semibold text-[#0F1A2E]">
-                {bundle.maxContractMonths} Months
+                {t("step5_tracker.monthsCount", { n: bundle.maxContractMonths })}
               </span>
             </div>
           </div>
@@ -263,7 +263,7 @@ export function Step5Tracker({
           <div className="space-y-3 my-4">
             <div>
               <label className="block text-xs font-semibold text-[#0F1A2E] mb-1">
-                Virtual Payment Address (UPI ID) · <span className="font-normal text-[#5B6475]">Simulated</span>
+                {t("step5_tracker.upiLabel")} · <span className="font-normal text-[#5B6475]">{t("common.simulatedTag")}</span>
               </label>
               <input
                 type="text"
@@ -276,7 +276,7 @@ export function Step5Tracker({
 
             <div>
               <label className="block text-xs font-semibold text-[#0F1A2E] mb-1">
-                Issuing Bank
+                {t("step5_tracker.issuingBank")}
               </label>
               <select
                 value={selectedBank}
@@ -296,7 +296,7 @@ export function Step5Tracker({
           <div className="p-3 rounded-xl bg-[#F0FDF4] border border-[#12805C]/20 flex items-start gap-2.5 my-4">
             <ShieldCheck className="w-4 h-4 text-[#12805C] shrink-0 mt-0.5" />
             <p className="text-xs text-[#0F1A2E] leading-relaxed">
-              <strong className="font-semibold text-[#12805C]">No Bill Shock Guarantee. </strong>
+              <strong className="font-semibold text-[#12805C]">{t("step5_tracker.noBillShock")} </strong>
               {t("upi_mandate.termsNote")}
             </p>
           </div>
@@ -309,7 +309,16 @@ export function Step5Tracker({
               className="w-4 h-4 mt-0.5 rounded border-[#E3E6EC] text-[#E4002B] focus:ring-[#E4002B] accent-[#E4002B]"
             />
             <span className="text-xs text-[#0F1A2E] leading-relaxed">
-              I authorize Accel Business to register a monthly recurring mandate of <strong>₹{bundle.monthlyTotalInr.toLocaleString("en-IN")}</strong> starting only after verified activation.
+              {(() => {
+                const [before, after] = t("step5_tracker.authorizeLine").split("{amount}");
+                return (
+                  <>
+                    {before}
+                    <strong>₹{bundle.monthlyTotalInr.toLocaleString("en-IN")}</strong>
+                    {after}
+                  </>
+                );
+              })()}
             </span>
           </label>
 
@@ -332,7 +341,7 @@ export function Step5Tracker({
               {isPlacingOrder ? (
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  Registering Order & Token...
+                  {t("step5_tracker.registering")}
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
@@ -413,7 +422,7 @@ export function Step5Tracker({
               </p>
             </div>
           </div>
-          <Pill variant="simulated" label="Simulated Tracker" />
+          <Pill variant="simulated" label={t("step5_tracker.simulatedTracker")} />
         </div>
 
         {/* Order Reference Badge with Copy */}
@@ -427,7 +436,7 @@ export function Step5Tracker({
                 {orderData.orderId}
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium">
-                Active
+                {t("step5_tracker.active")}
               </span>
             </div>
           </div>
@@ -439,12 +448,12 @@ export function Step5Tracker({
             {copiedOrderId ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#12805C]" />
-                <span className="text-[#12805C] font-semibold">Copied</span>
+                <span className="text-[#12805C] font-semibold">{t("step5_tracker.copied")}</span>
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5 text-[#5B6475]" />
-                <span>Copy</span>
+                <span>{t("step5_tracker.copy")}</span>
               </>
             )}
           </button>
@@ -455,20 +464,23 @@ export function Step5Tracker({
           <div className="flex items-center justify-between font-semibold">
             <span className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-[#E4002B]" />
-              {tradeName || "Your Enterprise"}
+              {tradeName || t("step5_tracker.yourEnterprise")}
             </span>
             <span className="text-[#5B6475]">
-              {maskedGstin ? `GSTIN: ${maskedGstin}` : "GST-Free Product"}
+              {maskedGstin ? `GSTIN: ${maskedGstin}` : t("step5_tracker.gstFreeProduct")}
             </span>
           </div>
 
           <div className="pt-2 border-t border-[#E3E6EC] flex items-center justify-between text-xs">
             <span className="flex items-center gap-1 text-[#5B6475]">
               <Package className="w-3.5 h-3.5 text-[#5B6475]" />
-              {bundle.items.length} Product{bundle.items.length > 1 ? "s" : ""} · {bundle.maxContractMonths}m Term
+              {t(bundle.items.length > 1 ? "step5_tracker.productsTermMany" : "step5_tracker.productsTermOne", {
+                count: bundle.items.length,
+                months: bundle.maxContractMonths,
+              })}
             </span>
             <span className="font-bold text-sm text-[#0F1A2E]">
-              ₹{orderData.monthlyTotalInr.toLocaleString("en-IN")}/mo
+              {t("quoteUi.perMo", { amount: `₹${orderData.monthlyTotalInr.toLocaleString("en-IN")}` })}
             </span>
           </div>
         </div>
@@ -479,10 +491,10 @@ export function Step5Tracker({
             <Zap className="w-4 h-4 text-[#E4002B] shrink-0" />
             <div>
               <p className="text-xs font-bold text-[#0F1A2E]">
-                {isDemoSpeed ? t("step5_tracker.demoSpeedActive") : "Accelerated Simulation"}
+                {isDemoSpeed ? t("step5_tracker.demoSpeedActive") : t("step5_tracker.accelerated")}
               </p>
               <p className="text-[11px] text-[#5B6475]">
-                Compresses 5 to 8 calendar days into seconds for live demo.
+                {t("step5_tracker.compresses")}
               </p>
             </div>
           </div>
@@ -506,10 +518,10 @@ export function Step5Tracker({
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-bold text-[#0F1A2E] flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#E4002B]" />
-            Installation Milestones
+            {t("step5_tracker.milestonesTitle")}
           </h3>
           <span className="text-xs font-semibold text-[#12805C]">
-            Target: {orderData.tracker.rangeLabel}
+            {t("step5_tracker.target", { range: orderData.tracker.rangeLabel })}
           </span>
         </div>
 
@@ -558,7 +570,7 @@ export function Step5Tracker({
                           <MessageSquare className="w-3 h-3 text-[#25D366]" />
                           {t("step5_tracker.whatsappUpdateBubble")}
                         </span>
-                        <span className="text-[#5B6475] font-normal">Just now</span>
+                        <span className="text-[#5B6475] font-normal">{t("step5_tracker.justNow")}</span>
                       </div>
                       <p className="text-[11px] text-[#0F1A2E] leading-relaxed italic">
                         &ldquo;{m.whatsappMsg}&rdquo;
@@ -576,7 +588,7 @@ export function Step5Tracker({
       <div className="bg-white rounded-2xl border border-[#E3E6EC] p-4 sm:p-5 shadow-sm text-center space-y-3">
         <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F1A2E]">
           <PhoneCall className="w-4 h-4 text-[#E4002B]" />
-          <span>Need to speak with our enterprise team?</span>
+          <span>{t("step5_tracker.needSpeak")}</span>
         </div>
 
         {callbackConfirmed ? (
@@ -599,9 +611,9 @@ export function Step5Tracker({
         )}
 
         <div className="pt-2 border-t border-[#E3E6EC] flex items-center justify-between text-[11px] text-[#5B6475]">
-          <span>Dedicated Advisor Callback</span>
+          <span>{t("step5_tracker.dedicatedCallback")}</span>
           <span className="flex items-center gap-1.5 font-semibold text-[#0F1A2E]">
-            2-hour target
+            {t("step5_tracker.hourTarget", { hours: 2 })}
             <Pill variant="simulated">{t("common.simulatedTag")}</Pill>
           </span>
         </div>

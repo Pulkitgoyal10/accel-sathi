@@ -40,8 +40,8 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     // Step 3: Quote & Price
     await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 30000 });
 
-    // Accept price & proceed to Smart KYC (Step 4)
-    const proceedToKycBtn = page.locator("button", { hasText: "Continue to Smart KYC (Step 4) →" }).first();
+    // Accept price & proceed to Smart KYC (Step 4); R2b: the CTA is in Hindi now
+    const proceedToKycBtn = page.locator("button", { hasText: "स्मार्ट केवाईसी पर जाएं (चरण 4) →" }).first();
     await proceedToKycBtn.click();
 
     // Step 4: Consent Screen
@@ -82,7 +82,7 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await placeOrderBtn.click();
 
     // Verify Live Tracker
-    await expect(page.locator("body")).toContainText("Installation Milestones", { timeout: 10000 });
+    await expect(page.locator("body")).toContainText("इंस्टॉलेशन के पड़ाव", { timeout: 10000 });
     await expect(page.locator("#btn-demo-speed")).toBeVisible();
   });
 

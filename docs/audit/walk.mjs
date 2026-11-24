@@ -7,7 +7,8 @@ import path from "node:path";
 
 const BASE = process.env.BASE_URL || "http://localhost:3100";
 if (!/^http:\/\/localhost(:\d+)?$/.test(BASE)) throw new Error("Audit walk runs against localhost only.");
-const OUT = path.resolve("docs/audit/screens");
+const OUT = path.resolve(process.env.WALK_OUT || "docs/audit/screens");
+const WIDTH = Number(process.env.WALK_WIDTH || 390);
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch();
@@ -15,7 +16,7 @@ const metrics = {};
 
 async function newPage(ipSuffix) {
   const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
+    viewport: { width: WIDTH, height: 844 },
     isMobile: true,
     hasTouch: true,
     extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${ipSuffix}` },
@@ -73,7 +74,7 @@ async function shot(page, name) {
   steps.push(await shot(page, "hi-04-s3-quote"));
   const why = page.locator("button, summary", { hasText: /Why this one|यही क्यों|क्यों/ }).first();
   if (await why.count()) { await why.click(); steps.push(await shot(page, "hi-05-s3-why-this-one")); }
-  await page.locator("button", { hasText: "Continue to Smart KYC (Step 4) →" }).first().click();
+  await page.locator("button:visible", { hasText: "स्मार्ट केवाईसी पर जाएं (चरण 4) →" }).first().click();
   steps.push(await shot(page, "hi-06-s4-consent"));
   await page.locator("#consent-eligibility").check();
   await page.locator("#consent-delivery").check();
@@ -95,7 +96,7 @@ async function shot(page, name) {
   await page.locator("#btn-proceed-step5").click();
   steps.push(await shot(page, "hi-10-s5-mandate"));
   await page.locator("button", { hasText: "मैन्डेट स्वीकार करें" }).click();
-  await page.locator("body").getByText("Installation Milestones").first().waitFor({ timeout: 10000 });
+  await page.locator("body").getByText("इंस्टॉलेशन के पड़ाव").first().waitFor({ timeout: 10000 });
   steps.push(await shot(page, "hi-11-s5-tracker"));
   metrics.hindiKirana.screens = steps;
   await page.context().close();
@@ -141,5 +142,6 @@ async function shot(page, name) {
 }
 
 await browser.close();
-fs.writeFileSync(path.resolve("docs/audit/walk-metrics.json"), JSON.stringify(metrics, null, 2));
+const METRICS = process.env.WALK_OUT ? path.join(OUT, "walk-metrics.json") : path.resolve("docs/audit/walk-metrics.json");
+fs.writeFileSync(METRICS, JSON.stringify(metrics, null, 2));
 console.log(JSON.stringify({ hindiKirana: { taps: metrics.hindiKirana.tapsToQuote, ms: metrics.hindiKirana.msToQuote }, englishClinic: { taps: metrics.englishClinic.tapsToQuote, ms: metrics.englishClinic.msToQuote } }));

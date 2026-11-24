@@ -41,7 +41,7 @@ npm.cmd run check:secrets
 | R1 | Signed quote token; `/api/order` recomputes the price; server fixes `priceMode` (fixes R-1, R-2, R-13) | MUST | — | 2 h | [x] |
 | R2a | Add-ons from the catalogue (with dependency disclosure) + honest SLA copy + CTA padding | MUST | R1 | 0.75 h | [x] |
 | R3 | API hardening: lookup timing, fixed discount, idempotency body hash, client IP, near-match checksum gate | MUST | R1 | 0.75 h | [x] |
-| R2b | Hindi/Punjabi on the demo path (S2–S5) + key-parity test + read-aloud receipt | SHOULD | R2a | 1 h | [ ] |
+| R2b | Hindi/Punjabi on the demo path (S2–S5) + key-parity test + read-aloud receipt | SHOULD | R2a | 1 h | [x] |
 | R5 | Verifiable receipt: `/verify` recompute page + link and QR on S3 | SHOULD | R1 | 0.75 h | [ ] |
 | **R7** | **USP: "Try to break it" — live attack panel + "what the AI saw" X-ray** | **MUST (the USP)** | R1, R3, R5 | 1 h | [ ] |
 | R4 | AI explanation guard (banned claims + rupee amounts) | COULD | — | 0.4 h | [ ] |
