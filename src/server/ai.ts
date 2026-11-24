@@ -15,6 +15,7 @@ import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { scrubPii } from "./scrubber";
 import { logSafe } from "./logSafe";
+import { checkExplanation } from "./explanationGuard";
 
 // Hard limits
 export const AI_TIMEOUT_MS = 8000;
@@ -489,6 +490,7 @@ ${structuredSummary.bundleItems.map((i) => `  * ${i.productName} (Qty ${i.quanti
 - Contract: ${structuredSummary.contractMonths} months
 
 INSTRUCTIONS:
+0. The rules engine chose this bundle; you only explain it. Do not promise speed, discounts or free services. Mention only the rupee amounts listed above.
 1. Speak in a respectful, transparent, and direct tone suitable for a small business or kirana store owner.
 2. Provide exactly 3 to 5 short plain sentences in ${language === "hi" ? "Hindi" : language === "pa" ? "Punjabi" : "English"}.
 3. Highlight the transparent price of ₹${structuredSummary.monthlyTotalInr.toLocaleString("en-IN")} and zero hidden fees.
@@ -509,6 +511,18 @@ INSTRUCTIONS:
         text: getTemplateExplanation(structuredSummary, language),
         source: "template",
         templateReason: "AI output too short or empty",
+      };
+    }
+
+    // R4 guard: wrong rupee amounts or banned claims (free, immediate, guarantee, "I chose")
+    // send the buyer the template instead. Only the reason code is logged, never the text.
+    const guard = checkExplanation(generatedText, structuredSummary, language);
+    if (!guard.ok) {
+      logSafe.warn(`AI explanation rejected by guard [${guard.reason}]. Using template.`);
+      return {
+        text: getTemplateExplanation(structuredSummary, language),
+        source: "template",
+        templateReason: `GUARD_${guard.reason}`,
       };
     }
 

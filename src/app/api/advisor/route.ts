@@ -194,6 +194,8 @@ export async function POST(request: NextRequest) {
     const explanationResult = await explainRecommendation(structuredSummary, language);
     explanationText = explanationResult.text;
     source = explanationResult.source;
+    // R4: a guard rejection (GUARD_<reason>) or AI failure is shown as the template tag's reason.
+    if (explanationResult.templateReason) templateReason = explanationResult.templateReason;
   } else {
     explanationText = getTemplateExplanation(structuredSummary, language);
   }

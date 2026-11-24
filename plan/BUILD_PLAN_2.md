@@ -44,7 +44,7 @@ npm.cmd run check:secrets
 | R2b | Hindi/Punjabi on the demo path (S2–S5) + key-parity test + read-aloud receipt | SHOULD | R2a | 1 h | [x] |
 | R5 | Verifiable receipt: `/verify` recompute page + link and QR on S3 | SHOULD | R1 | 0.75 h | [x] |
 | **R7** | **USP: "Try to break it" — live attack panel + "what the AI saw" X-ray** | **MUST (the USP)** | R1, R3, R5 | 1 h | [x] |
-| R4 | AI explanation guard (banned claims + rupee amounts) | COULD | — | 0.4 h | [ ] |
+| R4 | AI explanation guard (banned claims + rupee amounts) | COULD | — | 0.4 h | [x] |
 | ~~R6~~ | ~~What-if drawer on S3~~ | **CUT** | — | — | n/a |
 | R-final | Re-verify everything + update status, demo script and JUDGE_QA | MUST (always last) | everything you built | 1 h | [ ] |
 
