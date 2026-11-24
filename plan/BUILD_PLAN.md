@@ -45,7 +45,7 @@ npm.cmd run check:secrets
 | T6 | GST-free quick browse (`/browse`) | SHOULD | T4 | 1–2 h | [x] |
 | T7 | Live demand signal: popularity + live `/console` feed | SHOULD | T2 | 2 h | [x] |
 | T8 | Idempotency-Key on `/api/order` | SHOULD | T7 | 1 h | [x] |
-| T9 | Judge-facing MCP server (local, read-only) | COULD | T4 | 1.5 h | [ ] |
+| T9 | Judge-facing MCP server (local, read-only) | COULD | T4 | 1.5 h | [x] |
 | T10 | `/docs/api` generated from Zod | COULD | T4 | 1 h | [ ] |
 | T11 | Final verification + docs sync | MUST (always last) | everything you built | 1 h | [ ] |
 

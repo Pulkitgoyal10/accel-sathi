@@ -46,6 +46,7 @@ const eslintConfig = [
             { group: ["next/*"], message: "The domain layer must not import a framework." },
             { group: ["@/server", "@/server/*"], message: "The domain layer must not import server modules." },
             { group: ["**/server", "**/server/*"], message: "The domain layer must not import server modules." },
+            { group: ["**/mcp", "**/mcp/*"], message: "The domain layer must not import the judge MCP server." },
             { group: ["node:*"], message: "The domain layer does no I/O." },
           ],
         },
