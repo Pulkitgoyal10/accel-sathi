@@ -1,118 +1,111 @@
 # Accel Sathi — Solution Built and Validated (Current State)
 
-**Reconciled against the last agent run, 2026-11-22, and the team's own corrections. See `1_PROBLEM_AND_SOLUTION.md` for why this exists, and `3_PLANNED_NEXT.md` for what changes next.**
+**Re-verified 2026-11-24 by task T11, on branch `task/T11-final-verification`, from the commands listed in section 1. See `1_PROBLEM_AND_SOLUTION.md` for the case and the wording rules (§9).**
 
-**Reading key for this file:** a line marked **VALIDATED** has an actual passing test or command behind it. A line marked **BUILT, UNVERIFIED** exists in code but has not been run and confirmed. A line marked **SIMULATED** is a deliberate mock, tagged "Simulated" on screen. Do not upgrade a BUILT, UNVERIFIED line to VALIDATED without actually running the check.
+**Reading key:** **VALIDATED** = a passing test or command, run in T11 or named with its date. **BUILT, UNVERIFIED** = exists in code, not confirmed by a run. **SIMULATED** = a deliberate mock, tagged "Simulated" on screen. Do not upgrade a BUILT, UNVERIFIED line without running the check. **NOT GREEN** = a check that failed and has not been explained away.
 
 ---
 
-## 1. Snapshot
+## 1. Snapshot (what the commands showed on 2026-11-24)
 
 | Item | Status |
 |---|---|
-| Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
-| Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
-| Unit tests | **VALIDATED** — 294/294 passing, 32 files (run 2026-11-24, after T10) |
-| E2E tests | **VALIDATED** — 36/36 passing on 2026-11-24, re-run after T6 (12 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800; the 12th is the `/browse` journey). The production run recorded in the "Production" row below was 11/11 before T6. Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency. Two assertions in `e2e/quality-gate.spec.ts` (a, d) were updated after T2 changed the bundle |
-| Secret scanner | **VALIDATED** — `check:secrets` passes on 2026-11-24; the long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
-| Production | **VALIDATED** — https://accel-sathi-pkwc.vercel.app/ on Vercel (checked 2026-11-24). `GET /api/health` returned HTTP 200 `{"ok":true,"status":"healthy","demoMode":true,"aiConfigured":true}`. E2E against production on Mobile-390x844: 11/11 passing (`BASE_URL` set; Gemini was configured there, so these ran with live AI available). Vercel deployment status was not checked through the Vercel MCP (not connected). Upstash env vars not confirmed from outside; live-feed behaviour is for T7 |
-| Ranking | **VALIDATED** — TOPSIS (price 0.35, segment fit 0.30, install speed 0.20, popularity 0.15) picks one product per catalogue slot in category mode; unit tests in `tests/domain/ranking.test.ts` (A/B/C matrix, edge cases) and `tests/domain/bundle.test.ts` ("category mode: one product per slot"). Bundle prices changed for category-mode requests (the advisor), so **deck prices must be re-reconciled** against the live site. Recipes and explicit product IDs are unchanged |
-| Receipt explainability | **VALIDATED** — S3 receipt shows a collapsible "Why this one?" row per slot with 2+ options (winner score plus the other options' price, install days, segment fit, all read from `bundle.ranking`), a "Not picked for your business type" list from `bundle.notSelected`, and a segment spend line from `aggregates.json` `segmentTable`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review). Tested in `tests/components/Step3Quote.test.tsx`; no horizontal scroll at 360 px (Mobile 360x800 E2E) |
-| Rule registry | **VALIDATED** — `src/domain/rules.ts` `RULE_REGISTRY` holds 6 eligibility rules (R_TIER, R_EMP, R_SITES, R_GSTIN, R_DEP, R_TERM) and 7 KYC rules, each with id, version `1.0.0`, title, checks and an illustrative basis. `eligibility.evaluate()` iterates the registry; the 15 existing eligibility tests pass unmodified. `EligibilityReason` gained `ruleVersion` and `decision` (eligible / excluded / needs_review). `tests/domain/rules.test.ts` |
-| Import boundary | **VALIDATED** — ESLint `no-restricted-imports` and `no-restricted-syntax` on `src/domain/**` (no AI, network, framework, server modules, `node:*`, `process`); `tests/security/boundary.test.ts` proves it with the ESLint Node API; `.github/CODEOWNERS` requires the code owner for `/src/domain/` (only enforced once branch protection requires code-owner review on GitHub) |
-| Decision trace | **VALIDATED** — `validateRequest()` issues a random trace ID; `/api/advisor`, `/api/quote` and `/api/kyc/evaluate` return it (`x-trace-id` header and `traceId` body field) and write one `[DECISION]` log line of rule codes only (no reason text, profile values or identifiers). S3 receipt shows the first 8 characters. `tests/server/decisionTrace.test.ts` |
-| `/trust` registry + STRIDE | **VALIDATED** — rule table rendered from `RULE_REGISTRY`; STRIDE table lists built controls and marks the tamper-evident audit log "Roadmap". en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review) |
-| GST-free quick browse (F29) | **VALIDATED** — `/browse` is a server component: `src/server/data.ts` `getCatalogue()` feeds `src/domain/browse.ts` `splitByGstin()`, which runs the registry's own `R_GSTIN` rule with `hasGstin:false` (no product-ID list, no new API route). A toggle ("Show all {total} · {n} need a GSTIN", computed) reveals the rest, each tagged with `R_GSTIN` and its reason text. A pick is held in `sessionStorage`, S1 still runs (GSTIN optional), S2 shows "You picked …", and `/api/advisor` accepts `pickedProductIds` (exact `P\d\d` IDs, max 5): the pick replaces any item in its slot, the bundle is rebuilt in productIds mode, and dependency auto-add still applies. Tests: `tests/domain/browse.test.ts`, `tests/components/BrowseList.test.tsx`, `tests/server/browsePick.test.ts`, E2E `e2e/browse.spec.ts`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review) |
-| Live demand signal (T7) | **VALIDATED** (locally; not yet checked on production) — `src/server/demandSignal.ts` records one anonymous event per successful order: `{segment, productIds, ts}` and nothing else (`DemandEvent`, Zod `.strict()`; segment is one of `micro|prof|multi|mfg`, IDs match `P\d\d`). With Upstash env it writes one pipeline (`ZINCRBY sathi:pop:<segment>`, `LPUSH sathi:feed`, `LTRIM 0 49`, 7-day `EXPIRE`) under an 800 ms timeout; without it, an in-memory equivalent. Errors are swallowed and logged with `logSafe`, so an order never fails because of it. `/api/advisor` and `/api/quote` pass `getPopularity(segment)` (10 s cache, 600 ms read timeout, `{}` on error) into `buildBundle`. `/api/order` takes an optional `segment` (sent by `Step5Tracker` and `/whatsapp`); if absent or invalid nothing is recorded. `GET /api/console/feed` (rate-limit category `feed`, 30/min, no-store) returns `{ok, events, productNames, source}`. `/console` shows a "Live now" panel (polls every 5 s, pauses when the tab is hidden, backs off to 30 s on errors, "Live feed paused" note, keeps the synthetic queue). `/trust` has a "What the live feed contains" note. **Production needs the `UPSTASH_REDIS_REST_URL/TOKEN` env vars**: in-memory state is per serverless instance, so without them the feed and counts differ between instances (the panel says so when `source` is `memory`). Tests: `tests/security/demandSignal.test.ts`, `tests/server/demandSignal.test.ts`, `tests/server/consoleFeed.test.ts`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review). E2E re-run after T7 on Mobile-390x844 only: 12/12 |
-| Order idempotency (T8) | **VALIDATED** (locally; not yet checked on production) — `POST /api/order` accepts an optional `Idempotency-Key` header (UUID v4, Zod `z.uuidv4()`; anything else gets HTTP 400 `INVALID_IDEMPOTENCY_KEY`). `src/server/idempotency.ts` stores the order response under `sha256(key)` for 2 hours (Upstash `SET NX EX` when configured, else in-memory, per instance). A repeat key returns the stored order with `Idempotent-Replay: true` and emits **no** second demand event; two simultaneous requests with one key resolve to one order. If the store is unavailable the order proceeds without idempotency (it never fails because of it). A request with no header behaves as before. The stored value is the order response (order ID, signed order token carrying only masked identifiers, tracker), not a person record. Client: `src/lib/orderKey.ts` makes one `crypto.randomUUID()` per attempt in `sessionStorage`, reuses it on retry and clears it after success (used by `Step5Tracker` and `/whatsapp`). Same key with a different body is not detected: it returns the first order. Tests: `tests/server/orderIdempotency.test.ts`. E2E re-run after T8 on Mobile-390x844 only: 12/12 |
-| Judge MCP server (T9) | **VALIDATED** (tools and boundary by unit test; protocol start-up by a manual `initialize` + `tools/list` over stdio on 2026-11-24; not yet tried inside Claude Desktop) — `mcp/judge-server.ts` is a local, read-only stdio server (`npx.cmd tsx mcp/judge-server.ts`) with five tools: `list_rules`, `explain_rule`, `build_quote`, `leak_data`, `project_status`. Tool logic is plain functions in `mcp/judge-tools.ts`. `build_quote` takes only a synthetic profile (numbers, booleans, enums; extra fields rejected) and catalogue categories, and rejects any string that looks like a GSTIN, phone, PAN or 9+ digit run. It never reads popularity or the live feed. `@modelcontextprotocol/sdk` is a dev dependency, imported only from `mcp/`. ESLint now also bans `src/domain` importing `mcp/`. Setup for Claude Desktop on Windows: `plan/MCP_SETUP.md`. Tests: `tests/mcp/judge.test.ts` |
-| API reference (T10) | **VALIDATED** (by unit test and a `next start` load returning HTTP 200 on 2026-11-24; the human still confirms a clean browser console) — every route's request schema now lives in `src/server/schemas.ts` and is imported back, so route files export only HTTP handlers. `/docs/api` is a server-rendered, read-only page (no new endpoint) built by `src/server/apiDocs.ts`: for each route and method it renders `z.toJSONSchema(schema)` (zod v4 built-in, no new dependency, `io: "input"`) plus a placeholder-only example ("DEMO-GSTIN-PLACEHOLDER", "Demo Traders"). The three routes without input (health, console feed, specimen) are listed with no schema. The page is English only (developer documentation) and is not linked from the main navigation. Tests: `tests/docs/apiDocs.test.tsx` (all routes listed, schema generated from Zod, rendered HTML has no GSTIN, 10-digit phone or PAN, every example parses against its schema, route files export only handlers). Zod emits `-9007199254740991`/`9007199254740991` bounds for `.int()`; these are schema constants, not identifiers |
-| Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
-| Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
+| Typecheck, lint | **VALIDATED** — `npm.cmd run typecheck` and `npm.cmd run lint` exit 0 |
+| Unit tests | **VALIDATED** — `npm.cmd test`: 294/294 passing, 32 files |
+| Production build | **VALIDATED** — `npm.cmd run build` exit 0, 28 pages generated, no type or lint errors |
+| Secret scanner | **VALIDATED** — `npm.cmd run check:secrets` (after build) passes. The long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
+| E2E, local | **VALIDATED** — 36/36 passing: 12 tests × Mobile-390x844, Mobile 360x800, Desktop-1280x800. The local web server runs with `GEMINI_API_KEY` blank (template mode), so these runs do not exercise live Gemini |
+| E2E, production | **NOT GREEN** — `BASE_URL=https://accel-sathi-pkwc.vercel.app`, Mobile-390x844, three full runs: 10/12, 11/12, 10/12. Test **d** (`/whatsapp` shows the same quote as `/journey`) failed in all three full runs; test **e** (language switch keeps the GSTIN) failed in two. Each passes when run alone (d twice, e twice). In test d the WhatsApp chat stalled at "calculating your transparent quote" for 10 s; in test e the GSTIN lookup answered "could not find this GSTIN". A direct call to the same lookup on production returned the record, and three direct calls to `/api/advisor` answered HTTP 200 in 2.0–5.5 s. Likely causes, **not confirmed**: the per-IP rate limits (lookups 10/min, AI 20/min) hit by a full suite from one address, and live Gemini latency against the tests' 10 s waits. Nothing in the app was changed for this |
+| Production health | **VALIDATED** — `GET /api/health` returned HTTP 200 `{"ok":true,"status":"healthy","demoMode":true,"aiConfigured":true}` at https://accel-sathi-pkwc.vercel.app/. `/trust`, `/console`, `/browse`, `/docs/api`, `/impact`, `/whatsapp` each returned HTTP 200. Which commit Vercel is serving was not checked (Vercel MCP not connected); the T7 feed and T10 `/docs/api` being live suggests it is current |
+| Production live feed | **VALIDATED** — `GET /api/console/feed` on production returned `"source":"redis"` and three events (`micro`, `P04`, `P07`) written by the production E2E runs' orders. So the Upstash variables work from the deployed app and an order reaches the feed |
+| Ranking (TOPSIS) | **VALIDATED** — weights price 0.35, segment fit 0.30, install speed 0.20, popularity 0.15, one product per catalogue slot in category mode. Tests: `tests/domain/ranking.test.ts`, `tests/domain/bundle.test.ts` |
+| Receipt explainability | **VALIDATED** — S3 shows a collapsible "Why this one?" per slot with 2+ options, a "Not picked for your business type" list and a segment spend line from `aggregates.json`. Test: `tests/components/Step3Quote.test.tsx`. Hindi/Punjabi strings pending human review (`docs/I18N_REVIEW.md`) |
+| Rule registry | **VALIDATED** — `src/domain/rules.ts` `RULE_REGISTRY`: 6 eligibility rules (R_TIER, R_EMP, R_SITES, R_GSTIN, R_DEP, R_TERM) and 7 KYC rules, each with id, version `1.0.0`, title, checks and an illustrative basis. `eligibility.evaluate()` iterates it. Test: `tests/domain/rules.test.ts` |
+| Import boundary | **VALIDATED** — ESLint rules on `src/domain/**` ban AI, network, framework, server, `node:*`, `process` and `mcp/` imports; `tests/security/boundary.test.ts` proves them with the ESLint API. `.github/CODEOWNERS` lists `/src/domain/`, but GitHub enforces it only if branch protection requires code-owner review (**not checked**) |
+| Decision trace | **VALIDATED** — `/api/advisor`, `/api/quote`, `/api/kyc/evaluate` return a trace ID (`x-trace-id` header and `traceId` field) and log one `[DECISION]` line of rule codes only. Test: `tests/server/decisionTrace.test.ts` |
+| `/trust` | **VALIDATED** (render and E2E reachability) — rule table generated from `RULE_REGISTRY`, STRIDE table with the audit log marked "Roadmap", and a "What the live feed contains" note |
+| GST-free quick browse (`/browse`) | **VALIDATED** — rule-driven split via `R_GSTIN` with `hasGstin:false` (15 of 25 products need no GSTIN; the page's own toggle reads "Show all 25 · 10 need a GSTIN"); a pick carries into S1/S2/S3 through `pickedProductIds`. Tests: `tests/domain/browse.test.ts`, `tests/components/BrowseList.test.tsx`, `tests/server/browsePick.test.ts`, `e2e/browse.spec.ts` (passes on all three local projects and on production Mobile-390x844) |
+| Live demand signal (`/console`) | **VALIDATED** — one anonymous event per successful order (`{segment, productIds, ts}`, Zod strict), Upstash write with in-memory fallback, errors swallowed, 5 s polling that pauses when the tab is hidden. Local tests: `tests/security/demandSignal.test.ts`, `tests/server/demandSignal.test.ts`, `tests/server/consoleFeed.test.ts`; production evidence in the "Production live feed" row |
+| Order idempotency | **VALIDATED** (locally by unit test) — optional `Idempotency-Key` UUID v4 on `POST /api/order`, 2-hour store, `Idempotent-Replay: true` on a repeat, no second demand event. Test: `tests/server/orderIdempotency.test.ts`. **Not exercised on production.** Same key with a different body returns the first order (not detected) |
+| Judge MCP server | **VALIDATED** (tools and boundary by unit test; start-up by a manual `initialize` + `tools/list` over stdio on 2026-11-24) — `mcp/judge-server.ts`, read-only, five tools. **Not tried inside Claude Desktop.** Setup: `plan/MCP_SETUP.md`. Test: `tests/mcp/judge.test.ts` |
+| API reference (`/docs/api`) | **VALIDATED** — rendered from the Zod request schemas, placeholder examples only. Test: `tests/docs/apiDocs.test.tsx`; HTTP 200 on production. The human still has to confirm a clean browser console |
+| Demo readiness | **BUILT, UNVERIFIED** — no run on a real phone; voice and live Gemini are mocked or switched off in the automated tests. The 9.5/10 figure from earlier runs was a self-assessment, not a measured result |
 
-## 2. Leak-to-feature map (status as validated or built)
+## 2. Leak-to-feature map
 
 | Leak | Journey step | Status |
 |---|---|---|
-| L1 Visits | S2 | **BUILT** — voice depends on the browser's own speech support |
-| L2 Slow/complex quote | S3 | **BUILT** |
-| L3 KYC paperwork | S4 | **BUILT** (rules) — documents, OCR, and e-sign are **SIMULATED** |
-| L4 GSTIN gate | S1, S4 | **BUILT** — registry data is **SIMULATED** (synthetic, not the real GSTN/Udyam registries) |
-| L5 No visibility/long wait | S5 | **BUILT** — UPI mandate, WhatsApp delivery, and the tracker clock are **SIMULATED** |
-| L6 Language fit | all | **BUILT** for English, Hindi, Punjabi — native-speaker review of the translations is still pending |
+| L1 Visits | S2 | **BUILT** — voice uses the browser's own speech service; the E2E tests mock it |
+| L2 Slow/complex quote | S3 | **VALIDATED** (E2E quote and receipt) |
+| L3 KYC paperwork | S4 | **VALIDATED** rules (E2E scenarios K01, K03, K07); documents, OCR and e-sign are **SIMULATED** |
+| L4 GSTIN gate | S1, S4 | **VALIDATED** (GSTIN-optional path, checksum, near-match E2E); registry data is **SIMULATED** (synthetic) |
+| L5 No visibility/long wait | S5 | **VALIDATED** (tracker E2E); UPI mandate, WhatsApp delivery and the tracker clock are **SIMULATED** |
+| L6 Language fit | all | **BUILT** for English, Hindi, Punjabi — E2E covers a Hindi path and a Punjabi switch; native-speaker review is pending |
 
-## 3. Tech stack (all free-tier, nothing paid beyond the team's own Claude Pro subscription)
+## 3. Tech stack
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 15 (App Router) |
-| Language | TypeScript (strict) |
-| UI | React 19, Tailwind CSS 4 |
-| Validation | zod (API and AI-output schemas) |
-| AI SDK | `@google/genai` (Gemini), server-only |
-| Tokens | `jose` — HS256 signed, 2-hour life |
-| Rate limiting | `@upstash/ratelimit` + `@upstash/redis`, in-memory fallback if unset |
-| Voice | Browser Web Speech API (native, en-IN/hi-IN/pa-IN) |
-| Unit tests | Vitest + Testing Library |
-| E2E tests | Playwright + axe-core (accessibility) |
+| Framework | Next.js 15 (App Router), React 19, Tailwind CSS 4, TypeScript strict |
+| Validation | zod (API inputs and AI output) |
+| AI | `@google/genai` (Gemini), server-only; template fallback; one retry on a lighter model on quota or model errors |
+| Tokens | `jose`, HS256, 2-hour life |
+| Rate limiting, live feed, idempotency | `@upstash/ratelimit` + `@upstash/redis`; in-memory fallback if the variables are unset |
+| Voice | Browser Web Speech API |
+| Tests | Vitest + Testing Library; Playwright + axe-core |
 | Charts | Recharts (`/impact`) |
-| Hosting | Vercel (Node 20+), serverless, no database |
+| Hosting | Vercel, serverless, no database of people |
 
-Installed but currently unused: three `@radix-ui/*` packages, `framer-motion` (CSS keyframes used instead).
+Installed but not imported anywhere in `src/`: `framer-motion` and seven of the eight `@radix-ui/*` packages (only `react-slot` is used).
 
-## 4. Architecture already in place
+## 4. Architecture
 
 ```
-Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain (Gemini / template) → Decide (domain/ rules) → Respond (masked, signed token)
+Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain (Gemini / template) → Decide (src/domain rules) → Respond (masked, signed token)
 ```
 
-- `src/domain/` — pure TypeScript rules: `rules.ts` (registry), `eligibility.ts`, `bundle.ts`, `ranking.ts`, `kyc.ts`, `gstin.ts`. Its imports are restricted by lint (see section 1). This is the "decide" layer; the AI layer has no import path into it.
-- `src/server/ai.ts` — Gemini calls, server-only, with a template-mode fallback when AI is off, slow, or over quota.
-- `src/server/tokens.ts` — signed consent/order tokens, 2-hour life, no server-side row ever created for a person.
-- `src/server/decisionTrace.ts` — builds rule-code-only outcomes for the decision trace log.
-- `src/server/scrubber.ts`, `logSafe.ts` — PII masking and safe logging (GSTIN shown as `03•••••••••1ZB`, signatory ID last 4 only).
-- `src/app/api/` — `advisor`, `consent`, `handoff`, `health`, `kyc`, `lookup`, `order`, `quote`, `specimen`, `tracker`.
-- Public pages: `/`, `/browse`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/prototype`.
+- `src/domain/` — pure TypeScript: `rules.ts`, `eligibility.ts`, `bundle.ts`, `ranking.ts`, `browse.ts`, `kyc.ts`, `gstin.ts`, `quote.ts`, and others. Lint-bounded (section 1).
+- `src/server/` — `ai.ts`, `tokens.ts`, `decisionTrace.ts`, `demandSignal.ts`, `idempotency.ts`, `scrubber.ts`, `logSafe.ts`, `schemas.ts`, `apiDocs.ts`.
+- API routes: `advisor`, `consent`, `console/feed`, `handoff`, `health`, `kyc/evaluate`, `lookup/gstin`, `lookup/udyam`, `order`, `quote`, `specimen/[id]/[doc]`, `tracker`.
+- Pages: `/`, `/browse`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/docs/api`, `/prototype`.
 
-## 5. Security measures already built (VALIDATED in code, see section 1 for test status)
+## 5. Security measures (all in code; test status in section 1)
 
-1. No customer database, no accounts, no stored chats — state lives in `sessionStorage` and short-lived signed tokens only.
-2. Secrets never committed; `.env*`, `data/raw`, `source/`, lead CSVs, and zip files are git-ignored by rule.
-3. Masked identifiers everywhere they're displayed; 10 KB request body limit; salted SHA-256 IP hashing for rate limiting; nonce-based CSP.
-4. AI never sets a price, eligibility result, or KYC outcome, and never sees full documents or full IDs.
-5. Every simulated part carries an on-screen "Simulated" tag by design.
-6. Mobile-first (360–430 px baseline), no horizontal scroll, 44 px tap targets.
-7. Decision layer boundary enforced by lint and test, plus CODEOWNERS; every rule outcome carries a rule ID, version and decision; a random per-request trace ID links a quote to a codes-only server log line.
+1. No customer database, no accounts, no stored chats. State lives in `sessionStorage` and signed, expiring tokens. The only server-side writes are the anonymous demand event and the idempotency record, both with expiry.
+2. `.env*`, `data/raw`, `source/`, lead CSVs are git-ignored; `check:secrets` scans bundles and tracked files.
+3. Masked identifiers on screen and in tokens; 10 KB body limit; salted-hash IP rate limiting; nonce-based CSP.
+4. The AI never sets a price, eligibility or KYC outcome and has no tools.
+5. Every simulated part carries a "Simulated" tag by design.
+6. Decision boundary enforced by lint and test; every rule outcome carries rule ID, version and decision.
 
-## 6. Known issues (by severity, as of the last agent run)
+## 6. Known issues
 
-1. ~~Secret scanner false positive on `docs/lighthouse-*.json`~~ — fixed in T1.
-2. **Low** — voice unsupported in Firefox; button disabled with a tooltip there.
-3. **Low** — Gemini latency/quota falls back to templates automatically; tag changes to "Template."
-4. **Low** — `aggregates.json` can't be regenerated without the git-ignored raw lead CSV; the compiled file is committed so this doesn't block anything.
-5. **Medium (for the pitch)** — deck bundle prices differ from site-computed prices; reconcile the deck, or only ever quote live site numbers.
-6. **Medium (for the demo)** — Hindi/Punjabi translations need a native-speaker review.
-7. **Medium** — voice and AI live behaviour unverified on a real phone; the test suite mocks both the browser speech API and the Gemini client.
+1. **Production E2E is not green** (section 1): tests d and e fail intermittently in a full run and pass alone. Cause unconfirmed.
+2. **Low** — voice unsupported in Firefox; the button is disabled with a tooltip.
+3. **Low** — Gemini latency or quota falls back to templates; the tag changes to "Template".
+4. **Low** — `aggregates.json` cannot be regenerated without the git-ignored lead CSV; the compiled file is committed.
+5. **Medium (pitch)** — any bundle price in the deck must match what the site computes. Old deck and script prices (for example ₹6,642) do not; `docs/DEMO_SCRIPT.md` now uses live computed prices only.
+6. **Medium (demo)** — Hindi and Punjabi strings need native-speaker review.
+7. **Medium** — voice and live AI are unverified on a real phone.
+8. **Low** — the clinic bundle contains two broadband lines (AirFiber 100 and Fibre 100): the failover product requires a fibre base, so the rule adds it (reason shown on the receipt). Expect the question.
+9. **Low** — the three test orders from the production E2E runs sit in the production live feed until they age out of the 50-event list or the 7-day expiry.
 
-## 7. Not built, by design (do not accidentally imply these are real in a pitch)
+## 7. Not built (do not imply these are real)
 
-- Real GSTN, Udyam, DigiLocker, or e-sign integrations.
+- Real GSTN, Udyam, DigiLocker or e-sign integrations.
 - Real bank/NPCI payments.
-- Meta WhatsApp Cloud API (current WhatsApp skin is a UI simulation).
-- Real OCR (document data is pre-extracted specimen JSON, not read live from an image).
-- 30-day document auto-deletion (nothing is stored, so there's nothing to delete), partner isolation/attribution, a production-grade propensity model beyond the demo view in `/console`.
+- Meta WhatsApp Cloud API (the WhatsApp skin is a UI simulation).
+- Real OCR (document data is pre-extracted specimen JSON).
+- 30-day document deletion (nothing is stored), partner isolation or attribution, a production-grade propensity model beyond the demo view in `/console`.
+- A tamper-evident audit log (marked "Roadmap" on `/trust`).
 
 ## 8. Configuration (names only, never values)
 
 | Variable | Required? | Purpose |
 |---|---|---|
 | `TOKEN_SECRET` | Required | Signs tokens; app fails closed if missing |
-| `DEMO_TODAY` | Required | Fixed "today" for the demo's address-proof recency check |
+| `DEMO_TODAY` | Required | Fixed "today" for the address-proof recency check |
 | `NEXT_PUBLIC_DEMO_MODE` | Required | Shows "Simulated" badges and the demo drawer |
 | `GEMINI_API_KEY` | Optional | Enables AI mode; template mode otherwise |
 | `GEMINI_MODEL`, `AI_DAILY_CAP` | Optional | Model selection and daily call cap |
-| `UPSTASH_REDIS_REST_URL/TOKEN` | Optional | Shared rate-limit store; in-memory fallback if unset |
-
-## 9. What "done" actually requires before presenting
-
-Everything in section 1 marked **BUILT, UNVERIFIED** or **FAILING** must move to **VALIDATED** before any new feature work starts. See `3_PLANNED_NEXT.md`, step 1 of the build order, for the exact commands.
+| `UPSTASH_REDIS_REST_URL/TOKEN` | Optional | Shared rate-limit, live-feed and idempotency store; in-memory fallback if unset. Set on production (confirmed by the feed's `"source":"redis"`) |

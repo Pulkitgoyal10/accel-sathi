@@ -1,79 +1,82 @@
-# Accel Sathi — Judge Q&A: 15 Hardest Questions & Honest Answers
+# Accel Sathi — Judge Q&A: Hard Questions, Honest Answers
 
-**Airtel SYNC | Track A "Project Udyam Digital" Hackathon 2026**  
-**Constraint:** Exactly 3 clear, honest sentences per answer.  
-
----
-
-### Q1: Is the AI actually deciding telecom prices or eligibility?
-**Answer:** No, the LLM has zero authority over pricing, bundle creation, or KYC outcomes. All 25 catalogue products, eligibility conditions, and monthly bundle prices are computed deterministically by pure TypeScript domain functions in `src/domain/`. The AI only parses unstructured text into schema-checked JSON and translates pre-computed recommendations into Hindi, Punjabi, or English.
+**Airtel SYNC | Track A "Project Udyam Digital" Hackathon 2026**
+**Rewritten 2026-11-24 (task T11).** Three sentences per answer. Wording follows `plan/1_PROBLEM_AND_SOLUTION.md` §9: say "unit tested", never "100% coverage"; prices are only what the site computes on screen; the 12 is the number of KYC specimens, not businesses; voice goes to the browser's own speech service. Numbers come from `src/data/aggregates.json` or the running code. Status of record: `plan/2_SOLUTION_BUILT_AND_VALIDATED.md`.
 
 ---
 
-### Q2: What happens if an applicant has no GSTIN registration?
-**Answer:** The applicant is never blocked because 15 out of our 25 commercial catalogue products are explicitly marked GST-free. Business owners without a GSTIN can skip directly to plan recommendations and complete KYC using Udyam, shop establishment certificates, or electricity bills. This directly addresses the 30% of micro-enterprises currently dropping out due to GSTIN prerequisites.
+## Part A — The decision layer
+
+### Q1: Is the AI deciding prices or eligibility?
+No. The language model only turns the owner's words into a schema-checked profile and explains a result that has already been computed, and it has no tools. Price, eligibility and KYC outcomes come from pure TypeScript in `src/domain/`, which gives the same output for the same input and attaches rule IDs and reasons to every decision.
+
+### Q2: How does TOPSIS pick one product, and what are the weights?
+For each catalogue slot (for example broadband) we compare the eligible products on four criteria and rank them by closeness to the best-on-every-criterion point: price 35%, segment fit 30%, install speed 20%, popularity 15%. Price and install days count as costs (lower is better), segment fit and popularity as benefits, and ties break by product ID so the result is repeatable. The receipt's "Why this one?" shows each option's price, install days and fit, read from the same ranking object that made the choice.
+
+### Q3: Why those four criteria, and who chose the weights?
+They are the four things a small-business buyer can see and check on the receipt: what it costs, whether it is meant for their kind of business, how fast it is live, and what similar businesses chose. The weights are our judgement for a hackathon prototype; they are not fitted to data and we do not claim they are optimal. They sit in one constant (`TOPSIS_WEIGHTS`), they are unit tested, and changing them is a reviewed change to the decision layer.
+
+### Q4: Does popularity let the crowd override eligibility?
+No. Eligibility rules run first and remove products the business cannot have; popularity only helps choose among products that already passed. It carries the lowest weight, and on a fresh start it is zero for every product, in which case the other three criteria decide alone.
+
+### Q5: What is the rule registry, and what does the lint boundary add?
+`src/domain/rules.ts` holds the rules as data: six eligibility rules (tier, employees, sites, GSTIN, dependency, contract term) and seven KYC rules, each with an ID, a version and a title, and the eligibility engine runs from that list. `/trust` renders its table from the same registry, so the page cannot drift from the code. ESLint forbids the domain folder from importing AI, network, framework, server or Node modules, and a test proves the rule fires, so AI code has no import path into the rules.
+
+### Q6: Can someone just disable the lint rule?
+A pull request could, which is why `.github/CODEOWNERS` lists `src/domain/` for the code owner. GitHub only enforces that if branch protection requires code-owner review, and we have not verified that setting on the repository, so treat it as a control we designed rather than one we have proven. The boundary test fails if the lint rule is removed or stops matching.
+
+### Q7: If the AI cannot touch prices, can a prompt injection still change one?
+No. The AI receives user text as data, after a scrubber removes phone numbers, emails, PAN, GSTIN, Udyam, Aadhaar-like numbers and any run of nine or more digits, and its output must pass a Zod schema. Even if the model wrote a different price in its explanation, the order total is computed in `src/domain/bundle.ts` from the catalogue and ignores any price in the text.
+
+### Q8: What happens when Gemini is slow, down or over quota?
+The server retries once on a lighter model for quota or model errors, then falls back to deterministic templates in English, Hindi and Punjabi, and the screen's tag changes from AI to "Template". The automated tests run in template mode on purpose, so they do not depend on Gemini. We have seen live Gemini answer the advisor in about 2 to 5.5 seconds, which is slow enough that our production E2E waits sometimes time out.
 
 ---
 
-### Q3: How do you prevent sensitive business documents and personal data from leaking?
-**Answer:** Accel Sathi implements a zero-storage architecture where the server maintains no persistent database of applicants or uploaded identity files. Session state lives solely in the applicant's browser tab, while orders and consents are represented as short-lived, cryptographically signed `jose HS256` tokens. All API routes enforce strict redaction via a pre-AI PII scrubber and `logSafe` masking.
+## Part B — Data, the live feed, and why no database
+
+### Q9: What does the live feed on `/console` store?
+One event per successful order with exactly three fields: segment (one of four values), the product IDs (matching `P` plus two digits) and a timestamp; the schema rejects anything else. With Upstash it keeps the latest 50 events in a list, a per-segment count of product orders, and a 7-day expiry on both. The panel says "Live", reports whether the store is Redis or in-memory, and shows nothing about who ordered.
+
+### Q10: Could the feed identify a customer?
+Not from what it holds: there is no name, GSTIN, phone, location or order ID in an event. A segment plus product list from a very small sample could still hint at one business in a quiet hour, which is why this is a demo with synthetic data. The `/trust` page states what the feed contains.
+
+### Q11: Why no database?
+Because a database of small-business identities and KYC documents is exactly the breach target we would then have to defend, and the demo does not need one. State lives in the browser tab (`sessionStorage`); orders and consent are signed tokens that expire in two hours. The only server-side writes are the anonymous demand event and a short-lived idempotency record for retried orders, both with expiry.
+
+### Q12: What is stored for the idempotency key?
+When the same key arrives twice, the second call returns the stored response for two hours and creates no second order and no second feed event. The stored value is the order response: an order ID, a signed order token carrying only masked identifiers, and the tracker, stored under a hash of the key. One limit: the same key with a different body returns the first order, and we do not detect that.
+
+### Q13: Can someone scrape the registries?
+There is no list, search or export endpoint; each lookup takes one exact ID and is limited to 10 requests a minute per client. Valid, invalid, unknown and blocked IDs return the same response shape, with the unmatched cases padded to a similar time. Near-match screens show the trade name only, and identifiers are masked: GSTIN as first two, nine bullets, last four.
+
+### Q14: What are the registries, and how many are there?
+They are synthetic: thousands of fictional GST and Udyam records, plus 12 KYC specimens that we use to demonstrate outcomes such as a cancelled GSTIN or a name mismatch. They are tagged "Simulated" on screen, and no real GSTN, Udyam, DigiLocker or e-sign service is called.
 
 ---
 
-### Q4: Which parts of the prototype are real code versus simulated?
-**Answer:** The rules engine, GSTIN modulo 36 checksum, catalogue eligibility logic, transparent pricing calculator, and Gemini LLM integration are 100% production code verified by 160+ unit tests. External government registries (GSTN, Udyam), document OCR extraction, Aadhaar e-Sign, and UPI AutoPay mandates are simulated using 12 realistic specimen small businesses. Every simulated component is clearly tagged on screen with a visible "Simulated" badge.
+## Part C — Product and claims
 
----
+### Q15: What is real and what is simulated?
+Real code with unit tests: the rules and registry, GSTIN format and checksum, eligibility, bundle pricing, TOPSIS ranking, KYC rules, token signing, the AI scrubber and the live feed (294 unit tests passed on 2026-11-24). Simulated and tagged on screen: registries, OCR, DigiLocker, e-sign, OTP, WhatsApp delivery, UPI autopay and the tracker clock. The WhatsApp channel runs the same quote routes as the web journey, and an E2E test checks the two show the same price.
 
-### Q5: What happens if the Gemini API goes down, times out, or hits rate limits?
-**Answer:** The system fails closed to a deterministic rule-based template engine that generates grammatically accurate explanations in Hindi, Punjabi, and English. A circuit breaker automatically retries once with `gemini-3.5-flash-lite` on quota or model errors before falling back to local templates. The user experience remains uninterrupted, and the UI transparently displays a "Template" badge instead of "AI-explained".
+### Q16: What if there is no GSTIN?
+The owner continues. The rule `R_GSTIN` excludes only the products that require a GSTIN, and 15 of the 25 catalogue products do not, so the owner sees those, and `/browse` lists them with the reason for each of the other 10. In our synthetic lead sample (`aggregates.json`), 9.6% of leads with a GSTIN activated against 2.0% without, which is the gap this removes as a first-step barrier.
 
----
+### Q17: What do the impact numbers mean?
+Today's figures are computed offline from the 5,000 synthetic leads: 368 activated, 7.4%, with 1,485 avoidable drops (827 visits, 385 quotes, 273 KYC paperwork). The conservative, base and stretch scenarios of 436, 473 and 580 customers on the same budget are targets labelled as such, not measurements. We do not state a payback period or a percentage uplift as a result.
 
-### Q6: How does voice typing work and is the user's voice recorded or sent to your servers?
-**Answer:** Voice typing uses the browser's native Web Speech API with strict same-origin permissions (`microphone=(self)`). We never capture, transmit, or record audio streams on our servers; speech is converted to text entirely by the browser engine. The resulting text transcript is scrubbed for phone numbers and personal identifiers client-side before submission.
+### Q18: Is voice typing private?
+Speech is processed by the browser's own speech service; we never receive or store the audio. The resulting text goes through the same PII scrubber before any AI call. Voice depends on browser support (not in Firefox) and has not been verified on a real phone.
 
----
+### Q19: How is the DPDP Act handled?
+We ask for itemised, purpose-specific consent before any document step, and sign the consent as a token that expires in two hours. The server keeps no personal records, so there is nothing to retain or delete afterwards. This is an illustration of the general approach, not a legal opinion or a compliance certification.
 
-### Q7: How does Accel Sathi reduce activation turnaround from 17.6 days down to 5 to 8 days?
-**Answer:** By automating feasibility checks and instant digital KYC at the time of initial inquiry rather than post-visit. Physical sales visits and paper verification—which account for 827 of 4,632 historical funnel drops—are eliminated for eligible standard bundles. The live tracker assigns installation slots and dispatches hardware within 48 hours of order signing.
+### Q20: Why not build on an open-source ERP or billing framework?
+Those systems keep persistent customer records, which is the opposite of our design, and the GPL-licensed ones could not be copied into this code. We took ideas only and wrote the rules from scratch in plain TypeScript. That is also what lets the decision layer stay small enough to review.
 
----
+### Q21: Does it work on a phone?
+The layout is designed from 360 px up with no horizontal scroll, and the E2E suite passes at 390×844, 360×800 and 1280×800 locally (36 of 36 on 2026-11-24). It has not been tested on a real Android phone, and the production E2E run is not fully green: two WhatsApp and lookup tests fail intermittently in a full run from one address and pass alone.
 
-### Q8: What prevents prompt injection attacks from altering plan rates to ₹1?
-**Answer:** The AI has no tools and receives untrusted user text strictly marked as DATA within system prompts. Even if an injection forces the LLM to output a modified price in its text explanation, the actual order total is computed exclusively by `src/domain/bundle.ts` from catalogue metadata. The pricing engine ignores any prices suggested by the user or the language model.
-
----
-
-### Q9: How do you comply with India's Digital Personal Data Protection (DPDP) Act 2023?
-**Answer:** We implement itemized, bilingual purpose consent cards prior to document verification in Step 4. Under our zero-storage architecture, personal records are not retained on our servers after session expiration. Signed consent tokens carry strict 2-hour validity windows and purpose-specific claims that expire automatically.
-
----
-
-### Q10: How do you verify address proofs when utility bills often use proprietor names instead of trade names?
-**Answer:** Our KYC verification engine (`src/domain/kyc.ts`) implements fuzzy matching algorithms that distinguish trade names from legal proprietor names. If an electricity bill or signatory ID matches the proprietor name recorded in the Udyam registry, the document is approved. When discrepancies exceed threshold limits, the application is routed to human review within 2 hours rather than outright rejection.
-
----
-
-### Q11: How did you calculate the commercial impact and 58% increase in customer activations?
-**Answer:** All metrics on `/impact` are computed by `scripts/build-aggregates.ts` from 5,000 synthetic SMB leads. We identified that 1,485 of 4,632 historical dropouts occurred due to visit delays, complex quoting, and KYC friction—all preventable in a digital journey. Reallocating the fixed ₹5.54M marketing budget to higher-converting digital channels yields up to 58% more active customers under base assumptions.
-
----
-
-### Q12: Why did you build a WhatsApp skin alongside the primary web journey?
-**Answer:** Over 80% of Indian micro-merchants conduct business operations primarily through WhatsApp rather than desktop portals. Both the `/journey` web app and `/whatsapp` interface drive the exact same backend state machine, pricing engine, and API routes. This ensures complete feature and pricing parity whether a kirana owner uses a web browser or a chat interface.
-
----
-
-### Q13: Can malicious users scrape your server to extract the list of verified GSTINs or businesses?
-**Answer:** No, our server exposes zero search, listing, or bulk export endpoints for synthetic registries or specimen data. Lookups require exact, full identifiers and enforce strict sliding-window rate limiting of 10 requests per minute. Valid, invalid, and unknown queries return identical response timing classes and data structures to prevent timing enumeration attacks.
-
----
-
-### Q14: How does Accel Sathi handle multi-site businesses with branches in different cities?
-**Answer:** The advisor detects multi-site requirements and bundles centralized billing with multi-location fibre connections. Product eligibility checks verify coverage tier by tier across all specified commercial sites. Hardware quantities and landline counts scale automatically based on the staff count at each location.
-
----
-
-### Q15: Why didn't you use an existing open-source ERP or billing framework like ERPNext?
-**Answer:** In our architectural review, no open-source ERP provided an integrated, mobile-first, GSTIN-optional telecom recommendation engine with zero-storage DPDP compliance for Indian MSMEs. Heavy ERP frameworks store extensive persistent customer records, directly violating our zero-honeypot design. Accel Sathi was built from first principles with pure TypeScript domain rules to ensure lightweight, verifiable execution.
+### Q22: Why does the clinic bundle have two broadband lines?
+The failover product requires a fibre base, so the catalogue's dependency rule adds Biz Fibre 100 beside the AirFiber that won the ranking. The receipt says so on that line. If a customer already has a fibre line, the next step is to let them tell the advisor so; that is not built.
