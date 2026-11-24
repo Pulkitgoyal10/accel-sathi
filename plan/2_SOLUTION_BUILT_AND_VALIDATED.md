@@ -1,0 +1,104 @@
+# Accel Sathi — Solution Built and Validated (Current State)
+
+**Reconciled against the last agent run, 2026-11-22, and the team's own corrections. See `1_PROBLEM_AND_SOLUTION.md` for why this exists, and `3_PLANNED_NEXT.md` for what changes next.**
+
+**Reading key for this file:** a line marked **VALIDATED** has an actual passing test or command behind it. A line marked **BUILT, UNVERIFIED** exists in code but has not been run and confirmed. A line marked **SIMULATED** is a deliberate mock, tagged "Simulated" on screen. Do not upgrade a BUILT, UNVERIFIED line to VALIDATED without actually running the check.
+
+---
+
+## 1. Snapshot
+
+| Item | Status |
+|---|---|
+| Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
+| Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
+| Unit tests | **VALIDATED** — 175/175 passing, 18 files |
+| E2E tests | **BUILT, UNVERIFIED** — 46 tests exist (40 quality-gate, 6 voice) but were not run in the last pass |
+| Secret scanner | **FAILING (false positive)** — `check:secrets` flags base64 strings in `docs/lighthouse-*.json`; not a real secret, needs the pattern excluded |
+| Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
+| Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
+
+## 2. Leak-to-feature map (status as validated or built)
+
+| Leak | Journey step | Status |
+|---|---|---|
+| L1 Visits | S2 | **BUILT** — voice depends on the browser's own speech support |
+| L2 Slow/complex quote | S3 | **BUILT** |
+| L3 KYC paperwork | S4 | **BUILT** (rules) — documents, OCR, and e-sign are **SIMULATED** |
+| L4 GSTIN gate | S1, S4 | **BUILT** — registry data is **SIMULATED** (synthetic, not the real GSTN/Udyam registries) |
+| L5 No visibility/long wait | S5 | **BUILT** — UPI mandate, WhatsApp delivery, and the tracker clock are **SIMULATED** |
+| L6 Language fit | all | **BUILT** for English, Hindi, Punjabi — native-speaker review of the translations is still pending |
+
+## 3. Tech stack (all free-tier, nothing paid beyond the team's own Claude Pro subscription)
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript (strict) |
+| UI | React 19, Tailwind CSS 4 |
+| Validation | zod (API and AI-output schemas) |
+| AI SDK | `@google/genai` (Gemini), server-only |
+| Tokens | `jose` — HS256 signed, 2-hour life |
+| Rate limiting | `@upstash/ratelimit` + `@upstash/redis`, in-memory fallback if unset |
+| Voice | Browser Web Speech API (native, en-IN/hi-IN/pa-IN) |
+| Unit tests | Vitest + Testing Library |
+| E2E tests | Playwright + axe-core (accessibility) |
+| Charts | Recharts (`/impact`) |
+| Hosting | Vercel (Node 20+), serverless, no database |
+
+Installed but currently unused: three `@radix-ui/*` packages, `framer-motion` (CSS keyframes used instead).
+
+## 4. Architecture already in place
+
+```
+Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain (Gemini / template) → Decide (domain/ rules) → Respond (masked, signed token)
+```
+
+- `src/domain/` — pure TypeScript rules: `eligibility.ts`, `bundle.ts`, `kyc.ts`, `gstin.ts`. This is the "decide" layer; the AI layer has no import path into it.
+- `src/server/ai.ts` — Gemini calls, server-only, with a template-mode fallback when AI is off, slow, or over quota.
+- `src/server/tokens.ts` — signed consent/order tokens, 2-hour life, no server-side row ever created for a person.
+- `src/server/scrubber.ts`, `logSafe.ts` — PII masking and safe logging (GSTIN shown as `03•••••••••1ZB`, signatory ID last 4 only).
+- `src/app/api/` — `advisor`, `consent`, `handoff`, `health`, `kyc`, `lookup`, `order`, `quote`, `specimen`, `tracker`.
+- Public pages: `/`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/prototype`.
+
+## 5. Security measures already built (VALIDATED in code, see section 1 for test status)
+
+1. No customer database, no accounts, no stored chats — state lives in `sessionStorage` and short-lived signed tokens only.
+2. Secrets never committed; `.env*`, `data/raw`, `source/`, lead CSVs, and zip files are git-ignored by rule.
+3. Masked identifiers everywhere they're displayed; 10 KB request body limit; salted SHA-256 IP hashing for rate limiting; nonce-based CSP.
+4. AI never sets a price, eligibility result, or KYC outcome, and never sees full documents or full IDs.
+5. Every simulated part carries an on-screen "Simulated" tag by design.
+6. Mobile-first (360–430 px baseline), no horizontal scroll, 44 px tap targets.
+
+## 6. Known issues (by severity, as of the last agent run)
+
+1. **Low** — secret scanner false positive on `docs/lighthouse-*.json`; fix by excluding the file from the long-hash pattern.
+2. **Low** — voice unsupported in Firefox; button disabled with a tooltip there.
+3. **Low** — Gemini latency/quota falls back to templates automatically; tag changes to "Template."
+4. **Low** — `aggregates.json` can't be regenerated without the git-ignored raw lead CSV; the compiled file is committed so this doesn't block anything.
+5. **Medium (for the pitch)** — deck bundle prices differ from site-computed prices; reconcile the deck, or only ever quote live site numbers.
+6. **Medium (for the demo)** — Hindi/Punjabi translations need a native-speaker review.
+7. **Medium** — voice and AI live behaviour unverified on a real phone; the test suite mocks both the browser speech API and the Gemini client.
+
+## 7. Not built, by design (do not accidentally imply these are real in a pitch)
+
+- Real GSTN, Udyam, DigiLocker, or e-sign integrations.
+- Real bank/NPCI payments.
+- Meta WhatsApp Cloud API (current WhatsApp skin is a UI simulation).
+- Real OCR (document data is pre-extracted specimen JSON, not read live from an image).
+- 30-day document auto-deletion (nothing is stored, so there's nothing to delete), partner isolation/attribution, a production-grade propensity model beyond the demo view in `/console`.
+
+## 8. Configuration (names only, never values)
+
+| Variable | Required? | Purpose |
+|---|---|---|
+| `TOKEN_SECRET` | Required | Signs tokens; app fails closed if missing |
+| `DEMO_TODAY` | Required | Fixed "today" for the demo's address-proof recency check |
+| `NEXT_PUBLIC_DEMO_MODE` | Required | Shows "Simulated" badges and the demo drawer |
+| `GEMINI_API_KEY` | Optional | Enables AI mode; template mode otherwise |
+| `GEMINI_MODEL`, `AI_DAILY_CAP` | Optional | Model selection and daily call cap |
+| `UPSTASH_REDIS_REST_URL/TOKEN` | Optional | Shared rate-limit store; in-memory fallback if unset |
+
+## 9. What "done" actually requires before presenting
+
+Everything in section 1 marked **BUILT, UNVERIFIED** or **FAILING** must move to **VALIDATED** before any new feature work starts. See `3_PLANNED_NEXT.md`, step 1 of the build order, for the exact commands.
