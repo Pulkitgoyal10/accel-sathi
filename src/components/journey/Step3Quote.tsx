@@ -16,7 +16,8 @@ import {
   Plus,
   Minus,
 } from "lucide-react";
-import type { BundleResult, BundleItem, HeldProduct } from "@/domain/bundle";
+import type { AddonCandidate, BundleResult, BundleItem, HeldProduct } from "@/domain/bundle";
+import { changedRuleIds } from "@/domain/bundle";
 import type { RankedAlternative } from "@/domain/ranking";
 import type { QuoteResult } from "@/domain/quote";
 import type { EligibilityReason } from "@/domain/eligibility";
@@ -72,6 +73,13 @@ export function Step3Quote({
   const [whyOpen, setWhyOpen] = useState<Record<string, boolean>>({});
   const [notPickedExpanded, setNotPickedExpanded] = useState(false);
 
+  // Add-ons (from the API) and the rule diff after a toggle
+  const [addons, setAddons] = useState<AddonCandidate[]>(initialResult.addons ?? []);
+  const [addedAddons, setAddedAddons] = useState<AddonCandidate[]>([]);
+  const [ruleChange, setRuleChange] = useState<string[] | null>(null);
+  const [addonBusy, setAddonBusy] = useState(false);
+  const [addonError, setAddonError] = useState(false);
+
   // Currency formatter
   const formatInr = (n: number) =>
     new Intl.NumberFormat("en-IN", {
@@ -110,44 +118,31 @@ export function Step3Quote({
   }
   const notSelected = bundle.notSelected ?? [];
 
-  // Available add-on catalogue items for demonstration
-  const availableAddons = [
-    {
-      id: "P08",
-      name: "Static IPv4 /29",
-      monthlyInr: 300,
-      desc: "Fixed public IP for CCTV DVRs, POS servers and ERP access",
-    },
-    {
-      id: "P19",
-      name: "Secure Cloud CCTV",
-      monthlyInr: 200,
-      desc: "HD surveillance camera with 7-day secure cloud video backup",
-    },
-    {
-      id: "P17",
-      name: "Backup 4G/5G Failover",
-      monthlyInr: 450,
-      desc: "Zero-downtime auto SIM switchover during wire cuts (requires Fibre)",
-    },
-    {
-      id: "P07",
-      name: "Business Mobile 299",
-      monthlyInr: 299,
-      desc: "50 GB pooled corporate 5G data & unlimited calling for staff",
-    },
+  // Add-ons come only from the API (catalogue slots + eligibility + R_DEP disclosure).
+  // Cards the user added stay visible (as the API described them) so they can be removed.
+  const offered = addons.filter((a) => !addedAddons.some((s) => s.productId === a.productId));
+  const addonCards = [
+    ...addedAddons.map((a) => ({ addon: a, selected: true })),
+    ...offered.map((a) => ({ addon: a, selected: false })),
   ];
 
-  async function handleToggleAddon(productId: string) {
+  async function handleToggleAddon(addon: AddonCandidate, selected: boolean) {
     const currentItemIds = (bundle.items || []).map((i: BundleItem) => i.productId);
     let nextProductIds: string[];
 
-    if (currentItemIds.includes(productId)) {
-      nextProductIds = currentItemIds.filter((id: string) => id !== productId);
+    if (selected) {
+      // Remove the add-on and anything R_DEP added only for it; a re-quote re-adds a
+      // prerequisite that another item still needs.
+      const addedFor = new Set(
+        bundle.additionsForDependency.filter((d) => d.addedFor === addon.productId).map((d) => d.productId),
+      );
+      nextProductIds = currentItemIds.filter((id) => id !== addon.productId && !addedFor.has(id));
     } else {
-      nextProductIds = [...currentItemIds, productId];
+      nextProductIds = [...currentItemIds, addon.productId];
     }
 
+    setAddonBusy(true);
+    setAddonError(false);
     try {
       const res = await fetch("/api/quote", {
         method: "POST",
@@ -160,18 +155,29 @@ export function Step3Quote({
 
       const data = await res.json();
       if (data.ok) {
-        setBundle(data.bundle);
+        const nextBundle = data.bundle as BundleResult;
+        setRuleChange(changedRuleIds(bundle, nextBundle));
+        setBundle(nextBundle);
         setQuoteData(data.quote);
         setQuoteToken(typeof data.quoteToken === "string" ? data.quoteToken : undefined);
         if (typeof data.traceId === "string") setTraceId(data.traceId);
+        setAddons(Array.isArray(data.addons) ? data.addons : []);
+        setAddedAddons((prev) =>
+          selected ? prev.filter((a) => a.productId !== addon.productId) : [...prev, addon],
+        );
+      } else {
+        setAddonError(true);
       }
     } catch {
       // Keep existing bundle on error
+      setAddonError(true);
+    } finally {
+      setAddonBusy(false);
     }
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto animate-fade-in pb-28 md:pb-8">
+    <div className="w-full max-w-2xl mx-auto animate-fade-in pb-[calc(var(--sticky-cta-height)+env(safe-area-inset-bottom)+1rem)] md:pb-8">
       {/* Top Banner / Explanation */}
       <div className="bg-white rounded-[var(--radius-card)] border border-[var(--color-border)] p-4 sm:p-5 shadow-sm mb-4">
         <div className="flex items-center justify-between mb-2">
@@ -218,7 +224,7 @@ export function Step3Quote({
           )}
 
           <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--color-ink)]">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--color-ink)]" data-testid="monthly-total">
               {formatInr(finalMonthlyDisplay)}
             </span>
             <span className="text-sm text-[var(--color-muted)] font-medium">/month</span>
@@ -301,7 +307,7 @@ export function Step3Quote({
           {reasonsExpanded && (
             <ul className="divide-y divide-[var(--color-border)]">
               {(bundle.items || []).map((item: BundleItem) => (
-                <li key={item.productId} className="py-3 flex items-start justify-between gap-3">
+                <li key={item.productId} className="py-3 flex items-start justify-between gap-3" data-testid={`receipt-line-${item.productId}`}>
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] flex-shrink-0 mt-0.5" />
                     <div>
@@ -336,7 +342,7 @@ export function Step3Quote({
                     </div>
                   </div>
 
-                  <span className="text-sm font-bold text-[var(--color-ink)] whitespace-nowrap">
+                  <span className="text-sm font-bold text-[var(--color-ink)] whitespace-nowrap" data-testid="line-amount">
                     {formatInr(item.totalMonthlyInr)}/mo
                   </span>
                 </li>
@@ -418,33 +424,53 @@ export function Step3Quote({
           Toggling an add-on re-runs the quote through pure rules. Base dependencies are auto-resolved.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {availableAddons.map((addon) => {
-            const isSelected = (bundle.items || []).some(
-              (i: BundleItem) => i.productId === addon.id
-            );
+        {ruleChange && (
+          <p className="text-xs font-semibold text-[var(--color-ink)] mb-3" data-testid="rules-updated" aria-live="polite">
+            {ruleChange.length > 0
+              ? t("receipt.rulesUpdated", { rules: ruleChange.join(", ") })
+              : t("receipt.rulesUnchanged")}
+          </p>
+        )}
+        {addonError && (
+          <p className="text-xs text-[var(--color-danger)] mb-3" role="alert">
+            {t("receipt.addonError")}
+          </p>
+        )}
 
-            return (
+        {addonCards.length === 0 ? (
+          <p className="text-xs text-[var(--color-muted)]">{t("receipt.addonsEmpty")}</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {addonCards.map(({ addon, selected: isSelected }) => (
               <button
-                key={addon.id}
+                key={addon.productId}
                 type="button"
-                onClick={() => handleToggleAddon(addon.id)}
-                className={`p-3 rounded-xl border-2 text-left transition-all flex items-start justify-between min-h-[52px] ${
+                onClick={() => handleToggleAddon(addon, isSelected)}
+                disabled={addonBusy}
+                aria-pressed={isSelected}
+                data-testid={`addon-${addon.productId}`}
+                className={`p-3 rounded-xl border-2 text-left transition-all flex items-start justify-between min-h-[52px] disabled:opacity-60 ${
                   isSelected
                     ? "border-[var(--color-brand)] bg-[var(--color-brand-tint)] text-[var(--color-brand)]"
                     : "border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:border-gray-300"
                 }`}
               >
                 <div className="pr-2">
-                  <div className="text-xs font-bold leading-tight flex items-center gap-1">
-                    <span>{addon.name}</span>
-                    <span className="text-[11px] font-normal text-[var(--color-muted)]">
-                      +{formatInr(addon.monthlyInr)}/mo
-                    </span>
+                  <div className="text-xs font-bold leading-tight" data-testid="addon-name">
+                    {addon.productName}
                   </div>
-                  <p className="text-[11px] text-[var(--color-muted)] mt-0.5 line-clamp-2">
-                    {addon.desc}
+                  <p className="text-[11px] text-[var(--color-muted)] mt-0.5" data-testid="addon-price">
+                    {t("receipt.addonPrice", {
+                      price: formatInr(addon.unitPriceInr),
+                      unit: addon.unit,
+                      qty: addon.quantity,
+                    })}
                   </p>
+                  {addon.alsoAdds && (
+                    <p className="text-[11px] font-semibold text-[var(--color-warning)] mt-0.5" data-testid="addon-also-adds">
+                      {t("receipt.addonAlsoAdds", { name: addon.alsoAdds.productName })}
+                    </p>
+                  )}
                 </div>
 
                 <div
@@ -457,9 +483,9 @@ export function Step3Quote({
                   {isSelected ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                 </div>
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Desktop / In-flow Navigation */}
@@ -487,6 +513,7 @@ export function Step3Quote({
         <button
           type="button"
           onClick={onHandoffClick}
+          data-testid="handoff-link"
           className="text-xs text-[var(--color-muted)] hover:text-[var(--color-brand)] underline py-2 sm:py-0 flex items-center gap-1"
         >
           <PhoneCall className="w-3 h-3" />

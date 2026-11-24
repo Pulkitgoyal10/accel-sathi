@@ -4,7 +4,8 @@ import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import { issueQuoteToken } from "@/server/quoteIntegrity";
 import { getProductById } from "@/server/data";
-import { buildBundle } from "@/domain/bundle";
+import { ADDON_SLOTS, addonCandidates, buildBundle } from "@/domain/bundle";
+import { computeTrackerTimeline } from "@/domain/tracker";
 import { getPopularity } from "@/server/demandSignal";
 import { mergePickedProducts } from "@/domain/browse";
 import { quote } from "@/domain/quote";
@@ -160,6 +161,9 @@ export async function POST(request: NextRequest) {
   }
 
   const quoteResult = quote(bundle);
+  const addons = addonCandidates(domainProfile, bundle, catalogue, ADDON_SLOTS, "mid");
+  // Install range for the template explanation comes from the tracker, never a fixed phrase.
+  const timeline = computeTrackerTimeline(bundle);
 
   // Structured summary strictly containing redacted business parameters
   const structuredSummary: StructuredSummaryForExplanation = {
@@ -176,6 +180,7 @@ export async function POST(request: NextRequest) {
     setupFeeInr: bundle.oneTimeSetupInr,
     contractMonths: bundle.maxContractMonths,
     ruleReasons: bundle.items.map((i) => i.reason),
+    installRangeDays: { min: timeline.installRangeMinDays, max: timeline.installRangeMaxDays },
   };
 
   // Generate explanation
@@ -231,6 +236,7 @@ export async function POST(request: NextRequest) {
       bundle,
       quote: quoteResult,
       quoteToken,
+      addons,
       explanation: explanationText,
       source,
       ...(templateReason ? { templateReason } : {}),

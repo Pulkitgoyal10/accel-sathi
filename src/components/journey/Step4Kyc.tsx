@@ -599,7 +599,7 @@ export function Step4Kyc({
                     {evalResult.overallStatus === "Verified"
                       ? "KYC Verification Complete"
                       : evalResult.overallStatus === "Human review"
-                      ? "Routing to 2-Hour Human Review"
+                      ? <>Routing to 2-Hour Human Review <Pill variant="simulated">{t("common.simulatedTag")}</Pill></>
                       : evalResult.overallStatus === "Blocked for GST products"
                       ? "GSTIN Status: Cancelled in Registry"
                       : "Document Action Required"}

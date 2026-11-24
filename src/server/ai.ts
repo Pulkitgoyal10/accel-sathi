@@ -63,6 +63,8 @@ export interface StructuredSummaryForExplanation {
   setupFeeInr: number;
   contractMonths: number;
   ruleReasons: string[];
+  /** Install range from computeTrackerTimeline. Without it the template says nothing about install time. */
+  installRangeDays?: { min: number; max: number };
 }
 
 export interface ExplanationResult {
@@ -414,13 +416,14 @@ export function getTemplateExplanation(
   const itemNames = summary.bundleItems.map((i) => i.productName).join(", ") || "Airtel Business Solutions";
   const formattedMonthly = summary.monthlyTotalInr.toLocaleString("en-IN");
   const businessLabel = getBusinessTypeLabel(summary.businessType, language);
+  const range = summary.installRangeDays;
 
   if (language === "hi") {
     return (
       `आपकी ${businessLabel} के लिए ${summary.sites} लोकेशन और ${summary.employees} कर्मचारियों की जरूरतों के आधार पर यह बंडल चुना गया है। ` +
       `इसमें ${itemNames} शामिल हैं जो आपकी कनेक्टिविटी और दैनिक काम को मजबूत बनाएंगे। ` +
-      `इसका पारदर्शी मासिक शुल्क ₹${formattedMonthly} है और इसमें कोई छिपा हुआ खर्च नहीं है। ` +
-      `हमारी टीम 5 से 8 दिनों में इंस्टॉलेशन और ऑन-साइट टेस्टिंग पूरी करेगी।`
+      `इसका पारदर्शी मासिक शुल्क ₹${formattedMonthly} है और इसमें कोई छिपा हुआ खर्च नहीं है।` +
+      (range ? ` अनुमानित इंस्टॉलेशन समय ${range.min} से ${range.max} दिन है।` : "")
     );
   }
 
@@ -428,16 +431,16 @@ export function getTemplateExplanation(
     return (
       `ਤੁਹਾਡੀ ${businessLabel} ਲਈ ${summary.sites} ਥਾਂਵਾਂ ਅਤੇ ${summary.employees} ਮੁਲਾਜ਼ਮਾਂ (ਕਰਮਚਾਰੀਆਂ) ਦੇ ਆਧਾਰ ਤੇ ਇਹ ਪੈਕੇਜ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ। ` +
       `ਇਸ ਵਿੱਚ ${itemNames} ਸ਼ਾਮਲ ਹਨ ਜੋ ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਕੰਮਕਾਜ ਨੂੰ ਤੇਜ਼ ਅਤੇ ਭਰੋਸੇਮੰਦ ਬਣਾਉਣਗੇ। ` +
-      `ਤੁਹਾਡਾ ਸਾਫ਼-ਸੁਥਰਾ ਮਹੀਨਾਵਾਰ ਖਰਚਾ ₹${formattedMonthly} ਹੈ ਜਿਸ ਵਿੱਚ ਕੋਈ ਲੁਕਿਆ ਖਰਚਾ ਨਹੀਂ ਹੈ। ` +
-      `ਸਾਡੀ ਟੀਮ 5 ਤੋਂ 8 ਦਿਨਾਂ ਵਿੱਚ ਸੇਵਾ ਸ਼ੁਰੂ ਅਤੇ ਟੈਸਟ ਕਰ ਦੇਵੇਗੀ।`
+      `ਤੁਹਾਡਾ ਸਾਫ਼-ਸੁਥਰਾ ਮਹੀਨਾਵਾਰ ਖਰਚਾ ₹${formattedMonthly} ਹੈ ਜਿਸ ਵਿੱਚ ਕੋਈ ਲੁਕਿਆ ਖਰਚਾ ਨਹੀਂ ਹੈ।` +
+      (range ? ` ਅੰਦਾਜ਼ਨ ਇੰਸਟਾਲੇਸ਼ਨ ਸਮਾਂ ${range.min} ਤੋਂ ${range.max} ਦਿਨ ਹੈ।` : "")
     );
   }
 
   return (
     `Based on your ${businessLabel} profile with ${summary.employees} staff across ${summary.sites} location(s), we recommend this transparent bundle. ` +
     `It includes ${itemNames} tailored for your operational requirements. ` +
-    `Your transparent monthly total is ₹${formattedMonthly} with zero hidden charges. ` +
-    `Standard on-site installation and testing is completed within 5 to 8 business days.`
+    `Your transparent monthly total is ₹${formattedMonthly} with zero hidden charges.` +
+    (range ? ` Estimated installation time is ${range.min} to ${range.max} days.` : "")
   );
 }
 

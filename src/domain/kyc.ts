@@ -302,9 +302,9 @@ export function evaluateKyc(
           pa: "ਦਸਤਾਵੇਜ਼ ਚਿੱਤਰ ਧੁੰਦਲਾ ਜਾਂ ਘੱਟ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਵਾਲਾ ਹੈ"
         },
         fix: {
-          en: "A team member will review your upload within 2 hours, or upload a sharper scan.",
-          hi: "हमारी टीम 2 घंटे के भीतर इसकी समीक्षा करेगी, या एक स्पष्ट स्कैन अपलोड करें।",
-          pa: "ਸਾਡੀ ਟੀਮ 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਮੀਖਿਆ ਕਰੇਗੀ, ਜਾਂ ਇੱਕ ਸਾਫ਼ ਸਕੈਨ ਅਪਲੋਡ ਕਰੋ।"
+          en: "Simulated: a team member would review your upload within 2 hours, or upload a sharper scan.",
+          hi: "सिम्युलेटेड: हमारी टीम 2 घंटे के भीतर इसकी समीक्षा करती, या एक स्पष्ट स्कैन अपलोड करें।",
+          pa: "ਸਿਮੂਲੇਟਿਡ: ਸਾਡੀ ਟੀਮ 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਮੀਖਿਆ ਕਰਦੀ, ਜਾਂ ਇੱਕ ਸਾਫ਼ ਸਕੈਨ ਅਪਲੋਡ ਕਰੋ।"
         }
       });
       audit.push({
@@ -837,9 +837,9 @@ export function evaluateKyc(
       gstCheck.status = "Human review";
       gstCheck.ruleId = "KYC_NAME_MATCH";
       gstCheck.reason = {
-        en: "Business name difference detected across documents. A person will verify within 2 hours.",
-        hi: "दस्तावेज़ों में व्यावसायिक नाम का अंतर मिला। 2 घंटे में एक अधिकारी जांच करेगा।",
-        pa: "ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਵਪਾਰਕ ਨਾਮ ਦਾ ਫਰਕ ਪਾਇਆ ਗਿਆ। 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਮੀਖਿਆ ਹੋਵੇਗੀ।"
+        en: "Business name difference detected across documents. Simulated: a person would verify within 2 hours.",
+        hi: "दस्तावेज़ों में व्यावसायिक नाम का अंतर मिला। सिम्युलेटेड: 2 घंटे में एक अधिकारी जांच करता।",
+        pa: "ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਵਪਾਰਕ ਨਾਮ ਦਾ ਫਰਕ ਪਾਇਆ ਗਿਆ। ਸਿਮੂਲੇਟਿਡ: 2 ਘੰਟਿਆਂ ਵਿੱਚ ਸਮੀਖਿਆ ਹੁੰਦੀ।"
       };
       gstCheck.fix = {
         en: "Our advisor will verify the trade name variation during onboarding callback.",
@@ -894,9 +894,9 @@ export function evaluateKyc(
     overallStatus = "Human review";
     statusPill = "Human review";
     summaryReason = {
-      en: "A person will check this within 2 hours. Your order is not blocked.",
-      hi: "एक अधिकारी 2 घंटे के भीतर इसकी समीक्षा करेगा। आपका ऑर्डर रुका नहीं है।",
-      pa: "ਇੱਕ ਅਧਿਕਾਰੀ 2 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਇਸਦੀ ਸਮੀਖਿਆ ਕਰੇਗਾ। ਤੁਹਾਡਾ ਆਰਡਰ ਰੁਕਿਆ ਨਹੀਂ ਹੈ।"
+      en: "Simulated: a person would check this within 2 hours. Your order is not blocked.",
+      hi: "सिम्युलेटेड: एक अधिकारी 2 घंटे के भीतर इसकी समीक्षा करता। आपका ऑर्डर रुका नहीं है।",
+      pa: "ਸਿਮੂਲੇਟਿਡ: ਇੱਕ ਅਧਿਕਾਰੀ 2 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਇਸਦੀ ਸਮੀਖਿਆ ਕਰਦਾ। ਤੁਹਾਡਾ ਆਰਡਰ ਰੁਕਿਆ ਨਹੀਂ ਹੈ।"
     };
   }
 

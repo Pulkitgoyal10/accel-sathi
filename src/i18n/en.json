@@ -95,7 +95,7 @@
     "purpose_delivery": "Coordinate on-site optical installation, router setup and order tracking",
     "purpose_regulatory": "Comply with Department of Telecom (DoT) and statutory DPDP Act record-keeping requirements",
     "retention_note": "Documents are not kept on our server in this demo; in production they would be auto-deleted 30 days after an abandoned order.",
-    "withdraw_note": "You may withdraw consent at any time prior to activation by contacting care@accelbusiness.in.",
+    "withdraw_note": "You may withdraw consent at any time before activation: close this tab or tap Reset in the demo menu. Nothing is stored.",
     "btn_agree": "Accept Purposes & Start Verification",
     "specimen_title": "Choose a Specimen Applicant",
     "specimen_subtitle": "Select any of the 12 synthetic small businesses to test OCR verification, registry cross-checks, and exception handling.",
@@ -104,10 +104,10 @@
     "doc_udyam": "Udyam Registration Certificate",
     "doc_address": "Electricity Bill / Address Proof",
     "doc_signatory": "Authorised Signatory ID",
-    "human_review_notice": "A person will check this within 2 hours. Your order is not blocked.",
+    "human_review_notice": "Simulated: a person would check this within 2 hours. Your order is not blocked.",
     "btn_digilocker": "Fast-Track with DigiLocker",
     "btn_esign": "Aadhaar e-Sign",
-    "btn_request_callback": "Request 2-Hour Callback",
+    "btn_request_callback": "Request callback (Simulated, 2-hour target)",
     "btn_proceed_step5": "Continue to Order Confirmation",
     "btn_back_quote": "Back to Quote",
     "esign_modal_title": "Aadhaar e-Sign (Simulated)",
@@ -136,7 +136,7 @@
     "Failed_title": "Verification Failed",
     "Failed_desc": "Document expired or name does not match registry. Human advisor review scheduled.",
     "HumanReview_title": "In Human Review",
-    "HumanReview_desc": "Our enterprise support team is reviewing your file. Callback within 2 hours."
+    "HumanReview_desc": "Simulated: a support team would review your file and call back within 2 hours."
   },
   "trackerSteps": {
     "step1_title": "Order Verified & Token Issued",
@@ -152,11 +152,11 @@
   },
   "handoff": {
     "title": "Speak with an Advisor",
-    "subtitle": "Prefer talking to a specialist? A dedicated relationship manager will call you within 2 hours.",
+    "subtitle": "Prefer talking to a specialist? Simulated: in a live service a relationship manager would call you within 2 hours.",
     "phoneLabel": "Toll-Free Helpline (Simulated): 1800-103-2026",
     "reasonPrompt": "How can we assist you today?",
     "requestCallback": "Request Callback",
-    "callbackSuccess": "Callback request registered. An advisor will contact you within 2 hours."
+    "callbackSuccess": "Simulated: callback request noted. No call is made in this demo; a live service would call within 2 hours."
   },
   "consent": {
     "title": "DPDP Act 2023 Compliant Consent",
@@ -194,8 +194,8 @@
     "milestone4": "Line Live & Certified",
     "milestone4_desc": "Day 5–8: Fibre connection activated and verified.",
     "whatsappUpdateBubble": "WhatsApp update sent",
-    "callbackBtn": "Need a person? One tap, callback in 2 hours",
-    "callbackRequested": "Callback requested! Dedicated advisor will contact you within 2 hours.",
+    "callbackBtn": "Need a person? One-tap callback (Simulated, 2-hour target)",
+    "callbackRequested": "Simulated: callback requested. No call is made in this demo; a live service would call within 2 hours.",
     "btnBackKyc": "Back to Smart KYC"
   },
   "upi_mandate": {
@@ -259,7 +259,13 @@
     "segment_prof": "Professional offices",
     "segment_multi": "Small multi-site businesses",
     "segment_mfg": "Small manufacturers",
-    "decisionTrace": "Decision trace"
+    "decisionTrace": "Decision trace",
+    "addonPrice": "+{price}/month ({unit}, × {qty})",
+    "addonAlsoAdds": "Also adds {name} (rule R_DEP)",
+    "rulesUpdated": "Updated by rules: {rules}",
+    "rulesUnchanged": "Re-quoted by the rules; no rule outcome changed",
+    "addonError": "Could not update the quote. Your previous bundle is unchanged.",
+    "addonsEmpty": "No add-ons are available for this profile."
   },
   "trustRegistry": {
     "rulesTitle": "Rule registry",

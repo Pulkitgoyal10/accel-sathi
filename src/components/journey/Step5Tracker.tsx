@@ -606,7 +606,10 @@ export function Step5Tracker({
 
         <div className="pt-2 border-t border-[#E3E6EC] flex items-center justify-between text-[11px] text-[#5B6475]">
           <span>Dedicated Advisor Callback</span>
-          <span className="font-semibold text-[#0F1A2E]">Guaranteed within 2 hours</span>
+          <span className="flex items-center gap-1.5 font-semibold text-[#0F1A2E]">
+            2-hour target
+            <Pill variant="simulated">{t("common.simulatedTag")}</Pill>
+          </span>
         </div>
       </div>
 

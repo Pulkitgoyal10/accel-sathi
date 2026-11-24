@@ -1,13 +1,16 @@
 import React from "react";
-import { describe, it, expect } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { render, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { Step3Quote } from "@/components/journey/Step3Quote";
 import { RegistryTables } from "@/components/trust/RegistryTables";
 import { RULE_REGISTRY } from "@/domain/rules";
 import aggregates from "@/data/aggregates.json";
 import type { AdvisorResultPayload } from "@/components/journey/Step2Advisor";
-import type { BundleResult } from "@/domain/bundle";
+import { addonCandidates, buildBundle, type BundleResult, type LeadProfileWithDevices } from "@/domain/bundle";
+import { parseCatalogue } from "@/domain/catalogue";
 import { quote } from "@/domain/quote";
 import type { RankedAlternative } from "@/domain/ranking";
 
@@ -161,5 +164,104 @@ describe("Step3Quote receipt: yearly figure comes from the server quote", () => 
     );
     fireEvent.click(screen.getAllByText("Continue to Smart KYC (Step 4) →")[0]);
     expect(selected?.quoteToken).toBe("QUOTE-TOKEN-FIXTURE");
+  });
+});
+
+describe("Step3Quote add-ons: rendered from the API, re-quoted by rules", () => {
+  const catalogue = parseCatalogue(JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../src/server/data/catalogue.json"), "utf8")));
+  const kirana: LeadProfileWithDevices = {
+    cityTier: 2, employeeCount: 3, numSites: 1, hasGstin: false, gstinStatus: null, segment: "micro",
+  };
+  const inr = (n: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+  /** Same shape /api/quote returns, computed with the real domain functions. */
+  function quoteResponse(productIds?: string[]) {
+    const b = productIds
+      ? buildBundle(kirana, { productIds }, { catalogue, priceMode: "mid" })
+      : buildBundle(kirana, { categories: ["Connectivity"] }, { catalogue, priceMode: "mid" });
+    return { ok: true, traceId: "trace-fixture", bundle: b, quote: quote(b), quoteToken: "QT", addons: addonCandidates(kirana, b, catalogue) };
+  }
+
+  let lastResponse: ReturnType<typeof quoteResponse> | undefined;
+  beforeEach(() => {
+    lastResponse = undefined;
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: { body?: string }) => {
+      const body = JSON.parse(init?.body ?? "{}");
+      lastResponse = quoteResponse(body.needs.productIds);
+      return { json: async () => lastResponse };
+    }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  function renderKirana() {
+    const initial = quoteResponse();
+    const payload = { ...initial, profile: kirana, explanation: "", source: "template" } as unknown as AdvisorResultPayload;
+    render(
+      <LocaleProvider>
+        <Step3Quote initialResult={payload} onProceedToKyc={() => {}} onBack={() => {}} onHandoffClick={() => {}} />
+      </LocaleProvider>,
+    );
+    return initial;
+  }
+
+  it("renders exactly the API's add-ons: same names, prices and R_DEP disclosure", () => {
+    const initial = renderKirana();
+    expect(initial.addons.length).toBeGreaterThan(0);
+    for (const a of initial.addons) {
+      const card = screen.getByTestId(`addon-${a.productId}`);
+      expect(within(card).getByTestId("addon-name")).toHaveTextContent(a.productName);
+      expect(within(card).getByTestId("addon-price")).toHaveTextContent(`+${inr(a.unitPriceInr)}/month (${a.unit}, × ${a.quantity})`);
+      if (a.alsoAdds) {
+        expect(within(card).getByTestId("addon-also-adds")).toHaveTextContent(`Also adds ${a.alsoAdds.productName} (rule R_DEP)`);
+      } else {
+        expect(within(card).queryByTestId("addon-also-adds")).toBeNull();
+      }
+    }
+    // Static IP on the AirFiber bundle discloses the fibre line before the tap.
+    const staticIp = initial.addons.find((a) => a.slot === "static_ip")!;
+    expect(staticIp.alsoAdds).toBeDefined();
+    expect(screen.queryByTestId("rules-updated")).toBeNull();
+  });
+
+  it("after a toggle re-quote: the new line's unit price equals the card's, and the rule diff is shown", async () => {
+    const initial = renderKirana();
+    const staticIp = initial.addons.find((a) => a.slot === "static_ip")!;
+    fireEvent.click(screen.getByTestId(`addon-${staticIp.productId}`));
+
+    await waitFor(() => expect(screen.getByTestId("rules-updated")).toHaveTextContent("Updated by rules: R_DEP"));
+    const line = lastResponse!.bundle.items.find((i) => i.productId === staticIp.productId)!;
+    expect(line.unitPriceInr).toBe(staticIp.unitPriceInr);
+    const dep = lastResponse!.bundle.items.find((i) => i.productId === staticIp.alsoAdds!.productId)!;
+    expect(dep.isDependencyAddition).toBe(true);
+    expect(screen.getByText(dep.productName)).toBeInTheDocument();
+    // Total shown is the server's new total.
+    expect(screen.getAllByText(inr(lastResponse!.bundle.monthlyTotalInr)).length).toBeGreaterThan(0);
+    // The card stays, now selected, so it can be removed.
+    expect(screen.getByTestId(`addon-${staticIp.productId}`)).toHaveAttribute("aria-pressed", "true");
+
+    // Removing it also drops what R_DEP added only for it.
+    fireEvent.click(screen.getByTestId(`addon-${staticIp.productId}`));
+    await waitFor(() => expect(screen.getByTestId(`addon-${staticIp.productId}`)).toHaveAttribute("aria-pressed", "false"));
+    expect(lastResponse!.bundle.items.map((i) => i.productId).sort()).toEqual(initial.bundle.items.map((i) => i.productId).sort());
+    expect(screen.getByTestId("rules-updated")).toHaveTextContent("Updated by rules: R_DEP");
+  });
+
+  it("a plain add (CCTV) says no rule outcome changed and grows the total by exactly its line", async () => {
+    const initial = renderKirana();
+    const cctv = initial.addons.find((a) => a.slot === "cctv")!;
+    expect(cctv.alsoAdds).toBeUndefined();
+    fireEvent.click(screen.getByTestId(`addon-${cctv.productId}`));
+    await waitFor(() => expect(screen.getByTestId("rules-updated")).toHaveTextContent("Re-quoted by the rules; no rule outcome changed"));
+    const line = lastResponse!.bundle.items.find((i) => i.productId === cctv.productId)!;
+    expect(line.unitPriceInr).toBe(cctv.unitPriceInr);
+    expect(lastResponse!.bundle.monthlyTotalInr - initial.bundle.monthlyTotalInr).toBe(line.totalMonthlyInr);
+  });
+
+  it("shows an error and keeps the bundle when the re-quote fails", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+    const initial = renderKirana();
+    fireEvent.click(screen.getByTestId(`addon-${initial.addons[0].productId}`));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Could not update the quote"));
+    expect(screen.getAllByText(inr(initial.bundle.monthlyTotalInr)).length).toBeGreaterThan(0);
   });
 });

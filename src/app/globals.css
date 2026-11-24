@@ -83,3 +83,9 @@ body {
 .has-sticky-cta {
   padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
+
+/* Height of the mobile StickyCTA (pt-3 + 48px button + pb-4 + border), without the safe-area inset.
+   Screens that show it pad their bottom by this + env(safe-area-inset-bottom). */
+:root {
+  --sticky-cta-height: 5rem;
+}

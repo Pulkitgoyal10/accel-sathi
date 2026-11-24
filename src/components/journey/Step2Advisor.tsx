@@ -13,6 +13,7 @@ import {
   Clock,
   Check,
 } from "lucide-react";
+import type { AddonCandidate } from "@/domain/bundle";
 import type { BundleResult } from "@/domain/bundle";
 import type { QuoteResult } from "@/domain/quote";
 import type { BusinessProfile } from "@/domain/eligibility";
@@ -44,6 +45,8 @@ export interface AdvisorResultPayload {
   traceId?: string;
   /** Signed quote (2 h). /api/order recomputes the price from it; the client never sends a price. */
   quoteToken?: string;
+  /** One-tap add-ons from catalogue slots, with what R_DEP would add alongside. */
+  addons?: AddonCandidate[];
 }
 
 interface Step2AdvisorProps {

@@ -147,6 +147,31 @@ export function getProductPrice(product: Product, mode: "mid" | "min" | "max" = 
 }
 
 /**
+ * R_DEP auto-add: the cheapest eligible product from `product.requiresOneOf`, or null.
+ * Shared by buildBundle and addonCandidates so the add-on card discloses exactly what
+ * a re-quote would add.
+ */
+export function pickPrerequisite(
+  product: Product,
+  profile: BusinessProfile,
+  catalogueMap: Map<string, Product>,
+  priceMode: "mid" | "min" | "max" = "mid"
+): { product: Product; price: number } | null {
+  const eligiblePrereqs: { product: Product; price: number }[] = [];
+  for (const reqId of product.requiresOneOf) {
+    const reqProd = catalogueMap.get(reqId);
+    if (!reqProd) continue;
+    if (evaluate(reqProd, profile, { checkDependencies: false }).eligible) {
+      eligiblePrereqs.push({ product: reqProd, price: getProductPrice(reqProd, priceMode) });
+    }
+  }
+  if (eligiblePrereqs.length === 0) return null;
+  // Pick cheapest prerequisite (stable sort keeps catalogue order on ties)
+  eligiblePrereqs.sort((a, b) => a.price - b.price);
+  return eligiblePrereqs[0];
+}
+
+/**
  * Builds an optimal, dependency-resolved telecom bundle for a business.
  */
 export function buildBundle(
@@ -271,26 +296,10 @@ export function buildBundle(
 
     const satisfiesPrereq = product.requiresOneOf.some(id => currentBundleIds.has(id));
     if (!satisfiesPrereq) {
-      // Find eligible connectivity candidates from requires_one_of
-      const eligiblePrereqs: { product: Product; price: number }[] = [];
-      for (const reqId of product.requiresOneOf) {
-        const reqProd = catalogueMap.get(reqId);
-        if (!reqProd) continue;
-
-        const evalReq = evaluate(reqProd, profile, { checkDependencies: false });
-        if (evalReq.eligible) {
-          eligiblePrereqs.push({
-            product: reqProd,
-            price: getProductPrice(reqProd, priceMode),
-          });
-        }
-      }
-
-      if (eligiblePrereqs.length > 0) {
-        // Pick cheapest prerequisite
-        eligiblePrereqs.sort((a, b) => a.price - b.price);
-        const best = eligiblePrereqs[0].product;
-        const bestPrice = eligiblePrereqs[0].price;
+      const pick = pickPrerequisite(product, profile, catalogueMap, priceMode);
+      if (pick) {
+        const best = pick.product;
+        const bestPrice = pick.price;
         const qty = calculateQuantity(best, profile, quantities);
 
         currentBundleIds.add(best.productId);
@@ -370,6 +379,94 @@ function describeWinner(slot: string, ranked: RankedAlternative[], segment: stri
   if (parts.length === 0) parts.push("best overall balance of price, fit and install time");
   const label = slot.replace(/_/g, " ");
   return `Best of ${ranked.length} ${label} options for ${segment ?? "small business"}: ${parts.join(", ")}, ${b.installSpeed.raw}-day install`;
+}
+
+// ── Add-ons (from catalogue slots, never a product list) ─────────────────────
+
+/** Slots offered as one-tap add-ons on the quote screen. A slot list, not product IDs. */
+export const ADDON_SLOTS = ["static_ip", "cctv", "failover", "mobile"] as const;
+
+export interface AddonCandidate {
+  productId: string;
+  productName: string;
+  slot: string;
+  unit: string;
+  /** Quantity a re-quote would use (same calculateQuantity as buildBundle). */
+  quantity: number;
+  /** Unit price at the bundle's price mode (same getProductPrice as buildBundle). */
+  unitPriceInr: number;
+  /** What R_DEP would auto-add because no prerequisite is in the bundle, if anything. */
+  alsoAdds?: { productId: string; productName: string };
+}
+
+/**
+ * Catalogue products whose slot is in `slots`, that pass eligibility for this profile
+ * and are not already in the bundle. Each one discloses the product R_DEP would add
+ * with it (computed with pickPrerequisite, the same logic buildBundle uses). Products
+ * whose dependency cannot be met by any eligible product are left out.
+ */
+export function addonCandidates(
+  profile: LeadProfileWithDevices,
+  bundle: Pick<BundleResult, "items">,
+  catalogue: Product[],
+  slots: readonly string[] = ADDON_SLOTS,
+  priceMode: "mid" | "min" | "max" = "mid"
+): AddonCandidate[] {
+  const catalogueMap = new Map<string, Product>(catalogue.map(p => [p.productId, p]));
+  const inBundle = new Set(bundle.items.map(i => i.productId));
+  const out: AddonCandidate[] = [];
+
+  for (const product of catalogue) {
+    if (!slots.includes(product.slot) || inBundle.has(product.productId)) continue;
+    if (!evaluate(product, profile, { checkDependencies: false }).eligible) continue;
+
+    let alsoAdds: AddonCandidate["alsoAdds"];
+    const deps = product.requiresOneOf ?? [];
+    if (deps.length > 0 && !deps.some(id => inBundle.has(id))) {
+      const pick = pickPrerequisite(product, profile, catalogueMap, priceMode);
+      if (!pick) continue;
+      alsoAdds = { productId: pick.product.productId, productName: pick.product.productName };
+    }
+
+    out.push({
+      productId: product.productId,
+      productName: product.productName,
+      slot: product.slot,
+      unit: product.unit,
+      quantity: calculateQuantity(product, profile),
+      unitPriceInr: getProductPrice(product, priceMode),
+      ...(alsoAdds ? { alsoAdds } : {}),
+    });
+  }
+
+  const slotOrder = (slot: string) => slots.indexOf(slot);
+  return out.sort((a, b) => slotOrder(a.slot) - slotOrder(b.slot) || a.unitPriceInr - b.unitPriceInr);
+}
+
+/**
+ * Rule IDs whose outcome differs between two bundles: R_DEP when a dependency
+ * auto-add appears or disappears, and the failing rules of a product newly held in
+ * `after`. A held product that is simply no longer requested is not a rule change
+ * (a category-mode bundle lists every ineligible candidate; a re-quote only those asked
+ * for). Sorted, unique. Empty when only the item list changed.
+ */
+export function changedRuleIds(
+  before: Pick<BundleResult, "items" | "held" | "additionsForDependency">,
+  after: Pick<BundleResult, "items" | "held" | "additionsForDependency">
+): string[] {
+  const changed = new Set<string>();
+  const depKey = (d: DependencyAddition) => `${d.productId}<-${d.addedFor}`;
+  const depsBefore = new Set(before.additionsForDependency.map(depKey));
+  const depsAfter = new Set(after.additionsForDependency.map(depKey));
+  for (const k of depsBefore) if (!depsAfter.has(k)) changed.add("R_DEP");
+  for (const k of depsAfter) if (!depsBefore.has(k)) changed.add("R_DEP");
+
+  const heldKey = (h: HeldProduct) => h.reasons.map(r => `${h.productId}:${r.ruleId}`);
+  const heldBefore = new Set(before.held.flatMap(heldKey));
+  const heldAfter = new Set(after.held.flatMap(heldKey));
+  for (const k of heldAfter) if (!heldBefore.has(k)) changed.add(k.split(":")[1]);
+
+  return Array.from(changed).sort();
 }
 
 // ── Named Recipes Configuration Data ──────────────────────────────────────────

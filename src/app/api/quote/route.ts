@@ -1,8 +1,8 @@
 import { type NextRequest } from "next/server";
 import { QuoteRequestSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
-import { getProductById } from "@/server/data";
-import { buildBundle } from "@/domain/bundle";
+import { getCatalogue, getProductById } from "@/server/data";
+import { ADDON_SLOTS, addonCandidates, buildBundle } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
 import { getPopularity } from "@/server/demandSignal";
 import { logSafe } from "@/server/logSafe";
@@ -56,6 +56,9 @@ export async function POST(request: NextRequest) {
     yearlyDiscountPercent: options.yearlyDiscountPercent ?? 10,
   });
 
+  // One-tap add-ons for the quote screen: catalogue slots, eligibility and R_DEP disclosure.
+  const addons = addonCandidates(profile, bundle, getCatalogue(), ADDON_SLOTS, SIGNED_PRICE_MODE);
+
   const outcomes = bundleOutcomes(bundle, profile, catalogue);
   const quoteToken = await issueQuoteToken(bundle, profile, outcomes, traceId);
 
@@ -69,6 +72,7 @@ export async function POST(request: NextRequest) {
       bundle,
       quote: quoteResult,
       quoteToken,
+      addons,
     },
     200,
     { [TRACE_HEADER]: traceId }

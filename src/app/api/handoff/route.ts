@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
 
   return jsonResponse({
     ok: true,
-    message: "A dedicated Airtel SYNC business advisor will contact you within 2 hours.",
+    message: "Simulated: no call is made in this demo. In a live service an advisor would call back within 2 hours.",
     slaMinutes: 120,
     preferredLanguage,
     simulated: true,

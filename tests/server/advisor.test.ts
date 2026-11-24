@@ -200,7 +200,13 @@ describe("Advisor API & AI Resilience (Phase P5)", () => {
       const enExplanation = getTemplateExplanation(mockSummary, "en");
       expect(enExplanation).toContain("transparent monthly total");
       expect(enExplanation).toContain("1,399");
-      expect(enExplanation).toContain("5 to 8 business days");
+      // R2a: no fixed "5 to 8 business days"; the range comes from the tracker or is omitted.
+      expect(enExplanation).not.toContain("5 to 8 business days");
+      expect(enExplanation).not.toMatch(/installation/i);
+      const withRange = getTemplateExplanation({ ...mockSummary, installRangeDays: { min: 7, max: 10 } }, "en");
+      expect(withRange).toContain("Estimated installation time is 7 to 10 days.");
+      expect(getTemplateExplanation({ ...mockSummary, installRangeDays: { min: 7, max: 10 } }, "hi")).toContain("7 से 10 दिन");
+      expect(getTemplateExplanation({ ...mockSummary, installRangeDays: { min: 7, max: 10 } }, "pa")).toContain("7 ਤੋਂ 10 ਦਿਨ");
     });
 
     it("calls explainRecommendation and falls back gracefully to template when API key is missing", async () => {
