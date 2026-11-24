@@ -76,7 +76,7 @@ We ask for itemised, purpose-specific consent before any document step, and sign
 Those systems keep persistent customer records, which is the opposite of our design, and the GPL-licensed ones could not be copied into this code. We took ideas only and wrote the rules from scratch in plain TypeScript. That is also what lets the decision layer stay small enough to review.
 
 ### Q21: Does it work on a phone?
-The layout is designed from 360 px up with no horizontal scroll, and the E2E suite passes at 390×844, 360×800 and 1280×800 locally (36 of 36 on 2026-11-24). It has not been tested on a real Android phone, and the production E2E run is not fully green: two WhatsApp and lookup tests fail intermittently in a full run from one address and pass alone.
+The layout is designed from 360 px up with no horizontal scroll, and the E2E suite passes at 390×844, 360×800 and 1280×800 locally (36 of 36 on 2026-11-24). It has not been tested on a real Android phone, and the production E2E run is only intermittently green: the per-client rate limit (HTTP 429) trips the GSTIN lookup tests when a full suite runs from one address.
 
 ### Q22: Why does the clinic bundle have two broadband lines?
 The failover product requires a fibre base, so the catalogue's dependency rule adds Biz Fibre 100 beside the AirFiber that won the ranking. The receipt says so on that line. If a customer already has a fibre line, the next step is to let them tell the advisor so; that is not built.

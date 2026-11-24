@@ -38,7 +38,7 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await submitAdvisorBtn.click();
 
     // Step 3: Quote & Price
-    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 10000 });
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 30000 });
 
     // Accept price & proceed to Smart KYC (Step 4)
     const proceedToKycBtn = page.locator("button", { hasText: "Continue to Smart KYC (Step 4) →" }).first();
@@ -156,6 +156,7 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
   test("d) Dual-channel parity: /whatsapp produces identical bundle pricing to /journey", async ({
     page,
   }) => {
+    test.setTimeout(90000); // live Gemini can take 11 s or more per advisor call
     // 1. Get price in /journey for Shop + 2 staff + No GSTIN + Connectivity
     await page.goto("/journey");
     await page.locator("button", { hasText: "I don't have a GSTIN" }).click();
@@ -163,8 +164,8 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await page.locator("button", { hasText: "Calculate Transparent Quote" }).click();
 
     // Extract monthly price from journey
-    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100");
-    await expect(page.locator("body")).toContainText("₹1,697/month");
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 30000 });
+    await expect(page.locator("body")).toContainText("₹1,697/month", { timeout: 30000 });
 
     // 2. Complete WhatsApp flow for same inputs
     await page.goto("/whatsapp");
@@ -182,8 +183,8 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await page.locator("button", { hasText: "Broadband Wi-Fi only" }).click();
 
     // WhatsApp shows quote card
-    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 10000 });
-    await expect(page.locator("body")).toContainText("₹1,697/mo");
+    await expect(page.locator("body")).toContainText("Biz 5G AirFiber 100", { timeout: 30000 });
+    await expect(page.locator("body")).toContainText("₹1,697/mo", { timeout: 30000 });
   });
 
   // Test e: Language switch keeps state; Back button keeps state
@@ -210,7 +211,14 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
     await expect(page.locator("#gstin-input")).toHaveValue("32TTNXB7384T1ZW");
 
     // Verify and proceed to Step 2
+    // The lookup route allows 10 requests a minute per client. A full suite run against production
+    // from one address can hit that, so retry once after the window moves on.
     await page.locator("#gstin-verify-btn").click();
+    const verified = page.locator("body").filter({ hasText: "GSTIN Verified in Registry" });
+    if (!(await verified.waitFor({ timeout: 10000 }).then(() => true, () => false))) {
+      await page.waitForTimeout(30000);
+      await page.locator("#gstin-verify-btn").click();
+    }
     await expect(page.locator("body")).toContainText("GSTIN Verified in Registry", { timeout: 10000 });
     await page.locator("button", { hasText: "Yes, this is my business" }).click();
 
