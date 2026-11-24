@@ -2,7 +2,7 @@
 
 **Replaces** `plan/BUILD_PLAN.md` as the active queue once the human switches to it (T1–T11 stay there as completed history). `plan/1_PROBLEM_AND_SOLUTION.md` (why) and `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` (status) are still live.
 
-This plan was written on 2026-11-24 from the Round 2 judge audit: `docs/audit/JUDGE_SCORECARD.md` (findings R-1 … R-12), `docs/audit/IDEAS.md` (scored ideas) and `docs/audit/WINNING_NARRATIVE.md`. Budget: **12 h left, ~6 h of build, 6 h kept for rehearsal.**
+This plan was written on 2026-11-24 from the Round 2 judge audit: `docs/audit/JUDGE_SCORECARD.md` (findings R-1 … R-12), `docs/audit/IDEAS.md` (scored ideas) and `docs/audit/WINNING_NARRATIVE.md`. Budget: **12 h left, ~6 h of build, 6 h kept for rehearsal.** It was then reviewed independently on the same day (see **Review changes** at the bottom); the review re-ran the critical/high findings on localhost and changed the queue.
 
 ---
 
@@ -18,6 +18,7 @@ This plan was written on 2026-11-24 from the Round 2 judge audit: `docs/audit/JU
 8. **Never** delete, skip or `.only` an existing test to make a run pass. If a test is genuinely wrong (for example, it asserts old copy or old prices that this task intentionally changed), change it and list every changed expectation in the report as `old → new`.
 9. Never invent a number. Every figure in UI, docs or tests comes from running code or from `src/data/aggregates.json`.
 10. `AGENTS.md` overrides anything here.
+11. **Timebox.** If a task runs past 1.5× its estimate, stop at the last green step, commit `WIP <ID>: …`, and tell the human. A half-finished security change on `main` is worse than none: never ask the human to merge a red branch.
 
 ### Standard checks (referred to as CHECKS below)
 
@@ -37,180 +38,302 @@ npm.cmd run check:secrets
 
 | ID | Task | Tier | Depends on | Est. | Status |
 |---|---|---|---|---|---|
-| R1 | Signed quote token; `/api/order` recomputes the price (fixes R-1, R-2) | MUST | — | 1.5 h | [ ] |
-| R2 | Add-ons from the catalogue + finish Hindi/Punjabi on S2–S5 + honest SLA copy | MUST | — | 1.25 h | [ ] |
-| R3 | API hardening: lookup timing, near-match, fixed discount, idempotency body hash, client IP | MUST | R1 | 1 h | [ ] |
-| R4 | AI explanation guard (numbers and claims) | SHOULD | — | 0.5 h | [ ] |
-| R5 | Verifiable receipt: QR on S3/S5 + `/verify` recompute page | SHOULD | R1 | 1 h | [ ] |
-| R6 | What-if drawer on S3 | COULD | R2, R5 | 1.5 h | [ ] |
+| R1 | Signed quote token; `/api/order` recomputes the price; server fixes `priceMode` (fixes R-1, R-2, R-13) | MUST | — | 2 h | [ ] |
+| R2a | Add-ons from the catalogue (with dependency disclosure) + honest SLA copy + CTA padding | MUST | R1 | 0.75 h | [ ] |
+| R3 | API hardening: lookup timing, fixed discount, idempotency body hash, client IP, near-match checksum gate | MUST | R1 | 0.75 h | [ ] |
+| R2b | Hindi/Punjabi on the demo path (S2–S5) + i18n key-parity test | SHOULD | R2a | 0.75 h | [ ] |
+| R5 | Verifiable receipt: `/verify` recompute page + link and QR on S3 | SHOULD | R1 | 1 h | [ ] |
+| R4 | AI explanation guard (banned claims + rupee amounts) | COULD | — | 0.4 h | [ ] |
+| ~~R6~~ | ~~What-if drawer on S3~~ | **CUT** | — | — | n/a |
 | R-final | Re-verify everything + update status, demo script and JUDGE_QA | MUST (always last) | everything you built | 1 h | [ ] |
 
-**Cut line:** R1 → R2 → R3 → R-final is the floor (4.75 h). R4 and R5 bring it to ~6.25 h. If you are behind after R3, skip R4 and do R5 (R5 is the visible security moment). **R6 is below the cut**: build it only if R1–R5 are merged with ≥ 2.5 h of build time left. Otherwise it becomes a talking point ("the add-ons already re-run the rules live").
+**Cut line:** R1 → R2a → R3 → R-final is the floor (4.5 h). R2b and R5 bring it to 6.25 h. If you are behind after R3, do R2b (every judge sees the Hindi screens) and shrink R5 to the API + page + S3 link (no QR). **R4 is below the cut**: build it only with ≥ 0.5 h left after R5; otherwise demo with the template tag visible and use the WINNING_NARRATIVE Q&A 3 fallback. **R6 is cut** for this round: it is a talking point ("the add-ons already re-run the rules live and name the rule that changed").
 
-Human-only items (no session needed, ~15 min total, do them any time):
+Human-only items (no session needed, ~20 min total). **The first three must happen before R1 starts.**
+- **Merge `audit/round2` into `main`** (this plan, the audit docs and screenshots). Rule 2 makes every task branch from `main`, so the task sessions cannot see this plan until it is there.
+- **Point `/next-task` at this plan:** `.claude/commands/next-task.md` and `CLAUDE.md` ("Where the plan lives") still name `plan/BUILD_PLAN.md`. Change both to `plan/BUILD_PLAN_2.md` (one line each), or start each session with "Do the next task from plan/BUILD_PLAN_2.md".
+- **Note the current production deployment** (Vercel → Deployments → the one marked Current) so you can use Instant Rollback if a merged task breaks the live demo.
+- After **each** merge: wait for the Vercel deploy, then a 1-minute manual smoke on production at phone width (Hindi kirana to price; clinic GSTIN to order). If it is broken, roll back first, debug second.
 - GitHub → Settings → Branches → protect `main`, require PR review from Code Owners (makes JUDGE_QA Q6 true).
 - Try the judge MCP in Claude Desktop once (`plan/MCP_SETUP.md`) and keep a screenshot.
-- Confirm which commit production serves (Vercel dashboard → Deployments).
+- Confirm which commit production serves before R-final step 3 (Vercel dashboard → Deployments).
 
 ---
 
 ## R1 — Signed quote token; `/api/order` recomputes the price — PLAN FIRST
 
-**Why:** Security judge + Engineering judge. Finding **R-1 (Critical)**: `POST /api/order` signs any client-supplied `bundle` (a P05 Biz Fibre 1G order at ₹1/month was signed and shown by `/api/tracker`). Finding **R-2 (High)**: `maskedGstin` is a free string, so "Ramesh Kumar 9876543210" was signed into the token. This is the one finding that loses the security judge outright.
+**Why:** Security judge + Engineering judge. Finding **R-1 (Critical)**: `POST /api/order` signs any client-supplied `bundle` (a P05 order at ₹1/month was signed and shown by `/api/tracker`; re-confirmed by the review on localhost: the token payload carried `monthlyTotalInr:1`). Finding **R-2 (High)**: `maskedGstin` is a free string, so "Ramesh Kumar 9876543210" was signed into the token (re-confirmed). New finding **R-13 (Medium, from the review)**: `/api/quote` accepts `options.priceMode` from the client (`"min"` gives ₹1,796 instead of ₹2,046 for the same bundle), so a signed quote token must never be built with a client-chosen price mode. This is the one finding that loses the security judge outright.
 
 **Prompt:**
 ```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (rules + R1), docs/audit/JUDGE_SCORECARD.md
-§4 R-1/R-2, src/server/tokens.ts, src/server/schemas.ts, src/app/api/order/route.ts,
-src/app/api/quote/route.ts, src/app/api/advisor/route.ts, src/server/decisionTrace.ts,
-src/domain/bundle.ts, src/domain/quote.ts, src/components/journey/Step3Quote.tsx,
-src/components/journey/Step5Tracker.tsx, src/app/whatsapp/page.tsx (order call ~l.513),
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (rules + R1 + Review changes),
+docs/audit/JUDGE_SCORECARD.md §4 R-1/R-2, src/server/tokens.ts, src/server/schemas.ts,
+src/app/api/order/route.ts, src/app/api/quote/route.ts, src/app/api/advisor/route.ts,
+src/app/api/tracker/route.ts, src/server/decisionTrace.ts, src/server/apiDocs.ts,
+src/domain/bundle.ts (buildBundle options.quantities), src/domain/quote.ts,
+src/components/journey/Step3Quote.tsx, src/components/journey/Step5Tracker.tsx,
+src/app/journey/page.tsx, src/app/whatsapp/page.tsx (order call ~l.513-550),
 and tests/server/{orderIdempotency,consoleFeed,channels_parity,server}.test.ts.
 Write a plan and wait for go.
 
 0. REPRODUCE FIRST. Add tests/security/orderIntegrity.test.ts. Get a consent token from
    the consent route, then POST /api/order with a bundle whose monthlyTotalInr is 1 and
-   whose items say P05 at ₹1. Assert the signed order token's monthlyTotalInr equals the
-   catalogue-computed total, NOT 1. Run it and confirm it FAILS before changing code.
+   whose items say P05 at ₹1, and maskedGstin "Ramesh Kumar 9876543210". Assert the
+   signed order token's monthlyTotalInr equals the catalogue-computed total, NOT 1, and
+   that the payload has no maskedGstin. Run it and confirm it FAILS before changing code.
 
-1. tokens.ts: add signQuoteToken / verifyQuoteToken (HS256, typ "quote", 2h). Payload:
-   { v:1, items:[{id, qty}], monthlyTotalInr, oneTimeSetupInr, contractMonths,
-     segment ("micro"|"prof"|"multi"|"mfg"), ruleCodes: string[], maskedGstin?,
-     maskedUdyam?, traceId }. No names, no free text. maskedGstin must match
-     /^\d{2}•{9}[0-9A-Z]{4}$/ and is derived server-side with maskGstin(), never copied
-     from the client.
+1. tokens.ts: add signQuoteToken / verifyQuoteToken (HS256, typ "quote", 2h; verify must
+   reject typ "consent" and "order", and the existing verifiers must reject typ "quote").
+   Payload: { v:1, profile:{ cityTier, employeeCount, numSites, hasGstin, gstinStatus,
+   segment }, items:[{id, qty}], monthlyTotalInr, oneTimeSetupInr, contractMonths,
+   maxTypicalInstallDays, ruleCodes: string[], traceId }.
+   Only enums and integers: no names, no free text, NO GSTIN/Udyam (masked or not).
+   The minimal profile is required because buildBundle needs it for eligibility and
+   quantities; without it the recompute in step 3 would differ and every order would 409.
 2. /api/quote and /api/advisor: return quoteToken alongside the existing fields (do not
-   remove any field; UI and tests read them). ruleCodes come from the same outcome list
-   decisionTrace already logs.
+   remove any field; UI and tests read them). The token is ALWAYS built with
+   priceMode "mid": in /api/quote, ignore options.priceMode for the token and for the
+   returned bundle (keep the schema field accepted so old clients don't 400, but it has
+   no effect; R3 removes it). ruleCodes come from the same outcome list decisionTrace
+   already logs.
 3. /api/order: new body { consentToken, quoteToken, yearly?: boolean, segment? }.
-   Verify both tokens. RECOMPUTE: rebuild the bundle in productIds mode from the token's
-   items via buildBundle + the catalogue (getProductById), then quote(); the signed
-   order uses the recomputed totals. If the recomputed total differs from the token's,
-   return 409 QUOTE_STALE (catalogue changed). Never read a price from the request body.
-   Drop `bundle`, `maskedGstin` and `maskedUdyam` from OrderRequestSchema (the masks come
-   from the quote token). Keep orderDateIso server-side (DEMO_TODAY), not from the body.
-   Keep idempotency behaviour exactly as today (R3 adds body binding).
+   Verify both tokens. RECOMPUTE: buildBundle(token.profile, { productIds: token item
+   ids }, { catalogue, priceMode: "mid", quantities: {id: qty} }) then quote(); the signed
+   order uses the recomputed totals and the recomputed bundle feeds
+   computeTrackerTimeline. If the recomputed total or item list differs from the
+   token's, return 409 QUOTE_STALE. Never read a price, product name or mask from the
+   request body. Drop `bundle`, `maskedGstin`, `maskedUdyam` and `orderDateIso` from
+   OrderRequestSchema; orderDateIso is DEMO_TODAY server-side. Remove maskedGstin and
+   maskedUdyam from OrderTokenPayload and from the /api/tracker response (data
+   minimisation: the tab already holds the mask for display). Keep idempotency
+   behaviour exactly as today (R3 adds body binding).
 4. Client: Step3Quote keeps the latest quoteToken in journey state (sessionStorage, as
    today) and refreshes it after each add-on toggle; Step5Tracker and /whatsapp send
-   quoteToken instead of bundle.
-5. Update existing order tests to the new body; list every changed expectation old → new.
+   quoteToken instead of bundle. Step5Tracker shows the masked GSTIN from journey state
+   (the page already passes maskGstin(gstin)); /whatsapp drops its hard-coded
+   "03•••••••••1ZB". Step3Quote's yearly figure comes from quote.yearlyPlan
+   (server), not `baseMonthly * 0.9` in the component.
+5. Update existing order tests and src/server/apiDocs.ts examples to the new body; list
+   every changed expectation old → new.
 6. Add a property-style test: for 20 seeded random profiles (segment, employees 1–30,
-   sites 1–4, hasGstin), quote → order; assert order token total === quote().monthlyTotalInr
-   and the items match.
+   sites 1–4, cityTier 1–2, hasGstin), quote → order; assert order token total ===
+   quote().monthlyTotalInr, the items match, and no order returns 409.
 7. /docs/api is generated from Zod, so confirm it shows the new order body.
 8. Update plan/2 §1 with a new row "Order integrity — VALIDATED (tests …)" and §5 item 3.
 ```
 
 **DoD:** CHECKS all pass, plus:
 ```powershell
-npx.cmd vitest run tests/security/orderIntegrity.test.ts
-npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844"
+npx.cmd vitest run tests/security/orderIntegrity.test.ts tests/server/orderIdempotency.test.ts tests/server/channels_parity.test.ts
+npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800"
+Select-String -Path src\app\api\order\route.ts -Pattern "bundle\.monthlyTotalInr","bundle\.items","maskedGstin"
+Select-String -Path src\components\journey\*.tsx,src\app\whatsapp\page.tsx -Pattern "\* 0\.9","1ZB"
 ```
-The integrity test must include the ₹1 tamper case (rejected or recomputed), the free-text `maskedGstin` case (not present in the token), the tampered quote token (401), and the property test.
+Both `Select-String` lines must print nothing. `tests/security/orderIntegrity.test.ts` must contain, as separately named tests:
+- the ₹1 tamper: a body with the old `bundle` field → order total is the catalogue total (the field is stripped or the request is 400; never ₹1);
+- the free-text `maskedGstin` case: not present anywhere in the order token payload or the tracker response;
+- a tampered quote token (payload edited, signature kept) → 401; an expired quote token → 401; a consent token sent as `quoteToken` → 401;
+- `/api/quote` with `priceMode:"min"` → the quote token's total equals the `"mid"` total;
+- a quote token whose items no longer match the catalogue (stub the catalogue in the test) → 409 QUOTE_STALE;
+- the 20-profile property test.
+Report the first run of the step-0 test (it must have failed) with its assertion message.
 
 **Resume:** if `signQuoteToken` exists and `tests/security/orderIntegrity.test.ts` passes, continue at step 4 (client). If the client sends `quoteToken`, continue at step 5.
 
 ---
 
-## R2 — Add-ons from the catalogue + finish Hindi/Punjabi + honest SLA copy
+## R2a — Add-ons from the catalogue + honest SLA copy + CTA padding
 
-**Why:** Demo judge + UX judge. Scorecard "ways we lose" #2 and #3. `Step3Quote.tsx:110-135` hard-codes four add-on cards with **wrong IDs and invented prices**: "Static IPv4 /29 +₹300" adds P08 Business Postpaid 599, "Secure Cloud CCTV +₹200" adds P19 Cloud POS, "Backup Failover +₹450" adds P17 Cloud Backup. In Hindi mode, S2 chips, the S3 headings and CTA, and the S4 consent titles are English (screens `docs/audit/screens/hi-03`, `hi-04`, `hi-06`). "2-hour human review", the handoff SLA and `care@accelbusiness.in` are invented copy.
+**Why:** Demo judge + Engineering judge. Scorecard "ways we lose" #2. `Step3Quote.tsx:110-135` hard-codes four add-on cards with **wrong IDs and invented prices** (confirmed against `catalogue.json` in review): "Static IPv4 /29 +₹300" adds P08 Business Postpaid 599, "Secure Cloud CCTV +₹200" adds P19 Cloud POS & Billing, "Backup Failover +₹450" adds P17 Cloud Backup 1 TB. The correct products are P11 Static IP (₹200–300), P23 Cloud CCTV (₹199–299), P09 Backup Failover (₹499–599). **Demo trap found in review:** P11 and P09 require a fibre line (`requiresOneOf` P01/P02/P03…), so on the kirana bundle (AirFiber P04) adding Static IP auto-adds Biz Fibre 100 by R_DEP and the total jumps (localhost, 3 staff: ₹2,046 → ₹3,395). P23 CCTV works on AirFiber (₹2,046 → ₹2,544). The card must say so before the tap. "2-hour human review", the handoff SLA and `care@accelbusiness.in` are invented copy (R-10).
 
 **Prompt:**
 ```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R2), docs/audit/JUDGE_SCORECARD.md
-(Judge 2, Judge 5, R-10), src/components/journey/Step2Advisor.tsx, Step3Quote.tsx,
-Step4Kyc.tsx, Step5Tracker.tsx, src/i18n/{en,hi,pa}.json, docs/I18N_REVIEW.md,
-src/server/data/catalogue.json, src/domain/kyc.ts (summaryReason for Human review),
-src/app/api/handoff/route.ts, and look at docs/audit/screens/hi-*.png and en-04*.png.
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R2a + Review changes),
+docs/audit/JUDGE_SCORECARD.md (Judge 5, R-10), src/components/journey/Step3Quote.tsx,
+src/domain/bundle.ts, src/domain/eligibility.ts, src/server/data/catalogue.json (field
+"slot", "requiresOneOf"), src/app/api/quote/route.ts, src/app/api/advisor/route.ts,
+src/domain/kyc.ts (Human review summary), src/app/api/handoff/route.ts,
+src/server/ai.ts (getTemplateExplanation), src/i18n/{en,hi,pa}.json, and look at
+docs/audit/screens/en-04*.png.
 
-1. ADD-ONS FROM DATA. Replace the hard-coded availableAddons array. The add-on list is
-   the catalogue products whose slot is one of [static_ip (P11), cctv (P23),
-   failover (P09), mobile (P07)], looked up by ID from data the page already receives
-   (bundle.ranking / notSelected / held) or from a small server-provided list. The price
-   shown is the price the rules will charge (same priceMode "mid" as buildBundle). If
-   the client cannot know that without a round trip, show "price after update" and
-   let the re-quote show the number. NO hard-coded rupee figure in the component.
-   Product names come from the catalogue.
-2. After a toggle re-quotes, show one line "Updated by rules: <ruleId list that changed>"
-   (diff of held/items between the old and new bundle). This is the visible dynamicity.
-3. TRANSLATE every user-visible hard-coded string in Step2Advisor (staff/site/spend chips,
-   "Restaurant / Cafe / Food", "Other Business", sub-headings), Step3Quote (headings,
-   "Pay annually", CTA "Continue to Smart KYC (Step 4) →", add-on texts), Step4Kyc
-   consent purpose titles and Step5Tracker headings into src/i18n/{en,hi,pa}.json. Add
-   every new hi/pa string to docs/I18N_REVIEW.md as "pending review". Keep en text
-   identical where E2E tests assert it, or update the test and list old → new.
-4. HONEST COPY. "within 2 hours" / "2-Hour" → keep the words only together with a
+1. ADD-ONS FROM DATA, NOT A PRODUCT LIST. Add a pure function in src/domain (e.g.
+   addonCandidates(profile, bundle, catalogue, slots)) that returns catalogue products
+   whose slot is in ADDON_SLOTS = ["static_ip","cctv","failover","mobile"] (a slot
+   list, not product IDs), that pass eligibility for this profile, and that are not
+   already in the bundle. For each: productId, productName, unit price at priceMode
+   "mid" (same getProductPrice as buildBundle), and `alsoAdds`: the product that R_DEP
+   would auto-add if no prerequisite is in the bundle (computed with the same logic as
+   buildBundle, not re-implemented in the component). /api/quote and /api/advisor
+   return it as `addons`. The component renders only what the API returns: no product
+   ID, name or rupee literal in Step3Quote.tsx.
+2. The card shows "+₹<price>/month" and, when alsoAdds is set, a second line
+   "Also adds <name> (rule R_DEP)" before the tap. After a toggle re-quotes, show one
+   line "Updated by rules: <ruleIds that changed>" (diff of items/held between the old
+   and new bundle). This is the visible dynamicity.
+3. HONEST COPY. "within 2 hours" / "2-Hour" → keep the words only together with a
    "Simulated" tag (AGENTS.md); remove care@accelbusiness.in (say "close this tab or tap
    Reset to withdraw; nothing is stored"); make the hi/pa retention note conditional
-   ("would be", as en). The template explanation's "5 to 8 business days" must come from
-   the tracker's computed range, or be removed.
-5. Bottom padding so the sticky CTA never covers the last receipt line (390 and 360 px).
-6. Optional, 10 min: on the R_DEP auto-added line add "Failover needs a wired line to
+   ("would be", as en). The template explanation's "5 to 8 business days" must come
+   from the tracker's computed range, or be removed. New hi/pa strings go to
+   docs/I18N_REVIEW.md as "pending review".
+4. Bottom padding so the sticky CTA never covers the last receipt line (390 and 360 px):
+   padding = CTA height + env(safe-area-inset-bottom).
+5. Optional, 10 min: on the R_DEP auto-added line add "Failover needs a wired line to
    back up; AirFiber is wireless." (en/hi/pa, listed for review).
 ```
 
 **DoD:** CHECKS all pass, plus:
 ```powershell
-npx.cmd vitest run tests/components/Step3Quote.test.tsx
+npx.cmd vitest run tests/components/Step3Quote.test.tsx tests/domain/addons.test.ts
 npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800"
+Select-String -Path src\components\journey\Step3Quote.tsx -Pattern '"P\d\d"','monthlyInr:\s*\d','care@'
 ```
-New tests that prove the claim:
-- `tests/components/Step3Quote.test.tsx`: every rendered add-on's product ID and name match `catalogue.json`, and the component source contains no `monthlyInr: <number>` literal.
-- A unit test that loads `hi.json` and `pa.json` and asserts that every key in `en.json` exists in both (no missing keys).
-- E2E (Mobile-390x844, Hindi path): S2 and S3 contain none of the strings "1–2 staff", "Continue to Smart KYC", "ONE TRANSPARENT PRICE".
+The `Select-String` line must print nothing. New tests that prove the claim:
+- `tests/domain/addons.test.ts`: for the kirana profile (P04 bundle) Static IP has `alsoAdds` = a fibre product and CCTV has none; for the clinic profile (fibre in bundle) Static IP has none; a GSTIN-required or tier-ineligible product never appears.
+- `tests/components/Step3Quote.test.tsx`: every rendered add-on's name and price equal the API fixture's `addons`; after a mocked toggle re-quote, the new line item's `unitPriceInr` equals the price the card showed, and the "Updated by rules" line lists the changed rule IDs.
+- E2E (Mobile-390x844): on the clinic or kirana S3, tap the CCTV add-on; the receipt gains a "Cloud CCTV" line and the total changes by exactly that line's amount.
 
-**Resume:** if `availableAddons` no longer contains numeric literals, step 1 is done. Check `docs/I18N_REVIEW.md` for the new keys to see how far step 3 got.
+**Resume:** if `addonCandidates` exists with passing tests, step 1 is half done; if Step3Quote reads `addons` from the response, continue at step 2.
 
 ---
 
-## R3 — API hardening: timing, near-match, discount, idempotency, client IP
+## R3 — API hardening: timing, discount, idempotency, client IP, near-match gate
 
-**Why:** Security judge. Findings **R-3 (High)**: hits ~6 ms vs misses ~62 ms, so the padding is inverted and JUDGE_QA Q13 is false. **R-4**: near-match on a bad checksum reveals the neighbour's trade name. **R-5**: the client sets `yearlyDiscountPercent` up to 50. **R-7**: the same idempotency key with a different body replays, and a replay skips the consent check. **R-8**: the first `x-forwarded-for` entry is trusted (safe on Vercel, which overwrites XFF; unsafe elsewhere).
+**Why:** Security judge. Findings **R-3 (High)**: re-measured in review on localhost (8 calls each): valid 7.6 ms, DID_YOU_MEAN 6.8 ms, unknown 77 ms, garbage 62 ms. The 50 ms pad runs only on the miss branch, so it *creates* the oracle, and JUDGE_QA Q13 is false. **R-4**: near-match runs for checksum-valid unknown IDs too, so one request probes ~14 neighbours. **R-5/R-13**: the client sets `yearlyDiscountPercent` up to 50 and `priceMode`. **R-7**: the same idempotency key with a different body replays, and a replay skips the consent check. **R-8**: the first `x-forwarded-for` entry is trusted (safe on Vercel, which overwrites XFF; unsafe elsewhere).
 
 **Prompt:**
 ```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R3), docs/audit/JUDGE_SCORECARD.md §4
-R-3..R-8, src/app/api/lookup/{gstin,udyam}/route.ts, src/domain/gstin.ts
-(nearMatchCandidates), src/server/ratelimit.ts, src/server/idempotency.ts,
-src/app/api/order/route.ts, src/server/schemas.ts (QuoteRequestSchema options),
-tests/security/security.test.ts, tests/server/orderIdempotency.test.ts.
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R3 + Review changes),
+docs/audit/JUDGE_SCORECARD.md §4 R-3..R-8, src/app/api/lookup/{gstin,udyam}/route.ts,
+src/server/routeHandler.ts, src/domain/gstin.ts (nearMatchCandidates),
+src/server/ratelimit.ts, src/server/idempotency.ts, src/app/api/order/route.ts,
+src/server/schemas.ts (QuoteRequestSchema options), src/domain/quote.ts,
+tests/security/security.test.ts, tests/server/orderIdempotency.test.ts,
+tests/server/server.test.ts.
 
-1. TIMING. In both lookup routes, measure from request start and pad EVERY branch (hit,
-   DID_YOU_MEAN, NOT_VERIFIED, validation failure after rate limit) to a fixed floor
-   LOOKUP_FLOOR_MS = 150 plus 0–20 ms random jitter. Put the helper in src/server
-   (not src/domain). Test: 15 calls per class (valid, typo, unknown, garbage) against the
-   route handler; assert |median(class) − median(other)| < 25 ms and every median ≥ 150.
-2. NEAR-MATCH. Only offer a suggestion when the input fails the checksum or format
-   (a checksum-valid unknown GSTIN returns NOT_VERIFIED). The suggestion returns the masked
-   GSTIN and the trade name's first word only, plus city. Test both.
-3. DISCOUNT. Remove yearlyDiscountPercent from the client-controlled options (or clamp to
-   the single server constant YEARLY_DISCOUNT_PERCENT = 10 in src/domain/quote.ts).
-   Test: sending 50 yields 10.
-4. IDEMPOTENCY. Store sha256(canonical JSON of the validated body, excluding nothing)
-   with the stored response. Same key + different body → 409 IDEMPOTENCY_KEY_REUSED.
-   Verify the consent token BEFORE looking up a replay. Tests: different body → 409;
-   replay with invalid consent → 401; exact replay → 200 with Idempotent-Replay: true.
+1. TIMING. In both lookup routes, take `start` before validateRequest and pad EVERY
+   branch that returns 200 or 400 after the rate-limit check (hit, DID_YOU_MEAN,
+   NOT_VERIFIED, Zod validation failure) to LOOKUP_FLOOR_MS = 150 plus 0–20 ms random
+   jitter, measured from start. A 429 may stay fast (it is per client, not per ID).
+   Put the helper in src/server (not src/domain). Write the test FIRST and run it on
+   the unchanged code: 15 calls per class (valid, typo, unknown, garbage) against the
+   route handler; assert |median(class) − median(other)| < 25 ms for every pair and
+   every median ≥ 150. Record the failing medians from the first run.
+2. NEAR-MATCH GATE. Only compute near-matches when the input fails the format or
+   checksum; a checksum-valid unknown GSTIN returns NOT_VERIFIED without probing
+   neighbours. Keep the suggestion as today (masked GSTIN + TRADE name + city):
+   AGENTS.md explicitly allows the trade name on near-match screens, and the E2E and
+   demo rely on it. Test: checksum-valid unknown → NOT_VERIFIED and
+   nearMatchCandidates not called (spy); 1-char typo with bad checksum → DID_YOU_MEAN.
+3. PRICE OPTIONS. Remove yearlyDiscountPercent and priceMode from the client-controlled
+   QuoteRequestSchema options (Zod strips unknown keys, so old bodies still parse).
+   Use one server constant YEARLY_DISCOUNT_PERCENT = 10 in src/domain/quote.ts and
+   priceMode "mid" everywhere a route builds a bundle. Remove the
+   `yearlyDiscountPercent: payYearly ? 10 : 0` line from Step3Quote. Tests: sending 50
+   yields yearlyPlan.discountPercent 10; sending priceMode "min" yields the "mid" total.
+4. IDEMPOTENCY. Store sha256(canonical JSON of the validated body) with the stored
+   response. Same key + different body → 409 IDEMPOTENCY_KEY_REUSED. Verify the consent
+   AND quote tokens BEFORE looking up a replay. Tests: different body → 409; replay with
+   invalid consent → 401; exact replay → 200 with Idempotent-Replay: true and no second
+   demand event.
 5. CLIENT IP. getClientIp: prefer x-vercel-forwarded-for, then the first x-forwarded-for
    entry, then x-real-ip. Add a comment stating the trust assumption (Vercel overwrites
    XFF; see docs/audit/JUDGE_SCORECARD.md R-8). Unit-test the order of precedence.
+   Local E2E keeps working because it sends XFF without x-vercel-forwarded-for.
 6. Update JUDGE_QA Q12 and Q13 text to match the new behaviour (exact numbers from tests).
 7. plan/2 §1: Order idempotency row → body-bound; add "Lookup timing — VALIDATED (test)".
 ```
 
 **DoD:** CHECKS all pass, plus:
 ```powershell
-npx.cmd vitest run tests/security tests/server/orderIdempotency.test.ts
+npx.cmd vitest run tests/security tests/server/orderIdempotency.test.ts tests/server/server.test.ts
+npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844"
 ```
-The timing test must fail on today's `main` code (run it once before the fix and note the result).
+The timing test must fail on the unchanged code (paste the first run's medians), and pass three runs in a row after the fix (`npx.cmd vitest run tests/security/lookupTiming.test.ts` ×3) so it is not flaky on this machine.
 
-**Resume:** grep for `LOOKUP_FLOOR_MS` (step 1), `IDEMPOTENCY_KEY_REUSED` (step 4) and `x-vercel-forwarded-for` (step 5) to see which steps are done.
+**Resume:** grep for `LOOKUP_FLOOR_MS` (step 1), `YEARLY_DISCOUNT_PERCENT` (step 3), `IDEMPOTENCY_KEY_REUSED` (step 4) and `x-vercel-forwarded-for` (step 5) to see which steps are done.
 
 ---
 
-## R4 — AI explanation guard (numbers and claims)
+## R2b — Hindi/Punjabi on the demo path + key-parity test
 
-**Why:** Security judge (AI safety) + Demo judge. In the audit, live Gemini wrote in Hindi that installation would be "immediate and free" (P04 takes 2 days) and "I have chosen this plan", which contradicts "the AI never decides" on screen. The explanation text is not checked against the computed result (R-9).
+**Why:** UX judge + Demo judge. Scorecard "ways we lose" #3. In Hindi mode, S2 chips, the S3 headings and CTA, and the S4 consent titles are English (screens `docs/audit/screens/hi-03`, `hi-04`, `hi-06`; e.g. `Step3Quote.tsx` "Your Recommended Sathi Bundle", "One Transparent Price (excl. GST)", "10% Annual Savings"). The demo opens in Hindi, so every judge sees this.
+
+**Prompt:**
+```
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R2b), src/components/journey/
+{Step2Advisor,Step3Quote,Step4Kyc,Step5Tracker}.tsx, src/i18n/{en,hi,pa}.json,
+docs/I18N_REVIEW.md, and look at docs/audit/screens/hi-*.png.
+
+1. Add tests/i18n/parity.test.ts FIRST: load en/hi/pa.json, assert every key in en
+   exists in hi and pa with a non-empty value. Run it; fix any missing keys.
+2. TRANSLATE every user-visible hard-coded string in Step2Advisor (staff/site/spend
+   chips, "Restaurant / Cafe / Food", "Other Business", sub-headings), Step3Quote
+   (headings, "Pay annually", the yearly badge, CTA "Continue to Smart KYC (Step 4) →",
+   add-on labels from R2a), Step4Kyc consent purpose titles and Step5Tracker headings
+   into src/i18n/{en,hi,pa}.json. Numbers inside strings are interpolated, never typed
+   into the translation. Add every new hi/pa string to docs/I18N_REVIEW.md as
+   "pending review".
+3. Keep en text identical where E2E tests assert it, or update the test and list
+   old → new.
+```
+
+**DoD:** CHECKS all pass, plus:
+```powershell
+npx.cmd vitest run tests/i18n/parity.test.ts
+npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800"
+```
+New E2E (Mobile-390x844, Hindi path, kirana): S2, S3 and S4 contain none of the strings "1–2 staff", "Restaurant / Cafe / Food", "Your Recommended Sathi Bundle", "One Transparent Price", "Continue to Smart KYC", "Annual Savings". Re-take `docs/audit/screens/hi-03`, `hi-04`, `hi-06` with `docs/audit/walk.mjs` and look at them for clipped Devanagari at 360 px.
+
+**Resume:** count the new keys in `docs/I18N_REVIEW.md` and grep the four components for remaining English literals inside JSX.
+
+---
+
+## R5 — Verifiable receipt: `/verify` recompute page + link and QR on S3
+
+**Why:** Security judge + Demo judge. This makes R1 *visible*: "scan the receipt and the server re-runs the same pure rules and says genuine, recomputed, matches". It answers the weak question "prove the client can't change the price", and it is wow moment #2 in `docs/audit/WINNING_NARRATIVE.md`.
+
+**Prompt:**
+```
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R5), src/server/tokens.ts (quote/order
+tokens from R1), src/app/api/order/route.ts (the R1 recompute), src/domain/bundle.ts,
+src/domain/rules.ts, Step3Quote.tsx, src/app/trust/page.tsx, package.json (qrcode).
+
+1. POST /api/verify { token } (Zod, rate limit "writes" — not "lookups", so two demo
+   scans don't eat the GSTIN lookup budget — no-store): accepts a quote or order token.
+   Verifies the signature and expiry, then RECOMPUTES with the SAME helper R1's order
+   route uses (extract it to src/server if R1 inlined it; do not duplicate the logic)
+   and compares totals and items. Output is a strict Zod schema: { genuine, recomputed,
+   matches, items:[{id, name, qty, monthlyInr}], monthlyTotalInr, ruleCodes, expiresAt }
+   and nothing else. Tampered → genuine:false (and no items echoed from the tampered
+   payload). Expired → code TOKEN_EXPIRED.
+2. /verify page (mobile-first): paste or open a link → three status pills "Genuine
+   signature", "Recomputed by rules", "Matches" + the item list + rule codes linking
+   to /trust. Token in the URL fragment (#t=...), never the query string, so no server
+   or proxy logs it.
+3. S3 only: a small "Verify this price" link + QR (qrcode → data: URL PNG, generated
+   client-side; CSP img-src already allows data:) pointing to /verify#t=<quoteToken>.
+   S5 and the judge MCP tool are out of scope for this round.
+4. Tests: genuine token → all three true; payload edited to ₹1 → genuine:false; a token
+   whose items no longer match the catalogue → matches:false; the response JSON has no
+   key outside the schema; E2E: S3 → "Verify this price" → three green pills at 390×844.
+5. Add /verify to plan/2 §4 pages and a row in §1.
+```
+
+**DoD:** CHECKS all pass, plus:
+```powershell
+npx.cmd vitest run tests/server/verify.test.ts
+npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800"
+```
+Also produce the pre-made tampered link for the demo (WINNING_NARRATIVE prep list) from a local build and paste it into the report.
+
+**Resume:** if `/api/verify` exists with passing tests, continue at step 2. If the `/verify` page renders, continue at step 3.
+
+---
+
+## R4 — AI explanation guard (banned claims + rupee amounts) — below the cut
+
+**Why:** Security judge (AI safety) + Demo judge. In the audit, live Gemini wrote in Hindi that installation would be "immediate and free" (P04 takes 2 days) and "I have chosen this plan", which contradicts "the AI never decides" on screen (R-9). **Shrunk in review:** the original rule "every number must be in an allowed set" would also reject correct sentences that mention "15 of 25", "2 staff", "10%" or "24 months", so the live AI would almost always fall back to the template and the AI moment disappears. Check only what can mislead a buyer: rupee amounts and banned claims.
 
 **Prompt:**
 ```
@@ -220,20 +343,21 @@ tests/server/ai_mock.test.ts.
 
 1. Add src/server/explanationGuard.ts: checkExplanation(text, summary, lang) →
    { ok: true } | { ok: false, reason }. Rules:
-   a. Every number in the text (ASCII digits and Devanagari/Gurmukhi digits, with en-IN
-      grouping) must be in the allowed set: item monthly prices, quantities, the total,
-      the setup fee, contract months, staff, sites, and install days from the bundle.
+   a. Every rupee amount (₹ / Rs / रु / ਰੁ followed by digits, ASCII or Devanagari/
+      Gurmukhi digits, en-IN grouping) must equal an item price, the monthly total, the
+      yearly monthly equivalent or the setup fee from the summary.
    b. Banned claims (en/hi/pa lists): free / मुफ्त / ਮੁਫ਼ਤ, immediate / instant / तुरंत /
-      ਤੁਰੰਤ, guarantee / गारंटी, "I chose" / "मैंने ... चुना" / "ਮੈਂ ... ਚੁਣਿਆ", discount
-      words when no discount applies.
+      ਤੁਰੰਤ, guarantee / गारंटी, "I chose" / "मैंने ... चुना" / "ਮੈਂ ... ਚੁਣਿਆ".
    c. Max 5 sentences, max 600 characters.
 2. explainRecommendation: when the guard fails, return the template with
    templateReason "GUARD_<reason>", and logSafe the reason code only (never the text).
 3. Prompt tweak: "The rules engine chose this bundle; you only explain it. Do not
    promise speed, discounts or free services."
 4. Tests (mock the Gemini client as ai_mock.test.ts does): the Hindi "free and immediate"
-   sentence → template; a wrong total "₹1,500" → template; a correct explanation passes;
-   Devanagari digits are parsed.
+   sentence → template; a wrong total "₹1,500" → template; Devanagari digits are parsed;
+   AND no false positives: getTemplateExplanation output in en, hi and pa passes the
+   guard, and a correct explanation mentioning "15 of 25 products", "2 staff" and the
+   real total passes.
 ```
 
 **DoD:** CHECKS all pass, plus:
@@ -245,75 +369,9 @@ npx.cmd vitest run tests/server/explanationGuard.test.ts tests/server/ai_mock.te
 
 ---
 
-## R5 — Verifiable receipt: QR + `/verify` recompute page
+## R6 — What-if drawer on S3 — CUT this round
 
-**Why:** Security judge + Demo judge. This makes R1 *visible*: "scan the receipt and the server re-runs the same pure rules and says genuine, recomputed, matches". It answers the weak question "prove the client can't change the price", and it is wow moment #2 in `docs/audit/WINNING_NARRATIVE.md`.
-
-**Prompt:**
-```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R5), src/server/tokens.ts (quote/order
-tokens from R1), src/domain/bundle.ts, src/domain/rules.ts, Step3Quote.tsx,
-Step5Tracker.tsx, src/app/trust/page.tsx, mcp/judge-tools.ts, package.json (qrcode).
-
-1. POST /api/verify { token } (Zod, rate limit "lookups", no-store): accepts a quote or
-   order token. Verifies the signature and expiry, then RECOMPUTES the bundle from the
-   item IDs/quantities with buildBundle + quote() and compares totals and rule codes.
-   Returns { genuine: boolean, recomputed: boolean, matches: boolean, items:[{id, name,
-   qty, monthlyInr}], monthlyTotalInr, ruleCodes, expiresAt } and nothing else (masked
-   IDs only if present). Tampered → genuine:false. Expired → a distinct code.
-2. /verify page (mobile-first): paste/scan → three status pills "Genuine signature",
-   "Recomputed by rules", "Matches" + the item list + rule codes linking to /trust.
-   Token in the URL fragment (#t=...), never the query string, so it is not logged by
-   any server.
-3. S3 and S5: a small "Verify this price" link + QR (qrcode → data: URL PNG, generated
-   client-side; CSP img-src already allows data:) pointing to /verify#t=<token>.
-4. Optional (10 min): add verify_receipt to mcp/judge-tools.ts (offline signature check
-   is impossible without the secret, so the tool only recomputes and compares the totals; say so).
-5. Tests: genuine token → all three true; payload edited (₹1) → genuine:false; a token
-   signed for a catalogue total that no longer matches → matches:false; E2E: S3 →
-   "Verify this price" → three green pills at 390×844.
-6. Add /verify to plan/2 §4 pages and a row in §1.
-```
-
-**DoD:** CHECKS all pass, plus:
-```powershell
-npx.cmd vitest run tests/server/verify.test.ts
-npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844"
-```
-
-**Resume:** if `/api/verify` exists with passing tests, continue at step 2. If the `/verify` page renders, continue at step 3.
-
----
-
-## R6 — What-if drawer on S3 — PLAN FIRST (below the cut line)
-
-**Why:** Dynamicity judge priority #2 and Demo judge. Toggle GSTIN / staff / sites / segment and watch the bundle and the rule outcomes change live, with the changed rule highlighted. Build only if R1–R5 are merged and ≥ 2.5 h of build time remain.
-
-**Prompt:**
-```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R6), Step3Quote.tsx, /api/quote,
-src/domain/rules.ts, src/domain/eligibility.ts. Write a plan and wait for go.
-
-1. A "What if…?" button on S3 opens a bottom sheet (dvh, safe-area, focus-trapped,
-   reduced-motion respected) with four controls: GSTIN yes/no, staff (chips), sites
-   (chips), business type (chips). Each change calls /api/quote (debounced 300 ms; the
-   writes limit of 30/min must not trip in a 60-second demo, so test it).
-2. Show: new monthly total, items added/removed, and a list of rule outcomes that flipped
-   (ruleId + plain reason), with the flipped rule highlighted. Data comes only from the
-   API response (bundle.held, ranking, notSelected), never computed in the client.
-3. "Apply" replaces the journey's profile and quote (and its quoteToken from R1);
-   "Close" discards. Nothing is stored server-side.
-4. Strings in en/hi/pa, listed in docs/I18N_REVIEW.md.
-5. Tests: component test that switching GSTIN off moves GST-required products to held
-   with R_GSTIN highlighted; E2E at 390×844: open drawer, toggle GSTIN, see R_GSTIN.
-```
-
-**DoD:** CHECKS all pass, plus:
-```powershell
-npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800"
-```
-
-**Resume:** if the drawer opens and calls /api/quote, continue at step 2.
+Cut in review. 1.5 h on the busiest screen, a new focus-trapped bottom sheet, and it was already below the cut with R1–R5 at 6.25 h. The add-on "Updated by rules" line (R2a) shows the same idea with no new surface. Keep it as a roadmap line and a Q&A answer. The original prompt is in git history (`f67183e`) if a later round wants it.
 
 ---
 
@@ -323,38 +381,46 @@ npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project=
 
 **Prompt:**
 ```
-Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R-final), docs/audit/JUDGE_SCORECARD.md
-§5 and §6, docs/audit/WINNING_NARRATIVE.md, plan/2_SOLUTION_BUILT_AND_VALIDATED.md,
-docs/DEMO_SCRIPT.md, docs/JUDGE_QA.md, docs/SECURITY.md, README.md,
-plan/1_PROBLEM_AND_SOLUTION.md §8–9.
+Read CLAUDE.md, AGENTS.md, plan/BUILD_PLAN_2.md (R-final + Review changes),
+docs/audit/JUDGE_SCORECARD.md §5 and §6, docs/audit/WINNING_NARRATIVE.md,
+plan/2_SOLUTION_BUILT_AND_VALIDATED.md, docs/DEMO_SCRIPT.md, docs/JUDGE_QA.md,
+docs/SECURITY.md, README.md, plan/1_PROBLEM_AND_SOLUTION.md §8–9.
 
 1. Run CHECKS and the full local E2E (all three projects). Record the counts.
 2. Re-run the audit red-team script logic as unit/route tests where not already covered
-   (₹1 order, free-text mask, timing medians, 409 idempotency, discount clamp) and list
-   them with their test names in plan/2 §1.
-3. Production: a SMOKE subset only. Tag ≤ 4 E2E tests @prod (home, journey to quote,
-   browse, trust) and run them once against BASE_URL. Vercel overwrites
-   x-forwarded-for, so do NOT rely on random XFF; never add a rate-limit bypass. Record
-   the result honestly.
+   (₹1 order, free-text mask, priceMode "min", timing medians, 409 idempotency, discount
+   clamp) and list them with their test names in plan/2 §1.
+3. Production: the human confirms production serves the merged commit first. Then a
+   SMOKE subset only: tag ≤ 4 E2E tests @prod (home, journey to quote, browse, trust)
+   and run them once against BASE_URL. None of them may place an order (known issue
+   §6-9: orders reach the production feed). Vercel overwrites x-forwarded-for, so do
+   NOT rely on random XFF; never add a rate-limit bypass. Record the result honestly.
 4. Fix the overclaims listed in JUDGE_SCORECARD.md §6: SECURITY.md header (no "PASSED /
    Zero High/Critical"; real date; the voice wording from plan/1 §9; real test count),
-   README badges and "100%" lines, the model name, unsourced 80%/63 million (remove or source),
-   "under 10 minutes", JUDGE_QA Q7/Q11/Q13 (match the new code), plan/1 §8 USP 4–5
-   (remove "offline-tolerant"; say "survives a reload in the same tab").
+   README badges and "100%" lines, the model name, unsourced 80%/63 million (remove or
+   source), "under 10 minutes", JUDGE_QA Q7/Q11/Q13 (match the new code; Q11: the order
+   token lives 72 h, say so or change it), plan/1 §8 USP 4–5 (remove
+   "offline-tolerant"; say "survives a reload in the same tab").
 5. Re-run every DEMO_SCRIPT price on a local build and update the script with what the
-   screen shows (add the Verify beat if R5 shipped, the add-on beat if R2 shipped, the
-   What-if beat if R6 shipped). Follow docs/audit/WINNING_NARRATIVE.md beat order.
-6. Update plan/2: §1 rows, §6 known issues (close what R1–R6 fixed, keep the rest),
-   §7 Not built.
+   screen shows (the add-on beat if R2a shipped, the Verify beat if R5 shipped). The
+   add-on beat on the kirana bundle uses CCTV, NOT Static IP: on AirFiber, Static IP
+   auto-adds a fibre line by R_DEP and the price jumps by more than ₹1,000. Use Static
+   IP only on the clinic (fibre already present). Drop the What-if beat (R6 cut).
+   Follow docs/audit/WINNING_NARRATIVE.md beat order and correct that file's 1:15 and
+   2:45 beats to match.
+6. Update plan/2: §1 rows, §6 known issues (close what R1–R5 fixed, keep the rest,
+   add R-6 consent reuse / order without KYC as a stated limitation), §7 Not built
+   (What-if drawer, reviewer console, KYC-bound orders).
 ```
 
 **DoD:** CHECKS all pass, plus:
 ```powershell
 npm.cmd run build; npx.cmd playwright test --project="Mobile-390x844" --project="Mobile 360x800" --project="Desktop-1280x800"
 $env:BASE_URL="https://accel-sathi-pkwc.vercel.app"; npx.cmd playwright test --project="Mobile-390x844" --grep "@prod"; Remove-Item Env:BASE_URL
-Select-String -Path README.md,docs\SECURITY.md,docs\JUDGE_QA.md -Pattern "100%","Zero High","zero voice","142-test","40/40","Gemini 2.0"
+Select-String -Path README.md,docs\SECURITY.md,docs\JUDGE_QA.md,plan\1_PROBLEM_AND_SOLUTION.md -Pattern "100%","Zero High","zero voice","142-test","40/40","Gemini 2.0","offline-tolerant","within 2 hours"
+Select-String -Path docs\DEMO_SCRIPT.md,docs\audit\WINNING_NARRATIVE.md -Pattern "What-if","\[R6\]"
 ```
-The last command must print nothing.
+The two `Select-String` lines must print nothing. Every rupee figure in `docs/DEMO_SCRIPT.md` must be listed in the report next to the local screen it was read from.
 
 **Resume:** check which of steps 4–6 are reflected in `git diff main --stat`; continue from the first file not yet changed.
 
@@ -363,6 +429,48 @@ The last command must print nothing.
 ## What changed and why (versus BUILD_PLAN.md)
 
 - **Order integrity first.** T1–T11 hardened the plumbing (body limits, CSP, tokens), but the audit showed the order route signs a client-supplied price. A security-first jury ranks by its worst finding, so R1 comes before anything visible.
-- **Fix before flourish.** The most visible dynamic control (add-ons) was wired to the wrong products, and Hindi mode was half English. R2 makes what already exists true before adding the what-if drawer (R6, below the cut).
-- **Make security visible.** R5 (`/verify`) reuses R1's token, so the fix doubles as a demo moment.
+- **Fix before flourish.** The most visible dynamic control (add-ons) was wired to the wrong products, and Hindi mode was half English. R2a/R2b make what already exists true; the what-if drawer is cut.
+- **Make security visible.** R5 (`/verify`) reuses R1's token and recompute helper, so the fix doubles as a demo moment.
 - **Rejected:** offline PWA (risk to a working demo), Marathi (no reviewer; Hindi not finished), hash-chain log and reviewer console (new stored state). See `docs/audit/IDEAS.md`.
+
+---
+
+## Review changes
+
+Independent review on 2026-11-24 (the reviewer did not write the audit or the first draft of this plan). Critical/high findings were re-run against a local `next start` on port 3100 with the Upstash and Gemini variables blanked, so nothing touched production or the shared store.
+
+**Findings checked against the code**
+
+| Finding | Verdict | Evidence |
+|---|---|---|
+| R-1 order price tampering | **Confirmed** | `src/app/api/order/route.ts` signs `bundle.monthlyTotalInr`, `bundle.items`, `oneTimeSetupInr`, `maxContractMonths` from the body. Localhost: P05 at ₹1 → 200, token payload `monthlyTotalInr:1`. |
+| R-2 free-text mask | **Confirmed** | `OrderRequestSchema.maskedGstin: z.string().optional()`; payload carried `"maskedGstin":"Ramesh Kumar 9876543210"`. Also `/whatsapp` hard-codes a fake mask `03•••••••••1ZB`. |
+| R-3 lookup timing | **Confirmed** | `lookup/gstin/route.ts` pads only the final miss branch by 50 ms. Localhost medians (8 calls): valid 7.6 ms, typo 6.8 ms, unknown 77.4 ms, garbage 62.3 ms. |
+| Add-ons hard-coded | **Confirmed** | `Step3Quote.tsx:110-135` → P08 = Business Postpaid 599, P19 = Cloud POS & Billing, P17 = Cloud Backup 1 TB in `catalogue.json`. Correct products: P11 Static IP, P23 Cloud CCTV, P09 Backup Failover. |
+| **New R-13** client `priceMode` | **New (Medium)** | `QuoteRequestSchema.options.priceMode` accepts `"min"`; localhost: same P04+P07 bundle ₹2,046 (mid) vs ₹1,796 (min). Unfixed, R1's signed quote would sign a client-chosen price level. |
+| **New** add-on dependency trap | **New (demo risk)** | P11 and P09 `requiresOneOf` fibre. Kirana (P04 AirFiber, 3 staff) + Static IP → P01 auto-added by R_DEP, ₹2,046 → ₹3,395. + CCTV → ₹2,544, no auto-add. The narrative's "add a static IP" beat on the kirana would show a second broadband line and a big jump. |
+| No finding overturned | — | The scorecard's critical/high findings all reproduce. One claim is narrowed: R-4's fix ("first word of the trade name only") is not required by AGENTS.md, which explicitly allows the trade name on near-match screens. |
+
+**Changes to the plan**
+
+1. **R1: quote token carries a minimal profile** (cityTier, employeeCount, numSites, hasGstin, gstinStatus, segment). *Reason:* the draft recomputed with `buildBundle` from item IDs alone, but `buildBundle` needs the profile for eligibility and quantities; every order would have returned 409 QUOTE_STALE.
+2. **R1: no GSTIN/Udyam mask in quote or order tokens; dropped from `/api/tracker`.** *Reason:* `/api/quote` never sees a GSTIN, so "derive the mask server-side" was impossible without sending the raw GSTIN to another route. Dropping it is simpler and better data minimisation (Forget principle); the tab already shows the mask.
+3. **R1: server fixes `priceMode` to "mid" for tokens (new R-13); yearly figure from `quote.yearlyPlan`, not `* 0.9` in the component; `orderDateIso` server-side.** *Reason:* otherwise the signed quote still trusts a client price input, and the UI duplicates a pricing constant.
+4. **R1 estimate 1.5 h → 2 h; DoD expanded** (typ confusion, expired token, priceMode, stale-catalogue 409, grep that the route no longer reads `bundle.monthlyTotalInr`, grep for the fake mask and `* 0.9`, 360 px E2E). *Reason:* it touches 3 routes, 3 client screens and 4 test files; the old DoD's "rejected or recomputed" could pass with a weak test.
+5. **R2 split into R2a (add-ons, copy, padding; MUST, 0.75 h) and R2b (translations; SHOULD, 0.75 h).** *Reason:* 1.25 h for add-ons + rule diff + four-screen translation + copy + padding was not credible, and the add-on fix is the higher-likelihood live failure.
+6. **R2a: add-ons from a domain function over catalogue slots, with `alsoAdds` disclosure.** *Reason:* the draft hard-coded P11/P23/P09/P07 in the component, which breaks AGENTS.md "never hard-coded product lists"; and without the disclosure a Static IP tap on the kirana silently adds a fibre line.
+7. **R2a/R2b now depend on R1 / R2a.** *Reason:* R1, R2a and R2b all edit `Step3Quote.tsx`; independent branches would conflict.
+8. **R2a DoD:** domain test for `alsoAdds`, card price = re-quoted line price, CCTV E2E, grep for `"P\d\d"`, `monthlyInr: <n>` and `care@`. *Reason:* the draft's "no `monthlyInr: <number>` literal" check alone would pass a component that hard-codes IDs.
+9. **R3: near-match keeps the trade name; only the checksum gate is built.** *Reason:* AGENTS.md allows the trade name on near-match screens; "first word only" would break `e2e/quality-gate.spec.ts:111` and `tests/server/server.test.ts:97` and the clinic demo copy for little gain. The checksum gate removes the actual amplification.
+10. **R3: timing pad also covers Zod-validation failures (start taken before `validateRequest`); test written first; must pass 3 runs in a row; estimate 1 h → 0.75 h.** *Reason:* the draft padded branches inside the route but measured from after validation; a timing test that flakes on a Windows laptop wastes rehearsal time.
+11. **R3: remove both `yearlyDiscountPercent` and `priceMode` from client options, and the Step3Quote line that sends 0/10.** *Reason:* clamping alone leaves the client sending a value the server then ignores, and R-13.
+12. **R3: idempotency checks both consent and quote tokens before a replay.** *Reason:* after R1 the quote token is part of the authorisation.
+13. **R5: rate limit "writes" not "lookups"; reuse R1's recompute helper; S3 only; no MCP tool; strict output schema.** *Reason:* the lookup bucket is 10/min and shares with the clinic GSTIN lookup in the same demo minute; a second recompute implementation could disagree with the order route; S5 and MCP add time without a new judge moment.
+14. **R4 moved below the cut (COULD), shrunk to rupee amounts + banned claims, 0.4 h, with false-positive tests.** *Reason:* "every number must be allowed" rejects correct sentences ("15 of 25", "2 staff"), so the AI would almost always show "Template" — the guard would remove the AI moment it is meant to protect.
+15. **R6 cut.** *Reason:* R1–R5 already fill the 6 h; it was the riskiest UI change on the busiest screen.
+16. **Queue order R1 → R2a → R3 → R2b → R5 → R4 → R-final.** *Reason:* fix what every judge sees (Hindi) before adding a new page; R5 shrinks first if late.
+17. **Human items added before R1: merge `audit/round2` into `main`; point `/next-task` and CLAUDE.md at this file; note the Instant Rollback deployment; smoke production after each merge.** *Reason:* rule 2 branches from `main`, which does not contain this plan; `.claude/commands/next-task.md` reads `plan/BUILD_PLAN.md`; and no step anywhere checked that a merged task still works on the live URL.
+18. **Rule 11 (timebox, never ask to merge red).** *Reason:* with 6 h of build, one overrunning task must not eat rehearsal.
+19. **R-final: kirana add-on beat uses CCTV; @prod smoke places no orders; consent reuse / order-without-KYC (R-6) recorded as a stated limitation; grep extended to `offline-tolerant`, `within 2 hours`, and leftover What-if beats.** *Reason:* the dependency trap above, known issue §6-9, and R-6 has no task this round so it must be said, not hidden.
+
+**Missing improvements considered and left out:** binding orders to a KYC result token and a one-time consent `jti` (R-6, ~1 h, new stored state); moving the AI daily cap to Upstash (R-9 second half). Both are Q&A answers this round, recorded in plan/2 by R-final.
