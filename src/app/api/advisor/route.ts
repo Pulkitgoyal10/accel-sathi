@@ -4,6 +4,7 @@ import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
+import { getPopularity } from "@/server/demandSignal";
 import { mergePickedProducts } from "@/domain/browse";
 import { quote } from "@/domain/quote";
 import { scrubPii } from "@/server/scrubber";
@@ -178,11 +179,14 @@ export async function POST(request: NextRequest) {
     .map((id) => getProductById(id))
     .filter((p): p is Product => p !== null);
 
+  // Demand counts for this segment (empty when unknown or on any error)
+  const popularity = await getPopularity(segment);
+
   // Build bundle and compute quote using pure domain rules
   let bundle = buildBundle(
     domainProfile,
     { categories: normalizedCategories },
-    { catalogue, priceMode: "mid" }
+    { catalogue, priceMode: "mid", popularity }
   );
 
   // Products picked on /browse: an explicit choice wins over the category pick for its slot.
@@ -190,7 +194,7 @@ export async function POST(request: NextRequest) {
   const pickedIds = effectiveAnswers?.pickedProductIds ?? [];
   if (pickedIds.length > 0) {
     const productIds = mergePickedProducts(bundle.items.map((i) => i.productId), pickedIds, catalogue);
-    bundle = buildBundle(domainProfile, { productIds }, { catalogue, priceMode: "mid" });
+    bundle = buildBundle(domainProfile, { productIds }, { catalogue, priceMode: "mid", popularity });
   }
 
   const quoteResult = quote(bundle);

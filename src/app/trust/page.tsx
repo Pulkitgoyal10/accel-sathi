@@ -13,8 +13,10 @@ import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { RegistryTables } from "@/components/trust/RegistryTables";
+import { useLocale } from "@/context/LocaleContext";
 
 export default function TrustPage() {
+  const { t } = useLocale();
   useEffect(() => {
     document.title = "Zero-Storage Trust & DPDP Architecture · Accel Sathi";
   }, []);
@@ -509,6 +511,17 @@ export default function TrustPage() {
             </p>
           </div>
         </div>
+      </Card>
+
+      {/* What the live feed contains */}
+      <Card className="p-6 space-y-3" data-testid="live-feed-note">
+        <h2 className="text-lg font-bold text-[var(--color-ink)]">{t("trustLive.title")}</h2>
+        <p className="text-sm text-[var(--color-muted)] leading-relaxed">{t("trustLive.intro")}</p>
+        <ul className="space-y-2 text-sm text-[var(--color-ink)] leading-relaxed list-disc pl-5">
+          <li>{t("trustLive.contains")}</li>
+          <li>{t("trustLive.excludes")}</li>
+          <li>{t("trustLive.keeps")}</li>
+        </ul>
       </Card>
 
       {/* ─────────────────────────────────────────────────────────────────── */}

@@ -14,6 +14,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
+import { LiveNowPanel } from "@/components/console/LiveNowPanel";
 
 // Seeded PRNG (Mulberry32) for deterministic 40 synthetic demo leads
 function mulberry32(seed: number) {
@@ -261,6 +262,9 @@ export default function ConsolePage() {
           human hand-offs within the 2-hour SLA and explore explainable lead propensity scoring.
         </p>
       </div>
+
+      {/* Live demand feed: orders from this demo deployment */}
+      <LiveNowPanel />
 
       {/* Navigation Tabs */}
       <div className="flex border-b border-[var(--color-border)] gap-2">

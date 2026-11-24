@@ -43,7 +43,7 @@ npm.cmd run check:secrets
 | T4 | Rule registry, RuleOutcome, import boundary, decision trace | MUST | T1 | 2–3 h | [x] |
 | T5 | Deploy checkpoint + production smoke test | MUST | T2, T3, T4 | 0.5–1 h | [x] |
 | T6 | GST-free quick browse (`/browse`) | SHOULD | T4 | 1–2 h | [x] |
-| T7 | Live demand signal: popularity + live `/console` feed | SHOULD | T2 | 2 h | [ ] |
+| T7 | Live demand signal: popularity + live `/console` feed | SHOULD | T2 | 2 h | [x] |
 | T8 | Idempotency-Key on `/api/order` | SHOULD | T7 | 1 h | [ ] |
 | T9 | Judge-facing MCP server (local, read-only) | COULD | T4 | 1.5 h | [ ] |
 | T10 | `/docs/api` generated from Zod | COULD | T4 | 1 h | [ ] |

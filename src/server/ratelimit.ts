@@ -3,7 +3,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 
-export type RateLimitCategory = "lookups" | "ai" | "writes";
+export type RateLimitCategory = "lookups" | "ai" | "writes" | "feed";
 
 export interface RateLimitResult {
   success: boolean;
@@ -17,6 +17,7 @@ export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: num
   lookups: { max: 10, windowMs: 60 * 1000 },
   ai:      { max: 20, windowMs: 60 * 1000 },
   writes:  { max: 30, windowMs: 60 * 1000 },
+  feed:    { max: 30, windowMs: 60 * 1000 },
 };
 
 // In-Memory Fallback Map

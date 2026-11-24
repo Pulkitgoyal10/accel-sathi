@@ -4,6 +4,7 @@ import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
+import { getPopularity } from "@/server/demandSignal";
 import { logSafe } from "@/server/logSafe";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import type { Product } from "@/domain/catalogue";
@@ -79,6 +80,7 @@ export async function POST(request: NextRequest) {
   const bundle = buildBundle(profile, needs, {
     catalogue,
     priceMode: options.priceMode ?? "mid",
+    popularity: await getPopularity(profile.segment),
   });
 
   const quoteResult = quote(bundle, {

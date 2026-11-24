@@ -310,5 +310,21 @@
     "landingLink": "Browse without the form",
     "picked": "You picked {name}",
     "pickedNote": "It will be added to your quote. Sathi may add a base connection it needs."
+  },
+  "liveFeed": {
+    "title": "Live now",
+    "pill": "Simulated",
+    "label": "Orders from this demo deployment — synthetic data",
+    "loading": "Loading live orders…",
+    "empty": "No orders yet. Place one in the journey and it will appear here within a few seconds.",
+    "paused": "Live feed paused. Showing the demo queue below.",
+    "memoryNote": "This deployment keeps the live feed in server memory, so counts can differ between server instances."
+  },
+  "trustLive": {
+    "title": "What the live feed contains",
+    "intro": "The Live now panel on the console and the ordering of similar products use one anonymous demand signal.",
+    "contains": "Stored: the business segment (one of four), the product IDs ordered, and the time. Nothing else.",
+    "excludes": "Never stored: GSTIN, business or owner name, phone, email, ID numbers, city, or IP address.",
+    "keeps": "It keeps only the latest 50 orders and the per-product counts, and both expire after 7 days. The server still holds no database of people."
   }
 }

@@ -235,6 +235,7 @@ export default function JourneyPage() {
             }
             maskedGstin={gstinData?.gstin ? maskGstin(gstinData.gstin) : undefined}
             tradeName={kycSummary?.tradeName || gstinData?.tradeName}
+            segment={advisorResult?.profile?.segment}
             onBackToKyc={handleBackToStep4}
             onHandoffClick={() => setHandoffOpen(true)}
           />

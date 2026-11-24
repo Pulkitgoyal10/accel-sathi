@@ -28,6 +28,8 @@ interface Step5TrackerProps {
   maskedGstin?: string;
   maskedUdyam?: string;
   tradeName?: string;
+  /** Business segment (micro|prof|multi|mfg), sent only for the anonymous demand signal. */
+  segment?: string;
   onBackToKyc: () => void;
   onHandoffClick: () => void;
 }
@@ -47,6 +49,7 @@ export function Step5Tracker({
   maskedGstin,
   maskedUdyam,
   tradeName,
+  segment,
   onBackToKyc,
   onHandoffClick: _onHandoffClick
 }: Step5TrackerProps) {
@@ -118,6 +121,7 @@ export function Step5Tracker({
           bundle,
           maskedGstin: maskedGstin || undefined,
           maskedUdyam: maskedUdyam || undefined,
+          segment: segment || undefined,
           orderDateIso: "2026-07-15"
         })
       });

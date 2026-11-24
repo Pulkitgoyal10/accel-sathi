@@ -547,6 +547,7 @@ export default function WhatsAppPage() {
                 maxTypicalInstallDays: 5,
               },
               maskedGstin: userProfile.hasGstin ? "03•••••••••1ZB" : undefined,
+              segment: userProfile.hasGstin ? "prof" : "micro",
               orderDateIso: "2026-07-15"
             })
           });

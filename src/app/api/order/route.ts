@@ -5,6 +5,7 @@ import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { verifyConsentToken, signOrderToken } from "@/server/tokens";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { logSafe } from "@/server/logSafe";
+import { recordOrder, isDemandSegment } from "@/server/demandSignal";
 import type { BundleResult } from "@/domain/bundle";
 
 const OrderRequestSchema = z.object({
@@ -33,6 +34,8 @@ const OrderRequestSchema = z.object({
   }),
   maskedGstin: z.string().optional(),
   maskedUdyam: z.string().optional(),
+  // Business segment, used only for the anonymous demand signal. Never affects the order.
+  segment: z.string().optional(),
   orderDateIso: z.string().default(process.env.DEMO_TODAY || "2026-07-15"),
 });
 
@@ -43,7 +46,7 @@ export async function POST(request: NextRequest) {
     return validation.response;
   }
 
-  const { consentToken, bundle, maskedGstin, maskedUdyam, orderDateIso } = validation.data;
+  const { consentToken, bundle, maskedGstin, maskedUdyam, segment, orderDateIso } = validation.data;
 
   // 1. Enforce verified DPDP consent
   const consentResult = await verifyConsentToken(consentToken);
@@ -80,6 +83,14 @@ export async function POST(request: NextRequest) {
 
   // 3. Generate initial tracker timeline
   const tracker = computeTrackerTimeline(bundle as unknown as BundleResult, orderDateIso);
+
+  // 4. Anonymous demand signal: segment + product IDs + time. Never fails the order.
+  if (isDemandSegment(segment)) {
+    const productIds = [...new Set(bundle.items.map(i => i.productId))].filter(id => /^P\d\d$/.test(id));
+    if (productIds.length > 0) {
+      await recordOrder({ segment, productIds, ts: new Date().toISOString() });
+    }
+  }
 
   logSafe.request("POST", "/api/order", 200, Date.now() - start);
 
