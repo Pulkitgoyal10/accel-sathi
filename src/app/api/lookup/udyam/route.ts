@@ -1,13 +1,9 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { UdyamLookupSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { getUdyamRecord } from "@/server/data";
 import { isValidUdyam, maskUdyam, nearMatchUdyam } from "@/domain/udyam";
 import { logSafe } from "@/server/logSafe";
-
-const UdyamLookupSchema = z.object({
-  udyam: z.string().min(1).max(30),
-});
 
 export async function POST(request: NextRequest) {
   const start = Date.now();

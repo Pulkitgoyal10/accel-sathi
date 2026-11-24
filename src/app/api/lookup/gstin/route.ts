@@ -1,13 +1,9 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { GstinLookupSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { getGstinRecord, getCityTier } from "@/server/data";
 import { isValidGstin, maskGstin, nearMatchCandidates } from "@/domain/gstin";
 import { logSafe } from "@/server/logSafe";
-
-const GstinLookupSchema = z.object({
-  gstin: z.string().min(1).max(25),
-});
 
 export async function POST(request: NextRequest) {
   const start = Date.now();

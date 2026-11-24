@@ -1,5 +1,5 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { TrackerQuerySchema } from "@/server/schemas";
 import { jsonResponse } from "@/server/routeHandler";
 import { checkRateLimit, rateLimitResponse, getClientIp } from "@/server/ratelimit";
 import { verifyOrderToken } from "@/server/tokens";
@@ -7,11 +7,6 @@ import { getProductById } from "@/server/data";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { logSafe } from "@/server/logSafe";
 import type { BundleResult } from "@/domain/bundle";
-
-const TrackerQuerySchema = z.object({
-  token: z.string().min(1).max(4096),
-  speed: z.enum(["demo"]).optional(),
-});
 
 export async function GET(request: NextRequest) {
   const start = Date.now();

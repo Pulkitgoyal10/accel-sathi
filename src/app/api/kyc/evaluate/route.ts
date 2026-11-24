@@ -1,21 +1,16 @@
 import "server-only";
 
 import { NextRequest } from "next/server";
-import { z } from "zod";
+import { KycEvaluateSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { logSafe } from "@/server/logSafe";
 import { getSpecimenKycData, getGstinRecord, getUdyamRecord } from "@/server/data";
 import { evaluateKyc } from "@/domain/kyc";
 import { kycOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 
-const evaluateSchema = z.object({
-  applicantId: z.string().regex(/^K(0[1-9]|1[0-2])$/i, "Applicant ID must be K01 to K12"),
-  bundleNeedsUdyam: z.boolean().optional().default(false),
-});
-
 export async function POST(req: NextRequest) {
   const start = Date.now();
-  const validation = await validateRequest(req, evaluateSchema, "writes");
+  const validation = await validateRequest(req, KycEvaluateSchema, "writes");
   if (!validation.ok) {
     return validation.response;
   }

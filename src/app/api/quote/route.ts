@@ -1,5 +1,5 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { QuoteRequestSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
@@ -14,40 +14,6 @@ const ALL_PRODUCT_IDS = [
   "P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18", "P19", "P20",
   "P21", "P22", "P23", "P24", "P25",
 ];
-
-const QuoteRequestSchema = z.object({
-  profile: z.object({
-    city: z.string().optional(),
-    cityTier: z.number().int().min(1).max(2).default(2),
-    employeeCount: z.number().int().min(1).max(500).default(1),
-    numSites: z.number().int().min(1).max(100).default(1),
-    hasGstin: z.boolean().default(false),
-    gstinStatus: z.string().nullable().optional(),
-    hasUdyam: z.boolean().optional(),
-    segment: z.string().optional(),
-    annualTurnoverBand: z.string().optional(),
-    deviceCounts: z.object({
-      lines: z.number().optional(),
-      users: z.number().optional(),
-      ips: z.number().optional(),
-      channels: z.number().optional(),
-      counters: z.number().optional(),
-      devices: z.number().optional(),
-      cameras: z.number().optional(),
-      vehicles: z.number().optional(),
-    }).optional(),
-  }),
-  needs: z.object({
-    categories: z.array(z.string()).optional(),
-    productIds: z.array(z.string()).optional(),
-    recipeName: z.string().optional(),
-    maxBudgetInr: z.number().optional(),
-  }).optional(),
-  options: z.object({
-    priceMode: z.enum(["mid", "min", "max"]).default("mid"),
-    yearlyDiscountPercent: z.number().min(0).max(50).default(10),
-  }).default({ priceMode: "mid", yearlyDiscountPercent: 10 }),
-});
 
 export async function POST(request: NextRequest) {
   const start = Date.now();

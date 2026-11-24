@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { z } from "zod";
+import { AdvisorRequestSchema } from "@/server/schemas";
 import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import { getProductById } from "@/server/data";
@@ -23,45 +23,6 @@ const ALL_PRODUCT_IDS = [
   "P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18", "P19", "P20",
   "P21", "P22", "P23", "P24", "P25",
 ];
-
-const AdvisorAnswersSchema = z.object({
-  hasGstin: z.boolean().optional(),
-  gstin: z.string().optional(),
-  businessType: z.string().optional(),
-  segment: z.string().optional(),
-  employees: z.number().int().optional(),
-  employeeCount: z.number().int().optional(),
-  sites: z.number().int().optional(),
-  numSites: z.number().int().optional(),
-  needs: z.array(z.string()).optional(),
-  needsCategories: z.array(z.string()).optional(),
-  currentSetup: z.string().optional(),
-  monthlySpend: z.number().optional(),
-  monthlyTelecomSpendInr: z.number().optional(),
-  city: z.string().optional(),
-  cityTier: z.number().int().optional(),
-  /** Products picked on /browse; exact catalogue IDs only. */
-  pickedProductIds: z.array(z.string().regex(/^P\d{2}$/)).max(5).optional(),
-});
-
-const AdvisorRequestSchema = z.object({
-  text: z.string().max(1000).optional(),
-  userText: z.string().max(1000).optional(),
-  answers: AdvisorAnswersSchema.optional(),
-  buttonAnswers: AdvisorAnswersSchema.optional(),
-  gstinContext: z.object({
-    hasGstin: z.boolean().optional(),
-    gstin: z.string().optional(),
-    tradeName: z.string().optional(),
-    cityTier: z.number().int().optional(),
-    status: z.string().optional(),
-  }).optional(),
-  language: z.enum(["en", "hi", "pa"]).default("en"),
-  state: z.object({
-    step: z.string().optional(),
-    data: z.record(z.string(), z.any()).optional(),
-  }).optional(),
-});
 
 /**
  * Normalizes needs category tags to standard domain categories.

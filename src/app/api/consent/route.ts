@@ -1,14 +1,8 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { ConsentSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { signConsentToken } from "@/server/tokens";
 import { logSafe } from "@/server/logSafe";
-
-const ConsentSchema = z.object({
-  purposes: z.array(z.string()).min(1),
-  checkboxes: z.record(z.string(), z.boolean()),
-  language: z.enum(["en", "hi", "pa"]).default("en"),
-});
 
 const REQUIRED_PURPOSES = ["advisor", "kyc", "order_tracking"];
 

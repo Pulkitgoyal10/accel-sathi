@@ -1,5 +1,5 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { OrderRequestSchema } from "@/server/schemas";
 import crypto from "node:crypto";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { verifyConsentToken, signOrderToken } from "@/server/tokens";
@@ -10,37 +10,6 @@ import { readIdempotencyKey, getStoredOrder, claimOrder, type StoredOrderRespons
 import type { BundleResult } from "@/domain/bundle";
 
 const REPLAY_HEADERS = { "Idempotent-Replay": "true" };
-
-const OrderRequestSchema = z.object({
-  consentToken: z.string().min(1),
-  bundle: z.object({
-    items: z.array(z.object({
-      productId: z.string(),
-      productName: z.string(),
-      category: z.string(),
-      unit: z.string(),
-      quantity: z.number(),
-      unitPriceInr: z.number(),
-      totalMonthlyInr: z.number(),
-      oneTimeSetupInr: z.number(),
-      minContractMonths: z.number(),
-      typicalInstallDays: z.number(),
-      reason: z.string(),
-      isDependencyAddition: z.boolean().optional(),
-    })),
-    held: z.array(z.any()).default([]),
-    additionsForDependency: z.array(z.any()).default([]),
-    monthlyTotalInr: z.number(),
-    oneTimeSetupInr: z.number(),
-    maxContractMonths: z.number(),
-    maxTypicalInstallDays: z.number(),
-  }),
-  maskedGstin: z.string().optional(),
-  maskedUdyam: z.string().optional(),
-  // Business segment, used only for the anonymous demand signal. Never affects the order.
-  segment: z.string().optional(),
-  orderDateIso: z.string().default(process.env.DEMO_TODAY || "2026-07-15"),
-});
 
 export async function POST(request: NextRequest) {
   const start = Date.now();

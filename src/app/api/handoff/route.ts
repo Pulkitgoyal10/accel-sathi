@@ -1,13 +1,7 @@
 import { type NextRequest } from "next/server";
-import { z } from "zod";
+import { HandoffSchema } from "@/server/schemas";
 import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { logSafe } from "@/server/logSafe";
-
-const HandoffSchema = z.object({
-  reason: z.string().max(300).optional(),
-  preferredLanguage: z.enum(["en", "hi", "pa"]).default("en"),
-  currentStep: z.string().max(50).optional(),
-});
 
 export async function POST(request: NextRequest) {
   const start = Date.now();

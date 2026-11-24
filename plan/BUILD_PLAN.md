@@ -46,7 +46,7 @@ npm.cmd run check:secrets
 | T7 | Live demand signal: popularity + live `/console` feed | SHOULD | T2 | 2 h | [x] |
 | T8 | Idempotency-Key on `/api/order` | SHOULD | T7 | 1 h | [x] |
 | T9 | Judge-facing MCP server (local, read-only) | COULD | T4 | 1.5 h | [x] |
-| T10 | `/docs/api` generated from Zod | COULD | T4 | 1 h | [ ] |
+| T10 | `/docs/api` generated from Zod | COULD | T4 | 1 h | [x] |
 | T11 | Final verification + docs sync | MUST (always last) | everything you built | 1 h | [ ] |
 
 The estimates are rough, for one person supervising. **Cut line:** if time is short, build T1–T5 and then T11. The SHOULD and COULD rows become roadmap talking points.
