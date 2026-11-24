@@ -23,9 +23,9 @@ export async function POST(request: NextRequest) {
     return validation.response;
   }
 
-  // options.priceMode is still accepted so old clients don't get a 400, but it has no
-  // effect: every quote (and its signed token) uses the server's price mode (R-13).
-  const { profile, needs = {}, options } = validation.data;
+  // The body carries no price options: every quote (and its signed token) uses the server's
+  // price mode and yearly discount (R-5, R-13). Old bodies with `options` still parse.
+  const { profile, needs = {} } = validation.data;
   const { traceId } = validation;
 
   // Retrieve products using exact-ID getter
@@ -52,9 +52,7 @@ export async function POST(request: NextRequest) {
     popularity: await getPopularity(profile.segment),
   });
 
-  const quoteResult = quote(bundle, {
-    yearlyDiscountPercent: options.yearlyDiscountPercent ?? 10,
-  });
+  const quoteResult = quote(bundle);
 
   // One-tap add-ons for the quote screen: catalogue slots, eligibility and R_DEP disclosure.
   const addons = addonCandidates(profile, bundle, getCatalogue(), ADDON_SLOTS, SIGNED_PRICE_MODE);

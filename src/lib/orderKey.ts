@@ -32,3 +32,29 @@ export function clearOrderAttemptKey(): void {
     // nothing to clear
   }
 }
+
+/**
+ * POSTs an order with this tab's attempt key. The server binds a key to the request body
+ * (R3): if the owner changed the quote or the billing choice after an attempt the server
+ * already recorded, the old key answers 409 IDEMPOTENCY_KEY_REUSED. That is a new order
+ * attempt, so the key is dropped and the request is sent once more with a fresh key.
+ * The key is cleared after a successful order.
+ */
+export async function postOrder<T extends object>(body: unknown): Promise<{ res: Response; json: T }> {
+  const send = async () => {
+    const res = await fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
+      body: JSON.stringify(body),
+    });
+    return { res, json: (await res.json()) as T };
+  };
+  const field = (json: T, name: string): unknown => (json as Record<string, unknown>)[name];
+  let out = await send();
+  if (out.res.status === 409 && field(out.json, "code") === "IDEMPOTENCY_KEY_REUSED") {
+    clearOrderAttemptKey();
+    out = await send();
+  }
+  if (out.res.ok && field(out.json, "ok") === true) clearOrderAttemptKey();
+  return out;
+}

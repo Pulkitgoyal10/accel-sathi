@@ -124,11 +124,10 @@ export const QuoteRequestSchema = z.object({
     recipeName: z.string().optional(),
     maxBudgetInr: z.number().optional(),
   }).optional(),
-  options: z.object({
-    /** Accepted for old clients; ignored. The server always prices at "mid" (R-13). */
-    priceMode: z.enum(["mid", "min", "max"]).default("mid"),
-    yearlyDiscountPercent: z.number().min(0).max(50).default(10),
-  }).default({ priceMode: "mid", yearlyDiscountPercent: 10 }),
+  // No price options (R3, R-5/R-13). The price mode and the yearly discount are server
+  // constants (SIGNED_PRICE_MODE, YEARLY_DISCOUNT_PERCENT). Zod strips unknown keys, so an
+  // old body that still sends `options: { priceMode, yearlyDiscountPercent }` parses and
+  // those values are simply never read.
 });
 
 // --- /api/tracker (query string) -------------------------------------------

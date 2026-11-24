@@ -21,7 +21,7 @@ import { Pill } from "@/components/ui/Pill";
 import { useLocale } from "@/context/LocaleContext";
 import type { BundleResult } from "@/domain/bundle";
 import type { TrackerTimeline } from "@/domain/tracker";
-import { getOrderAttemptKey, clearOrderAttemptKey } from "@/lib/orderKey";
+import { postOrder } from "@/lib/orderKey";
 
 interface Step5TrackerProps {
   /** For display only. The order price is recomputed on the server from quoteToken. */
@@ -124,21 +124,15 @@ export function Step5Tracker({
     }
 
     try {
-      const res = await fetch("/api/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
-        // Tokens and enums only: never a price, product list or identifier mask.
-        body: JSON.stringify({
-          consentToken,
-          quoteToken,
-          yearly: payYearly,
-          segment: segment || undefined,
-        })
+      // Tokens and enums only: never a price, product list or identifier mask.
+      const { res, json: data } = await postOrder<OrderResponseData & { ok?: boolean; message?: string }>({
+        consentToken,
+        quoteToken,
+        yearly: payYearly,
+        segment: segment || undefined,
       });
 
-      const data = await res.json();
       if (res.ok && data.ok) {
-        clearOrderAttemptKey();
         const orderSummary: OrderResponseData = {
           orderId: data.orderId,
           orderToken: data.orderToken,

@@ -72,7 +72,7 @@ export function buildApiDocs(): ApiDocEntry[] {
     },
     {
       method: "POST", path: "/api/order", inputIn: "body",
-      summary: "Place a simulated order from a signed quote token (from /api/quote or /api/advisor). The server re-verifies it and recomputes every price from the catalogue; it never reads a price from the request. Accepts an optional Idempotency-Key header (UUID v4). Returns a signed order token.",
+      summary: "Place a simulated order from a signed quote token (from /api/quote or /api/advisor). The server re-verifies it and recomputes every price from the catalogue; it never reads a price from the request. Accepts an optional Idempotency-Key header (UUID v4), bound to the request body: the same key with a different body returns 409 IDEMPOTENCY_KEY_REUSED, and a replay is only served after both tokens verify. Returns a signed order token.",
       schema: toSchema(OrderRequestSchema),
       example: { consentToken: "DEMO-CONSENT-TOKEN", quoteToken: "DEMO-QUOTE-TOKEN", yearly: false, segment: "micro" },
     },

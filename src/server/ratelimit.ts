@@ -45,16 +45,30 @@ export function hashClientKey(ip: string, category: RateLimitCategory): string {
 }
 
 /**
- * Extracts client IP from incoming NextRequest headers.
+ * The client IP used only as a rate-limit key (hashed with a daily salt, never stored).
+ *
+ * Order of precedence: x-vercel-forwarded-for, then the first x-forwarded-for entry, then
+ * x-real-ip, then 127.0.0.1.
+ *
+ * TRUST ASSUMPTION (docs/audit/JUDGE_SCORECARD.md R-8): this app is deployed on Vercel,
+ * whose edge sets x-vercel-forwarded-for and OVERWRITES any client-sent x-forwarded-for,
+ * so on Vercel neither header can be spoofed by the caller. Behind any other proxy that
+ * appends to (rather than overwrites) x-forwarded-for, the first entry is client-chosen and
+ * the rate limit can be dodged by rotating it; there, read the right-most untrusted hop
+ * instead. Local E2E relies on this: it sends a random x-forwarded-for (and no
+ * x-vercel-forwarded-for) to get a fresh bucket per test, which only works off Vercel.
  */
 export function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
-  }
-  const realIp = request.headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-  return "127.0.0.1";
+  const firstEntry = (value: string | null): string | null => {
+    const first = value?.split(",")[0]?.trim();
+    return first ? first : null;
+  };
+  return (
+    firstEntry(request.headers.get("x-vercel-forwarded-for")) ??
+    firstEntry(request.headers.get("x-forwarded-for")) ??
+    firstEntry(request.headers.get("x-real-ip")) ??
+    "127.0.0.1"
+  );
 }
 
 /**

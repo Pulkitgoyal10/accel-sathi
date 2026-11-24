@@ -9,6 +9,11 @@ import { getRedis, hasUpstash, withTimeout } from "./demandSignal";
  * Idempotency for POST /api/order. A repeated Idempotency-Key returns the stored response
  * instead of creating a second order. Only sha256(key) is a storage key; the raw key is
  * never stored or logged. Entries expire after 2 hours, the same life as an order token.
+ *
+ * Body-bound (R3, R-7): each entry also stores sha256(canonical JSON of the validated body).
+ * The same key with a different body is refused (409 IDEMPOTENCY_KEY_REUSED), so a key can
+ * never replay an order for another request. The route verifies the consent and quote
+ * tokens before it looks a key up, so a replay never skips those checks.
  */
 
 export const IDEMPOTENCY_HEADER = "idempotency-key";
@@ -45,6 +50,31 @@ export function readIdempotencyKey(headers: Headers): KeyCheck {
 
 const storageKey = (key: string) => `sathi:idem:${crypto.createHash("sha256").update(key).digest("hex")}`;
 
+// ── Body hash ───────────────────────────────────────────────────────────────
+
+/** JSON with object keys sorted at every level, so key order never changes the hash. */
+export function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v !== undefined)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonicalJson(v)}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+
+/** sha256 (hex) of the canonical JSON of a validated request body. */
+export function hashRequestBody(body: unknown): string {
+  return crypto.createHash("sha256").update(canonicalJson(body)).digest("hex");
+}
+
+/** What a key maps to: the body it was first used with, and the order that body created. */
+export interface StoredEntry {
+  bodyHash: string;
+  response: StoredOrderResponse;
+}
+
 // ── In-memory fallback (per instance; on globalThis so dev hot-reload keeps it) ──
 const g = globalThis as unknown as { __sathiIdem?: Map<string, { exp: number; json: string }> };
 function mem(): Map<string, { exp: number; json: string }> {
@@ -57,24 +87,35 @@ export function _resetIdempotencyMemory(): void {
   g.__sathiIdem = new Map();
 }
 
-function parseStored(raw: unknown): StoredOrderResponse | null {
+function isOrderResponse(obj: unknown): obj is StoredOrderResponse {
+  return (
+    !!obj && typeof obj === "object" &&
+    typeof (obj as StoredOrderResponse).orderId === "string" &&
+    typeof (obj as StoredOrderResponse).orderToken === "string"
+  );
+}
+
+/**
+ * Parses a stored entry. An entry written before R3 has no body hash; it gets an empty hash,
+ * which never matches a real one, so such a key answers 409 rather than replay unchecked.
+ */
+function parseStored(raw: unknown): StoredEntry | null {
   try {
     const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
-    if (
-      obj && typeof obj === "object" &&
-      typeof (obj as StoredOrderResponse).orderId === "string" &&
-      typeof (obj as StoredOrderResponse).orderToken === "string"
-    ) {
-      return obj as StoredOrderResponse;
+    if (obj && typeof obj === "object" && "bodyHash" in obj && "response" in obj) {
+      const { bodyHash, response } = obj as { bodyHash: unknown; response: unknown };
+      if (typeof bodyHash === "string" && isOrderResponse(response)) return { bodyHash, response };
+      return null;
     }
+    if (isOrderResponse(obj)) return { bodyHash: "", response: obj };
   } catch {
     // fall through
   }
   return null;
 }
 
-/** The stored response for this key, or null. Never throws: on error the order just proceeds. */
-export async function getStoredOrder(key: string): Promise<StoredOrderResponse | null> {
+/** The stored entry for this key, or null. Never throws: on error the order just proceeds. */
+export async function getStoredOrder(key: string): Promise<StoredEntry | null> {
   try {
     const k = storageKey(key);
     if (hasUpstash()) {
@@ -95,24 +136,24 @@ export async function getStoredOrder(key: string): Promise<StoredOrderResponse |
 }
 
 /**
- * Stores the response only if the key is still unclaimed (SET NX).
- * Returns the response that is now authoritative for the key: ours if we won, the earlier
- * one if a concurrent request with the same key got there first. Null means the store
- * was unavailable, so the caller keeps its own response.
+ * Stores the entry only if the key is still unclaimed (SET NX).
+ * Returns the entry that is now authoritative for the key: ours if we won, the earlier
+ * one if a concurrent request with the same key got there first (the caller compares its
+ * body hash). Null means the store was unavailable, so the caller keeps its own response.
  */
 export async function claimOrder(
   key: string,
-  response: StoredOrderResponse
-): Promise<{ won: boolean; response: StoredOrderResponse } | null> {
+  entry: StoredEntry
+): Promise<({ won: boolean } & StoredEntry) | null> {
   try {
     const k = storageKey(key);
-    const json = JSON.stringify(response);
+    const json = JSON.stringify(entry);
     if (hasUpstash()) {
       const redis = await getRedis();
       const set = await withTimeout(redis.set(k, json, { nx: true, ex: IDEMPOTENCY_TTL_SECONDS }), TIMEOUT_MS);
-      if (set === "OK") return { won: true, response };
+      if (set === "OK") return { won: true, ...entry };
       const existing = await getStoredOrder(key);
-      return existing ? { won: false, response: existing } : null;
+      return existing ? { won: false, ...existing } : null;
     }
     const m = mem();
     const now = Date.now();
@@ -120,11 +161,11 @@ export async function claimOrder(
     const existing = m.get(k);
     if (existing) {
       const parsed = parseStored(existing.json);
-      if (parsed) return { won: false, response: parsed };
+      if (parsed) return { won: false, ...parsed };
     }
     if (m.size >= MAX_MEMORY_ENTRIES) m.delete(m.keys().next().value as string);
     m.set(k, { exp: now + IDEMPOTENCY_TTL_SECONDS * 1000, json });
-    return { won: true, response };
+    return { won: true, ...entry };
   } catch (err) {
     logSafe.warn("idempotency: store failed", { reason: err instanceof Error ? err.message : "unknown" });
     return null;

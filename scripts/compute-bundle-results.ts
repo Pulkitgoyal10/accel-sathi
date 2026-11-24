@@ -25,7 +25,7 @@ for (const recipe of NAMED_RECIPES) {
     { catalogue, priceMode: "mid" }
   );
 
-  const q = quote(bundle, { yearlyDiscountPercent: 10 });
+  const q = quote(bundle);
 
   md += `## ${recipe.name}\n\n`;
   md += `**Tagline**: ${recipe.tagline}\n\n`;

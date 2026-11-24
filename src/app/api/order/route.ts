@@ -7,9 +7,25 @@ import { recomputeFromQuoteToken } from "@/server/quoteIntegrity";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { logSafe } from "@/server/logSafe";
 import { recordOrder, isDemandSegment } from "@/server/demandSignal";
-import { readIdempotencyKey, getStoredOrder, claimOrder, type StoredOrderResponse } from "@/server/idempotency";
+import {
+  readIdempotencyKey,
+  getStoredOrder,
+  claimOrder,
+  hashRequestBody,
+  type StoredOrderResponse,
+} from "@/server/idempotency";
 
 const REPLAY_HEADERS = { "Idempotent-Replay": "true" };
+
+const keyReused = () =>
+  jsonResponse(
+    {
+      ok: false,
+      code: "IDEMPOTENCY_KEY_REUSED",
+      message: "This Idempotency-Key was already used for a different order request. Use a new key.",
+    },
+    409
+  );
 
 export async function POST(request: NextRequest) {
   const start = Date.now();
@@ -22,7 +38,7 @@ export async function POST(request: NextRequest) {
   const { consentToken, quoteToken, yearly, segment } = validation.data;
   const orderDateIso = process.env.DEMO_TODAY || "2026-07-15";
 
-  // 0. Idempotency: a repeated key returns the stored order and creates nothing new.
+  // 0. Idempotency key: absent is fine, malformed is refused before anything else runs.
   const keyCheck = readIdempotencyKey(request.headers);
   if (!keyCheck.ok) {
     return jsonResponse(
@@ -31,13 +47,8 @@ export async function POST(request: NextRequest) {
     );
   }
   const idemKey = keyCheck.key;
-  if (idemKey) {
-    const stored = await getStoredOrder(idemKey);
-    if (stored) {
-      logSafe.request("POST", "/api/order", 200, Date.now() - start);
-      return jsonResponse(stored, 200, REPLAY_HEADERS);
-    }
-  }
+  // Bound to the validated body (R-7): the same key with another body never replays.
+  const bodyHash = hashRequestBody(validation.data);
 
   // 1. Enforce verified DPDP consent
   const consentResult = await verifyConsentToken(consentToken);
@@ -52,7 +63,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 2. Verify the signed quote, then RECOMPUTE it from the catalogue with the pure rules.
+  // 2. Verify the signed quote (recomputed after the replay check below).
   const quoteResult = await verifyQuoteToken(quoteToken);
   if (!quoteResult.valid || !quoteResult.payload) {
     return jsonResponse(
@@ -64,6 +75,18 @@ export async function POST(request: NextRequest) {
       401
     );
   }
+
+  // 3. Idempotent replay, only now that both tokens verified (a replay never skips them).
+  if (idemKey) {
+    const stored = await getStoredOrder(idemKey);
+    if (stored) {
+      if (stored.bodyHash !== bodyHash) return keyReused();
+      logSafe.request("POST", "/api/order", 200, Date.now() - start);
+      return jsonResponse(stored.response, 200, REPLAY_HEADERS);
+    }
+  }
+
+  // 4. Recompute the quote from the catalogue with the pure rules.
   const recomputed = recomputeFromQuoteToken(quoteResult.payload);
   if (!recomputed.matches) {
     return jsonResponse(
@@ -77,7 +100,7 @@ export async function POST(request: NextRequest) {
   }
   const { items: orderedItems } = recomputed.bundle;
 
-  // 3. Generate signed, self-contained order token from the recomputed bundle only
+  // 5. Generate signed, self-contained order token from the recomputed bundle only
   const randomSuffix = crypto.randomBytes(3).toString("hex").toUpperCase();
   const orderId = `ORD-2026-${randomSuffix}`;
 
@@ -96,7 +119,7 @@ export async function POST(request: NextRequest) {
     billing: yearly ? "yearly" : "monthly",
   });
 
-  // 4. Generate initial tracker timeline from the recomputed bundle
+  // 6. Generate initial tracker timeline from the recomputed bundle
   const tracker = computeTrackerTimeline(recomputed.bundle, orderDateIso);
 
   const response: StoredOrderResponse = {
@@ -111,16 +134,18 @@ export async function POST(request: NextRequest) {
     trackerUrl: `/api/tracker?token=${orderToken}`,
   };
 
-  // 5. Claim the key. If a concurrent request with the same key won, return its order instead.
+  // 7. Claim the key. If a concurrent request with the same key won, return its order
+  //    instead (or 409 if that request had a different body).
   if (idemKey) {
-    const claim = await claimOrder(idemKey, response);
+    const claim = await claimOrder(idemKey, { bodyHash, response });
     if (claim && !claim.won) {
+      if (claim.bodyHash !== bodyHash) return keyReused();
       logSafe.request("POST", "/api/order", 200, Date.now() - start);
       return jsonResponse(claim.response, 200, REPLAY_HEADERS);
     }
   }
 
-  // 6. Anonymous demand signal: segment + product IDs + time. Never fails the order.
+  // 8. Anonymous demand signal: segment + product IDs + time. Never fails the order.
   //    Only the request that created the order emits it; a replay never reaches this line.
   if (isDemandSegment(segment)) {
     const productIds = [...new Set(orderedItems.map(i => i.productId))].filter(id => /^P\d\d$/.test(id));

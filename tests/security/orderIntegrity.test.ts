@@ -11,6 +11,7 @@ import { verifyConsentToken, verifyOrderToken, verifyQuoteToken } from "@/server
 import { _resetMemoryRateLimits } from "@/server/ratelimit";
 import { _resetIdempotencyMemory } from "@/server/idempotency";
 import { _resetDemandMemory } from "@/server/demandSignal";
+import { YEARLY_DISCOUNT_PERCENT } from "@/domain/quote";
 
 // Lets one test move a catalogue price after a quote was signed (stale-catalogue case).
 const catalogueStub = vi.hoisted(() => ({ bumpProductId: null as string | null }));
@@ -202,6 +203,16 @@ describe("Order integrity (R-1, R-2)", () => {
     expect(decodeJwt(max.quoteToken).monthlyTotalInr).toBe(mid.quote.monthlyTotalInr);
     expect(min.bundle.monthlyTotalInr).toBe(mid.bundle.monthlyTotalInr);
     expect(min.quote.monthlyTotalInr).toBe(mid.quote.monthlyTotalInr);
+  });
+
+  it("/api/quote ignores a client yearlyDiscountPercent: sending 50 yields the server's 10", async () => {
+    const plain = await getQuote();
+    const greedy = await getQuote(KIRANA_PROFILE, { options: { yearlyDiscountPercent: 50, priceMode: "min" } });
+    expect(YEARLY_DISCOUNT_PERCENT).toBe(10);
+    expect(greedy.quote.yearlyPlan.discountPercent).toBe(YEARLY_DISCOUNT_PERCENT);
+    expect(greedy.quote.yearlyPlan.monthlyEquivalentInr).toBe(plain.quote.yearlyPlan.monthlyEquivalentInr);
+    expect(greedy.quote.yearlyPlan.annualTotalInr).toBe(plain.quote.yearlyPlan.annualTotalInr);
+    expect(greedy.quote.monthlyTotalInr).toBe(plain.quote.monthlyTotalInr);
   });
 
   it("a quote token whose items no longer match the catalogue is refused with 409 QUOTE_STALE", async () => {

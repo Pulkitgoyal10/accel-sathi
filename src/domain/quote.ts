@@ -6,8 +6,15 @@
 
 import type { BundleResult } from "./bundle";
 
+/**
+ * The one yearly-plan discount (R3, R-5). Routes never pass a discount, so every quote and
+ * every signed token uses this value; no request can choose it.
+ */
+export const YEARLY_DISCOUNT_PERCENT = 10;
+
 export interface QuoteOptions {
-  yearlyDiscountPercent?: number; // default: 10%
+  /** For domain tests only. Routes never set it; the default is YEARLY_DISCOUNT_PERCENT. */
+  yearlyDiscountPercent?: number;
   spreadSetupFee?: boolean;
 }
 
@@ -83,7 +90,7 @@ function getReasonKey(category: string, isDependency?: boolean): string {
  * Computes a transparent, deterministic quote for a given bundle.
  */
 export function quote(bundle: BundleResult, options: QuoteOptions = {}): QuoteResult {
-  const { yearlyDiscountPercent = 10 } = options;
+  const { yearlyDiscountPercent = YEARLY_DISCOUNT_PERCENT } = options;
 
   const monthlyTotalInr = bundle.items.reduce((sum, item) => sum + item.totalMonthlyInr, 0);
   const oneTimeSetupInr = bundle.items.reduce((sum, item) => sum + item.oneTimeSetupInr, 0);

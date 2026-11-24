@@ -23,8 +23,11 @@ describe("/docs/api", () => {
   it("renders JSON Schema generated from the Zod schemas", () => {
     const quote = buildApiDocs().find((d) => d.path === "/api/quote")!;
     expect(quote.schema).toMatchObject({ type: "object" });
-    expect(JSON.stringify(quote.schema)).toContain("priceMode");
-    expect(html).toContain("priceMode");
+    // R3: price options left the request schema, so a request-only field is checked instead.
+    expect(JSON.stringify(quote.schema)).toContain("productIds");
+    expect(JSON.stringify(quote.schema)).not.toContain("priceMode");
+    expect(JSON.stringify(quote.schema)).not.toContain("yearlyDiscountPercent");
+    expect(html).toContain("employeeCount");
   });
 
   it("contains no GSTIN, 10-digit phone or PAN", () => {
