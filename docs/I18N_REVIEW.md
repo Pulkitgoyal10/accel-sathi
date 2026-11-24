@@ -251,3 +251,18 @@ Audit of all localized user strings for human review per AGENTS.md requirements.
 | trustRegistry.dControl | Per-IP rate limits using a salted hash (raw IPs are never stored), a 10 KB body limit, and a daily AI call cap with template fallback. | नमक वाले हैश से प्रति-IP दर सीमा (असली IP कभी सहेजा नहीं जाता), 10 KB बॉडी सीमा, और टेम्पलेट विकल्प के साथ दैनिक AI कॉल सीमा। | ਨਮਕ ਵਾਲੇ ਹੈਸ਼ ਨਾਲ ਪ੍ਰਤੀ-IP ਦਰ ਸੀਮਾ (ਅਸਲ IP ਕਦੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ), 10 KB ਬਾਡੀ ਸੀਮਾ, ਅਤੇ ਟੈਮਪਲੇਟ ਵਿਕਲਪ ਸਮੇਤ ਰੋਜ਼ਾਨਾ AI ਕਾਲ ਸੀਮਾ। |
 | trustRegistry.eThreat | Elevation of privilege: the AI, or new code, gets to decide prices or reach the server. | विशेषाधिकार बढ़ना: AI या नया कोड कीमतें तय करने या सर्वर तक पहुंचने लगता है। | ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰ ਵਧਣਾ: AI ਜਾਂ ਨਵਾਂ ਕੋਡ ਕੀਮਤਾਂ ਤੈਅ ਕਰਨ ਜਾਂ ਸਰਵਰ ਤੱਕ ਪਹੁੰਚਣ ਲੱਗਦਾ ਹੈ। |
 | trustRegistry.eControl | The decision layer cannot import AI, network, framework or server code (lint rule plus test), and changes to it need the code owner's review. | निर्णय परत AI, नेटवर्क, फ्रेमवर्क या सर्वर कोड आयात नहीं कर सकती (लिंट नियम और टेस्ट), और उसमें बदलाव के लिए कोड मालिक की समीक्षा जरूरी है। | ਫ਼ੈਸਲਾ ਪਰਤ AI, ਨੈੱਟਵਰਕ, ਫਰੇਮਵਰਕ ਜਾਂ ਸਰਵਰ ਕੋਡ ਇੰਪੋਰਟ ਨਹੀਂ ਕਰ ਸਕਦੀ (ਲਿੰਟ ਨਿਯਮ ਅਤੇ ਟੈਸਟ), ਅਤੇ ਇਸ ਵਿੱਚ ਬਦਲਾਅ ਲਈ ਕੋਡ ਮਾਲਕ ਦੀ ਸਮੀਖਿਆ ਲਾਜ਼ਮੀ ਹੈ। |
+| browse.title | Browse without the form | फ़ॉर्म भरे बिना देखें | ਫ਼ਾਰਮ ਭਰੇ ਬਿਨਾਂ ਵੇਖੋ |
+| browse.intro | See what you can order today without a GSTIN. Pick one and we carry it into your quote. No form first. | देखें कि आज बिना जीएसटी नंबर के आप क्या ऑर्डर कर सकते हैं। एक चुनें, हम उसे आपके कोटेशन में जोड़ देंगे। पहले कोई फ़ॉर्म नहीं। | ਵੇਖੋ ਕਿ ਅੱਜ ਬਿਨਾਂ ਜੀਐਸਟੀ ਨੰਬਰ ਦੇ ਤੁਸੀਂ ਕੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੱਕ ਚੁਣੋ, ਅਸੀਂ ਉਸਨੂੰ ਤੁਹਾਡੇ ਕੋਟੇਸ਼ਨ ਵਿੱਚ ਜੋੜ ਦੇਵਾਂਗੇ। ਪਹਿਲਾਂ ਕੋਈ ਫ਼ਾਰਮ ਨਹੀਂ। |
+| browse.availableCount | {n} of {total} products need no GSTIN | {total} में से {n} प्लान बिना जीएसटी नंबर के मिलते हैं | {total} ਵਿੱਚੋਂ {n} ਪਲਾਨ ਬਿਨਾਂ ਜੀਐਸਟੀ ਨੰਬਰ ਦੇ ਮਿਲਦੇ ਹਨ |
+| browse.availableLabel | Products that need no GSTIN | जिन प्लान के लिए जीएसटी नंबर नहीं चाहिए | ਜਿਨ੍ਹਾਂ ਪਲਾਨਾਂ ਲਈ ਜੀਐਸਟੀ ਨੰਬਰ ਨਹੀਂ ਚਾਹੀਦਾ |
+| browse.needGstinLabel | Products that need a GSTIN | जिन प्लान के लिए जीएसटी नंबर चाहिए | ਜਿਨ੍ਹਾਂ ਪਲਾਨਾਂ ਲਈ ਜੀਐਸਟੀ ਨੰਬਰ ਚਾਹੀਦਾ ਹੈ |
+| browse.noGstin | No GSTIN needed | जीएसटी नंबर नहीं चाहिए | ਜੀਐਸਟੀ ਨੰਬਰ ਨਹੀਂ ਚਾਹੀਦਾ |
+| browse.needsGstin | Needs GSTIN | जीएसटी नंबर चाहिए | ਜੀਐਸਟੀ ਨੰਬਰ ਚਾਹੀਦਾ ਹੈ |
+| browse.installDays | {n}-day install | {n} दिन में इंस्टॉल | {n} ਦਿਨ ਵਿੱਚ ਇੰਸਟਾਲ |
+| browse.pick | Pick this | यह चुनें | ਇਹ ਚੁਣੋ |
+| browse.showAll | Show all {total} · {n} need a GSTIN | सभी {total} दिखाएं · {n} को जीएसटी नंबर चाहिए | ਸਾਰੇ {total} ਵਿਖਾਓ · {n} ਨੂੰ ਜੀਐਸਟੀ ਨੰਬਰ ਚਾਹੀਦਾ ਹੈ |
+| browse.hideRest | Hide the {n} that need a GSTIN | जिन {n} को जीएसटी नंबर चाहिए, उन्हें छुपाएं | ਜਿਨ੍ਹਾਂ {n} ਨੂੰ ਜੀਐਸਟੀ ਨੰਬਰ ਚਾਹੀਦਾ ਹੈ, ਉਨ੍ਹਾਂ ਨੂੰ ਲੁਕਾਓ |
+| browse.empty | No products are available without a GSTIN right now. | अभी बिना जीएसटी नंबर के कोई प्लान उपलब्ध नहीं है। | ਇਸ ਵੇਲੇ ਬਿਨਾਂ ਜੀਐਸਟੀ ਨੰਬਰ ਦੇ ਕੋਈ ਪਲਾਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। |
+| browse.landingLink | Browse without the form | फ़ॉर्म भरे बिना देखें | ਫ਼ਾਰਮ ਭਰੇ ਬਿਨਾਂ ਵੇਖੋ |
+| browse.picked | You picked {name} | आपने {name} चुना है | ਤੁਸੀਂ {name} ਚੁਣਿਆ ਹੈ |
+| browse.pickedNote | It will be added to your quote. Sathi may add a base connection it needs. | इसे आपके कोटेशन में जोड़ा जाएगा। साथी इसके लिए ज़रूरी बेस कनेक्शन भी जोड़ सकता है। | ਇਸਨੂੰ ਤੁਹਾਡੇ ਕੋਟੇਸ਼ਨ ਵਿੱਚ ਜੋੜਿਆ ਜਾਵੇਗਾ। ਸਾਥੀ ਇਸ ਲਈ ਲੋੜੀਂਦਾ ਬੇਸ ਕਨੈਕਸ਼ਨ ਵੀ ਜੋੜ ਸਕਦਾ ਹੈ। |

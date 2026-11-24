@@ -12,8 +12,8 @@
 |---|---|
 | Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
 | Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
-| Unit tests | **VALIDATED** — 228/228 passing, 23 files (run 2026-11-24, after T4) |
-| E2E tests | **VALIDATED** — 33/33 passing on 2026-11-24, re-run after T3 (11 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800). Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency. Two assertions in `e2e/quality-gate.spec.ts` (a, d) were updated after T2 changed the bundle |
+| Unit tests | **VALIDATED** — 243/243 passing, 26 files (run 2026-11-24, after T6) |
+| E2E tests | **VALIDATED** — 36/36 passing on 2026-11-24, re-run after T6 (12 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800; the 12th is the `/browse` journey). The production run recorded in the "Production" row below was 11/11 before T6. Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency. Two assertions in `e2e/quality-gate.spec.ts` (a, d) were updated after T2 changed the bundle |
 | Secret scanner | **VALIDATED** — `check:secrets` passes on 2026-11-24; the long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
 | Production | **VALIDATED** — https://accel-sathi-pkwc.vercel.app/ on Vercel (checked 2026-11-24). `GET /api/health` returned HTTP 200 `{"ok":true,"status":"healthy","demoMode":true,"aiConfigured":true}`. E2E against production on Mobile-390x844: 11/11 passing (`BASE_URL` set; Gemini was configured there, so these ran with live AI available). Vercel deployment status was not checked through the Vercel MCP (not connected). Upstash env vars not confirmed from outside; live-feed behaviour is for T7 |
 | Ranking | **VALIDATED** — TOPSIS (price 0.35, segment fit 0.30, install speed 0.20, popularity 0.15) picks one product per catalogue slot in category mode; unit tests in `tests/domain/ranking.test.ts` (A/B/C matrix, edge cases) and `tests/domain/bundle.test.ts` ("category mode: one product per slot"). Bundle prices changed for category-mode requests (the advisor), so **deck prices must be re-reconciled** against the live site. Recipes and explicit product IDs are unchanged |
@@ -22,6 +22,7 @@
 | Import boundary | **VALIDATED** — ESLint `no-restricted-imports` and `no-restricted-syntax` on `src/domain/**` (no AI, network, framework, server modules, `node:*`, `process`); `tests/security/boundary.test.ts` proves it with the ESLint Node API; `.github/CODEOWNERS` requires the code owner for `/src/domain/` (only enforced once branch protection requires code-owner review on GitHub) |
 | Decision trace | **VALIDATED** — `validateRequest()` issues a random trace ID; `/api/advisor`, `/api/quote` and `/api/kyc/evaluate` return it (`x-trace-id` header and `traceId` body field) and write one `[DECISION]` log line of rule codes only (no reason text, profile values or identifiers). S3 receipt shows the first 8 characters. `tests/server/decisionTrace.test.ts` |
 | `/trust` registry + STRIDE | **VALIDATED** — rule table rendered from `RULE_REGISTRY`; STRIDE table lists built controls and marks the tamper-evident audit log "Roadmap". en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review) |
+| GST-free quick browse (F29) | **VALIDATED** — `/browse` is a server component: `src/server/data.ts` `getCatalogue()` feeds `src/domain/browse.ts` `splitByGstin()`, which runs the registry's own `R_GSTIN` rule with `hasGstin:false` (no product-ID list, no new API route). A toggle ("Show all {total} · {n} need a GSTIN", computed) reveals the rest, each tagged with `R_GSTIN` and its reason text. A pick is held in `sessionStorage`, S1 still runs (GSTIN optional), S2 shows "You picked …", and `/api/advisor` accepts `pickedProductIds` (exact `P\d\d` IDs, max 5): the pick replaces any item in its slot, the bundle is rebuilt in productIds mode, and dependency auto-add still applies. Tests: `tests/domain/browse.test.ts`, `tests/components/BrowseList.test.tsx`, `tests/server/browsePick.test.ts`, E2E `e2e/browse.spec.ts`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review) |
 | Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
 | Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
 
@@ -67,7 +68,7 @@ Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain
 - `src/server/decisionTrace.ts` — builds rule-code-only outcomes for the decision trace log.
 - `src/server/scrubber.ts`, `logSafe.ts` — PII masking and safe logging (GSTIN shown as `03•••••••••1ZB`, signatory ID last 4 only).
 - `src/app/api/` — `advisor`, `consent`, `handoff`, `health`, `kyc`, `lookup`, `order`, `quote`, `specimen`, `tracker`.
-- Public pages: `/`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/prototype`.
+- Public pages: `/`, `/browse`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/prototype`.
 
 ## 5. Security measures already built (VALIDATED in code, see section 1 for test status)
 

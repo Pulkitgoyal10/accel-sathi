@@ -293,5 +293,22 @@
     "dControl": "Per-IP rate limits using a salted hash (raw IPs are never stored), a 10 KB body limit, and a daily AI call cap with template fallback.",
     "eThreat": "Elevation of privilege: the AI, or new code, gets to decide prices or reach the server.",
     "eControl": "The decision layer cannot import AI, network, framework or server code (lint rule plus test), and changes to it need the code owner's review."
+  },
+  "browse": {
+    "title": "Browse without the form",
+    "intro": "See what you can order today without a GSTIN. Pick one and we carry it into your quote. No form first.",
+    "availableCount": "{n} of {total} products need no GSTIN",
+    "availableLabel": "Products that need no GSTIN",
+    "needGstinLabel": "Products that need a GSTIN",
+    "noGstin": "No GSTIN needed",
+    "needsGstin": "Needs GSTIN",
+    "installDays": "{n}-day install",
+    "pick": "Pick this",
+    "showAll": "Show all {total} · {n} need a GSTIN",
+    "hideRest": "Hide the {n} that need a GSTIN",
+    "empty": "No products are available without a GSTIN right now.",
+    "landingLink": "Browse without the form",
+    "picked": "You picked {name}",
+    "pickedNote": "It will be added to your quote. Sathi may add a base connection it needs."
   }
 }

@@ -10,8 +10,9 @@ import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { Step5Tracker } from "@/components/journey/Step5Tracker";
 import { HandoffModal } from "@/components/journey/HandoffModal";
 import { maskGstin } from "@/domain/gstin";
+import { JOURNEY_STATE_KEY, readBrowsePick, type BrowsePick } from "@/lib/browsePick";
 
-const SESSION_STORAGE_KEY = "accel_sathi_journey_state_v1";
+const SESSION_STORAGE_KEY = JOURNEY_STATE_KEY;
 
 interface QuoteSelectionPayload {
   bundle: unknown;
@@ -46,10 +47,12 @@ export default function JourneyPage() {
   const [kycSummary, setKycSummary] = useState<KycSummaryPayload | undefined>(undefined);
   const [handoffOpen, setHandoffOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [browsePick, setBrowsePick] = useState<BrowsePick | undefined>(undefined);
 
   // Restore state from sessionStorage on mount (client only)
   useEffect(() => {
     document.title = "Customer Journey · Accel Sathi";
+    setBrowsePick(readBrowsePick());
     try {
       const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
       if (saved) {
@@ -169,6 +172,7 @@ export default function JourneyPage() {
               needsCategories: ["connectivity"],
               currentSetup: "none",
             }}
+            pickedProduct={browsePick}
             onProceedToQuote={handleAdvisorProceed}
             onBack={handleBackToStep1}
             onHandoffClick={() => setHandoffOpen(true)}

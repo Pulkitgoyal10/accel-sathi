@@ -4,6 +4,7 @@ import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
+import { mergePickedProducts } from "@/domain/browse";
 import { quote } from "@/domain/quote";
 import { scrubPii } from "@/server/scrubber";
 import {
@@ -38,6 +39,8 @@ const AdvisorAnswersSchema = z.object({
   monthlyTelecomSpendInr: z.number().optional(),
   city: z.string().optional(),
   cityTier: z.number().int().optional(),
+  /** Products picked on /browse; exact catalogue IDs only. */
+  pickedProductIds: z.array(z.string().regex(/^P\d{2}$/)).max(5).optional(),
 });
 
 const AdvisorRequestSchema = z.object({
@@ -176,11 +179,19 @@ export async function POST(request: NextRequest) {
     .filter((p): p is Product => p !== null);
 
   // Build bundle and compute quote using pure domain rules
-  const bundle = buildBundle(
+  let bundle = buildBundle(
     domainProfile,
     { categories: normalizedCategories },
     { catalogue, priceMode: "mid" }
   );
+
+  // Products picked on /browse: an explicit choice wins over the category pick for its slot.
+  // Rebuilt in productIds mode, so dependency auto-add (requires_one_of) still applies.
+  const pickedIds = effectiveAnswers?.pickedProductIds ?? [];
+  if (pickedIds.length > 0) {
+    const productIds = mergePickedProducts(bundle.items.map((i) => i.productId), pickedIds, catalogue);
+    bundle = buildBundle(domainProfile, { productIds }, { catalogue, priceMode: "mid" });
+  }
 
   const quoteResult = quote(bundle);
 

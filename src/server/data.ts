@@ -110,6 +110,15 @@ export function getSpecimenKycData(applicantId: string): SpecimenApplicantRecord
 }
 
 /**
+ * Returns the whole product catalogue (public price-list data, not a registry of people).
+ * Used by the /browse server component. Sorted by product ID.
+ */
+export function getCatalogue(): Product[] {
+  ensureDataLoaded();
+  return Array.from(catalogueMap!.values()).sort((a, b) => a.productId.localeCompare(b.productId));
+}
+
+/**
  * Returns a product by its exact product ID.
  * Returns null if not found.
  */
