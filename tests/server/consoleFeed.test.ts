@@ -7,6 +7,7 @@ import { _resetMemoryRateLimits, RATE_LIMITS } from "@/server/ratelimit";
 import { signConsentToken } from "@/server/tokens";
 import { _resetDemandMemory, recordOrder } from "@/server/demandSignal";
 import { nextPollDelay, POLL_MS } from "@/components/console/LiveNowPanel";
+import { signedQuoteFor } from "../helpers/signedQuote";
 
 const req = (url: string, method = "GET", body?: unknown) =>
   new NextRequest(new URL(url, "http://localhost:3000"), {
@@ -15,20 +16,12 @@ const req = (url: string, method = "GET", body?: unknown) =>
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   } as unknown as ConstructorParameters<typeof NextRequest>[1]);
 
-const item = (productId: string) => ({
-  productId, productName: "X", category: "Connectivity", unit: "per site", quantity: 1,
-  unitPriceInr: 1, totalMonthlyInr: 1, oneTimeSetupInr: 0, minContractMonths: 12,
-  typicalInstallDays: 5, reason: "r",
-});
-
 async function placeOrder(segment: string | undefined) {
   const consentToken = await signConsentToken(["advisor", "kyc", "order_tracking"], "en");
+  const { quoteToken } = await signedQuoteFor(["P01", "P07"]);
   return orderRoute(req("/api/order", "POST", {
     consentToken,
-    bundle: {
-      items: [item("P01"), item("P07")],
-      monthlyTotalInr: 2, oneTimeSetupInr: 0, maxContractMonths: 12, maxTypicalInstallDays: 5,
-    },
+    quoteToken,
     segment,
   }));
 }

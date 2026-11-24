@@ -42,6 +42,8 @@ export interface AdvisorResultPayload {
   templateReason?: string;
   /** Random per-request ID linking this quote to a server log line of rule codes. */
   traceId?: string;
+  /** Signed quote (2 h). /api/order recomputes the price from it; the client never sends a price. */
+  quoteToken?: string;
 }
 
 interface Step2AdvisorProps {

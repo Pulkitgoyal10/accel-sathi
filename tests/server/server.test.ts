@@ -13,6 +13,16 @@ import { _resetMemoryRateLimits } from "@/server/ratelimit";
 import { signConsentToken, signOrderToken } from "@/server/tokens";
 import { middleware } from "@/middleware";
 
+/** A real signed quote for one Biz Fibre 100 line (P01), from /api/quote. */
+async function quoteTokenForP01(): Promise<string> {
+  const res = await quoteRoute(createRequest("/api/quote", "POST", {
+    profile: { cityTier: 2, employeeCount: 2, numSites: 1, hasGstin: true, gstinStatus: "Active", segment: "prof" },
+    needs: { productIds: ["P01"] },
+  }));
+  const json = await res.json();
+  return json.quoteToken as string;
+}
+
 function createRequest(
   url: string,
   method = "GET",
@@ -165,27 +175,7 @@ describe("Server Layer & API Routes (Phase P4)", () => {
 
       const orderBody = {
         consentToken: tamperedConsent,
-        bundle: {
-          items: [{
-            productId: "P01",
-            productName: "Biz Fibre 100",
-            category: "Connectivity",
-            unit: "per site",
-            quantity: 1,
-            unitPriceInr: 1099,
-            totalMonthlyInr: 1099,
-            oneTimeSetupInr: 0,
-            minContractMonths: 12,
-            typicalInstallDays: 5,
-            reason: "Base broadband",
-          }],
-          held: [],
-          additionsForDependency: [],
-          monthlyTotalInr: 1099,
-          oneTimeSetupInr: 0,
-          maxContractMonths: 12,
-          maxTypicalInstallDays: 5,
-        },
+        quoteToken: await quoteTokenForP01(),
       };
 
       const req = createRequest("/api/order", "POST", orderBody);
@@ -211,6 +201,7 @@ describe("Server Layer & API Routes (Phase P4)", () => {
         setupFeeInr: 0,
         contractMonths: 12,
         orderDateIso: "2026-07-15",
+        billing: "monthly",
       });
 
       const tamperedOrderToken = validOrderToken.slice(0, -8) + "bad_sig_";
@@ -228,26 +219,7 @@ describe("Server Layer & API Routes (Phase P4)", () => {
 
       const orderBody = {
         consentToken,
-        bundle: {
-          items: [{
-            productId: "P01",
-            productName: "Biz Fibre 100",
-            category: "Connectivity",
-            unit: "per site",
-            quantity: 1,
-            unitPriceInr: 1099,
-            totalMonthlyInr: 1099,
-            oneTimeSetupInr: 0,
-            minContractMonths: 12,
-            typicalInstallDays: 5,
-            reason: "Base broadband",
-          }],
-          monthlyTotalInr: 1099,
-          oneTimeSetupInr: 0,
-          maxContractMonths: 12,
-          maxTypicalInstallDays: 5,
-        },
-        maskedGstin: "03•••••••••1ZB",
+        quoteToken: await quoteTokenForP01(),
       };
 
       const req = createRequest("/api/order", "POST", orderBody);
@@ -269,7 +241,8 @@ describe("Server Layer & API Routes (Phase P4)", () => {
       expect(trackRes.status).toBe(200);
       expect(trackJson.ok).toBe(true);
       expect(trackJson.orderId).toBe(json.orderId);
-      expect(trackJson.maskedGstin).toBe("03•••••••••1ZB");
+      // R1: the tracker no longer echoes a mask (data minimisation; the tab holds it for display).
+      expect(trackJson).not.toHaveProperty("maskedGstin");
       expect(trackJson.isSimulated).toBe(true);
 
       // Verify demo speed parameter

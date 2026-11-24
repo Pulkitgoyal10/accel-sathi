@@ -106,11 +106,10 @@ export async function GET(request: NextRequest) {
   return jsonResponse({
     ok: true,
     orderId: payload.orderId,
-    maskedGstin: payload.maskedGstin,
-    maskedUdyam: payload.maskedUdyam,
     monthlyTotalInr: payload.monthlyTotalInr,
     setupFeeInr: payload.setupFeeInr,
     contractMonths: payload.contractMonths,
+    billing: payload.billing,
     speed: speed === "demo" ? "demo_accelerated" : "standard",
     isSimulated: true,
     tracker: demoTimeline,

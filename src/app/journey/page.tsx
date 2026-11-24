@@ -5,7 +5,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { useLocale } from "@/context/LocaleContext";
 import { Step1Gstin, type GstinConfirmData } from "@/components/journey/Step1Gstin";
 import { Step2Advisor, type AdvisorResultPayload } from "@/components/journey/Step2Advisor";
-import { Step3Quote } from "@/components/journey/Step3Quote";
+import { Step3Quote, type QuoteSelectionPayload } from "@/components/journey/Step3Quote";
 import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { Step5Tracker } from "@/components/journey/Step5Tracker";
 import { HandoffModal } from "@/components/journey/HandoffModal";
@@ -13,13 +13,6 @@ import { maskGstin } from "@/domain/gstin";
 import { JOURNEY_STATE_KEY, readBrowsePick, type BrowsePick } from "@/lib/browsePick";
 
 const SESSION_STORAGE_KEY = JOURNEY_STATE_KEY;
-
-interface QuoteSelectionPayload {
-  bundle: unknown;
-  quote: unknown;
-  payYearly: boolean;
-  spreadSetupFee: boolean;
-}
 
 export interface KycSummaryPayload {
   applicantId: string;
@@ -200,33 +193,12 @@ export default function JourneyPage() {
         )}
 
         {/* Step 5: Live Installation Tracker & UPI Autopay */}
-        {currentStep === 5 && (
+        {currentStep === 5 && (quoteSelection?.bundle ?? advisorResult?.bundle) && (
           <Step5Tracker
-            bundle={
-              advisorResult?.bundle || {
-                items: [
-                  {
-                    productId: "P01",
-                    productName: "Biz Fibre 100",
-                    category: "Connectivity",
-                    unit: "per site",
-                    quantity: 1,
-                    unitPriceInr: 1099,
-                    totalMonthlyInr: 1099,
-                    oneTimeSetupInr: 0,
-                    minContractMonths: 12,
-                    typicalInstallDays: 5,
-                    reason: "Base broadband for business",
-                  },
-                ],
-                held: [],
-                additionsForDependency: [],
-                monthlyTotalInr: 1099,
-                oneTimeSetupInr: 0,
-                maxContractMonths: 12,
-                maxTypicalInstallDays: 5,
-              }
-            }
+            // The S3 selection (with add-ons) is what gets ordered; the advisor result is the fallback.
+            bundle={(quoteSelection?.bundle ?? advisorResult?.bundle)!}
+            quoteToken={quoteSelection ? quoteSelection.quoteToken : advisorResult?.quoteToken}
+            payYearly={quoteSelection?.payYearly ?? false}
             consentToken={
               kycSummary?.consentToken ||
               (typeof window !== "undefined"

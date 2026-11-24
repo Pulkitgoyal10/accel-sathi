@@ -24,10 +24,13 @@ import type { TrackerTimeline } from "@/domain/tracker";
 import { getOrderAttemptKey, clearOrderAttemptKey } from "@/lib/orderKey";
 
 interface Step5TrackerProps {
+  /** For display only. The order price is recomputed on the server from quoteToken. */
   bundle: BundleResult;
+  /** Signed quote from S3. The only thing the order is built from. */
+  quoteToken?: string;
+  payYearly?: boolean;
   consentToken: string;
   maskedGstin?: string;
-  maskedUdyam?: string;
   tradeName?: string;
   /** Business segment (micro|prof|multi|mfg), sent only for the anonymous demand signal. */
   segment?: string;
@@ -46,9 +49,10 @@ interface OrderResponseData {
 
 export function Step5Tracker({
   bundle,
+  quoteToken,
+  payYearly = false,
   consentToken,
   maskedGstin,
-  maskedUdyam,
   tradeName,
   segment,
   onBackToKyc,
@@ -113,17 +117,22 @@ export function Step5Tracker({
     setIsPlacingOrder(true);
     setOrderError(null);
 
+    if (!quoteToken) {
+      setOrderError("This price has expired. Please go back to your quote (Step 3) to refresh it.");
+      setIsPlacingOrder(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/order", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
+        // Tokens and enums only: never a price, product list or identifier mask.
         body: JSON.stringify({
           consentToken,
-          bundle,
-          maskedGstin: maskedGstin || undefined,
-          maskedUdyam: maskedUdyam || undefined,
+          quoteToken,
+          yearly: payYearly,
           segment: segment || undefined,
-          orderDateIso: "2026-07-15"
         })
       });
 
@@ -134,9 +143,10 @@ export function Step5Tracker({
           orderId: data.orderId,
           orderToken: data.orderToken,
           tracker: data.tracker,
-          monthlyTotalInr: bundle.monthlyTotalInr,
-          setupFeeInr: bundle.oneTimeSetupInr,
-          contractMonths: bundle.maxContractMonths
+          // Server-recomputed figures from the signed order, not the client's copy.
+          monthlyTotalInr: data.monthlyTotalInr,
+          setupFeeInr: data.setupFeeInr,
+          contractMonths: data.contractMonths
         };
 
         setOrderData(orderSummary);

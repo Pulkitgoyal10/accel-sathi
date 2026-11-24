@@ -95,6 +95,8 @@ export default function WhatsAppPage() {
 
   const [quoteResult, setQuoteResult] = useState<{
     bundle: BundleResult;
+    /** Signed quote from /api/advisor; /api/order recomputes the price from it. */
+    quoteToken?: string;
     monthlyTotalInr: number;
     oneTimeSetupInr: number;
     maxContractMonths: number;
@@ -369,6 +371,7 @@ export default function WhatsAppPage() {
 
         setQuoteResult({
           bundle,
+          quoteToken: typeof advisorData.quoteToken === "string" ? advisorData.quoteToken : undefined,
           monthlyTotalInr: bundle.monthlyTotalInr,
           oneTimeSetupInr: bundle.oneTimeSetupInr,
           maxContractMonths: bundle.maxContractMonths,
@@ -528,28 +531,10 @@ export default function WhatsAppPage() {
             headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
             body: JSON.stringify({
               consentToken: consentToken || "mock-token",
-              bundle: quoteResult?.bundle || {
-                items: [{
-                  productId: "P01",
-                  productName: "Biz Fibre 100",
-                  category: "Connectivity",
-                  unit: "per site",
-                  quantity: 1,
-                  unitPriceInr: 1099,
-                  totalMonthlyInr: 1099,
-                  oneTimeSetupInr: 0,
-                  minContractMonths: 12,
-                  typicalInstallDays: 5,
-                  reason: "Broadband base",
-                }],
-                monthlyTotalInr: 1099,
-                oneTimeSetupInr: 0,
-                maxContractMonths: 12,
-                maxTypicalInstallDays: 5,
-              },
-              maskedGstin: userProfile.hasGstin ? "03•••••••••1ZB" : undefined,
+              // Tokens and enums only: the server recomputes the price from the signed quote.
+              quoteToken: quoteResult?.quoteToken ?? "",
+              yearly: false,
               segment: userProfile.hasGstin ? "prof" : "micro",
-              orderDateIso: "2026-07-15"
             })
           });
 

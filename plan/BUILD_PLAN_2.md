@@ -38,7 +38,7 @@ npm.cmd run check:secrets
 
 | ID | Task | Tier | Depends on | Est. | Status |
 |---|---|---|---|---|---|
-| R1 | Signed quote token; `/api/order` recomputes the price; server fixes `priceMode` (fixes R-1, R-2, R-13) | MUST | — | 2 h | [ ] |
+| R1 | Signed quote token; `/api/order` recomputes the price; server fixes `priceMode` (fixes R-1, R-2, R-13) | MUST | — | 2 h | [x] |
 | R2a | Add-ons from the catalogue (with dependency disclosure) + honest SLA copy + CTA padding | MUST | R1 | 0.75 h | [ ] |
 | R3 | API hardening: lookup timing, fixed discount, idempotency body hash, client IP, near-match checksum gate | MUST | R1 | 0.75 h | [ ] |
 | R2b | Hindi/Punjabi on the demo path (S2–S5) + key-parity test + read-aloud receipt | SHOULD | R2a | 1 h | [ ] |

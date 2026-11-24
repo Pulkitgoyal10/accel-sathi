@@ -31,9 +31,11 @@ const SEGMENT_TABLE_LABEL: Record<string, string> = {
   mfg: "Small manufacturers",
 };
 
-interface QuoteSelectionPayload {
+export interface QuoteSelectionPayload {
   bundle: BundleResult;
   quote: QuoteResult;
+  /** Latest signed quote for exactly this bundle; refreshed after every add-on toggle. */
+  quoteToken?: string;
   payYearly: boolean;
   spreadSetupFee: boolean;
 }
@@ -56,6 +58,7 @@ export function Step3Quote({
   const [bundle, setBundle] = useState<BundleResult>(initialResult.bundle);
   const [quoteData, setQuoteData] = useState<QuoteResult>(initialResult.quote);
   const [traceId, setTraceId] = useState<string | undefined>(initialResult.traceId);
+  const [quoteToken, setQuoteToken] = useState<string | undefined>(initialResult.quoteToken);
   const explanation = initialResult.explanation || "";
   const source = initialResult.source || "template";
 
@@ -82,8 +85,9 @@ export function Step3Quote({
   const oneTimeSetup = bundle?.oneTimeSetupInr || 0;
   const contractMonths = bundle?.maxContractMonths || 12;
 
-  // Yearly option: 10% discount on monthly recurring
-  const effectiveMonthly = payYearly ? Math.round(baseMonthly * 0.9) : baseMonthly;
+  // Yearly option: the discounted figure comes from the server quote, never computed here
+  const yearlyPlan = quoteData.yearlyPlan;
+  const effectiveMonthly = payYearly ? yearlyPlan.monthlyEquivalentInr : baseMonthly;
 
   // Spread setup fee option
   const spreadMonthlyAddition =
@@ -151,9 +155,6 @@ export function Step3Quote({
         body: JSON.stringify({
           profile: initialResult?.profile || {},
           needs: { productIds: nextProductIds },
-          options: {
-            yearlyDiscountPercent: payYearly ? 10 : 0,
-          },
         }),
       });
 
@@ -161,6 +162,7 @@ export function Step3Quote({
       if (data.ok) {
         setBundle(data.bundle);
         setQuoteData(data.quote);
+        setQuoteToken(typeof data.quoteToken === "string" ? data.quoteToken : undefined);
         if (typeof data.traceId === "string") setTraceId(data.traceId);
       }
     } catch {
@@ -201,7 +203,7 @@ export function Step3Quote({
             </span>
             {payYearly && (
               <span className="text-[11px] font-bold text-[var(--color-brand)] bg-white px-2 py-0.5 rounded-full border border-[var(--color-brand)]">
-                10% Annual Savings
+                {yearlyPlan.discountPercent}% Annual Savings
               </span>
             )}
           </div>
@@ -250,10 +252,10 @@ export function Step3Quote({
           <label className="flex items-center justify-between cursor-pointer">
             <div className="pr-4">
               <span className="text-sm font-semibold text-[var(--color-ink)] block">
-                Pay annually (Save 10%)
+                Pay annually (Save {yearlyPlan.discountPercent}%)
               </span>
               <span className="text-xs text-[var(--color-muted)] block">
-                Discounted to {formatInr(Math.round(baseMonthly * 0.9))}/mo (pricing to confirm)
+                Discounted to {formatInr(yearlyPlan.monthlyEquivalentInr)}/mo (pricing to confirm)
               </span>
             </div>
             <input
@@ -476,7 +478,7 @@ export function Step3Quote({
           type="button"
           variant="primary"
           size="lg"
-          onClick={() => onProceedToKyc({ bundle, quote: quoteData, payYearly, spreadSetupFee })}
+          onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
           className="w-full sm:flex-1 min-h-[48px]"
         >
           Continue to Smart KYC (Step 4) →
@@ -495,7 +497,7 @@ export function Step3Quote({
       {/* Mobile Sticky CTA */}
       <StickyCTA
         label="Continue to Smart KYC (Step 4) →"
-        onClick={() => onProceedToKyc({ bundle, quote: quoteData, payYearly, spreadSetupFee })}
+        onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
       />
     </div>
   );

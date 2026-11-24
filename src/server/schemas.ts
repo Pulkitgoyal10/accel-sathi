@@ -85,34 +85,13 @@ export const UdyamLookupSchema = z.object({
 // --- /api/order -----------------------------------------------------------
 
 export const OrderRequestSchema = z.object({
-  consentToken: z.string().min(1),
-  bundle: z.object({
-    items: z.array(z.object({
-      productId: z.string(),
-      productName: z.string(),
-      category: z.string(),
-      unit: z.string(),
-      quantity: z.number(),
-      unitPriceInr: z.number(),
-      totalMonthlyInr: z.number(),
-      oneTimeSetupInr: z.number(),
-      minContractMonths: z.number(),
-      typicalInstallDays: z.number(),
-      reason: z.string(),
-      isDependencyAddition: z.boolean().optional(),
-    })),
-    held: z.array(z.any()).default([]),
-    additionsForDependency: z.array(z.any()).default([]),
-    monthlyTotalInr: z.number(),
-    oneTimeSetupInr: z.number(),
-    maxContractMonths: z.number(),
-    maxTypicalInstallDays: z.number(),
-  }),
-  maskedGstin: z.string().optional(),
-  maskedUdyam: z.string().optional(),
+  consentToken: z.string().min(1).max(4096),
+  /** Signed by /api/quote or /api/advisor. The server recomputes every price from it. */
+  quoteToken: z.string().min(1).max(4096),
+  /** Billing preference only; the discount is fixed server-side. */
+  yearly: z.boolean().optional(),
   // Business segment, used only for the anonymous demand signal. Never affects the order.
-  segment: z.string().optional(),
-  orderDateIso: z.string().default(process.env.DEMO_TODAY || "2026-07-15"),
+  segment: z.string().max(20).optional(),
 });
 
 // --- /api/quote -----------------------------------------------------------
@@ -146,6 +125,7 @@ export const QuoteRequestSchema = z.object({
     maxBudgetInr: z.number().optional(),
   }).optional(),
   options: z.object({
+    /** Accepted for old clients; ignored. The server always prices at "mid" (R-13). */
     priceMode: z.enum(["mid", "min", "max"]).default("mid"),
     yearlyDiscountPercent: z.number().min(0).max(50).default(10),
   }).default({ priceMode: "mid", yearlyDiscountPercent: 10 }),

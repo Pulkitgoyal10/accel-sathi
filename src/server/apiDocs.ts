@@ -28,20 +28,6 @@ function toSchema(schema: z.ZodType): Record<string, unknown> {
   return z.toJSONSchema(schema, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
 }
 
-const PLACEHOLDER_ITEM = {
-  productId: "P04",
-  productName: "Demo Broadband Plan",
-  category: "Connectivity",
-  unit: "per site",
-  quantity: 1,
-  unitPriceInr: 1000,
-  totalMonthlyInr: 1000,
-  oneTimeSetupInr: 0,
-  minContractMonths: 12,
-  typicalInstallDays: 3,
-  reason: "Demo reason",
-};
-
 /**
  * Every route that takes input, in display order. Schemas are the real ones the routes
  * validate with; examples use obvious placeholders only.
@@ -56,7 +42,7 @@ export function buildApiDocs(): ApiDocEntry[] {
     },
     {
       method: "POST", path: "/api/quote", inputIn: "body",
-      summary: "Deterministic quote for a profile and needs. Same input, same output, with rule IDs.",
+      summary: "Deterministic quote for a profile and needs. Same input, same output, with rule IDs. Returns a signed quoteToken (2 h) that /api/order accepts. Always priced at the server's price mode.",
       schema: toSchema(QuoteRequestSchema),
       example: { profile: { cityTier: 2, employeeCount: 5, numSites: 1, hasGstin: false, segment: "micro" }, needs: { categories: ["Connectivity"] } },
     },
@@ -86,9 +72,9 @@ export function buildApiDocs(): ApiDocEntry[] {
     },
     {
       method: "POST", path: "/api/order", inputIn: "body",
-      summary: "Place a simulated order. Accepts an optional Idempotency-Key header (UUID v4). Returns a signed order token.",
+      summary: "Place a simulated order from a signed quote token (from /api/quote or /api/advisor). The server re-verifies it and recomputes every price from the catalogue; it never reads a price from the request. Accepts an optional Idempotency-Key header (UUID v4). Returns a signed order token.",
       schema: toSchema(OrderRequestSchema),
-      example: { consentToken: "DEMO-CONSENT-TOKEN", bundle: { items: [PLACEHOLDER_ITEM], monthlyTotalInr: 1000, oneTimeSetupInr: 0, maxContractMonths: 12, maxTypicalInstallDays: 3 }, maskedGstin: "DEMO-MASKED-ID", segment: "micro" },
+      example: { consentToken: "DEMO-CONSENT-TOKEN", quoteToken: "DEMO-QUOTE-TOKEN", yearly: false, segment: "micro" },
     },
     {
       method: "GET", path: "/api/tracker", inputIn: "query",

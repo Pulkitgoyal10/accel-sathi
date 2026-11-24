@@ -138,28 +138,17 @@ describe("Phase P8: Dual-Channel Parity (Journey vs WhatsApp)", () => {
 
   it("Order reference IDs generated across both channels are short random strings, never derived from personal data", async () => {
     const consentToken = await signConsentToken(["advisor", "kyc", "order_tracking"], "en");
+    // R1: both channels send the signed quote token from /api/advisor, never a bundle.
+    const advisorRes = await advisorRoute(createPostRequest("/api/advisor", {
+      buttonAnswers: { businessType: "prof", segment: "prof", employeeCount: 2, numSites: 1, needsCategories: ["connectivity"], currentSetup: "none" },
+      gstinContext: { hasGstin: true, status: "Active", cityTier: 2 },
+      language: "en",
+    }));
+    const advisorJson = await advisorRes.json();
     const orderPayload = {
       consentToken,
-      bundle: {
-        items: [{
-          productId: "P01",
-          productName: "Biz Fibre 100",
-          category: "Connectivity",
-          unit: "per site",
-          quantity: 1,
-          unitPriceInr: 1099,
-          totalMonthlyInr: 1099,
-          oneTimeSetupInr: 0,
-          minContractMonths: 12,
-          typicalInstallDays: 5,
-          reason: "Broadband base",
-        }],
-        monthlyTotalInr: 1099,
-        oneTimeSetupInr: 0,
-        maxContractMonths: 12,
-        maxTypicalInstallDays: 5,
-      },
-      maskedGstin: "03•••••••••1ZB",
+      quoteToken: advisorJson.quoteToken,
+      segment: "prof",
     };
 
     const res1 = await orderRoute(createPostRequest("/api/order", orderPayload));
@@ -167,6 +156,9 @@ describe("Phase P8: Dual-Channel Parity (Journey vs WhatsApp)", () => {
 
     const res2 = await orderRoute(createPostRequest("/api/order", orderPayload));
     const json2 = await res2.json();
+
+    expect(res1.status).toBe(200);
+    expect(json1.monthlyTotalInr).toBe(advisorJson.quote.monthlyTotalInr);
 
     // ORD-2026-XXXXXX format
     expect(json1.orderId).toMatch(/^ORD-2026-[A-F0-9]{6}$/);

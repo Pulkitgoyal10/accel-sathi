@@ -8,6 +8,7 @@ import { RULE_REGISTRY } from "@/domain/rules";
 import aggregates from "@/data/aggregates.json";
 import type { AdvisorResultPayload } from "@/components/journey/Step2Advisor";
 import type { BundleResult } from "@/domain/bundle";
+import { quote } from "@/domain/quote";
 import type { RankedAlternative } from "@/domain/ranking";
 
 const bd = (price: number, fit: number, days: number) => ({
@@ -49,7 +50,8 @@ const bundle: BundleResult = {
 const result = {
   profile: { cityTier: 2, employeeCount: 5, numSites: 1, hasGstin: false, gstinStatus: null, segment: "micro" },
   bundle,
-  quote: {},
+  // R1: the yearly figure is read from the server quote, so the fixture uses the real quote().
+  quote: quote(bundle),
   explanation: "",
   source: "template",
 } as unknown as AdvisorResultPayload;
@@ -130,5 +132,34 @@ describe("/trust registry tables", () => {
     const stride = screen.getByTestId("stride-table");
     expect(within(stride).getAllByText("Roadmap").length).toBeGreaterThan(0);
     expect(within(stride).getAllByText("Built").length).toBeGreaterThan(0);
+  });
+});
+
+describe("Step3Quote receipt: yearly figure comes from the server quote", () => {
+  it("shows quote.yearlyPlan.monthlyEquivalentInr and discountPercent, not a client-side 0.9", () => {
+    const q = quote(bundle);
+    const custom = {
+      ...result,
+      quote: { ...q, yearlyPlan: { ...q.yearlyPlan, discountPercent: 7, monthlyEquivalentInr: 1022 } },
+    } as unknown as AdvisorResultPayload;
+    render(
+      <LocaleProvider>
+        <Step3Quote initialResult={custom} onProceedToKyc={() => {}} onBack={() => {}} onHandoffClick={() => {}} />
+      </LocaleProvider>
+    );
+    expect(screen.getByText(/Pay annually \(Save 7%\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Discounted to ₹1,022\/mo/)).toBeInTheDocument();
+  });
+
+  it("passes the latest quoteToken to the next step", () => {
+    let selected: { quoteToken?: string } | undefined;
+    const withToken = { ...result, quoteToken: "QUOTE-TOKEN-FIXTURE" } as AdvisorResultPayload;
+    render(
+      <LocaleProvider>
+        <Step3Quote initialResult={withToken} onProceedToKyc={(s) => { selected = s; }} onBack={() => {}} onHandoffClick={() => {}} />
+      </LocaleProvider>
+    );
+    fireEvent.click(screen.getAllByText("Continue to Smart KYC (Step 4) →")[0]);
+    expect(selected?.quoteToken).toBe("QUOTE-TOKEN-FIXTURE");
   });
 });

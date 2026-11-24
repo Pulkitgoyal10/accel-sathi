@@ -7,6 +7,7 @@ import { quote } from "@/domain/quote";
 import { getPopularity } from "@/server/demandSignal";
 import { logSafe } from "@/server/logSafe";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
+import { issueQuoteToken, SIGNED_PRICE_MODE } from "@/server/quoteIntegrity";
 import type { Product } from "@/domain/catalogue";
 
 const ALL_PRODUCT_IDS = [
@@ -22,6 +23,8 @@ export async function POST(request: NextRequest) {
     return validation.response;
   }
 
+  // options.priceMode is still accepted so old clients don't get a 400, but it has no
+  // effect: every quote (and its signed token) uses the server's price mode (R-13).
   const { profile, needs = {}, options } = validation.data;
   const { traceId } = validation;
 
@@ -45,7 +48,7 @@ export async function POST(request: NextRequest) {
 
   const bundle = buildBundle(profile, needs, {
     catalogue,
-    priceMode: options.priceMode ?? "mid",
+    priceMode: SIGNED_PRICE_MODE,
     popularity: await getPopularity(profile.segment),
   });
 
@@ -53,8 +56,11 @@ export async function POST(request: NextRequest) {
     yearlyDiscountPercent: options.yearlyDiscountPercent ?? 10,
   });
 
+  const outcomes = bundleOutcomes(bundle, profile, catalogue);
+  const quoteToken = await issueQuoteToken(bundle, profile, outcomes, traceId);
+
   logSafe.request("POST", "/api/quote", 200, Date.now() - start);
-  logDecision(traceId, "/api/quote", bundleOutcomes(bundle, profile, catalogue));
+  logDecision(traceId, "/api/quote", outcomes);
 
   return jsonResponse(
     {
@@ -62,6 +68,7 @@ export async function POST(request: NextRequest) {
       traceId,
       bundle,
       quote: quoteResult,
+      quoteToken,
     },
     200,
     { [TRACE_HEADER]: traceId }

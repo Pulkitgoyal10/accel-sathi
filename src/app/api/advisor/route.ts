@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { AdvisorRequestSchema } from "@/server/schemas";
 import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
 import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
+import { issueQuoteToken } from "@/server/quoteIntegrity";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
 import { getPopularity } from "@/server/demandSignal";
@@ -203,8 +204,11 @@ export async function POST(request: NextRequest) {
     nextQuestion = "summary";
   }
 
+  const outcomes = bundleOutcomes(bundle, domainProfile, catalogue);
+  const quoteToken = await issueQuoteToken(bundle, domainProfile, outcomes, traceId);
+
   logSafe.request("POST", "/api/advisor", 200, Date.now() - start);
-  logDecision(traceId, "/api/advisor", bundleOutcomes(bundle, domainProfile, catalogue));
+  logDecision(traceId, "/api/advisor", outcomes);
 
   const response = NextResponse.json(
     {
@@ -226,6 +230,7 @@ export async function POST(request: NextRequest) {
       },
       bundle,
       quote: quoteResult,
+      quoteToken,
       explanation: explanationText,
       source,
       ...(templateReason ? { templateReason } : {}),

@@ -25,6 +25,11 @@ export interface StoredOrderResponse {
   orderId: string;
   orderToken: string;
   tracker: unknown;
+  /** Server-recomputed totals (R1). Optional so orders stored before R1 still replay. */
+  monthlyTotalInr?: number;
+  setupFeeInr?: number;
+  contractMonths?: number;
+  billing?: "monthly" | "yearly";
   trackerUrl: string;
 }
 

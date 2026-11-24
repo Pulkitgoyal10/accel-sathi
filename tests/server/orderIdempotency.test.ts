@@ -6,18 +6,14 @@ import { _resetMemoryRateLimits } from "@/server/ratelimit";
 import { signConsentToken } from "@/server/tokens";
 import { _resetDemandMemory, getFeed, getPopularity } from "@/server/demandSignal";
 import { _resetIdempotencyMemory, readIdempotencyKey } from "@/server/idempotency";
+import { signedQuoteFor } from "../helpers/signedQuote";
 
 const KEY_A = "3f2b8c1e-7a4d-4e5f-9b6a-1c2d3e4f5a6b";
 const KEY_B = "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d";
 
-const item = (productId: string) => ({
-  productId, productName: "X", category: "Connectivity", unit: "per site", quantity: 1,
-  unitPriceInr: 1, totalMonthlyInr: 1, oneTimeSetupInr: 0, minContractMonths: 12,
-  typicalInstallDays: 5, reason: "r",
-});
-
 async function place(key: string | undefined, rawHeader?: string) {
   const consentToken = await signConsentToken(["advisor", "kyc", "order_tracking"], "en");
+  const { quoteToken } = await signedQuoteFor(["P01", "P07"]);
   const headers: Record<string, string> = { "Content-Type": "application/json", "x-forwarded-for": "203.0.113.77" };
   if (key !== undefined) headers["Idempotency-Key"] = key;
   if (rawHeader !== undefined) headers["Idempotency-Key"] = rawHeader;
@@ -26,10 +22,7 @@ async function place(key: string | undefined, rawHeader?: string) {
     headers,
     body: JSON.stringify({
       consentToken,
-      bundle: {
-        items: [item("P01"), item("P07")],
-        monthlyTotalInr: 2, oneTimeSetupInr: 0, maxContractMonths: 12, maxTypicalInstallDays: 5,
-      },
+      quoteToken,
       segment: "micro",
     }),
   } as unknown as ConstructorParameters<typeof NextRequest>[1]);
