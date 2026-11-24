@@ -40,6 +40,19 @@ export default function TrustPage() {
         </p>
       </div>
 
+      {/* R7: the attack panel, at the top so a judge can test the claims below. */}
+      <Link
+        href="/break-it"
+        data-testid="trust-break-it"
+        className="flex items-center justify-between gap-3 rounded-[var(--radius-card)] border-2 border-[var(--color-brand)] bg-[var(--color-brand-tint)] p-4 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+      >
+        <span className="min-w-0">
+          <span className="block text-sm font-bold text-[var(--color-ink)]">{t("breakIt.trustCtaTitle")}</span>
+          <span className="block text-sm text-[var(--color-brand)] font-semibold">{t("breakIt.trustCta")}</span>
+        </span>
+        <ArrowRight className="w-5 h-5 shrink-0 text-[var(--color-brand)]" aria-hidden />
+      </Link>
+
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* A. DATA-FLOW DIAGRAM: EXPLAIN, DECIDE, FORGET */}
       {/* ─────────────────────────────────────────────────────────────────── */}

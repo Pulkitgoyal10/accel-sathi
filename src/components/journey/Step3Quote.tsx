@@ -425,6 +425,19 @@ export function Step3Quote({
             )}
           </div>
         )}
+
+        {/* Receipt footer: R7 attack panel. New tab, so the journey in this tab is kept. */}
+        <div className="px-4 sm:px-5 py-2 border-t border-[var(--color-border)]">
+          <a
+            href="/break-it"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="break-it-link"
+            className="inline-flex items-center min-h-[44px] text-xs font-semibold text-[var(--color-ink)] underline underline-offset-2 hover:text-[var(--color-brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] rounded"
+          >
+            {t("receipt.breakItLink")}
+          </a>
+        </div>
       </div>
 
       {/* Add-ons Selector */}

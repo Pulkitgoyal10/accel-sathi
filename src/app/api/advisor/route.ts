@@ -17,6 +17,7 @@ import {
   type StructuredSummaryForExplanation,
 } from "@/server/ai";
 import { logSafe } from "@/server/logSafe";
+import { AdvisorResponseSchema } from "@/lib/advisorContract";
 import type { Product } from "@/domain/catalogue";
 import type { BusinessProfile } from "@/domain/eligibility";
 
@@ -69,6 +70,9 @@ export async function POST(request: NextRequest) {
 
   let source: "ai" | "template" = "template";
   let templateReason: string | undefined;
+  // R7 X-ray: exactly what the model receives (or would receive in template mode). Returned only
+  // to this caller, never logged or stored. Empty when there is no free text.
+  let aiInput = "";
 
   // Initialize profile with prior state data if available
   const priorData = state?.data || {};
@@ -85,6 +89,7 @@ export async function POST(request: NextRequest) {
   // If free text is provided, scrub PII and extract profile using AI (or rule fallback)
   if (effectiveText && effectiveText.trim().length > 0) {
     const scrubbedText = scrubPii(effectiveText);
+    aiInput = scrubbedText;
     const extraction = await extractProfile(scrubbedText, language);
 
     source = extraction.source;
@@ -215,40 +220,50 @@ export async function POST(request: NextRequest) {
   logSafe.request("POST", "/api/advisor", 200, Date.now() - start);
   logDecision(traceId, "/api/advisor", outcomes);
 
-  const response = NextResponse.json(
-    {
-      ok: true,
-      traceId,
-      profile: {
-        ...domainProfile,
-        businessType: segment,
-        needsCategories: normalizedCategories,
-        currentSetup,
-      },
-      nextQuestion,
-      recommendationSummary: {
-        monthlyTotalInr: bundle.monthlyTotalInr,
-        oneTimeSetupInr: bundle.oneTimeSetupInr,
-        maxContractMonths: bundle.maxContractMonths,
-        itemCount: bundle.items.length,
-        heldCount: bundle.held.length,
-      },
-      bundle,
-      quote: quoteResult,
-      quoteToken,
-      addons,
-      explanation: explanationText,
-      source,
-      ...(templateReason ? { templateReason } : {}),
+  const payload = {
+    ok: true as const,
+    traceId,
+    aiInput,
+    profile: {
+      ...domainProfile,
+      businessType: segment,
+      needsCategories: normalizedCategories,
+      currentSetup,
     },
-    {
-      headers: {
-        ...NO_STORE_HEADERS,
-        "X-Accel-Advisor-Source": source,
-        [TRACE_HEADER]: traceId,
-      },
-    }
-  );
+    nextQuestion,
+    recommendationSummary: {
+      monthlyTotalInr: bundle.monthlyTotalInr,
+      oneTimeSetupInr: bundle.oneTimeSetupInr,
+      maxContractMonths: bundle.maxContractMonths,
+      itemCount: bundle.items.length,
+      heldCount: bundle.held.length,
+    },
+    bundle,
+    quote: quoteResult,
+    quoteToken,
+    addons,
+    explanation: explanationText,
+    source,
+    ...(templateReason ? { templateReason } : {}),
+  };
+
+  // The response is checked against its own schema before it leaves (R7: aiInput is capped).
+  const out = AdvisorResponseSchema.safeParse(payload);
+  if (!out.success) {
+    logSafe.error("advisor: response failed its own schema");
+    return NextResponse.json(
+      { ok: false, code: "INTERNAL_ERROR", message: "Could not prepare a recommendation right now." },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const response = NextResponse.json(out.data, {
+    headers: {
+      ...NO_STORE_HEADERS,
+      "X-Accel-Advisor-Source": source,
+      [TRACE_HEADER]: traceId,
+    },
+  });
 
   return response;
 }
