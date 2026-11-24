@@ -8,6 +8,8 @@ import type { Product } from "./catalogue";
 import { getProductMidPrice } from "./catalogue";
 import type { BusinessProfile, EligibilityReason } from "./eligibility";
 import { evaluate } from "./eligibility";
+import type { RankedAlternative } from "./ranking";
+import { rankAlternatives, segmentFitOf } from "./ranking";
 
 export interface BundleItem {
   productId: string;
@@ -37,6 +39,12 @@ export interface DependencyAddition {
   reason: string;
 }
 
+export interface NotSelectedProduct {
+  productId: string;
+  productName: string;
+  reason: string;
+}
+
 export interface BundleResult {
   items: BundleItem[];
   held: HeldProduct[];
@@ -45,6 +53,10 @@ export interface BundleResult {
   oneTimeSetupInr: number;
   maxContractMonths: number;
   maxTypicalInstallDays: number;
+  /** Category mode only: TOPSIS ranking of eligible alternatives, keyed by slot. */
+  ranking?: Record<string, RankedAlternative[]>;
+  /** Category mode only: eligible products left out because they don't fit the segment. */
+  notSelected?: NotSelectedProduct[];
 }
 
 export interface DeviceCounts {
@@ -73,6 +85,8 @@ export interface BundleOptions {
   catalogue: Product[];
   priceMode?: "mid" | "min" | "max";
   quantities?: Record<string, number>;
+  /** Demand counts per productId for the profile's segment (category mode ranking input). */
+  popularity?: Record<string, number>;
 }
 
 /**
@@ -140,17 +154,19 @@ export function buildBundle(
   needs: LeadNeeds,
   options: BundleOptions
 ): BundleResult {
-  const { catalogue, priceMode = "mid", quantities } = options;
+  const { catalogue, priceMode = "mid", quantities, popularity = {} } = options;
   const catalogueMap = new Map<string, Product>(catalogue.map(p => [p.productId, p]));
 
   // 1. Determine candidate product IDs
   let candidateIds: string[] = [];
+  let categoryMode = false;
 
   if (needs.recipeName && RECIPES_MAP[needs.recipeName]) {
     candidateIds = [...RECIPES_MAP[needs.recipeName].productIds];
   } else if (needs.productIds && needs.productIds.length > 0) {
     candidateIds = [...needs.productIds];
   } else {
+    categoryMode = true;
     // Select products based on stated categories or all catalogue products
     candidateIds = catalogue
       .filter(p => !needs.categories || needs.categories.length === 0 || needs.categories.includes(p.category))
@@ -161,34 +177,86 @@ export function buildBundle(
   const held: HeldProduct[] = [];
   const additionsForDependency: DependencyAddition[] = [];
 
-  // 2. Initial evaluation without bundle context
+  // 2. Initial evaluation without bundle context (eligibility rules are unchanged)
+  const eligibleProducts: Product[] = [];
   for (const pid of candidateIds) {
     const product = catalogueMap.get(pid);
     if (!product) continue;
 
     const evalResult = evaluate(product, profile, { checkDependencies: false });
     if (evalResult.eligible) {
-      const qty = calculateQuantity(product, profile, quantities);
-      const unitPrice = getProductPrice(product, priceMode);
-      selectedItems.push({
-        productId: product.productId,
-        productName: product.productName,
-        category: product.category,
-        unit: product.unit,
-        quantity: qty,
-        unitPriceInr: unitPrice,
-        totalMonthlyInr: unitPrice * qty,
-        oneTimeSetupInr: product.oneTimeSetupInr * (product.unit.includes("per site") ? profile.numSites : 1),
-        minContractMonths: product.minContractMonths,
-        typicalInstallDays: product.typicalInstallDays,
-        reason: `Matched for ${profile.segment ?? "small business"} profile in Tier ${profile.cityTier}`,
-      });
+      eligibleProducts.push(product);
     } else {
       held.push({
         productId: product.productId,
         productName: product.productName,
         reasons: evalResult.reasons.filter(r => !r.passed),
       });
+    }
+  }
+
+  const makeItem = (product: Product, reason: string): BundleItem => {
+    const qty = calculateQuantity(product, profile, quantities);
+    const unitPrice = getProductPrice(product, priceMode);
+    return {
+      productId: product.productId,
+      productName: product.productName,
+      category: product.category,
+      unit: product.unit,
+      quantity: qty,
+      unitPriceInr: unitPrice,
+      totalMonthlyInr: unitPrice * qty,
+      oneTimeSetupInr: product.oneTimeSetupInr * (product.unit.includes("per site") ? profile.numSites : 1),
+      minContractMonths: product.minContractMonths,
+      typicalInstallDays: product.typicalInstallDays,
+      reason,
+    };
+  };
+
+  const defaultReason = `Matched for ${profile.segment ?? "small business"} profile in Tier ${profile.cityTier}`;
+  let ranking: Record<string, RankedAlternative[]> | undefined;
+  let notSelected: NotSelectedProduct[] | undefined;
+
+  if (!categoryMode) {
+    for (const product of eligibleProducts) selectedItems.push(makeItem(product, defaultReason));
+  } else {
+    ranking = {};
+    notSelected = [];
+    const bySlot = new Map<string, Product[]>();
+    for (const product of eligibleProducts) {
+      const group = bySlot.get(product.slot) ?? [];
+      group.push(product);
+      bySlot.set(product.slot, group);
+    }
+
+    for (const [slot, group] of bySlot) {
+      if (group.length === 1) {
+        const product = group[0];
+        if (profile.segment === undefined || product.targetSegments.includes(profile.segment)) {
+          selectedItems.push(makeItem(product, defaultReason));
+        } else {
+          notSelected.push({
+            productId: product.productId,
+            productName: product.productName,
+            reason: `Aimed at ${product.targetSegments.join(", ")} businesses, not ${profile.segment}. You can still add it.`,
+          });
+        }
+        continue;
+      }
+
+      const inputs = group.map(product => ({
+        productId: product.productId,
+        price: getProductPrice(product, priceMode) * calculateQuantity(product, profile, quantities),
+        segmentFit: segmentFitOf(product, profile.segment),
+        installSpeed: product.typicalInstallDays,
+        popularity: popularity[product.productId] ?? 0,
+      }));
+      const ranked = rankAlternatives(inputs);
+      ranking[slot] = ranked;
+
+      const winner = ranked[0];
+      const product = catalogueMap.get(winner.productId)!;
+      selectedItems.push(makeItem(product, describeWinner(slot, ranked, profile.segment)));
     }
   }
 
@@ -277,7 +345,30 @@ export function buildBundle(
     oneTimeSetupInr,
     maxContractMonths,
     maxTypicalInstallDays,
+    ...(ranking ? { ranking } : {}),
+    ...(notSelected ? { notSelected } : {}),
   };
+}
+
+/**
+ * Deterministic one-line reason for a slot winner, built only from the TOPSIS breakdown.
+ */
+function describeWinner(slot: string, ranked: RankedAlternative[], segment: string | undefined): string {
+  const winner = ranked[0];
+  const col = (c: "price" | "segmentFit" | "installSpeed") => ranked.map(r => r.breakdown[c].raw);
+  const b = winner.breakdown;
+  const parts: string[] = [];
+  const prices = col("price");
+  if (b.price.raw === Math.min(...prices) && Math.max(...prices) > Math.min(...prices)) {
+    parts.push(segment ? "lowest price among segment matches" : "lowest price");
+  }
+  const fits = col("segmentFit");
+  if (b.segmentFit.raw === 1 && Math.min(...fits) === 0) parts.push("targets your segment");
+  const days = col("installSpeed");
+  if (b.installSpeed.raw === Math.min(...days) && Math.max(...days) > Math.min(...days)) parts.push("fastest install");
+  if (parts.length === 0) parts.push("best overall balance of price, fit and install time");
+  const label = slot.replace(/_/g, " ");
+  return `Best of ${ranked.length} ${label} options for ${segment ?? "small business"}: ${parts.join(", ")}, ${b.installSpeed.raw}-day install`;
 }
 
 // ── Named Recipes Configuration Data ──────────────────────────────────────────

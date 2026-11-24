@@ -21,6 +21,8 @@ export interface Product {
   requiresOneOf: string[];
   typicalInstallDays: number;
   targetSegments: string[];
+  /** Products in the same slot are substitutes; a category-mode bundle takes one per slot. */
+  slot: string;
 }
 
 export function parseCatalogue(data: unknown): Product[] {
@@ -63,6 +65,10 @@ export function parseCatalogue(data: unknown): Product[] {
         : p.target_segments
         ? String(p.target_segments).split(";").map(s => s.trim()).filter(Boolean)
         : [],
+      // Default to the productId so an unknown product stays standalone.
+      slot: typeof p.slot === "string" && p.slot.trim() !== ""
+        ? p.slot.trim()
+        : String(p.productId ?? p.product_id ?? ""),
     };
   });
 }

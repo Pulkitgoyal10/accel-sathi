@@ -34,6 +34,15 @@ const OUT_DIR = path.join(ROOT, "src", "server", "data");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+// Substitutable products share a slot; a category-mode bundle takes one per slot.
+// Unlisted products default to their own productId (standalone).
+const SLOT_BY_PRODUCT: Record<string, string> = {
+  P01: "broadband", P02: "broadband", P03: "broadband", P04: "broadband", P05: "broadband", P06: "broadband",
+  P07: "mobile", P08: "mobile", P09: "failover", P10: "sdwan", P11: "static_ip", P12: "telephony",
+  P13: "tollfree", P14: "sms", P15: "whatsapp", P16: "email", P17: "backup", P18: "website",
+  P19: "pos", P20: "endpoint", P21: "firewall", P22: "wifi", P23: "cctv", P24: "iot", P25: "fleet",
+};
+
 // 1. Build catalogue.json
 const catRows = parseCsv(fs.readFileSync(path.join(RAW_DIR, "product_catalogue.csv"), "utf8")).slice(1);
 const catalogue = catRows.map(row => {
@@ -73,6 +82,7 @@ const catalogue = catRows.map(row => {
     requiresOneOf: reqOneOf ? reqOneOf.split("|").map(s => s.trim()).filter(Boolean) : [],
     typicalInstallDays: Number(installDays),
     targetSegments: segmentsStr.split(";").map(s => s.trim()).filter(Boolean),
+    slot: SLOT_BY_PRODUCT[productId] ?? productId,
   };
 });
 
