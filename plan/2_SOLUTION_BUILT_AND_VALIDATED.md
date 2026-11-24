@@ -12,9 +12,9 @@
 |---|---|
 | Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
 | Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
-| Unit tests | **VALIDATED** — 175/175 passing, 18 files |
-| E2E tests | **BUILT, UNVERIFIED** — 46 tests exist (40 quality-gate, 6 voice) but were not run in the last pass |
-| Secret scanner | **FAILING (false positive)** — `check:secrets` flags base64 strings in `docs/lighthouse-*.json`; not a real secret, needs the pattern excluded |
+| Unit tests | **VALIDATED** — 175/175 passing, 18 files (re-run 2026-11-24, unchanged) |
+| E2E tests | **VALIDATED** — 33/33 passing on 2026-11-24 (11 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800). Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency |
+| Secret scanner | **VALIDATED** — `check:secrets` passes on 2026-11-24; the long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
 | Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
 | Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
 
@@ -72,7 +72,7 @@ Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain
 
 ## 6. Known issues (by severity, as of the last agent run)
 
-1. **Low** — secret scanner false positive on `docs/lighthouse-*.json`; fix by excluding the file from the long-hash pattern.
+1. ~~Secret scanner false positive on `docs/lighthouse-*.json`~~ — fixed in T1.
 2. **Low** — voice unsupported in Firefox; button disabled with a tooltip there.
 3. **Low** — Gemini latency/quota falls back to templates automatically; tag changes to "Template."
 4. **Low** — `aggregates.json` can't be regenerated without the git-ignored raw lead CSV; the compiled file is committed so this doesn't block anything.

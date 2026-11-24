@@ -19,7 +19,13 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1"
 // Patterns to search for (compiled once)
 const SECRET_PATTERNS = [
   { name: "GEMINI_API_KEY", re: /AIza[0-9A-Za-z_-]{35}/g },
-  { name: "UPSTASH_TOKEN", re: /[A-Za-z0-9_-]{120,}/g }, // long base64-like tokens
+  // long base64-like tokens. Skips only docs/lighthouse-*.json (base64 screenshots);
+  // those files are still scanned for GEMINI_API_KEY.
+  {
+    name: "UPSTASH_TOKEN",
+    re: /[A-Za-z0-9_-]{120,}/g,
+    skip: (rel) => /^docs\/lighthouse-[^/]*\.json$/.test(rel),
+  },
 ];
 
 // Files extensions to scan in bundles
@@ -34,10 +40,11 @@ function scanFile(filePath) {
   } catch {
     return;
   }
-  for (const { name, re } of SECRET_PATTERNS) {
+  const rel = relative(ROOT, filePath).replace(/\\/g, "/");
+  for (const { name, re, skip } of SECRET_PATTERNS) {
+    if (skip && skip(rel)) continue;
     re.lastIndex = 0;
     if (re.test(content)) {
-      const rel = relative(ROOT, filePath).replace(/\\/g, "/");
       console.error(`[check:secrets] FAIL — Pattern "${name}" found in: ${rel}`);
       foundAny = true;
     }

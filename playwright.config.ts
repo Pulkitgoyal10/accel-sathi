@@ -76,6 +76,8 @@ export default defineConfig({
     : {
         command: "node ./node_modules/next/dist/bin/next start",
         port: 3000,
+        // Hermetic E2E: force template mode so tests never wait on live Gemini latency.
+        env: { GEMINI_API_KEY: "" },
         reuseExistingServer: true,
         timeout: 30000,
       },
