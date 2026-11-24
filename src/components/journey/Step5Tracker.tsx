@@ -21,6 +21,7 @@ import { Pill } from "@/components/ui/Pill";
 import { useLocale } from "@/context/LocaleContext";
 import type { BundleResult } from "@/domain/bundle";
 import type { TrackerTimeline } from "@/domain/tracker";
+import { getOrderAttemptKey, clearOrderAttemptKey } from "@/lib/orderKey";
 
 interface Step5TrackerProps {
   bundle: BundleResult;
@@ -115,7 +116,7 @@ export function Step5Tracker({
     try {
       const res = await fetch("/api/order", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
         body: JSON.stringify({
           consentToken,
           bundle,
@@ -128,6 +129,7 @@ export function Step5Tracker({
 
       const data = await res.json();
       if (res.ok && data.ok) {
+        clearOrderAttemptKey();
         const orderSummary: OrderResponseData = {
           orderId: data.orderId,
           orderToken: data.orderToken,

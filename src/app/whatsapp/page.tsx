@@ -18,6 +18,7 @@ import { Pill } from "@/components/ui/Pill";
 import { useLocale } from "@/context/LocaleContext";
 import type { BundleResult, BundleItem } from "@/domain/bundle";
 import type { TrackerTimeline } from "@/domain/tracker";
+import { getOrderAttemptKey, clearOrderAttemptKey } from "@/lib/orderKey";
 
 // Specimen applicants for WhatsApp document attachment simulation
 const SPECIMEN_APPLICANTS = [
@@ -524,7 +525,7 @@ export default function WhatsAppPage() {
         try {
           const orderRes = await fetch("/api/order", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "Idempotency-Key": getOrderAttemptKey() },
             body: JSON.stringify({
               consentToken: consentToken || "mock-token",
               bundle: quoteResult?.bundle || {
@@ -553,6 +554,7 @@ export default function WhatsAppPage() {
           });
 
           const orderJson = await orderRes.json();
+          if (orderRes.ok && orderJson.ok) clearOrderAttemptKey();
 
           setTimeout(() => {
             setMessages((prev) => [

@@ -57,7 +57,7 @@ export function hasUpstash(): boolean {
   return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
 }
 
-function getRedis(): Promise<RedisClient> {
+export function getRedis(): Promise<RedisClient> {
   if (!redisPromise) {
     redisPromise = import("@upstash/redis").then(
       ({ Redis }) =>
@@ -70,7 +70,7 @@ function getRedis(): Promise<RedisClient> {
   return redisPromise;
 }
 
-function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+export function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error("demand-signal timeout")), ms);

@@ -6,7 +6,10 @@ import { verifyConsentToken, signOrderToken } from "@/server/tokens";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { logSafe } from "@/server/logSafe";
 import { recordOrder, isDemandSegment } from "@/server/demandSignal";
+import { readIdempotencyKey, getStoredOrder, claimOrder, type StoredOrderResponse } from "@/server/idempotency";
 import type { BundleResult } from "@/domain/bundle";
+
+const REPLAY_HEADERS = { "Idempotent-Replay": "true" };
 
 const OrderRequestSchema = z.object({
   consentToken: z.string().min(1),
@@ -48,6 +51,23 @@ export async function POST(request: NextRequest) {
 
   const { consentToken, bundle, maskedGstin, maskedUdyam, segment, orderDateIso } = validation.data;
 
+  // 0. Idempotency: a repeated key returns the stored order and creates nothing new.
+  const keyCheck = readIdempotencyKey(request.headers);
+  if (!keyCheck.ok) {
+    return jsonResponse(
+      { ok: false, code: "INVALID_IDEMPOTENCY_KEY", message: "Idempotency-Key must be a UUID v4." },
+      400
+    );
+  }
+  const idemKey = keyCheck.key;
+  if (idemKey) {
+    const stored = await getStoredOrder(idemKey);
+    if (stored) {
+      logSafe.request("POST", "/api/order", 200, Date.now() - start);
+      return jsonResponse(stored, 200, REPLAY_HEADERS);
+    }
+  }
+
   // 1. Enforce verified DPDP consent
   const consentResult = await verifyConsentToken(consentToken);
   if (!consentResult.valid) {
@@ -84,7 +104,25 @@ export async function POST(request: NextRequest) {
   // 3. Generate initial tracker timeline
   const tracker = computeTrackerTimeline(bundle as unknown as BundleResult, orderDateIso);
 
-  // 4. Anonymous demand signal: segment + product IDs + time. Never fails the order.
+  const response: StoredOrderResponse = {
+    ok: true,
+    orderId,
+    orderToken,
+    tracker,
+    trackerUrl: `/api/tracker?token=${orderToken}`,
+  };
+
+  // 4. Claim the key. If a concurrent request with the same key won, return its order instead.
+  if (idemKey) {
+    const claim = await claimOrder(idemKey, response);
+    if (claim && !claim.won) {
+      logSafe.request("POST", "/api/order", 200, Date.now() - start);
+      return jsonResponse(claim.response, 200, REPLAY_HEADERS);
+    }
+  }
+
+  // 5. Anonymous demand signal: segment + product IDs + time. Never fails the order.
+  //    Only the request that created the order emits it; a replay never reaches this line.
   if (isDemandSegment(segment)) {
     const productIds = [...new Set(bundle.items.map(i => i.productId))].filter(id => /^P\d\d$/.test(id));
     if (productIds.length > 0) {
@@ -94,11 +132,5 @@ export async function POST(request: NextRequest) {
 
   logSafe.request("POST", "/api/order", 200, Date.now() - start);
 
-  return jsonResponse({
-    ok: true,
-    orderId,
-    orderToken,
-    tracker,
-    trackerUrl: `/api/tracker?token=${orderToken}`,
-  });
+  return jsonResponse(response);
 }
