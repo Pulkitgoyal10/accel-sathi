@@ -6,6 +6,7 @@ import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { logSafe } from "@/server/logSafe";
 import { getSpecimenKycData, getGstinRecord, getUdyamRecord } from "@/server/data";
 import { evaluateKyc } from "@/domain/kyc";
+import { kycOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 
 const evaluateSchema = z.object({
   applicantId: z.string().regex(/^K(0[1-9]|1[0-2])$/i, "Applicant ID must be K01 to K12"),
@@ -47,9 +48,11 @@ export async function POST(req: NextRequest) {
     });
 
     logSafe.request("POST", "/api/kyc/evaluate", 200, Date.now() - start);
+    logDecision(validation.traceId, "/api/kyc/evaluate", kycOutcomes(result));
 
     return jsonResponse({
       ok: true,
+      traceId: validation.traceId,
       applicantId,
       tradeName: specimen.tradeName,
       documents: {
@@ -67,7 +70,7 @@ export async function POST(req: NextRequest) {
           : null,
       },
       ...result,
-    });
+    }, 200, { [TRACE_HEADER]: validation.traceId });
   } catch (err: unknown) {
     logSafe.error("Error evaluating KYC specimen", {
       message: err instanceof Error ? err.message : String(err),

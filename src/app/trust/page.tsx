@@ -12,6 +12,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
+import { RegistryTables } from "@/components/trust/RegistryTables";
 
 export default function TrustPage() {
   useEffect(() => {
@@ -440,6 +441,9 @@ export default function TrustPage() {
           </div>
         </div>
       </Card>
+
+      {/* Rule registry (generated from RULE_REGISTRY) and STRIDE threat model */}
+      <RegistryTables />
 
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* E. FIVE CORE DESIGN PRINCIPLES */}

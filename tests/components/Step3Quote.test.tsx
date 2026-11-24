@@ -3,6 +3,8 @@ import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { Step3Quote } from "@/components/journey/Step3Quote";
+import { RegistryTables } from "@/components/trust/RegistryTables";
+import { RULE_REGISTRY } from "@/domain/rules";
 import aggregates from "@/data/aggregates.json";
 import type { AdvisorResultPayload } from "@/components/journey/Step2Advisor";
 import type { BundleResult } from "@/domain/bundle";
@@ -93,5 +95,40 @@ describe("Step3Quote receipt: why this one + segment spend", () => {
     fireEvent.click(screen.getByRole("button", { name: /Not picked for your business type/ }));
     expect(screen.getByText("Enterprise Failover")).toBeInTheDocument();
     expect(screen.getByText("Aimed at prof businesses, not micro. You can still add it.")).toBeInTheDocument();
+  });
+});
+
+describe("Step3Quote receipt: decision trace", () => {
+  it("shows only the first 8 characters of the trace ID", () => {
+    const withTrace = { ...result, traceId: "3f2a9c1e-7b44-4d0a-9a55-1c2d3e4f5a6b" } as AdvisorResultPayload;
+    render(
+      <LocaleProvider>
+        <Step3Quote initialResult={withTrace} onProceedToKyc={() => {}} onBack={() => {}} onHandoffClick={() => {}} />
+      </LocaleProvider>,
+    );
+    const el = screen.getByTestId("decision-trace");
+    expect(el).toHaveTextContent("Decision trace: 3f2a9c1e");
+    expect(el.textContent).not.toContain("7b44");
+  });
+
+  it("shows no trace line when the response has none", () => {
+    renderStep();
+    expect(screen.queryByTestId("decision-trace")).not.toBeInTheDocument();
+  });
+});
+
+describe("/trust registry tables", () => {
+  it("renders one row per RULE_REGISTRY entry, labelled as generated, and marks roadmap items", () => {
+    render(
+      <LocaleProvider>
+        <RegistryTables />
+      </LocaleProvider>,
+    );
+    const table = screen.getByTestId("rule-registry");
+    expect(within(table).getByText("Generated from the running rule registry")).toBeInTheDocument();
+    for (const r of RULE_REGISTRY) expect(within(table).getByText(r.id)).toBeInTheDocument();
+    const stride = screen.getByTestId("stride-table");
+    expect(within(stride).getAllByText("Roadmap").length).toBeGreaterThan(0);
+    expect(within(stride).getAllByText("Built").length).toBeGreaterThan(0);
   });
 });

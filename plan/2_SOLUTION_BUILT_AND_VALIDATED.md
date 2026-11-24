@@ -12,11 +12,15 @@
 |---|---|
 | Branch | `main`, one commit ahead of `origin/main` (`5587a95`) |
 | Production build | **VALIDATED** — clean, 25 static/serverless routes, zero TypeScript or ESLint errors |
-| Unit tests | **VALIDATED** — 191/191 passing, 20 files (run 2026-11-24, after T3) |
+| Unit tests | **VALIDATED** — 228/228 passing, 23 files (run 2026-11-24, after T4) |
 | E2E tests | **VALIDATED** — 33/33 passing on 2026-11-24, re-run after T3 (11 per project × Mobile-390x844, Mobile 360x800, Desktop-1280x800). Playwright's web server runs with `GEMINI_API_KEY` blank (template mode) so tests don't depend on live Gemini latency. Two assertions in `e2e/quality-gate.spec.ts` (a, d) were updated after T2 changed the bundle |
 | Secret scanner | **VALIDATED** — `check:secrets` passes on 2026-11-24; the long-token pattern skips only `docs/lighthouse-*.json`, which is still scanned for the Gemini key pattern |
 | Ranking | **VALIDATED** — TOPSIS (price 0.35, segment fit 0.30, install speed 0.20, popularity 0.15) picks one product per catalogue slot in category mode; unit tests in `tests/domain/ranking.test.ts` (A/B/C matrix, edge cases) and `tests/domain/bundle.test.ts` ("category mode: one product per slot"). Bundle prices changed for category-mode requests (the advisor), so **deck prices must be re-reconciled** against the live site. Recipes and explicit product IDs are unchanged |
 | Receipt explainability | **VALIDATED** — S3 receipt shows a collapsible "Why this one?" row per slot with 2+ options (winner score plus the other options' price, install days, segment fit, all read from `bundle.ranking`), a "Not picked for your business type" list from `bundle.notSelected`, and a segment spend line from `aggregates.json` `segmentTable`. en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review). Tested in `tests/components/Step3Quote.test.tsx`; no horizontal scroll at 360 px (Mobile 360x800 E2E) |
+| Rule registry | **VALIDATED** — `src/domain/rules.ts` `RULE_REGISTRY` holds 6 eligibility rules (R_TIER, R_EMP, R_SITES, R_GSTIN, R_DEP, R_TERM) and 7 KYC rules, each with id, version `1.0.0`, title, checks and an illustrative basis. `eligibility.evaluate()` iterates the registry; the 15 existing eligibility tests pass unmodified. `EligibilityReason` gained `ruleVersion` and `decision` (eligible / excluded / needs_review). `tests/domain/rules.test.ts` |
+| Import boundary | **VALIDATED** — ESLint `no-restricted-imports` and `no-restricted-syntax` on `src/domain/**` (no AI, network, framework, server modules, `node:*`, `process`); `tests/security/boundary.test.ts` proves it with the ESLint Node API; `.github/CODEOWNERS` requires the code owner for `/src/domain/` (only enforced once branch protection requires code-owner review on GitHub) |
+| Decision trace | **VALIDATED** — `validateRequest()` issues a random trace ID; `/api/advisor`, `/api/quote` and `/api/kyc/evaluate` return it (`x-trace-id` header and `traceId` body field) and write one `[DECISION]` log line of rule codes only (no reason text, profile values or identifiers). S3 receipt shows the first 8 characters. `tests/server/decisionTrace.test.ts` |
+| `/trust` registry + STRIDE | **VALIDATED** — rule table rendered from `RULE_REGISTRY`; STRIDE table lists built controls and marks the tamper-evident audit log "Roadmap". en/hi/pa strings are in `docs/I18N_REVIEW.md` (pending human review) |
 | Demo readiness | **BUILT, UNVERIFIED** — 9.5/10 is the agent's own self-assessment; not confirmed by a live run on a phone |
 | Phases | All planned P1–P13 complete, plus Gemini integration and voice stabilisation |
 
@@ -56,9 +60,10 @@ Installed but currently unused: three `@radix-ui/*` packages, `framer-motion` (C
 Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain (Gemini / template) → Decide (domain/ rules) → Respond (masked, signed token)
 ```
 
-- `src/domain/` — pure TypeScript rules: `eligibility.ts`, `bundle.ts`, `kyc.ts`, `gstin.ts`. This is the "decide" layer; the AI layer has no import path into it.
+- `src/domain/` — pure TypeScript rules: `rules.ts` (registry), `eligibility.ts`, `bundle.ts`, `ranking.ts`, `kyc.ts`, `gstin.ts`. Its imports are restricted by lint (see section 1). This is the "decide" layer; the AI layer has no import path into it.
 - `src/server/ai.ts` — Gemini calls, server-only, with a template-mode fallback when AI is off, slow, or over quota.
 - `src/server/tokens.ts` — signed consent/order tokens, 2-hour life, no server-side row ever created for a person.
+- `src/server/decisionTrace.ts` — builds rule-code-only outcomes for the decision trace log.
 - `src/server/scrubber.ts`, `logSafe.ts` — PII masking and safe logging (GSTIN shown as `03•••••••••1ZB`, signatory ID last 4 only).
 - `src/app/api/` — `advisor`, `consent`, `handoff`, `health`, `kyc`, `lookup`, `order`, `quote`, `specimen`, `tracker`.
 - Public pages: `/`, `/journey`, `/whatsapp`, `/impact`, `/console`, `/trust`, `/prototype`.
@@ -71,6 +76,7 @@ Client (sessionStorage only) → Guard (CSP nonces, rate limit, Zod) → Explain
 4. AI never sets a price, eligibility result, or KYC outcome, and never sees full documents or full IDs.
 5. Every simulated part carries an on-screen "Simulated" tag by design.
 6. Mobile-first (360–430 px baseline), no horizontal scroll, 44 px tap targets.
+7. Decision layer boundary enforced by lint and test, plus CODEOWNERS; every rule outcome carries a rule ID, version and decision; a random per-request trace ID links a quote to a codes-only server log line.
 
 ## 6. Known issues (by severity, as of the last agent run)
 

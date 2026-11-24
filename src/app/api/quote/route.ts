@@ -5,6 +5,7 @@ import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
 import { logSafe } from "@/server/logSafe";
+import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import type { Product } from "@/domain/catalogue";
 
 const ALL_PRODUCT_IDS = [
@@ -55,6 +56,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { profile, needs = {}, options } = validation.data;
+  const { traceId } = validation;
 
   // Retrieve products using exact-ID getter
   const candidateIds = needs.productIds && needs.productIds.length > 0
@@ -84,10 +86,16 @@ export async function POST(request: NextRequest) {
   });
 
   logSafe.request("POST", "/api/quote", 200, Date.now() - start);
+  logDecision(traceId, "/api/quote", bundleOutcomes(bundle, profile, catalogue));
 
-  return jsonResponse({
-    ok: true,
-    bundle,
-    quote: quoteResult,
-  });
+  return jsonResponse(
+    {
+      ok: true,
+      traceId,
+      bundle,
+      quote: quoteResult,
+    },
+    200,
+    { [TRACE_HEADER]: traceId }
+  );
 }

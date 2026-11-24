@@ -20,8 +20,10 @@ export async function validateRequest<T>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   schema: z.ZodType<T, any>,
   rateLimitCategory: RateLimitCategory = "writes"
-): Promise<{ ok: true; data: T; clientIp: string } | { ok: false; response: NextResponse }> {
+): Promise<{ ok: true; data: T; clientIp: string; traceId: string } | { ok: false; response: NextResponse }> {
   const clientIp = getClientIp(request);
+  // One random ID per request. It links a response to its decision log line; it identifies no one.
+  const traceId = crypto.randomUUID();
 
   // 1. Check Rate Limit
   const rl = await checkRateLimit(clientIp, rateLimitCategory);
@@ -115,7 +117,7 @@ export async function validateRequest<T>(
     };
   }
 
-  return { ok: true, data: parseResult.data as T, clientIp };
+  return { ok: true, data: parseResult.data as T, clientIp, traceId };
 }
 
 /**

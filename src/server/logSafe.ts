@@ -62,6 +62,24 @@ export function sanitizeMeta(obj: unknown, depth = 0): unknown {
   return "[UNSUPPORTED_TYPE]";
 }
 
+export interface DecisionOutcome {
+  ruleId: string;
+  ruleVersion: string;
+  productId?: string;
+  decision: string;
+}
+
+export interface DecisionTrace {
+  traceId: string;
+  route: string;
+  outcomes: DecisionOutcome[];
+}
+
+/** Keeps only characters that appear in IDs, UUIDs, routes and rule codes; anything else is dropped. */
+function safeToken(value: string): string {
+  return String(value).replace(/[^A-Za-z0-9_./:-]/g, "").slice(0, 64);
+}
+
 /**
  * Safe logger that strictly protects PII and NEVER logs request bodies.
  */
@@ -91,6 +109,24 @@ export const logSafe = {
     const sanitizedMeta = meta ? sanitizeMeta(meta) : {};
     const errMsg = error instanceof Error ? redactString(error.message) : String(error ?? "");
     console.error(`[ERROR] ${sanitizedMsg} — ${errMsg}`, sanitizeMeta(sanitizedMeta));
+  },
+
+  /**
+   * Logs a decision trace: rule codes only. No reason text, no profile values, no identifiers.
+   * Only the allowlisted fields below are ever written, whatever the caller passes.
+   */
+  decision(trace: DecisionTrace): void {
+    const line = {
+      traceId: safeToken(trace.traceId),
+      route: safeToken(trace.route),
+      outcomes: trace.outcomes.slice(0, 100).map((o) => ({
+        ruleId: safeToken(o.ruleId),
+        ruleVersion: safeToken(o.ruleVersion),
+        productId: o.productId === undefined ? undefined : safeToken(o.productId),
+        decision: safeToken(o.decision),
+      })),
+    };
+    console.log(`[DECISION] ${JSON.stringify(line)}`);
   },
 
   /**

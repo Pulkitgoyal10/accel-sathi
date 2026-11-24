@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { validateRequest, NO_STORE_HEADERS } from "@/server/routeHandler";
+import { bundleOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
 import { getProductById } from "@/server/data";
 import { buildBundle } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { text, userText, answers, buttonAnswers, gstinContext, language = "en", state } = validation.data;
+  const { traceId } = validation;
   const effectiveText = text || userText;
   const effectiveAnswers = answers || buttonAnswers;
 
@@ -226,10 +228,12 @@ export async function POST(request: NextRequest) {
   }
 
   logSafe.request("POST", "/api/advisor", 200, Date.now() - start);
+  logDecision(traceId, "/api/advisor", bundleOutcomes(bundle, domainProfile, catalogue));
 
   const response = NextResponse.json(
     {
       ok: true,
+      traceId,
       profile: {
         ...domainProfile,
         businessType: segment,
@@ -254,6 +258,7 @@ export async function POST(request: NextRequest) {
       headers: {
         ...NO_STORE_HEADERS,
         "X-Accel-Advisor-Source": source,
+        [TRACE_HEADER]: traceId,
       },
     }
   );

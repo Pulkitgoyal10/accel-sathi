@@ -55,6 +55,7 @@ export function Step3Quote({
 
   const [bundle, setBundle] = useState<BundleResult>(initialResult.bundle);
   const [quoteData, setQuoteData] = useState<QuoteResult>(initialResult.quote);
+  const [traceId, setTraceId] = useState<string | undefined>(initialResult.traceId);
   const explanation = initialResult.explanation || "";
   const source = initialResult.source || "template";
 
@@ -160,6 +161,7 @@ export function Step3Quote({
       if (data.ok) {
         setBundle(data.bundle);
         setQuoteData(data.quote);
+        if (typeof data.traceId === "string") setTraceId(data.traceId);
       }
     } catch {
       // Keep existing bundle on error
@@ -219,6 +221,12 @@ export function Step3Quote({
             </span>
             <span className="text-sm text-[var(--color-muted)] font-medium">/month</span>
           </div>
+
+          {traceId && (
+            <p className="mt-1 text-[11px] text-[var(--color-muted)]" data-testid="decision-trace">
+              {t("receipt.decisionTrace")}: <span className="font-mono">{traceId.slice(0, 8)}</span>
+            </p>
+          )}
 
           <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[var(--color-muted)]">
             <span>

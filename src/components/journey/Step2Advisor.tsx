@@ -40,6 +40,8 @@ export interface AdvisorResultPayload {
   explanation: string;
   source: "ai" | "template";
   templateReason?: string;
+  /** Random per-request ID linking this quote to a server log line of rule codes. */
+  traceId?: string;
 }
 
 interface Step2AdvisorProps {

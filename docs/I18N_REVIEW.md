@@ -219,3 +219,35 @@ Audit of all localized user strings for human review per AGENTS.md requirements.
 | receipt.segment_prof | Professional offices | पेशेवर कार्यालय | ਪੇਸ਼ੇਵਰ ਦਫ਼ਤਰ |
 | receipt.segment_multi | Small multi-site businesses | छोटे बहु-स्थान व्यवसाय | ਛੋਟੇ ਬਹੁ-ਥਾਂ ਕਾਰੋਬਾਰ |
 | receipt.segment_mfg | Small manufacturers | छोटे निर्माता | ਛੋਟੇ ਨਿਰਮਾਤਾ |
+| receipt.decisionTrace | Decision trace | निर्णय ट्रेस | ਫ਼ੈਸਲਾ ਟਰੇਸ |
+| trustRegistry.rulesTitle | Rule registry | नियम रजिस्ट्री | ਨਿਯਮ ਰਜਿਸਟਰੀ |
+| trustRegistry.generated | Generated from the running rule registry | चल रही नियम रजिस्ट्री से बनाया गया | ਚੱਲ ਰਹੀ ਨਿਯਮ ਰਜਿਸਟਰੀ ਤੋਂ ਬਣਾਇਆ ਗਿਆ |
+| trustRegistry.rulesIntro | Every rule that decides eligibility or KYC, with its version. The basis column is illustrative of general norms, not a legal opinion. | पात्रता या केवाईसी तय करने वाला हर नियम, उसके संस्करण के साथ। आधार वाला कॉलम सामान्य मानकों का उदाहरण है, कानूनी राय नहीं। | ਯੋਗਤਾ ਜਾਂ ਕੇਵਾਈਸੀ ਤੈਅ ਕਰਨ ਵਾਲਾ ਹਰ ਨਿਯਮ, ਉਸਦੇ ਸੰਸਕਰਣ ਸਮੇਤ। ਆਧਾਰ ਵਾਲਾ ਕਾਲਮ ਆਮ ਮਾਪਦੰਡਾਂ ਦੀ ਮਿਸਾਲ ਹੈ, ਕਾਨੂੰਨੀ ਰਾਏ ਨਹੀਂ। |
+| trustRegistry.colRule | Rule | नियम | ਨਿਯਮ |
+| trustRegistry.colVersion | Version | संस्करण | ਸੰਸਕਰਣ |
+| trustRegistry.colType | Type | प्रकार | ਕਿਸਮ |
+| trustRegistry.colChecks | What it checks | क्या जांचता है | ਕੀ ਜਾਂਚਦਾ ਹੈ |
+| trustRegistry.colBasis | Basis (illustrative) | आधार (उदाहरण) | ਆਧਾਰ (ਮਿਸਾਲ) |
+| trustRegistry.kindEligibility | Eligibility | पात्रता | ਯੋਗਤਾ |
+| trustRegistry.kindKyc | KYC | केवाईसी | ਕੇਵਾਈਸੀ |
+| trustRegistry.strideTitle | Threat model (STRIDE) | खतरा मॉडल (STRIDE) | ਖ਼ਤਰਾ ਮਾਡਲ (STRIDE) |
+| trustRegistry.strideIntro | What we defend against, and what is built today versus on the roadmap. | हम किससे बचाव करते हैं, और आज क्या बना है बनाम आगे की योजना में क्या है। | ਅਸੀਂ ਕਿਸ ਤੋਂ ਬਚਾਅ ਕਰਦੇ ਹਾਂ, ਅਤੇ ਅੱਜ ਕੀ ਬਣਿਆ ਹੈ ਬਨਾਮ ਅੱਗੇ ਦੀ ਯੋਜਨਾ ਵਿੱਚ ਕੀ ਹੈ। |
+| trustRegistry.colThreat | Threat | खतरा | ਖ਼ਤਰਾ |
+| trustRegistry.colControl | Control | सुरक्षा उपाय | ਸੁਰੱਖਿਆ ਉਪਾਅ |
+| trustRegistry.colStatus | Status | स्थिति | ਸਥਿਤੀ |
+| trustRegistry.statusBuilt | Built | बन चुका | ਬਣ ਚੁੱਕਾ |
+| trustRegistry.statusRoadmap | Roadmap | योजना में | ਯੋਜਨਾ ਵਿੱਚ |
+| trustRegistry.sThreat | Spoofing: someone forges an order or consent. | प्रतिरूपण: कोई ऑर्डर या सहमति नकली बनाता है। | ਨਕਲ: ਕੋਈ ਆਰਡਰ ਜਾਂ ਸਹਿਮਤੀ ਜਾਅਲੀ ਬਣਾਉਂਦਾ ਹੈ। |
+| trustRegistry.sControl | Orders and consents are signed HS256 tokens that expire in 2 hours. The server refuses to start in production without a long secret. | ऑर्डर और सहमति HS256 से हस्ताक्षरित टोकन हैं जो 2 घंटे में समाप्त हो जाते हैं। लंबी गुप्त कुंजी के बिना सर्वर प्रोडक्शन में शुरू नहीं होता। | ਆਰਡਰ ਅਤੇ ਸਹਿਮਤੀ HS256 ਨਾਲ ਦਸਤਖ਼ਤ ਕੀਤੇ ਟੋਕਨ ਹਨ ਜੋ 2 ਘੰਟਿਆਂ ਵਿੱਚ ਮਿਆਦ ਪੁੱਗ ਜਾਂਦੇ ਹਨ। ਲੰਬੀ ਗੁਪਤ ਕੁੰਜੀ ਬਿਨਾਂ ਸਰਵਰ ਪ੍ਰੋਡਕਸ਼ਨ ਵਿੱਚ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ। |
+| trustRegistry.tThreat | Tampering: someone changes a price or an eligibility outcome. | छेड़छाड़: कोई कीमत या पात्रता का नतीजा बदलता है। | ਛੇੜਛਾੜ: ਕੋਈ ਕੀਮਤ ਜਾਂ ਯੋਗਤਾ ਦਾ ਨਤੀਜਾ ਬਦਲਦਾ ਹੈ। |
+| trustRegistry.tControl | Pure TypeScript rules on the server decide price and eligibility. Zod checks every input and output. The AI has no tools. | सर्वर पर शुद्ध TypeScript नियम कीमत और पात्रता तय करते हैं। Zod हर इनपुट और आउटपुट जांचता है। AI के पास कोई टूल नहीं है। | ਸਰਵਰ ਉੱਤੇ ਸ਼ੁੱਧ TypeScript ਨਿਯਮ ਕੀਮਤ ਅਤੇ ਯੋਗਤਾ ਤੈਅ ਕਰਦੇ ਹਨ। Zod ਹਰ ਇਨਪੁੱਟ ਅਤੇ ਆਊਟਪੁੱਟ ਜਾਂਚਦਾ ਹੈ। AI ਕੋਲ ਕੋਈ ਟੂਲ ਨਹੀਂ ਹੈ। |
+| trustRegistry.rThreat | Repudiation: nobody can show why a product was refused. | अस्वीकार: कोई नहीं दिखा सकता कि उत्पाद क्यों मना किया गया। | ਮੁਕਰਨਾ: ਕੋਈ ਨਹੀਂ ਦਿਖਾ ਸਕਦਾ ਕਿ ਉਤਪਾਦ ਕਿਉਂ ਨਾਂਹ ਕੀਤਾ ਗਿਆ। |
+| trustRegistry.rControl | Every outcome carries a rule ID, rule version and decision. A random trace ID links a quote to a server log line of rule codes only. | हर नतीजे के साथ नियम आईडी, नियम संस्करण और निर्णय होता है। एक यादृच्छिक ट्रेस आईडी कोटेशन को सर्वर लॉग की केवल नियम-कोड वाली पंक्ति से जोड़ती है। | ਹਰ ਨਤੀਜੇ ਨਾਲ ਨਿਯਮ ਆਈਡੀ, ਨਿਯਮ ਸੰਸਕਰਣ ਅਤੇ ਫ਼ੈਸਲਾ ਹੁੰਦਾ ਹੈ। ਇੱਕ ਬੇਤਰਤੀਬ ਟਰੇਸ ਆਈਡੀ ਕੋਟੇਸ਼ਨ ਨੂੰ ਸਰਵਰ ਲੌਗ ਦੀ ਸਿਰਫ਼ ਨਿਯਮ-ਕੋਡ ਵਾਲੀ ਲਾਈਨ ਨਾਲ ਜੋੜਦੀ ਹੈ। |
+| trustRegistry.lThreat | Repudiation: a log is edited after the fact. | अस्वीकार: लॉग को बाद में बदल दिया जाता है। | ਮੁਕਰਨਾ: ਲੌਗ ਨੂੰ ਬਾਅਦ ਵਿੱਚ ਬਦਲ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। |
+| trustRegistry.lControl | Tamper-evident, append-only audit log with signed entries. | छेड़छाड़-प्रमाणित, केवल जोड़ने वाला ऑडिट लॉग, हस्ताक्षरित प्रविष्टियों के साथ। | ਛੇੜਛਾੜ-ਪ੍ਰਮਾਣਿਤ, ਸਿਰਫ਼ ਜੋੜਨ ਵਾਲਾ ਆਡਿਟ ਲੌਗ, ਦਸਤਖ਼ਤ ਕੀਤੀਆਂ ਐਂਟਰੀਆਂ ਸਮੇਤ। |
+| trustRegistry.iThreat | Information disclosure: personal or business identifiers leak. | सूचना का रिसाव: व्यक्तिगत या व्यावसायिक पहचान लीक होती है। | ਜਾਣਕਾਰੀ ਲੀਕ: ਨਿੱਜੀ ਜਾਂ ਕਾਰੋਬਾਰੀ ਪਛਾਣ ਲੀਕ ਹੁੰਦੀ ਹੈ। |
+| trustRegistry.iControl | No database of people. A PII scrubber runs before the AI. Identifiers are masked. The logger redacts and never writes request bodies. Registries are server-only, one exact ID per request. | लोगों का कोई डेटाबेस नहीं। AI से पहले PII स्क्रबर चलता है। पहचान संख्याएं मास्क की जाती हैं। लॉगर संवेदनशील जानकारी हटाता है और अनुरोध की बॉडी कभी नहीं लिखता। रजिस्ट्री केवल सर्वर पर हैं, प्रति अनुरोध एक सटीक आईडी। | ਲੋਕਾਂ ਦਾ ਕੋਈ ਡੇਟਾਬੇਸ ਨਹੀਂ। AI ਤੋਂ ਪਹਿਲਾਂ PII ਸਕਰਬਰ ਚੱਲਦਾ ਹੈ। ਪਛਾਣ ਨੰਬਰ ਮਾਸਕ ਕੀਤੇ ਜਾਂਦੇ ਹਨ। ਲੌਗਰ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਹਟਾਉਂਦਾ ਹੈ ਅਤੇ ਬੇਨਤੀ ਦੀ ਬਾਡੀ ਕਦੇ ਨਹੀਂ ਲਿਖਦਾ। ਰਜਿਸਟਰੀਆਂ ਸਿਰਫ਼ ਸਰਵਰ ਉੱਤੇ ਹਨ, ਹਰ ਬੇਨਤੀ ਲਈ ਇੱਕ ਸਟੀਕ ਆਈਡੀ। |
+| trustRegistry.dThreat | Denial of service: floods or oversized requests exhaust the service or the AI quota. | सेवा बाधित: बाढ़ या बहुत बड़े अनुरोध सेवा या AI कोटा खत्म कर देते हैं। | ਸੇਵਾ ਵਿੱਚ ਰੁਕਾਵਟ: ਹੜ੍ਹ ਜਾਂ ਬਹੁਤ ਵੱਡੀਆਂ ਬੇਨਤੀਆਂ ਸੇਵਾ ਜਾਂ AI ਕੋਟਾ ਖ਼ਤਮ ਕਰ ਦਿੰਦੀਆਂ ਹਨ। |
+| trustRegistry.dControl | Per-IP rate limits using a salted hash (raw IPs are never stored), a 10 KB body limit, and a daily AI call cap with template fallback. | नमक वाले हैश से प्रति-IP दर सीमा (असली IP कभी सहेजा नहीं जाता), 10 KB बॉडी सीमा, और टेम्पलेट विकल्प के साथ दैनिक AI कॉल सीमा। | ਨਮਕ ਵਾਲੇ ਹੈਸ਼ ਨਾਲ ਪ੍ਰਤੀ-IP ਦਰ ਸੀਮਾ (ਅਸਲ IP ਕਦੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ), 10 KB ਬਾਡੀ ਸੀਮਾ, ਅਤੇ ਟੈਮਪਲੇਟ ਵਿਕਲਪ ਸਮੇਤ ਰੋਜ਼ਾਨਾ AI ਕਾਲ ਸੀਮਾ। |
+| trustRegistry.eThreat | Elevation of privilege: the AI, or new code, gets to decide prices or reach the server. | विशेषाधिकार बढ़ना: AI या नया कोड कीमतें तय करने या सर्वर तक पहुंचने लगता है। | ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰ ਵਧਣਾ: AI ਜਾਂ ਨਵਾਂ ਕੋਡ ਕੀਮਤਾਂ ਤੈਅ ਕਰਨ ਜਾਂ ਸਰਵਰ ਤੱਕ ਪਹੁੰਚਣ ਲੱਗਦਾ ਹੈ। |
+| trustRegistry.eControl | The decision layer cannot import AI, network, framework or server code (lint rule plus test), and changes to it need the code owner's review. | निर्णय परत AI, नेटवर्क, फ्रेमवर्क या सर्वर कोड आयात नहीं कर सकती (लिंट नियम और टेस्ट), और उसमें बदलाव के लिए कोड मालिक की समीक्षा जरूरी है। | ਫ਼ੈਸਲਾ ਪਰਤ AI, ਨੈੱਟਵਰਕ, ਫਰੇਮਵਰਕ ਜਾਂ ਸਰਵਰ ਕੋਡ ਇੰਪੋਰਟ ਨਹੀਂ ਕਰ ਸਕਦੀ (ਲਿੰਟ ਨਿਯਮ ਅਤੇ ਟੈਸਟ), ਅਤੇ ਇਸ ਵਿੱਚ ਬਦਲਾਅ ਲਈ ਕੋਡ ਮਾਲਕ ਦੀ ਸਮੀਖਿਆ ਲਾਜ਼ਮੀ ਹੈ। |
