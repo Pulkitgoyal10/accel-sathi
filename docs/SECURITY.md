@@ -1,9 +1,10 @@
-# Accel Sathi — Security Audit & Controls Specification
+# Accel Sathi — Security Controls & Self-Review
 
 **Project:** Accel Sathi · Airtel SYNC | YTL Hackathon 2026 (Track A &ldquo;Project Udyam Digital&rdquo;)  
-**Audit Status:** PASSED (Zero High/Critical Vulnerabilities, Zero Secret Leaks, Zero PII at Rest)  
-**Verification Date:** 15 July 2026  
-**Auditor:** Automated Test Suite & Code Review Pass (Phase P10)  
+**Status:** Self-review backed by automated tests. This is **not** an independent audit or a certification, and it does not claim that no vulnerabilities remain.  
+**Last re-verified:** 2026-11-25 (task R-final, local build; production not re-checked for this round). The app's fixed demo "today" (`DEMO_TODAY` = 2026-07-15) is a test date, not an audit date.  
+**Round 2 internal red-team** (`docs/audit/JUDGE_SCORECARD.md` §4, localhost): one critical finding (R-1 order price tampering) and two high (R-2 free text in signed tokens, R-3 lookup timing oracle), plus medium/low findings. R-1, R-2 and R-3 are fixed on the Round 2 branches with regression tests (`tests/security/orderIntegrity.test.ts`, `tests/security/lookupTiming.test.ts`, `tests/security/nearMatchGate.test.ts`); R-6 (one consent token can place several orders; ordering does not require a KYC result) is **open** and stated as a limitation in `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` §6.  
+**Evidence:** `npm.cmd test` 414/414 passing (43 files) on 2026-11-25; status of record is `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` §1.  
 
 ---
 
@@ -43,7 +44,7 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
   # Output: [check:secrets] PASS — no secrets detected in bundles or git-tracked files.
   ```
 - **Architecture Enforcement:** All server files importing credentials (`src/server/ai.ts`, etc.) start with `import "server-only";`, which causes Next.js build compilation to immediately fail if any server module is accidentally imported into a client component. The `GEMINI_API_KEY` is strictly server-side and never prefixed with `NEXT_PUBLIC_`.
-- **Zero-Audio Voice Privacy:** Voice input uses the browser's native Web Speech API (`SpeechRecognition`). Microphones are governed by HTTP header `Permissions-Policy: microphone=(self)`. Audio is processed locally by the client device / browser vendor—zero voice data or audio streams are ever transmitted to or stored on Accel Sathi servers. Client transcripts are sanitized of phone numbers and PII before dispatch to `/api/advisor`.
+- **Voice input:** Voice uses the browser's Web Speech API (`SpeechRecognition`), with the microphone limited by `Permissions-Policy: microphone=(self)`. Speech is processed by the browser's speech service; we never receive or store it. Only the resulting text is sent to `/api/advisor`, where it goes through the same PII scrubber as typed text before any AI call.
 
 ---
 
@@ -113,7 +114,7 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
   - Gemini API invoked with `tools: []` (zero tool calls or function execution capabilities).
   - Hard character input limit: 500 characters after scrubbing.
   - Output token limit: 400 tokens; execution timeout: 8 seconds.
-  - Prompt injection immunity: System prompt defines user text strictly as untrusted `USER DATA`. Pure TypeScript domain pricing completely overrides any attempt to manipulate prices or discounts.
+  - Prompt injection: the system prompt treats user text as untrusted `USER DATA`, and prices come only from the TypeScript domain layer, so an injection cannot move a price (live check: `/break-it` attack A3). The AI-written explanation passes `checkExplanation()` (`src/server/explanationGuard.ts`): a rupee amount the rules did not compute, or a "free", "instant", "guarantee" or "I chose" claim, falls back to the template.
   - Fallback mechanisms: If `GEMINI_API_KEY` is missing, invalid, timed out, or exceeds the daily cap, the advisor seamlessly serves rule-based template explanations.
 
 ---
@@ -140,7 +141,7 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
 
 ### Item 10: Dependency Vulnerabilities & Lockfile
 - **Audit Command:** `npm audit --audit-level=high`
-- **Result:** **0 vulnerabilities found (Exit Code 0).**
+- **Result (2026-11-25, after `npm ci`):** exit code 0 at `--audit-level=high` (no high or critical advisories). 11 moderate advisories remain in development tooling (the `@typescript-eslint` chain); they are not fixed here.
 - **Overrides Implemented in `package.json`:**
   - `tinypool: ^2.1.2` (patches critical GHSA-5gmw-xhrv-c9v3 and GHSA-85c8-ppgw-ccpr).
   - `postcss: ^8.5.23` (patches high GHSA-qx2v-qp2m-jg93).
@@ -156,10 +157,10 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
   2. `gitleaks/gitleaks-action@v2` secret scanning across commit history.
   3. `actions/setup-node@v4` with Node 20.x and npm caching.
   4. `npm ci` for clean reproducible installs.
-  5. `npm audit --audit-level=high` to enforce zero high/critical vulnerabilities.
+  5. `npm audit --audit-level=high` to fail CI on any high or critical advisory.
   6. `npm run lint` for ESLint rules.
   7. `npm run typecheck` for strict TypeScript checking.
-  8. `npm test` for the complete 142-test Vitest suite.
+  8. `npm test` for the Vitest suite (414 tests in 43 files on 2026-11-25).
   9. `npm run build` for the optimized production Next.js build.
 
 ---
@@ -180,7 +181,7 @@ This document reports the end-to-end security posture of **Accel Sathi**. The pr
 
 ## 3. Honest Disclosure of Remaining Risks
 
-While Accel Sathi provides enterprise-grade data protection, the following operational and prototype constraints should be acknowledged honestly:
+This is a hackathon prototype. The following constraints and open findings should be acknowledged honestly:
 
 1. **Synthetic Registry Lookups (Demo Mode):**
    - GSTIN and Udyam lookups are performed against synthetic in-memory JSON maps (`src/server/data/gstin_registry.json` and `udyam_registry.json`).
@@ -198,3 +199,9 @@ While Accel Sathi provides enterprise-grade data protection, the following opera
 4. **Speech Recognition Browser Dependency:**
    - Step 2 speech input uses the browser's native Web Speech API (`SpeechRecognition`). Speech audio is processed by the user's browser/OS speech provider rather than reaching our server.
    - *Production Path:* If strict air-gapped audio processing is required, route audio through an on-premise Whisper or Conformer STT model.
+
+5. **Open finding R-6: consent reuse and order without KYC:**
+   - A consent token is valid for 2 hours and can authorise more than one order, and `/api/order` does not require a KYC result. Orders are synthetic and nothing personal is stored, but the gap is real.
+   - *Production Path:* bind each order to a signed KYC result token (status not Failed) and a one-time consent `jti` held in the shared store.
+
+6. **Production smoke for Round 2 is pending:** the Round 2 fixes are verified on a local build only until the branches are merged and deployed (see `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` §1).

@@ -7,7 +7,7 @@ test.describe("browse: GST-free quick browse", () => {
     await context.setExtraHTTPHeaders({ "x-forwarded-for": randomIp });
   });
 
-  test("browse: pick a product, run the journey, see it on the S3 receipt", async ({ page }) => {
+  test("browse: pick a product, run the journey, see it on the S3 receipt @prod", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Browse without the form" }).first().click();
     await expect(page).toHaveURL(/\/browse$/);

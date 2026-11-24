@@ -85,15 +85,15 @@ There is also a real, recent regulatory signal worth knowing: in 2025 the Depart
 
 1. The only layer in this journey that explains every exclusion with a named, versioned rule, not an opaque model output.
 2. AI touches nearly every screen and cannot move a price or eligibility outcome on any of them.
-3. The project can answer questions about itself — a judge can query the system's own evidence directly rather than trust a deck (see `3_PLANNED_NEXT.md`, judge-facing MCP tool).
-4. Zero accounts, zero stored personal data, still resumable across a dropped connection.
-5. Built for the network conditions the case is actually about — offline-tolerant, no dead air on a flaky connection.
+3. The project can answer questions about itself — a judge can query the system's own evidence directly rather than trust a deck (read-only judge MCP server, `plan/MCP_SETUP.md`), re-check any signed price at `/verify`, and attack the checkout live at `/break-it`.
+4. No accounts and no stored personal data, yet the journey survives a reload in the same tab (state lives in `sessionStorage`); closing the tab ends it.
+5. Built for the network conditions the case is actually about: a light mobile-first page, and when the AI is slow or unavailable the screen falls back to a template answer instead of waiting. It is not offline-capable (no service worker).
 6. Every simulated part is labelled on screen; nothing is quietly overstated.
 
 ## 9. Wording rules (claims guide — do not drift from these)
 
 - Never say "zero audio leaves the device" for voice input — say "processed by the browser's speech service; we never receive or store it."
-- Never claim "100% test coverage" — say "unit tested."
+- Never claim a test-coverage percentage (for example "full coverage") — say "unit tested."
 - Never call the registries "12 businesses" — 12 is the number of KYC specimens used for the demo; registries hold thousands of synthetic records.
 - Never quote deck bundle prices as if they were live site output — quote only what the site computes, live, on screen.
 - Call the 9.5/10 demo-readiness figure what it is: a self-assessment, not a measured result.

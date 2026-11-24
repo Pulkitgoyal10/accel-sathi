@@ -8,7 +8,7 @@ import { getRedis, hasUpstash, withTimeout } from "./demandSignal";
 /**
  * Idempotency for POST /api/order. A repeated Idempotency-Key returns the stored response
  * instead of creating a second order. Only sha256(key) is a storage key; the raw key is
- * never stored or logged. Entries expire after 2 hours, the same life as an order token.
+ * never stored or logged. Entries expire after 2 hours, the same life as a quote token (order tokens live 72 h).
  *
  * Body-bound (R3, R-7): each entry also stores sha256(canonical JSON of the validated body).
  * The same key with a different body is refused (409 IDEMPOTENCY_KEY_REUSED), so a key can

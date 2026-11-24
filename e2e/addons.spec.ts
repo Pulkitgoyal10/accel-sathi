@@ -40,6 +40,13 @@ test.describe("R2a: add-ons from the catalogue", () => {
     await openKiranaQuote(page);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const cta = page.locator("div.fixed.bottom-0").filter({ hasText: "Continue to Smart KYC" });
+    // The sticky bar is mobile-only (StickyCTA is `md:hidden`, 768 px and up). On wider screens
+    // nothing is fixed to the bottom, so the in-flow CTA must be visible instead.
+    if ((page.viewportSize()?.width ?? 0) >= 768) {
+      await expect(cta).toBeHidden();
+      await expect(page.locator("button:visible", { hasText: "Continue to Smart KYC" }).first()).toBeVisible();
+      return;
+    }
     await expect(cta).toBeVisible();
     const ctaBox = await cta.boundingBox();
     const lastBox = await page.getByTestId("handoff-link").boundingBox();

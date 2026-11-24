@@ -1,24 +1,24 @@
 # Accel Sathi (एक्सेल साथी)
 
 > **Airtel SYNC \| YTL Hackathon 2026 · Track A: "Project Udyam Digital"**  
-> A mobile-first, Hindi-first, GSTIN-optional digital journey for Bharat's 63 million small businesses to discover transparent telecom bundles, complete business KYC, and track installation in one sitting.
+> A mobile-first, Hindi-first, GSTIN-optional digital journey for India's small businesses to discover transparent telecom bundles, complete business KYC, and track installation in one sitting.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue.svg)](https://www.typescriptlang.org/)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.5-black.svg)](https://nextjs.org/)
-[![Playwright](https://img.shields.io/badge/Playwright-40%2F40%20Passed-green.svg)](https://playwright.dev/)
-[![A11y](https://img.shields.io/badge/WCAG-AA%20Compliant-success.svg)](https://www.w3.org/WAI/WCAG2AA-Conformance)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E%20at%20360%20%7C%20390%20%7C%201280%20px-green.svg)](https://playwright.dev/)
+[![A11y](https://img.shields.io/badge/WCAG-AA%20target-success.svg)](https://www.w3.org/WAI/WCAG2AA-Conformance)
 [![Security](https://img.shields.io/badge/DPDP%202023-Zero--Storage-blueviolet.svg)](docs/PRIVACY_NOTE.md)
 
 ---
 
 ## 1. What is Accel Sathi?
 
-Today, over 80% of Indian micro-enterprises operate without a formal GSTIN, and the median enterprise telecom onboarding journey suffers from multi-day quoting delays, physical paper chasing, and opaque pricing.
+In the case's 5,000 synthetic leads (`src/data/aggregates.json`), 1,466 had no GSTIN, and only 2.0% of those activated against 9.6% of leads with one. Drops cluster around field visits, confusing quotes and KYC paperwork. The data is fictional.
 
 **Accel Sathi** transforms enterprise telecom onboarding with three core pillars:
-1. **GSTIN-Optional Inclusion**: 15 out of 25 enterprise connectivity and software products require zero GST registration—allowing small shops, clinics, and service providers to onboard immediately.
-2. **One Transparent Price**: No hidden installation surcharges or surprise billing. Transparent monthly receipts with itemized product breakdowns and optional 10% annual billing savings.
-3. **Smart KYC & Live Tracking**: Self-serve document verification against official registry criteria in under 10 minutes, backed by an animated live milestone tracker.
+1. **GSTIN-Optional Inclusion**: 15 out of 25 enterprise connectivity and software products need no GST registration (rule `R_GSTIN`), so a shop or clinic without a GSTIN can still get a quote.
+2. **One Transparent Price**: an itemised monthly receipt computed by the rules, with any one-time setup fee shown separately and an optional 10% yearly-billing discount. The price is signed, and anyone can re-check it at `/verify`.
+3. **Smart KYC & Live Tracking**: self-serve document checks on simulated specimens (registries, OCR, DigiLocker and e-sign are simulated and tagged), with a name mismatch sent to human review, and a milestone tracker. How long this takes a real owner has not been measured.
 
 ---
 
@@ -26,14 +26,14 @@ Today, over 80% of Indian micro-enterprises operate without a formal GSTIN, and 
 
 ```mermaid
 flowchart LR
-    A["User Input (Text / Voice / Specimen)"] --> B["EXPLAIN (LLM / Gemini 2.0)"]
+    A["User Input (Text / Voice / Specimen)"] --> B["EXPLAIN (LLM / Gemini)"]
     B -->|"Structured Object (No Prices / Rules)"| C["DECIDE (Pure TypeScript Domain)"]
     C -->|"Determined Bundle & Quote"| D["FORGET (Zero-Storage Server)"]
     D -->|"Stateless Signed HMAC Tokens"| E["Client Tab (Browser Session Only)"]
 ```
 
-1. **Explain**: Generative AI (`@google/genai` Gemini 2.0 Flash) is strictly an explainer and parser. It converts messy user natural language into schema-validated JSON and provides conversational explanations in English, Hindi, and Punjabi. **The LLM never sets prices, eligibility, or KYC outcomes and has no tool-calling privileges.**
-2. **Decide**: 100% deterministic pure TypeScript domain logic in `src/domain/` with zero I/O and zero framework dependencies. Identical inputs yield identical outputs, accompanied by transparent rule IDs and plain-language justifications.
+1. **Explain**: Generative AI (`@google/genai`; default model `gemini-3.8-flash`, set by `GEMINI_MODEL`) is strictly an explainer and parser. It converts messy user natural language into schema-validated JSON and provides conversational explanations in English, Hindi, and Punjabi. **The LLM never sets prices, eligibility, or KYC outcomes and has no tool-calling privileges.**
+2. **Decide**: Deterministic, pure TypeScript domain logic in `src/domain/` with zero I/O and zero framework dependencies. Identical inputs yield identical outputs, accompanied by transparent rule IDs and plain-language justifications.
 3. **Forget**: Zero personal data stored on the server. No customer database, no user accounts, and no saved documents or chats. State lives exclusively in the user's browser session. Authorized transactions rely on short-lived, cryptographically signed HMAC tokens (`consentToken`, `orderToken`).
 
 ---
@@ -46,9 +46,9 @@ To ensure complete transparency during hackathon evaluation, all synthetic eleme
 |:---|:---:|:---|
 | **Domain Pricing Engine** | **REAL** | Pure TypeScript bundle builder, volume tier discount calculator, and setup fee logic (`src/domain/`). |
 | **GSTIN Checksum & Near-Match** | **REAL** | Full Modulo 36 Luhn-variant checksum algorithm and single-character typo suggestion engine (`src/domain/gstin.ts`). |
-| **DPDP Token Cryptography** | **REAL** | HS256 JWT tokens with 2-hour expiration, cryptographic nonces, and tamper-proof claim verification using `jose`. |
+| **DPDP Token Cryptography** | **REAL** | HS256 signed tokens using `jose`: consent and quote tokens expire in 2 hours, order tokens in 72 hours. A token whose payload is edited fails verification (`/verify`, `/break-it`). |
 | **Security Hardening** | **REAL** | CSP with dynamic nonces, PII scrubber (Indian phones, PAN, GSTIN, Aadhaar runs), 10 KB body ceiling, and rate limiting with SHA-256 salted keys. |
-| **Accessibility & Performance** | **REAL** | 100% WCAG AA compliant contrast, 44px tap targets, 0 horizontal scroll, and mobile Lighthouse scores of 97+ Performance, 100 Accessibility, 96 Best Practices. |
+| **Accessibility & Performance** | **REAL** | WCAG AA contrast as a design target, 44px tap targets, no horizontal scroll (E2E-checked), axe checks on the journey in E2E, and mobile Lighthouse on 2026-11-15: Performance 97–99, Accessibility 100, Best Practices 96 (`docs/lighthouse-*.json`). Not tested on a real phone. |
 | **Government Registries** | *SIMULATED* | Offline synthetic databases (`gstin_registry.json`, `udyam_registry.json`) containing fictional enterprise records. |
 | **Smart KYC Documents** | *SIMULATED* | 12 synthetic specimen applicants (`K01` to `K12`) with fictional certificates, signatory IDs, and address proofs (`src/server/specimens/`). |
 | **DigiLocker Fast-Track** | *SIMULATED* | Demonstrates instant verification from issuing government repository with zero manual upload. |
@@ -63,9 +63,9 @@ To ensure complete transparency during hackathon evaluation, all synthetic eleme
 - **Runtime**: Node.js 20+ (Strict TypeScript 5)
 - **Styling**: Tailwind CSS v4, Lucide React
 - **Cryptography**: `jose` (HS256 stateless tokens), Node.js `crypto`
-- **Validation**: Zod (100% of API inputs and outputs strictly parsed)
-- **AI Engine**: `@google/genai` (Gemini 2.0 Flash) with deterministic template fallback
-- **Testing**: Vitest (159 unit & domain tests), Playwright (40 e2e cross-device tests), `@axe-core/playwright` (automated accessibility)
+- **Validation**: Zod on API inputs and responses and on the AI's structured extraction; the AI's explanation text is checked by `src/server/explanationGuard.ts` instead
+- **AI Engine**: `@google/genai` (default `gemini-3.8-flash`) with deterministic template fallback
+- **Testing**: Vitest (414 tests in 43 files on 2026-11-25), Playwright E2E at 390×844, 360×800 and 1280×800 (counts in `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` §1), `@axe-core/playwright` (automated accessibility on some pages)
 
 ---
 
@@ -162,7 +162,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run typecheck
 npm run lint
 
-# 2. Vitest Suite (159 unit, domain, and security tests)
+# 2. Vitest suite (unit, domain and security tests)
 npm test
 
 # 3. Deliberately Hostile Security Audit (Rate limiting, 20 KB payload, injections)

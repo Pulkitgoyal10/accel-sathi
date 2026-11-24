@@ -1,7 +1,7 @@
 # Accel Sathi — Judge Q&A: Hard Questions, Honest Answers
 
 **Airtel SYNC | Track A "Project Udyam Digital" Hackathon 2026**
-**Rewritten 2026-11-24 (task T11).** Three sentences per answer. Wording follows `plan/1_PROBLEM_AND_SOLUTION.md` §9: say "unit tested", never "100% coverage"; prices are only what the site computes on screen; the 12 is the number of KYC specimens, not businesses; voice goes to the browser's own speech service. Numbers come from `src/data/aggregates.json` or the running code. Status of record: `plan/2_SOLUTION_BUILT_AND_VALIDATED.md`.
+**Rewritten 2026-11-24 (task T11); updated 2026-11-25 (task R-final) for the Round 2 fixes, which are verified on a local build and not yet on production.** Three sentences per answer. Wording follows `plan/1_PROBLEM_AND_SOLUTION.md` §9: say "unit tested", never a coverage percentage; prices are only what the site computes on screen; the 12 is the number of KYC specimens, not businesses; voice goes to the browser's own speech service. Numbers come from `src/data/aggregates.json` or the running code. Status of record: `plan/2_SOLUTION_BUILT_AND_VALIDATED.md`.
 
 ---
 
@@ -26,7 +26,7 @@ No. Eligibility rules run first and remove products the business cannot have; po
 A pull request could, which is why `.github/CODEOWNERS` lists `src/domain/` for the code owner. GitHub only enforces that if branch protection requires code-owner review, and we have not verified that setting on the repository, so treat it as a control we designed rather than one we have proven. The boundary test fails if the lint rule is removed or stops matching.
 
 ### Q7: If the AI cannot touch prices, can a prompt injection still change one?
-No. The AI receives user text as data, after a scrubber removes phone numbers, emails, PAN, GSTIN, Udyam, Aadhaar-like numbers and any run of nine or more digits, and its output must pass a Zod schema. Even if the model wrote a different price in its explanation, the order total is computed in `src/domain/bundle.ts` from the catalogue and ignores any price in the text.
+No. The AI receives user text as data, after a scrubber removes phone numbers, emails, PAN, GSTIN, Udyam, Aadhaar-like numbers and any run of nine or more digits, and its output must pass a Zod schema. The price is computed in `src/domain/bundle.ts` and `quote.ts` from the catalogue, never from the text; the quote is signed, and `/api/order` accepts only that signed quote token and recomputes the items and total on the server (a ₹1 body or an edited token is refused: `tests/security/orderIntegrity.test.ts`). If the model's explanation names a rupee amount the rules did not compute, or promises something "free", "instant" or "guaranteed", the guard in `src/server/explanationGuard.ts` replaces it with the template, and `/break-it` attack A3 lets a judge try an injection live.
 
 ### Q8: What happens when Gemini is slow, down or over quota?
 The server retries once on a lighter model for quota or model errors, then falls back to deterministic templates in English, Hindi and Punjabi, and the screen's tag changes from AI to "Template". The automated tests run in template mode on purpose, so they do not depend on Gemini. We have seen live Gemini answer the advisor in about 2 to 5.5 seconds, which is slow enough that our production E2E waits sometimes time out.
@@ -42,7 +42,7 @@ One event per successful order with exactly three fields: segment (one of four v
 Not from what it holds: there is no name, GSTIN, phone, location or order ID in an event. A segment plus product list from a very small sample could still hint at one business in a quiet hour, which is why this is a demo with synthetic data. The `/trust` page states what the feed contains.
 
 ### Q11: Why no database?
-Because a database of small-business identities and KYC documents is exactly the breach target we would then have to defend, and the demo does not need one. State lives in the browser tab (`sessionStorage`); orders and consent are signed tokens that expire in two hours. The only server-side writes are the anonymous demand event and a short-lived idempotency record for retried orders, both with expiry.
+Because a database of small-business identities and KYC documents is exactly the breach target we would then have to defend, and the demo does not need one. State lives in the browser tab (`sessionStorage`); consent and quote tokens are signed and expire in two hours, and the order token (which the tracker reads) expires in 72 hours. The only server-side writes are the anonymous demand event and a short-lived idempotency record for retried orders, both with expiry.
 
 ### Q12: What is stored for the idempotency key?
 Under a SHA-256 hash of the key (the raw key is never stored), for two hours: the order response (order ID, signed order token, tracker and the server-recomputed totals; no GSTIN or Udyam, masked or not) and a SHA-256 hash of the validated request body. A repeat with the same key and the same body returns the stored order with `Idempotent-Replay: true`, and creates no second order and no second feed event. The same key with a different body (another quote, or a changed billing choice) gets 409 `IDEMPOTENCY_KEY_REUSED`. The consent and quote tokens are verified before the stored order is looked up, so a replay with an invalid consent token gets 401, never the stored order. Tests: `tests/server/orderIdempotency.test.ts`.
@@ -58,7 +58,7 @@ They are synthetic: thousands of fictional GST and Udyam records, plus 12 KYC sp
 ## Part C — Product and claims
 
 ### Q15: What is real and what is simulated?
-Real code with unit tests: the rules and registry, GSTIN format and checksum, eligibility, bundle pricing, TOPSIS ranking, KYC rules, token signing, the AI scrubber and the live feed (294 unit tests passed on 2026-11-24). Simulated and tagged on screen: registries, OCR, DigiLocker, e-sign, OTP, WhatsApp delivery, UPI autopay and the tracker clock. The WhatsApp channel runs the same quote routes as the web journey, and an E2E test checks the two show the same price.
+Real code with unit tests: the rules and registry, GSTIN format and checksum, eligibility, bundle pricing, TOPSIS ranking, KYC rules, token signing, the AI scrubber and the live feed (414 unit tests in 43 files passed on 2026-11-25). Simulated and tagged on screen: registries, OCR, DigiLocker, e-sign, OTP, WhatsApp delivery, UPI autopay and the tracker clock. The WhatsApp channel runs the same quote routes as the web journey, and an E2E test checks the two show the same price.
 
 ### Q16: What if there is no GSTIN?
 The owner continues. The rule `R_GSTIN` excludes only the products that require a GSTIN, and 15 of the 25 catalogue products do not, so the owner sees those, and `/browse` lists them with the reason for each of the other 10. In our synthetic lead sample (`aggregates.json`), 9.6% of leads with a GSTIN activated against 2.0% without, which is the gap this removes as a first-step barrier.
@@ -76,7 +76,20 @@ We ask for itemised, purpose-specific consent before any document step, and sign
 Those systems keep persistent customer records, which is the opposite of our design, and the GPL-licensed ones could not be copied into this code. We took ideas only and wrote the rules from scratch in plain TypeScript. That is also what lets the decision layer stay small enough to review.
 
 ### Q21: Does it work on a phone?
-The layout is designed from 360 px up with no horizontal scroll, and the E2E suite passes at 390×844, 360×800 and 1280×800 locally (36 of 36 on 2026-11-24). It has not been tested on a real Android phone, and the production E2E run is only intermittently green: the per-client rate limit (HTTP 429) trips the GSTIN lookup tests when a full suite runs from one address.
+The layout is designed from 360 px up with no horizontal scroll, and the E2E suite passes at 390×844, 360×800 and 1280×800 on a local build (63 of 63 on 2026-11-25). It has not been tested on a real Android phone. On production, a full suite from one address trips the per-client rate limit (HTTP 429), because Vercel overwrites the test's `x-forwarded-for`; so production is checked with a five-test `@prod` smoke that places no orders, which for the Round 2 code is pending the merge and deploy.
 
 ### Q22: Why does the clinic bundle have two broadband lines?
 The failover product requires a fibre base, so the catalogue's dependency rule adds Biz Fibre 100 beside the AirFiber that won the ranking. The receipt says so on that line. If a customer already has a fibre line, the next step is to let them tell the advisor so; that is not built.
+
+---
+
+## Part D — Round 2 additions
+
+### Q23: How can I check a price myself?
+Every quote is signed. "Verify this price" on the receipt (or its QR) opens `/verify`, where the server checks the signature and expiry and re-runs the same rules from today's catalogue that `/api/order` uses, then shows three answers: genuine signature, recomputed by rules, matches. A token edited in the browser, for example to ₹1, comes back "not genuine" with no items or price shown. Tests: `tests/server/verify.test.ts`, `e2e/verify.spec.ts`.
+
+### Q24: What is `/break-it`, and is it a real attack?
+Four fixed attacks a judge can run against this same server: forge a price, send your own price, talk the AI into it, scrape the registry. Each card shows the live HTTP status, the rule or finding it defends and the test that proves it, and turns red ("Unexpected") if a defence fails, which a component test checks. The payloads are constants with no free-text input, no attack places an order, and nothing is stored.
+
+### Q25: Can one consent be reused, or an order be placed without KYC?
+Yes, today: a consent token is valid for two hours and can authorise more than one order, and `/api/order` does not require a KYC result (finding R-6 in our own audit). Orders are synthetic and nothing personal is stored, so we state it as a limitation rather than hide it. The fix is to bind each order to a signed KYC result and a one-time consent ID in the shared store; that needs new server state, so it was left out of this round.

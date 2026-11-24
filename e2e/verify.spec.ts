@@ -26,7 +26,7 @@ test.describe("R5: verifiable receipt", () => {
     await context.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.100.${Math.floor(10 + Math.random() * 200)}` });
   });
 
-  test("S3 → Verify this price → three green pills and the same total", async ({ page, context }) => {
+  test("S3 → Verify this price → three green pills and the same total @prod", async ({ page, context }) => {
     await openKiranaQuote(page);
     const link = page.getByTestId("verify-link");
     await expect(link).toBeVisible();

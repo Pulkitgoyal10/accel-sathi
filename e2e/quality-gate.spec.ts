@@ -4,7 +4,10 @@ import { AxeBuilder } from "@axe-core/playwright";
 test.describe("Phase P11: Quality Gate & E2E Verification", () => {
   test.beforeEach(async ({ context }) => {
     // Unique client IP per test to prevent test rate limit contention (10 lookups/min limit)
-    const randomIp = `198.51.100.${Math.floor(10 + Math.random() * 200)}`;
+    // Three random octets (~16 million values): with one octet (200 values) two lookup-heavy tests
+    // occasionally drew the same address in one minute and the 10/min lookup limit answered 429.
+    const octet = () => Math.floor(1 + Math.random() * 254);
+    const randomIp = `10.${octet()}.${octet()}.${octet()}`;
     await context.setExtraHTTPHeaders({
       "x-forwarded-for": randomIp,
     });
@@ -258,7 +261,7 @@ test.describe("Phase P11: Quality Gate & E2E Verification", () => {
   });
 
   // Test g: No horizontal scroll at each viewport on every page (assert scrollWidth <= clientWidth)
-  test("g) Viewport layout: no horizontal scroll on all key routes", async ({ page }) => {
+  test("g) Viewport layout: no horizontal scroll on all key routes @prod", async ({ page }) => {
     const routes = ["/", "/journey", "/whatsapp", "/impact", "/console", "/trust"];
 
     for (const route of routes) {
