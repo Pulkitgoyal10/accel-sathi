@@ -1,18 +1,19 @@
 ---
-description: Do the next unchecked task from plan/BUILD_PLAN.md, verify it, commit on a branch
+description: Do the next unchecked task from plan/BUILD_PLAN_2.md, verify it, commit on a branch
 ---
-Read, in order: CLAUDE.md, AGENTS.md, plan/1_PROBLEM_AND_SOLUTION.md,
-plan/2_SOLUTION_BUILT_AND_VALIDATED.md, plan/BUILD_PLAN.md.
+You are working in C:\dev\accel-sathi (Windows, PowerShell). Read, in order:
+CLAUDE.md, AGENTS.md, plan/1_PROBLEM_AND_SOLUTION.md, plan/2_SOLUTION_BUILT_AND_VALIDATED.md,
+plan/BUILD_PLAN_2.md (including "Review changes"), docs/audit/JUDGE_SCORECARD.md.
 
-If an argument was given ("$ARGUMENTS"), work on that task ID only, provided its dependencies are checked. Otherwise:
+Task: if an argument was given ("$ARGUMENTS"), do that task ID. Otherwise pick the first unchecked task in BUILD_PLAN_2.md, in table order, whose dependencies are all ticked, and tell me which one.
 
-1. Run `git status` and `git branch`. If the working tree is dirty or a task/* branch is not merged into main, stop and tell me.
-2. From the BUILD_PLAN.md queue, pick the first unchecked task whose dependencies are all checked. Say which one and why. If a dependency is unchecked, name it and stop.
-3. `git switch main; git pull; git switch -c task/<ID>-<short-name>`
-4. Follow that task's Prompt exactly. If it says PLAN FIRST, show the plan and wait for my "go".
-5. Run its full DoD in PowerShell syntax. Never skip, delete or `.only` a test.
-6. All green → tick the box in BUILD_PLAN.md, update plan/2_SOLUTION_BUILT_AND_VALIDATED.md as the task says, and commit with "Complete <ID>: <name>". Don't merge to main.
-   Any red → commit "WIP <ID>: ..." on the branch, stop, and report the failing command and output.
-7. Final report: what changed (files), DoD results (summary lines), any test expectations changed (old → new), anything I need to check by eye, and the exact merge commands for me.
-
-Do exactly one task. Don't invent tasks. "It should work" is not a pass.
+Rules:
+1. Do exactly ONE task. If its dependencies are not ticked in BUILD_PLAN_2.md, stop and tell me.
+2. git status must be clean and no unmerged task/* or audit/* branch may exist; otherwise stop. Then: git switch main; git pull; git switch -c task/<ID>-<short-name>
+3. Follow the task's Prompt exactly. If it says PLAN FIRST, show the plan and wait for my "go".
+4. Before running the DoD, review your own diff as the judge named in the task's "why": would that judge be convinced, and is anything at 390 px broken or ugly? Fix it first.
+5. Run the full DoD with npm.cmd / npx.cmd. Never delete, skip or .only a test; list changed expectations as old → new with a reason.
+6. Green → tick the box in BUILD_PLAN_2.md, update plan/2_SOLUTION_BUILT_AND_VALIDATED.md, and commit "Complete <ID>: <name>". Don't merge or push.
+   Red → commit "WIP <ID>: ..." and report the failing command and its output.
+7. No invented numbers; never print .env.local values.
+8. Report: DoD results (one line each), files changed, old → new expectations, what I should look at in the browser, and the merge commands.

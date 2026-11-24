@@ -3,7 +3,9 @@
 @AGENTS.md
 
 ## Where the plan lives
-- `plan/BUILD_PLAN.md` — the only task queue. One task per session; `/next-task` runs the loop.
+- `plan/BUILD_PLAN_2.md` — the ACTIVE task queue (Round 2: R1, R2a, R3, R2b, R5, R4, R-final). One task per session; `/next-task` runs the loop. Read its "Review changes" section too.
+- `plan/BUILD_PLAN.md` — Round 1 (T1–T11), completed history only.
+- `docs/audit/` — the Round 2 judge scorecard, ideas and winning narrative.
 - `plan/2_SOLUTION_BUILT_AND_VALIDATED.md` — status of record. Update it only as a task says.
 - `plan/1_PROBLEM_AND_SOLUTION.md` — the case, numbers, legal basis, wording rules (§9).
 
