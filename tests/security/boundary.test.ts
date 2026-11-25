@@ -36,6 +36,16 @@ describe("domain import boundary (ESLint)", () => {
     ["../server/data"],
     ["node:fs"],
     ["fs"],
+    ["drizzle-orm"],
+    ["drizzle-orm/pg-core"],
+    ["@neondatabase/serverless"],
+    ["@electric-sql/pglite"],
+    ["mongodb"],
+    ["better-auth"],
+    ["better-auth/client"],
+    ["@/server/db/schema"],
+    ["../server/db/client"],
+    ["../../server/db/schema"],
   ])("rejects an import of %s", async (mod) => {
     const errors = await lint(`import * as m from "${mod}";\nexport const x = m;\n`);
     expect(errors.some((e) => e.ruleId === "no-restricted-imports")).toBe(true);
