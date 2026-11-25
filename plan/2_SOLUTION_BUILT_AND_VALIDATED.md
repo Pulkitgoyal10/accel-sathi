@@ -132,3 +132,14 @@ Updated 2026-11-25 (R-final). Closed by Round 2 (local evidence; see section 1):
 | `GEMINI_API_KEY` | Optional | Enables AI mode; template mode otherwise |
 | `GEMINI_MODEL`, `AI_DAILY_CAP` | Optional | Model selection and daily call cap |
 | `UPSTASH_REDIS_REST_URL/TOKEN` | Optional | Shared rate-limit, live-feed and idempotency store; in-memory fallback if unset. Set on production (confirmed by the feed's `"source":"redis"`) |
+
+## 9. v2 data platform (V1a to V1d, 2026-11-26)
+
+| Task | What exists | Status |
+|---|---|---|
+| V1a Postgres | Drizzle schema (22 tables), Neon client, PGlite test helper, AES-256-GCM PII crypto, migrations applied to the Neon dev branch | VALIDATED (tests + migrate on dev). Nothing in the app reads it yet |
+| V1b MongoDB | Client, Zod-validated collections, TTL and unique indexes, applied to Atlas accel_dev | VALIDATED (tests + indexes on dev). Nothing in the app reads it yet |
+| V1c Cache | cached() with stampede lock, tags, memory fallback; shared Redis/Ratelimit clients; token-gated deep health | VALIDATED with a fake Redis; live Redis NOT checked (no Upstash keys in .env.local) |
+| V1d Mock data | Deterministic seed (SEED=20261125), db:seed, demo:reset (about 20 s), seed:report; 5 personas; funnel rollup; hash-chained audit helper | VALIDATED on dev Postgres + Atlas. Redis warm-up SIMULATED in tests only. All seeded rows are source='seed' and labelled Demo data; the post-day-45 funnel is simulated with Conservative target rates |
+
+Known gaps: payments, order_items, order_events and notifications land 6 to 17 percent from the spec's approximate figures (exact counts and all shares match). Personas cannot sign in until V3a. Seeded phone numbers are never stored: only a hash and a masked form.

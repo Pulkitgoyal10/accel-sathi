@@ -27,7 +27,7 @@ const product = (productId: string) => ({
   specs: { speed: "100 Mbps" },
   images: [{ src: "/a.png", alt: "a", w: 10, h: 10 }],
   badges: [],
-  reviews: [{ author: "x", rating: 5, text: "ok", synthetic: true }],
+  reviews: [{ author: "x", rating: 5, text: { en: "ok", hi: "ok", pa: "ok" }, synthetic: true }],
   updatedAt: new Date(),
 });
 
@@ -36,7 +36,7 @@ describe("Zod on every write", () => {
     const c = collectionsFor(db);
     await expect(c.productContent.insertOne({ productId: "" })).rejects.toThrow();
     await expect(c.docExtractions.insertOne({ caseId: "c", docType: "x", fields: { a: "b" }, confidence: { a: 2 }, model: "m", createdAt: new Date() })).rejects.toThrow();
-    await expect(c.offers.insertOne({ id: "o", demo: false })).rejects.toThrow();
+    await expect(c.offers.insertOne({ id: "o", demo: "yes" })).rejects.toThrow();
     await expect(c.nudgeRules.insertOne({ id: "n", channel: "pigeon" })).rejects.toThrow();
     await expect(c.simRuns.insertOne({ seed: 1.5, startedAt: new Date(), ticks: [] })).rejects.toThrow();
     expect(await db.collection("product_content").countDocuments()).toBe(0);

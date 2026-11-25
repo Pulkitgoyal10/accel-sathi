@@ -55,3 +55,15 @@ describe("hashLookup", () => {
     expect(h).not.toBe(hashLookup("+919876543210", Buffer.alloc(32, 9)));
   });
 });
+
+describe("encryptPII with a fixed IV (seed data only)", () => {
+  it("is deterministic for the same IV and still decrypts", () => {
+    const iv = Buffer.alloc(12, 3);
+    const a = encryptPII("x@demo.test", TEST_PII_KEY, iv);
+    expect(a).toBe(encryptPII("x@demo.test", TEST_PII_KEY, iv));
+    expect(decryptPII(a, TEST_PII_KEY)).toBe("x@demo.test");
+  });
+  it("rejects an IV of the wrong length", () => {
+    expect(() => encryptPII("x", TEST_PII_KEY, Buffer.alloc(8))).toThrow(/IV/);
+  });
+});

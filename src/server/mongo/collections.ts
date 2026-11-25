@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Collection, Db, Document, Filter } from "mongodb";
 import { getDb } from "./client";
 
+const sourceField = z.enum(["seed", "live"]).default("live");
 const localized = <T extends z.ZodType>(t: T) => z.object({ en: t, hi: t, pa: t });
 
 export const productContentSchema = z.object({
@@ -19,8 +20,9 @@ export const productContentSchema = z.object({
   images: z.array(z.object({ src: z.string(), alt: z.string(), w: z.number().int().positive(), h: z.number().int().positive() })),
   model3d: z.object({ kind: z.string(), params: z.record(z.string(), z.unknown()) }).optional(),
   badges: z.array(z.string()),
-  reviews: z.array(z.object({ author: z.string(), rating: z.number().min(1).max(5), text: z.string(), synthetic: z.literal(true) })),
+  reviews: z.array(z.object({ author: z.string(), rating: z.number().min(1).max(5), text: localized(z.string()), synthetic: z.literal(true) })),
   updatedAt: z.date(),
+  source: sourceField,
 });
 
 export const docExtractionSchema = z.object({
@@ -30,6 +32,7 @@ export const docExtractionSchema = z.object({
   confidence: z.record(z.string(), z.number().min(0).max(1)),
   model: z.string(),
   createdAt: z.date(), // TTL index (30 days)
+  source: sourceField,
 });
 
 export const offerSchema = z.object({
@@ -40,7 +43,8 @@ export const offerSchema = z.object({
   validFrom: z.date(),
   validTo: z.date(),
   badge: z.string().optional(),
-  demo: z.literal(true),
+  demo: z.boolean(), // false only for rules that really exist (the yearly discount)
+  source: sourceField,
 });
 
 export const nudgeRuleSchema = z.object({
@@ -50,18 +54,21 @@ export const nudgeRuleSchema = z.object({
   templateId: z.string().min(1),
   cooldown: z.number().int().nonnegative(), // seconds
   requiresConsent: z.boolean(),
+  source: sourceField,
 });
 
 export const notificationTemplateSchema = z.object({
   id: z.string().min(1),
   texts: localized(z.object({ title: z.string(), body: z.string() })),
   variables: z.array(z.string()),
+  source: sourceField,
 });
 
 export const simRunSchema = z.object({
   seed: z.number().int(),
   startedAt: z.date(),
   ticks: z.array(z.record(z.string(), z.unknown())),
+  source: sourceField,
 });
 
 const defs = {
@@ -82,6 +89,8 @@ export interface ValidatedCollection<T extends Document> {
   insertOne(doc: unknown): Promise<void>;
   insertMany(docs: unknown[]): Promise<void>;
   replaceOne(filter: Filter<T>, doc: unknown, opts?: { upsert?: boolean }): Promise<void>;
+  /** Validates every doc, then upserts by `key` in one bulk write (idempotent seeding). */
+  bulkUpsert(key: keyof T & string, docs: unknown[]): Promise<number>;
   findOne(filter: Filter<T>): Promise<T | null>;
 }
 
@@ -99,6 +108,16 @@ export function validated<K extends CollectionName>(db: Db, name: K): ValidatedC
     },
     async replaceOne(filter, doc, opts) {
       await raw.replaceOne(filter, schema.parse(doc) as never, { upsert: opts?.upsert });
+    },
+    async bulkUpsert(key, docs) {
+      const parsed = docs.map((d) => schema.parse(d) as Row);
+      if (parsed.length === 0) return 0;
+      const res = await raw.bulkWrite(
+        parsed.map((d) => ({
+          replaceOne: { filter: { [key]: (d as Record<string, unknown>)[key] } as Filter<Row>, replacement: d as never, upsert: true },
+        })) as never
+      );
+      return res.upsertedCount + res.modifiedCount + res.matchedCount;
     },
     async findOne(filter) {
       return (await raw.findOne(filter, { projection: { _id: 0 } })) as Row | null;

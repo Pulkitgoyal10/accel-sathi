@@ -22,7 +22,10 @@
     "db:generate": "node scripts/db-kit.mjs generate",
     "db:migrate": "node scripts/db-kit.mjs migrate",
     "db:studio": "node scripts/db-kit.mjs studio",
-    "mongo:indexes": "tsx scripts/mongo-indexes.ts"
+    "mongo:indexes": "tsx scripts/mongo-indexes.ts",
+    "db:seed": "tsx --conditions=react-server scripts/seed/index.ts",
+    "demo:reset": "tsx --conditions=react-server scripts/demo-reset.ts",
+    "seed:report": "tsx --conditions=react-server scripts/seed-report.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
@@ -56,6 +59,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@faker-js/faker": "^10.6.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@playwright/test": "^1.52.0",
     "@tailwindcss/postcss": "^4.1.8",

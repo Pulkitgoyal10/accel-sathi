@@ -533,3 +533,15 @@ Strings for `/break-it` ("Try to break it"), its link on `/trust` and the S3 rec
 | journeyNav.resumeCta | Continue | जारी रखें | ਜਾਰੀ ਰੱਖੋ | pending review (E1) |
 | journeyNav.stepOf | Step {step} of 5 | 5 में से स्टेप {step} | 5 ਵਿੱਚੋਂ ਸਟੈਪ {step} | pending review (E1) |
 | journeyNav.loading | Loading your journey | आपकी यात्रा लोड हो रही है | ਤੁਹਾਡੀ ਯਾਤਰਾ ਲੋਡ ਹੋ ਰਹੀ ਹੈ | pending review (E1) |
+
+### V1d seed content (Hindi and Punjabi, template-built; V2a replaces the product copy)
+
+All Hindi (hi) and Punjabi (pa) strings in these files are **pending human review**. They are placeholders written from templates, not final copy:
+
+| File | What is in it | Status |
+|---|---|---|
+| `scripts/seed/content-stubs.ts` | Per-category blurbs, headline, GSTIN sentences, install/contract sentence, "your quote lists every line" sentence, closing sentence, 5 FAQ questions and answers, 6 review texts (en/hi/pa) | pending review (V1d); replaced in V2a |
+| `scripts/seed/templates.ts` | 20 notification templates, title and body, en/hi/pa | pending review (V1d) |
+| `scripts/seed/offers.ts` | 8 offer titles, en/hi/pa | pending review (V1d) |
+
+Variables such as `{orderId}`, `{date}`, `{percent}`, `{reason}` and `{purpose}` must stay unchanged in every language.

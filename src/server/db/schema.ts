@@ -38,6 +38,8 @@ export const users = pgTable(
     phoneEnc: text("phone_enc"), // encrypted for display
     phoneHash: text("phone_hash"), // HMAC for lookup
     name: text("name"),
+    language: text("language").notNull().default("en"), // en | hi | pa
+    role: text("role").notNull().default("user"), // user | reviewer
     isAnonymous: boolean("is_anonymous").notNull().default(false),
     createdAt: createdAt(),
     source: source(),
@@ -92,6 +94,7 @@ export const businessProfiles = pgTable(
     employees: integer("employees"),
     sites: integer("sites"),
     hasGstin: boolean("has_gstin").notNull().default(false),
+    gstinStatus: text("gstin_status"), // Active | Suspended | Cancelled | null (a status, not an identifier)
     gstinMasked: text("gstin_masked"), // first 2 + 9 bullets + last 4. Never the full GSTIN.
     gstinHash: text("gstin_hash"),
     createdAt: createdAt(),
@@ -167,6 +170,7 @@ export const orders = pgTable(
     status: text("status", { enum: ORDER_STATUSES }).notNull().default("PENDING"),
     totalPaise: bigint("total_paise", { mode: "number" }).notNull(), // always from the recompute
     quoteTraceId: text("quote_trace_id"),
+    cancelReason: text("cancel_reason"), // from aggregates.dropReasonsByStage for seeded cancellations
     expiresAt: timestamp("expires_at", { withTimezone: true }),
     createdAt: createdAt(),
     source: source(),

@@ -21,10 +21,13 @@ function resolveKey(key?: Buffer): Buffer {
   return parseKey(raw);
 }
 
-/** Returns "v1.<iv>.<tag>.<ciphertext>" (base64url parts). A fresh random IV per call. */
-export function encryptPII(plaintext: string, key?: Buffer): string {
+/**
+ * Returns "v1.<iv>.<tag>.<ciphertext>" (base64url parts). A fresh random IV per call unless one is passed.
+ * Passing an IV is for deterministic SEED data only (synthetic values, reproducible rows); never for live PII.
+ */
+export function encryptPII(plaintext: string, key?: Buffer, iv: Buffer = randomBytes(12)): string {
   const k = resolveKey(key);
-  const iv = randomBytes(12);
+  if (iv.length !== 12) throw new Error("IV must be 12 bytes");
   const cipher = createCipheriv("aes-256-gcm", k, iv);
   const ct = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();

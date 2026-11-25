@@ -13,6 +13,7 @@ const eslintConfig = [
   {
     ignores: [
       ".next/**",
+      ".claude/**",
       "coverage/**",
       "next-env.d.ts",
       "scripts/**",
