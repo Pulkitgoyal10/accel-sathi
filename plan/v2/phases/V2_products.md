@@ -6,7 +6,7 @@
 
 ## V2a — Product content (en/hi/pa) in Mongo + image pipeline
 
-**Needs:** `PEXELS_API_KEY` (optional, `SETUP_ACCOUNTS.md §3`).
+**Needs:** `PIXABAY_API_KEY` (**done by the human: Option A in `SETUP_ACCOUNTS.md §3`**). Check that it exists without printing it. If it's missing or the API returns 401/403, fall back to `IMAGE_SOURCE=renders`, say so in the report, and don't STOP.
 
 **Task instructions:**
 ```
@@ -18,21 +18,42 @@
    from product names, install days, contract months, prices NOT written in content —
    prices are rendered from the catalogue at runtime). Never use Airtel logos or claim
    real Airtel specs beyond the catalogue.
-2. scripts/build-images.ts: if PEXELS_API_KEY is set, search Pexels per product with a
-   curated query list (router, fibre cable, office wifi, cctv camera, sim card, iot
-   sensor, delivery van, cloud server, …), download 3 landscape images, keep the
-   photographer + URL; else generate branded placeholder art (SVG → WebP). Use sharp to
+2. scripts/build-images.ts with pluggable sources, chosen by IMAGE_SOURCE (default:
+   pixabay if PIXABAY_API_KEY exists, else renders):
+   - pixabay: https://pixabay.com/api/?key=...&q=...&image_type=photo&orientation=
+     horizontal&safesearch=true; ≤ 1 request/second; cache the JSON responses in
+     assets/cache/ for 24 h; download 3 images per product (largeImageURL); never
+     hotlink.
+   - openverse: anonymous API, license=cc0,by only, ≤ 1 request/3 s, keep creator +
+     license + source URL for attribution.
+   - manual: read assets/raw/<id>/*.jpg|png + source.txt.
+   - renders: branded placeholder art (SVG → WebP) until V9c studio renders.
+   Write docs/IMAGE_QUERIES.md (curated search words per product: router, fibre
+   cable, office wifi, cctv camera, sim card, iot sensor, delivery van, cloud server,
+   …). Reject images with visible brand logos or a person's face as the main subject
+   when tags show it. Keep source, author, license and URL per image. Use sharp to
    produce 400/800/1200 w WebP + AVIF + blur placeholder into
    public/products/<id>/. Write docs/ASSET_CREDITS.md. Commit the optimised files (keep
    the total under 15 MB; report the size).
 3. src/server/products.ts: getProductView(id, locale) = catalogue (code) + content
    (Mongo via cached(), tag product:<id>, TTL 600) + live popularity (Redis) +
    eligibility for an optional profile (src/domain). Zod-typed result.
-4. Tests: every catalogue product has content in 3 locales; no price digits appear in
+4. Pixabay housekeeping: add assets/cache/ and assets/raw/ to .gitignore; never write
+   the key into cached files, logs, credits or committed JSON (strip `key=` from any
+   stored URL); add a check:secrets rule that fails if the PIXABAY_API_KEY value from
+   .env.local appears in any tracked file. Store only Pixabay's page URL (pageURL),
+   the user name and "Pixabay Content License" per image in docs/ASSET_CREDITS.md
+   (credit is optional under that licence, but we keep it for transparency). Prefer
+   webformatURL/largeImageURL for downloads; don't request full-resolution originals.
+   Curate: if a product's top results look off-topic (people as the main subject,
+   visible brand logos, text), try the next query from docs/IMAGE_QUERIES.md and log
+   the choice; finish with a contact sheet docs/v2/screens/V2a/images.png (all 25
+   products × 3 thumbnails) so the human can approve the picks at a glance.
+5. Tests: every catalogue product has content in 3 locales; no price digits appear in
    content descriptions (regex); getProductView merges correctly; cache hit on the
    second call.
 ```
-**You should see:** `public/products/P01/` has WebP/AVIF images; `docs/ASSET_CREDITS.md` lists sources; Atlas `product_content` has 25 rich documents.
+**You should see:** `docs/v2/screens/V2a/images.png` is a contact sheet of all 75 photos (check that none look wrong; tell Claude which to swap, e.g. "P19 photo 2 shows a person, replace it"). `public/products/P01/` has WebP/AVIF images; `docs/ASSET_CREDITS.md` lists sources; Atlas `product_content` has 25 rich documents.
 
 ---
 

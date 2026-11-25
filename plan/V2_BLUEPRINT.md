@@ -356,7 +356,7 @@ The current header clips the language button at the right edge (screenshot of S3
 | Order tracker | A 3D route: van → tower → shop, progress-driven | 2D animated SVG fallback |
 | Everywhere | Motion: 150–200 ms step transitions, shared-layout card → detail, number tickers, bottom sheets, toast entrances, success confetti after payment (CSS, tiny) | `useReducedMotion()` everywhere |
 
-**Product images:** 3–4 per product from **Pexels / Unsplash** (licences allow free use; record each in `docs/ASSET_CREDITS.md`), **no Airtel logos or brand photos**, converted by `scripts/build-images.ts` (sharp) to WebP/AVIF at 3 sizes with blur placeholders. Each product also has a 3D procedural model.
+**Product images:** 3 per product from the **Pixabay API** (free key; Pixabay Content License; downloaded once and self-hosted, never hotlinked; recorded in `docs/ASSET_CREDITS.md`). Openverse / manual / renders are fallbacks, **no Airtel logos or brand photos**, converted by `scripts/build-images.ts` (sharp) to WebP/AVIF at 3 sizes with blur placeholders. Each product also has a 3D procedural model.
 
 ---
 
@@ -488,6 +488,6 @@ Then a second-opinion session (as in Round 2 and 3), then build `V0` → `V-fina
 | D1 | Change the principle to "Guest by default, remembered with consent, forgotten on request" and rewrite AGENTS.md | **Yes**, and show it as a strength in the pitch |
 | D2 | Time available before judging | Pick a cut line: A ≈ 41 h, B ≈ 54 h, C ≈ 66 h (estimates) |
 | D3 | Present v1 or v2 if v2 isn't fully gated by judging day | Present **v1-demo-stable** and show v2 on the preview URL as "next release" |
-| D4 | Product images: Pexels/Unsplash photos + procedural 3D, or illustrations only | Photos + 3D, with credits |
+| D4 | Product images | **Decided:** Pixabay API photos + procedural 3D, with credits |
 | D5 | Phone OTP: demo on-screen code only (free) | Yes; email OTP via Resend as the real channel |
 | D6 | Reviews on product pages: synthetic, labelled "Sample reviews (demo)" — or none | Labelled synthetic, or skip if any judge might see it as fake social proof |

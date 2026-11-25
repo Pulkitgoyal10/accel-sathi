@@ -9,8 +9,8 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V1a | Postgres: Neon + Drizzle schema + migrations + PGlite tests | V1_data_platform | V0b | PLAN FIRST | A | 2 | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | [ ] |
 | V1b | MongoDB: client + collections + Zod + TTL indexes + memory-server tests | V1_data_platform | V0b | normal | A | 1.5 | `MONGODB_URI`, `MONGODB_DB` | [ ] |
 | V1c | Cache layer: `cached()` + tags + stampede lock + deep health + lint boundary | V1_data_platform | V1a, V1b | normal | A | 1 | — | [ ] |
-| V1d | Big mock data: seed + reset scripts (MOCK_DATA_SPEC) | V1_data_platform | V1c | PLAN FIRST | A | 2.5 | (optional) `PEXELS_API_KEY` for V2a | [ ] |
-| V2a | Product content en/hi/pa in Mongo + image pipeline + credits | V2_products | V1d | normal | A | 2 | `PEXELS_API_KEY` (optional) | [ ] |
+| V1d | Big mock data: seed + reset scripts (MOCK_DATA_SPEC) | V1_data_platform | V1c | PLAN FIRST | A | 2.5 | — | [ ] |
+| V2a | Product content en/hi/pa in Mongo + image pipeline + credits | V2_products | V1d | normal | A | 2 | image source (optional): `PIXABAY_API_KEY` / `IMAGE_SOURCE` | [ ] |
 | V2b | `/products` listing: categories, filters, sort (TOPSIS fit), Fuse search | V2_products | V2a | normal | A | 1.5 | — | [ ] |
 | V2c | `/products/[id]` detail: gallery, specs, FAQ, eligibility badge, bought-together, sample reviews | V2_products | V2b | normal | A | 2 | — | [ ] |
 | V2d | Header + nav redesign, mobile tab bar, compare tray, cmdk search | V2_products | V2c | normal | A | 1.5 | — | [ ] |

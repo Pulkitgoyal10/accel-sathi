@@ -59,7 +59,7 @@ downloads (geometry in code). Test: the fallback renders when WebGL is unavailab
    auto-rotate, reset; the same fallbacks.
 3. scripts/render-studio.ts: Playwright opens a hidden render page per product and
    saves a 1200x900 studio image into public/products/<id>/studio.webp (used as the
-   first gallery image where Pexels images are missing, and for OG images).
+   first gallery image where Pixabay photos are missing, and for OG images).
 4. Tests: every catalogue product has a model kind; the viewer fallback; studio images
    exist for all 25.
 ```

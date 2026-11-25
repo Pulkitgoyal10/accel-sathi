@@ -84,7 +84,7 @@ Read plan/V2_BLUEPRINT.md §4.
 
 ## V1d — Big mock data: seed, reset, report — PLAN FIRST
 
-**Needs:** nothing new (`PEXELS_API_KEY` is optional and used in V2a).
+**Needs:** nothing new (the image source — `PIXABAY_API_KEY` — is used in V2a).
 
 **Task instructions:**
 ```
