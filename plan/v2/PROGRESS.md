@@ -5,7 +5,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | ID | Task | Phase file | Depends on | Mode | Cut | Est. h | Needs (env / human) | Status |
 |---|---|---|---|---|---|---|---|---|
 | V0a | Merge Round 2 → main, deploy, tag v1-demo-stable, create `v2` | V0_freeze | — | normal | A | 0.5 | You: say "go"; check Vercel | [ ] |
-| V0b | AGENTS v2 principle, CLAUDE.md, Back-button fix (BUILD_PLAN_3 E1) | V0_freeze | V0a | PLAN FIRST | A | 1 | You: approve the AGENTS.md text | [ ] |
+| V0b | AGENTS v2 principle, CLAUDE.md, Back-button fix (BUILD_PLAN_3 E1) | V0_freeze | V0a | PLAN FIRST | A | 1 | You: approve the AGENTS.md text | [x] |
 | V1a | Postgres: Neon + Drizzle schema + migrations + PGlite tests | V1_data_platform | V0b | PLAN FIRST | A | 2 | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | [ ] |
 | V1b | MongoDB: client + collections + Zod + TTL indexes + memory-server tests | V1_data_platform | V0b | normal | A | 1.5 | `MONGODB_URI`, `MONGODB_DB` | [ ] |
 | V1c | Cache layer: `cached()` + tags + stampede lock + deep health + lint boundary | V1_data_platform | V1a, V1b | normal | A | 1 | — | [ ] |
