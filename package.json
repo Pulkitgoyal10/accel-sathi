@@ -21,7 +21,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "db:generate": "node scripts/db-kit.mjs generate",
     "db:migrate": "node scripts/db-kit.mjs migrate",
-    "db:studio": "node scripts/db-kit.mjs studio"
+    "db:studio": "node scripts/db-kit.mjs studio",
+    "mongo:indexes": "tsx scripts/mongo-indexes.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
@@ -43,6 +44,7 @@
     "framer-motion": "^12.15.0",
     "jose": "^5.10.0",
     "lucide-react": "^0.513.0",
+    "mongodb": "^7.9.1",
     "next": "^15.3.3",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
@@ -70,6 +72,7 @@
     "eslint": "^9.28.0",
     "eslint-config-next": "^15.3.3",
     "jsdom": "^26.1.0",
+    "mongodb-memory-server": "^11.4.0",
     "playwright": "^1.52.0",
     "prettier": "^3.5.3",
     "tailwindcss": "^4.1.8",
