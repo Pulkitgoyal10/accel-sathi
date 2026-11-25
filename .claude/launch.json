@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "accel-sathi-local",
+      "runtimeExecutable": "npx.cmd",
+      "runtimeArgs": ["next", "start", "-p", "3200"],
+      "port": 3200,
+      "env": {
+        "UPSTASH_REDIS_REST_URL": "",
+        "UPSTASH_REDIS_REST_TOKEN": "",
+        "DEMO_TODAY": "2026-07-15"
+      }
+    }
+  ]
+}
