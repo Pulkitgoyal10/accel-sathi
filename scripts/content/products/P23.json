@@ -1,0 +1,266 @@
+{
+  "productId": "P23",
+  "model3d": {
+    "kind": "cctv"
+  },
+  "imageQueries": [
+    "cctv security camera",
+    "surveillance camera building",
+    "ip camera wall"
+  ],
+  "locale": {
+    "en": {
+      "headline": "See your shop from your phone",
+      "description": "Cloud CCTV includes an HD camera, 30-day cloud recording and viewing in the mobile app. An HD camera that records to the cloud and keeps 30 days of video, which you can watch live from a mobile app. Even when the shop is closed, you can check on it from your phone. Place cameras at the entrance, the cash counter and the stockroom. Tell staff and visitors that cameras are in use. It suits small shops and service counters, businesses with several sites and small manufacturers. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 4 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "An HD camera",
+        "30-day cloud recording",
+        "Viewing in the mobile app",
+        "About 4 days to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Cloud CCTV?",
+          "a": "Cloud CCTV includes an HD camera, 30-day cloud recording and viewing in the mobile app."
+        },
+        {
+          "q": "How long is the video kept?",
+          "a": "Recordings are kept in the cloud for 30 days."
+        },
+        {
+          "q": "Can I watch on my phone?",
+          "a": "Yes. You can view the camera through the mobile app."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 4 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "अपनी दुकान अपने फ़ोन से देखें",
+      "description": "Cloud CCTV में शामिल हैं: HD कैमरा, 30 दिन की क्लाउड रिकॉर्डिंग और मोबाइल ऐप में देखना। HD कैमरा, जो क्लाउड पर रिकॉर्ड करता है और 30 दिन का वीडियो रखता है, जिसे आप मोबाइल ऐप से लाइव देख सकते हैं। दुकान बंद हो तब भी आप अपने फ़ोन से उसे देख सकते हैं। कैमरे प्रवेश द्वार, कैश काउंटर और स्टॉकरूम पर लगाएँ। स्टाफ़ और आने वालों को बताएँ कि कैमरे लगे हैं। यह छोटी दुकानों और सर्विस काउंटर, कई साइट वाले कारोबार और छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 4 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "HD कैमरा",
+        "30 दिन की क्लाउड रिकॉर्डिंग",
+        "मोबाइल ऐप में देखना",
+        "इंस्टॉल होने में लगभग 4 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud CCTV में क्या शामिल है?",
+          "a": "Cloud CCTV में शामिल हैं: HD कैमरा, 30 दिन की क्लाउड रिकॉर्डिंग और मोबाइल ऐप में देखना।"
+        },
+        {
+          "q": "वीडियो कितने दिन रखा जाता है?",
+          "a": "रिकॉर्डिंग क्लाउड में 30 दिन रखी जाती हैं।"
+        },
+        {
+          "q": "क्या मैं अपने फ़ोन पर देख सकता हूँ?",
+          "a": "हाँ। आप मोबाइल ऐप से कैमरा देख सकते हैं।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 4 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਆਪਣੀ ਦੁਕਾਨ ਆਪਣੇ ਫ਼ੋਨ ਤੋਂ ਵੇਖੋ",
+      "description": "Cloud CCTV ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: HD ਕੈਮਰਾ, 30 ਦਿਨ ਦੀ ਕਲਾਊਡ ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਮੋਬਾਈਲ ਐਪ ਵਿੱਚ ਵੇਖਣਾ। HD ਕੈਮਰਾ, ਜੋ ਕਲਾਊਡ 'ਤੇ ਰਿਕਾਰਡ ਕਰਦਾ ਹੈ ਅਤੇ 30 ਦਿਨ ਦੀ ਵੀਡੀਓ ਰੱਖਦਾ ਹੈ, ਜਿਸਨੂੰ ਤੁਸੀਂ ਮੋਬਾਈਲ ਐਪ ਤੋਂ ਲਾਈਵ ਵੇਖ ਸਕਦੇ ਹੋ। ਦੁਕਾਨ ਬੰਦ ਹੋਵੇ ਤਾਂ ਵੀ ਤੁਸੀਂ ਆਪਣੇ ਫ਼ੋਨ ਤੋਂ ਉਸਨੂੰ ਵੇਖ ਸਕਦੇ ਹੋ। ਕੈਮਰੇ ਪ੍ਰਵੇਸ਼ ਦੁਆਰ, ਕੈਸ਼ ਕਾਊਂਟਰ ਅਤੇ ਸਟੋਰਰੂਮ 'ਤੇ ਲਾਓ। ਸਟਾਫ਼ ਅਤੇ ਆਉਣ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸੋ ਕਿ ਕੈਮਰੇ ਲੱਗੇ ਹਨ। ਇਹ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ, ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 4 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "HD ਕੈਮਰਾ",
+        "30 ਦਿਨ ਦੀ ਕਲਾਊਡ ਰਿਕਾਰਡਿੰਗ",
+        "ਮੋਬਾਈਲ ਐਪ ਵਿੱਚ ਵੇਖਣਾ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 4 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud CCTV ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Cloud CCTV ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: HD ਕੈਮਰਾ, 30 ਦਿਨ ਦੀ ਕਲਾਊਡ ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਮੋਬਾਈਲ ਐਪ ਵਿੱਚ ਵੇਖਣਾ।"
+        },
+        {
+          "q": "ਵੀਡੀਓ ਕਿੰਨੇ ਦਿਨ ਰੱਖੀ ਜਾਂਦੀ ਹੈ?",
+          "a": "ਰਿਕਾਰਡਿੰਗਾਂ ਕਲਾਊਡ ਵਿੱਚ 30 ਦਿਨ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਂ ਆਪਣੇ ਫ਼ੋਨ 'ਤੇ ਵੇਖ ਸਕਦਾ ਹਾਂ?",
+          "a": "ਹਾਂ। ਤੁਸੀਂ ਮੋਬਾਈਲ ਐਪ ਰਾਹੀਂ ਕੈਮਰਾ ਵੇਖ ਸਕਦੇ ਹੋ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 4 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "IoT & Physical",
+        "hi": "IoT और भौतिक",
+        "pa": "IoT ਅਤੇ ਭੌਤਿਕ"
+      }
+    },
+    {
+      "label": {
+        "en": "Video",
+        "hi": "वीडियो",
+        "pa": "ਵੀਡੀਓ"
+      },
+      "value": {
+        "en": "HD",
+        "hi": "HD",
+        "pa": "HD"
+      }
+    },
+    {
+      "label": {
+        "en": "Recording",
+        "hi": "रिकॉर्डिंग",
+        "pa": "ਰਿਕਾਰਡਿੰਗ"
+      },
+      "value": {
+        "en": "30 days, in the cloud",
+        "hi": "30 दिन, क्लाउड में",
+        "pa": "30 ਦਿਨ, ਕਲਾਊਡ ਵਿੱਚ"
+      }
+    },
+    {
+      "label": {
+        "en": "Viewing",
+        "hi": "देखना",
+        "pa": "ਵੇਖਣਾ"
+      },
+      "value": {
+        "en": "Mobile app",
+        "hi": "मोबाइल ऐप",
+        "pa": "ਮੋਬਾਈਲ ਐਪ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per camera",
+        "hi": "प्रति कैमरा",
+        "pa": "ਪ੍ਰਤੀ ਕੈਮਰਾ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "4 days",
+        "hi": "4 दिन",
+        "pa": "4 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 5,
+      "text": {
+        "en": "I check the shop from home after closing. Very reassuring.",
+        "hi": "बंद करने के बाद मैं घर से दुकान देख लेता हूँ। बहुत तसल्ली मिलती है।",
+        "pa": "ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਮੈਂ ਘਰੋਂ ਦੁਕਾਨ ਵੇਖ ਲੈਂਦਾ ਹਾਂ। ਬਹੁਤ ਤਸੱਲੀ ਮਿਲਦੀ ਹੈ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 4,
+      "text": {
+        "en": "Recordings saved us from a dispute about a missing delivery.",
+        "hi": "रिकॉर्डिंग ने एक गुम डिलीवरी के विवाद से हमें बचाया।",
+        "pa": "ਰਿਕਾਰਡਿੰਗ ਨੇ ਇੱਕ ਗੁੰਮ ਡਿਲੀਵਰੀ ਦੇ ਵਿਵਾਦ ਤੋਂ ਸਾਨੂੰ ਬਚਾਇਆ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 3,
+      "text": {
+        "en": "Picture is clear and the app is easy to use.",
+        "hi": "तस्वीर साफ़ है और ऐप चलाना आसान है।",
+        "pa": "ਤਸਵੀਰ ਸਾਫ਼ ਹੈ ਅਤੇ ਐਪ ਚਲਾਉਣੀ ਸੌਖੀ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 5,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 4,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 5,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    }
+  ]
+}

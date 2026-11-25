@@ -1,0 +1,239 @@
+{
+  "productId": "P13",
+  "model3d": {
+    "kind": "phone"
+  },
+  "imageQueries": [
+    "customer service phone",
+    "call center",
+    "telephone helpline"
+  ],
+  "locale": {
+    "en": {
+      "headline": "A toll-free number customers trust",
+      "description": "Toll-free Number includes a 1800 toll-free number and routing to your mobile or cloud telephony. A 1800 number that customers can call without paying for the call. It can ring on your mobile or on your cloud telephony line, so you never have to give out a personal number. A toll-free number builds trust with new customers. Decide in advance who answers, so calls in busy hours are not missed. It suits businesses with several sites and clinics and professional offices. A GSTIN is required for this product. Installation usually takes about 3 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A 1800 toll-free number",
+        "Routing to your mobile or cloud telephony",
+        "About 3 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Toll-free Number?",
+          "a": "Toll-free Number includes a 1800 toll-free number and routing to your mobile or cloud telephony."
+        },
+        {
+          "q": "Where do the calls ring?",
+          "a": "On your mobile or on cloud telephony, as you choose."
+        },
+        {
+          "q": "Is the call free for the caller?",
+          "a": "Yes. The caller does not pay for the call."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 3 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "टोल-फ़्री नंबर, जिस पर ग्राहक भरोसा करें",
+      "description": "Toll-free Number में शामिल हैं: 1800 टोल-फ़्री नंबर और आपके मोबाइल या क्लाउड टेलीफ़ोनी पर रूटिंग। 1800 नंबर, जिस पर कॉल करने के लिए ग्राहकों को शुल्क नहीं देना पड़ता। यह आपके मोबाइल या क्लाउड टेलीफ़ोनी लाइन पर बज सकता है, इसलिए आपको निजी नंबर देना नहीं पड़ता। टोल-फ़्री नंबर नए ग्राहकों में भरोसा बढ़ाता है। पहले से तय कर लें कि कौन उठाएगा, ताकि व्यस्त समय की कॉल छूटें नहीं। यह कई साइट वाले कारोबार और क्लिनिक और प्रोफ़ेशनल दफ़्तर के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "1800 टोल-फ़्री नंबर",
+        "आपके मोबाइल या क्लाउड टेलीफ़ोनी पर रूटिंग",
+        "इंस्टॉल होने में लगभग 3 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Toll-free Number में क्या शामिल है?",
+          "a": "Toll-free Number में शामिल हैं: 1800 टोल-फ़्री नंबर और आपके मोबाइल या क्लाउड टेलीफ़ोनी पर रूटिंग।"
+        },
+        {
+          "q": "कॉल कहाँ बजती हैं?",
+          "a": "आपके चुनाव के अनुसार, आपके मोबाइल पर या क्लाउड टेलीफ़ोनी पर।"
+        },
+        {
+          "q": "क्या कॉल करने वाले के लिए कॉल मुफ़्त है?",
+          "a": "हाँ। कॉल करने वाले को कॉल का शुल्क नहीं देना पड़ता।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਟੋਲ-ਫ਼ਰੀ ਨੰਬਰ, ਜਿਸ 'ਤੇ ਗਾਹਕ ਭਰੋਸਾ ਕਰਨ",
+      "description": "Toll-free Number ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 1800 ਟੋਲ-ਫ਼ਰੀ ਨੰਬਰ ਅਤੇ ਤੁਹਾਡੇ ਮੋਬਾਈਲ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ 'ਤੇ ਰੂਟਿੰਗ। 1800 ਨੰਬਰ, ਜਿਸ 'ਤੇ ਕਾਲ ਕਰਨ ਲਈ ਗਾਹਕਾਂ ਨੂੰ ਪੈਸੇ ਨਹੀਂ ਦੇਣੇ ਪੈਂਦੇ। ਇਹ ਤੁਹਾਡੇ ਮੋਬਾਈਲ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ ਲਾਈਨ 'ਤੇ ਵੱਜ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਨੰਬਰ ਨਹੀਂ ਦੇਣਾ ਪੈਂਦਾ। ਟੋਲ-ਫ਼ਰੀ ਨੰਬਰ ਨਵੇਂ ਗਾਹਕਾਂ ਵਿੱਚ ਭਰੋਸਾ ਵਧਾਉਂਦਾ ਹੈ। ਪਹਿਲਾਂ ਤੋਂ ਤੈਅ ਕਰ ਲਓ ਕਿ ਕੌਣ ਚੁੱਕੇਗਾ, ਤਾਂ ਜੋ ਰੁਝੇਵੇਂ ਦੇ ਸਮੇਂ ਦੀਆਂ ਕਾਲਾਂ ਨਾ ਖੁੰਝਣ। ਇਹ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "1800 ਟੋਲ-ਫ਼ਰੀ ਨੰਬਰ",
+        "ਤੁਹਾਡੇ ਮੋਬਾਈਲ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ 'ਤੇ ਰੂਟਿੰਗ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 3 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Toll-free Number ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Toll-free Number ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 1800 ਟੋਲ-ਫ਼ਰੀ ਨੰਬਰ ਅਤੇ ਤੁਹਾਡੇ ਮੋਬਾਈਲ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ 'ਤੇ ਰੂਟਿੰਗ।"
+        },
+        {
+          "q": "ਕਾਲਾਂ ਕਿੱਥੇ ਵੱਜਦੀਆਂ ਹਨ?",
+          "a": "ਤੁਹਾਡੀ ਚੋਣ ਮੁਤਾਬਕ, ਤੁਹਾਡੇ ਮੋਬਾਈਲ 'ਤੇ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ 'ਤੇ।"
+        },
+        {
+          "q": "ਕੀ ਕਾਲ ਕਰਨ ਵਾਲੇ ਲਈ ਕਾਲ ਮੁਫ਼ਤ ਹੈ?",
+          "a": "ਹਾਂ। ਕਾਲ ਕਰਨ ਵਾਲੇ ਨੂੰ ਕਾਲ ਦਾ ਖ਼ਰਚਾ ਨਹੀਂ ਦੇਣਾ ਪੈਂਦਾ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Communication",
+        "hi": "संचार",
+        "pa": "ਸੰਚਾਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Works with",
+        "hi": "इनके साथ चलता है",
+        "pa": "ਇਹਨਾਂ ਨਾਲ ਚੱਲਦਾ ਹੈ"
+      },
+      "value": {
+        "en": "Mobile or cloud telephony",
+        "hi": "मोबाइल या क्लाउड टेलीफ़ोनी",
+        "pa": "ਮੋਬਾਈਲ ਜਾਂ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per number",
+        "hi": "प्रति नंबर",
+        "pa": "ਪ੍ਰਤੀ ਨੰਬਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "3 days",
+        "hi": "3 दिन",
+        "pa": "3 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 5,
+      "text": {
+        "en": "Customers trust us more now that we have a 1800 number.",
+        "hi": "1800 नंबर आने से ग्राहक हम पर ज़्यादा भरोसा करते हैं।",
+        "pa": "1800 ਨੰਬਰ ਆਉਣ ਨਾਲ ਗਾਹਕ ਸਾਡੇ 'ਤੇ ਵੱਧ ਭਰੋਸਾ ਕਰਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 4,
+      "text": {
+        "en": "Calls reach my mobile, and my own number stays private.",
+        "hi": "कॉल मेरे मोबाइल पर आती हैं और मेरा अपना नंबर निजी रहता है।",
+        "pa": "ਕਾਲਾਂ ਮੇਰੇ ਮੋਬਾਈਲ 'ਤੇ ਆਉਂਦੀਆਂ ਹਨ ਅਤੇ ਮੇਰਾ ਆਪਣਾ ਨੰਬਰ ਨਿੱਜੀ ਰਹਿੰਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 3,
+      "text": {
+        "en": "Simple to set up. We routed it to cloud telephony.",
+        "hi": "सेटअप आसान था। हमने इसे क्लाउड टेलीफ़ोनी पर लगाया।",
+        "pa": "ਸੈੱਟਅਪ ਸੌਖਾ ਸੀ। ਅਸੀਂ ਇਸਨੂੰ ਕਲਾਊਡ ਟੈਲੀਫ਼ੋਨੀ 'ਤੇ ਲਾਇਆ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 4,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 5,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    }
+  ]
+}

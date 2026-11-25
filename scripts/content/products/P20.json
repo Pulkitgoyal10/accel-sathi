@@ -1,0 +1,254 @@
+{
+  "productId": "P20",
+  "model3d": {
+    "kind": "shield"
+  },
+  "imageQueries": [
+    "cyber security shield",
+    "antivirus protection computer",
+    "laptop security lock"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Protect every PC and phone",
+      "description": "Endpoint Security includes antivirus protection, ransomware protection and cover for PCs and phones. Antivirus and ransomware protection for your PCs and phones. Protection runs in the background on each device and blocks threats before they can lock your files. Cover every device that holds business data, including staff phones. Pair it with a regular backup, because no protection is perfect. It suits clinics and professional offices, small manufacturers and businesses with several sites. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "Antivirus protection",
+        "Ransomware protection",
+        "Cover for PCs and phones",
+        "About 1 day to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Endpoint Security?",
+          "a": "Endpoint Security includes antivirus protection, ransomware protection and cover for PCs and phones."
+        },
+        {
+          "q": "Which devices are covered?",
+          "a": "PCs and phones. It is billed per device, so count the ones that hold business data."
+        },
+        {
+          "q": "Does it stop ransomware?",
+          "a": "It is designed to detect and block it. A cloud backup is still the best second layer."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "हर PC और फ़ोन की सुरक्षा करें",
+      "description": "Endpoint Security में शामिल हैं: एंटीवायरस सुरक्षा, रैनसमवेयर सुरक्षा और PC और फ़ोन के लिए कवर। आपके PC और फ़ोन के लिए एंटीवायरस और रैनसमवेयर सुरक्षा। सुरक्षा हर डिवाइस पर बैकग्राउंड में चलती है और खतरों को आपकी फ़ाइलें लॉक करने से पहले रोकती है। हर उस डिवाइस को कवर करें जिसमें कारोबार का डेटा है, स्टाफ़ के फ़ोन समेत। इसके साथ नियमित बैकअप रखें, क्योंकि कोई भी सुरक्षा पूरी तरह पक्की नहीं होती। यह क्लिनिक और प्रोफ़ेशनल दफ़्तर, छोटे निर्माता और कई साइट वाले कारोबार के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "एंटीवायरस सुरक्षा",
+        "रैनसमवेयर सुरक्षा",
+        "PC और फ़ोन के लिए कवर",
+        "इंस्टॉल होने में लगभग 1 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Endpoint Security में क्या शामिल है?",
+          "a": "Endpoint Security में शामिल हैं: एंटीवायरस सुरक्षा, रैनसमवेयर सुरक्षा और PC और फ़ोन के लिए कवर।"
+        },
+        {
+          "q": "कौन से डिवाइस कवर होते हैं?",
+          "a": "PC और फ़ोन। इसका बिल प्रति डिवाइस बनता है, इसलिए कारोबार का डेटा रखने वाले डिवाइस गिनें।"
+        },
+        {
+          "q": "क्या यह रैनसमवेयर रोकता है?",
+          "a": "इसे उसे पहचानने और रोकने के लिए बनाया गया है। क्लाउड बैकअप फिर भी सबसे अच्छी दूसरी परत है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਹਰ PC ਅਤੇ ਫ਼ੋਨ ਦੀ ਸੁਰੱਖਿਆ ਕਰੋ",
+      "description": "Endpoint Security ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਐਂਟੀਵਾਇਰਸ ਸੁਰੱਖਿਆ, ਰੈਨਸਮਵੇਅਰ ਸੁਰੱਖਿਆ ਅਤੇ PC ਅਤੇ ਫ਼ੋਨ ਲਈ ਕਵਰ। ਤੁਹਾਡੇ PC ਅਤੇ ਫ਼ੋਨ ਲਈ ਐਂਟੀਵਾਇਰਸ ਅਤੇ ਰੈਨਸਮਵੇਅਰ ਸੁਰੱਖਿਆ। ਸੁਰੱਖਿਆ ਹਰ ਡਿਵਾਈਸ 'ਤੇ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲਦੀ ਹੈ ਅਤੇ ਖ਼ਤਰਿਆਂ ਨੂੰ ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਲਾਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੋਕਦੀ ਹੈ। ਹਰ ਉਸ ਡਿਵਾਈਸ ਨੂੰ ਕਵਰ ਕਰੋ ਜਿਸ ਵਿੱਚ ਕਾਰੋਬਾਰ ਦਾ ਡੇਟਾ ਹੈ, ਸਟਾਫ਼ ਦੇ ਫ਼ੋਨਾਂ ਸਮੇਤ। ਇਸਦੇ ਨਾਲ ਨਿਯਮਿਤ ਬੈਕਅੱਪ ਰੱਖੋ, ਕਿਉਂਕਿ ਕੋਈ ਵੀ ਸੁਰੱਖਿਆ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪੱਕੀ ਨਹੀਂ ਹੁੰਦੀ। ਇਹ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ, ਛੋਟੇ ਨਿਰਮਾਤਾ ਅਤੇ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਐਂਟੀਵਾਇਰਸ ਸੁਰੱਖਿਆ",
+        "ਰੈਨਸਮਵੇਅਰ ਸੁਰੱਖਿਆ",
+        "PC ਅਤੇ ਫ਼ੋਨ ਲਈ ਕਵਰ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Endpoint Security ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Endpoint Security ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਐਂਟੀਵਾਇਰਸ ਸੁਰੱਖਿਆ, ਰੈਨਸਮਵੇਅਰ ਸੁਰੱਖਿਆ ਅਤੇ PC ਅਤੇ ਫ਼ੋਨ ਲਈ ਕਵਰ।"
+        },
+        {
+          "q": "ਕਿਹੜੇ ਡਿਵਾਈਸ ਕਵਰ ਹੁੰਦੇ ਹਨ?",
+          "a": "PC ਅਤੇ ਫ਼ੋਨ। ਇਸਦਾ ਬਿੱਲ ਪ੍ਰਤੀ ਡਿਵਾਈਸ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਕਾਰੋਬਾਰ ਦਾ ਡੇਟਾ ਰੱਖਣ ਵਾਲੇ ਡਿਵਾਈਸ ਗਿਣੋ।"
+        },
+        {
+          "q": "ਕੀ ਇਹ ਰੈਨਸਮਵੇਅਰ ਰੋਕਦਾ ਹੈ?",
+          "a": "ਇਸਨੂੰ ਉਸਨੂੰ ਪਛਾਣਨ ਅਤੇ ਰੋਕਣ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ। ਕਲਾਊਡ ਬੈਕਅੱਪ ਫਿਰ ਵੀ ਸਭ ਤੋਂ ਵਧੀਆ ਦੂਜੀ ਪਰਤ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Security",
+        "hi": "सुरक्षा",
+        "pa": "ਸੁਰੱਖਿਆ"
+      }
+    },
+    {
+      "label": {
+        "en": "Features",
+        "hi": "सुविधाएँ",
+        "pa": "ਸੁਵਿਧਾਵਾਂ"
+      },
+      "value": {
+        "en": "Antivirus, ransomware protection",
+        "hi": "एंटीवायरस, रैनसमवेयर सुरक्षा",
+        "pa": "ਐਂਟੀਵਾਇਰਸ, ਰੈਨਸਮਵੇਅਰ ਸੁਰੱਖਿਆ"
+      }
+    },
+    {
+      "label": {
+        "en": "Covers",
+        "hi": "इन्हें कवर करता है",
+        "pa": "ਇਹਨਾਂ ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ"
+      },
+      "value": {
+        "en": "PCs and phones",
+        "hi": "PC और फ़ोन",
+        "pa": "PC ਅਤੇ ਫ਼ੋਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per device",
+        "hi": "प्रति डिवाइस",
+        "pa": "ਪ੍ਰਤੀ ਡਿਵਾਈਸ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "1 day",
+        "hi": "1 दिन",
+        "pa": "1 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 5,
+      "text": {
+        "en": "It blocked a fake invoice file before anyone opened it.",
+        "hi": "इसने एक नकली इनवॉइस फ़ाइल को किसी के खोलने से पहले ही रोक दिया।",
+        "pa": "ਇਸਨੇ ਇੱਕ ਨਕਲੀ ਇਨਵੌਇਸ ਫ਼ਾਈਲ ਨੂੰ ਕਿਸੇ ਦੇ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਰੋਕ ਦਿੱਤਾ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 5,
+      "text": {
+        "en": "No slowdown on our older computers. We hardly notice it.",
+        "hi": "हमारे पुराने कंप्यूटरों पर कोई सुस्ती नहीं। हमें इसका पता ही नहीं चलता।",
+        "pa": "ਸਾਡੇ ਪੁਰਾਣੇ ਕੰਪਿਊਟਰਾਂ 'ਤੇ ਕੋਈ ਸੁਸਤੀ ਨਹੀਂ। ਸਾਨੂੰ ਇਸਦਾ ਪਤਾ ਹੀ ਨਹੀਂ ਲੱਗਦਾ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 4,
+      "text": {
+        "en": "Staff phones are covered too. That gave me peace of mind.",
+        "hi": "स्टाफ़ के फ़ोन भी कवर हैं। इससे मुझे तसल्ली मिली।",
+        "pa": "ਸਟਾਫ਼ ਦੇ ਫ਼ੋਨ ਵੀ ਕਵਰ ਹਨ। ਇਸ ਨਾਲ ਮੈਨੂੰ ਤਸੱਲੀ ਮਿਲੀ।"
+      }
+    },
+    {
+      "author": "Owner, sweet shop, Amritsar",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "Owner, salon, Lucknow",
+      "rating": 3,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Owner, three-outlet store, Nagpur",
+      "rating": 4,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    }
+  ]
+}

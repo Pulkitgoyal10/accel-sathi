@@ -1,0 +1,254 @@
+{
+  "productId": "P12",
+  "model3d": {
+    "kind": "phone"
+  },
+  "imageQueries": [
+    "office telephone",
+    "call center headset",
+    "desk phone"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Business calls with a menu and recording",
+      "description": "Cloud Telephony / SIP includes business phone lines over the internet, an automatic call menu (IVR) and call recording. Business phone lines over the internet, with an automatic menu that greets callers and sends them to the right person. Calls can be recorded, so you can check what was agreed. Tell your staff and customers when calls are recorded. Because calls travel over the internet, a steady broadband connection keeps the voice clear. It suits clinics and professional offices and businesses with several sites. A GSTIN is required for this product. Installation usually takes about 5 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "Business phone lines over the internet",
+        "An automatic call menu (IVR)",
+        "Call recording",
+        "About 5 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Cloud Telephony / SIP?",
+          "a": "Cloud Telephony / SIP includes business phone lines over the internet, an automatic call menu (IVR) and call recording."
+        },
+        {
+          "q": "What is IVR?",
+          "a": "It is the automatic menu callers hear, such as \"press 1 for sales\". It sends each caller to the right person."
+        },
+        {
+          "q": "Are my calls recorded?",
+          "a": "Call recording is a feature of this product. You decide how to use it, and you should tell callers."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 5 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "मेन्यू और रिकॉर्डिंग वाली बिज़नेस कॉल",
+      "description": "Cloud Telephony / SIP में शामिल हैं: इंटरनेट पर बिज़नेस फ़ोन लाइनें, ऑटोमैटिक कॉल मेन्यू (IVR) और कॉल रिकॉर्डिंग। इंटरनेट पर चलने वाली बिज़नेस फ़ोन लाइनें, जिनमें ऑटोमैटिक मेन्यू कॉल करने वालों का स्वागत करके उन्हें सही व्यक्ति तक पहुँचाता है। कॉल रिकॉर्ड हो सकती हैं, ताकि आप जाँच सकें कि क्या तय हुआ था। अपने स्टाफ़ और ग्राहकों को बताएँ कि कॉल कब रिकॉर्ड होती हैं। कॉल इंटरनेट से जाती हैं, इसलिए स्थिर ब्रॉडबैंड कनेक्शन आवाज़ को साफ़ रखता है। यह क्लिनिक और प्रोफ़ेशनल दफ़्तर और कई साइट वाले कारोबार के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 5 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "इंटरनेट पर बिज़नेस फ़ोन लाइनें",
+        "ऑटोमैटिक कॉल मेन्यू (IVR)",
+        "कॉल रिकॉर्डिंग",
+        "इंस्टॉल होने में लगभग 5 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud Telephony / SIP में क्या शामिल है?",
+          "a": "Cloud Telephony / SIP में शामिल हैं: इंटरनेट पर बिज़नेस फ़ोन लाइनें, ऑटोमैटिक कॉल मेन्यू (IVR) और कॉल रिकॉर्डिंग।"
+        },
+        {
+          "q": "IVR क्या है?",
+          "a": "यह वह ऑटोमैटिक मेन्यू है जो कॉल करने वाले सुनते हैं, जैसे \"सेल्स के लिए 1 दबाएँ\"। यह हर कॉल को सही व्यक्ति तक पहुँचाता है।"
+        },
+        {
+          "q": "क्या मेरी कॉल रिकॉर्ड होती हैं?",
+          "a": "कॉल रिकॉर्डिंग इस प्रोडक्ट की एक सुविधा है। उसका उपयोग कैसे करना है, यह आप तय करते हैं, और कॉल करने वालों को बताना चाहिए।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 5 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਮੀਨੂ ਅਤੇ ਰਿਕਾਰਡਿੰਗ ਵਾਲੀਆਂ ਬਿਜ਼ਨਸ ਕਾਲਾਂ",
+      "description": "Cloud Telephony / SIP ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਇੰਟਰਨੈੱਟ 'ਤੇ ਬਿਜ਼ਨਸ ਫ਼ੋਨ ਲਾਈਨਾਂ, ਆਟੋਮੈਟਿਕ ਕਾਲ ਮੀਨੂ (IVR) ਅਤੇ ਕਾਲ ਰਿਕਾਰਡਿੰਗ। ਇੰਟਰਨੈੱਟ 'ਤੇ ਚੱਲਣ ਵਾਲੀਆਂ ਬਿਜ਼ਨਸ ਫ਼ੋਨ ਲਾਈਨਾਂ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਆਟੋਮੈਟਿਕ ਮੀਨੂ ਕਾਲ ਕਰਨ ਵਾਲਿਆਂ ਦਾ ਸਵਾਗਤ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਸਹੀ ਵਿਅਕਤੀ ਤੱਕ ਪਹੁੰਚਾਉਂਦਾ ਹੈ। ਕਾਲਾਂ ਰਿਕਾਰਡ ਹੋ ਸਕਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਜਾਂਚ ਸਕੋ ਕਿ ਕੀ ਤੈਅ ਹੋਇਆ ਸੀ। ਆਪਣੇ ਸਟਾਫ਼ ਅਤੇ ਗਾਹਕਾਂ ਨੂੰ ਦੱਸੋ ਕਿ ਕਾਲਾਂ ਕਦੋਂ ਰਿਕਾਰਡ ਹੁੰਦੀਆਂ ਹਨ। ਕਾਲਾਂ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਸਥਿਰ ਬ੍ਰਾਡਬੈਂਡ ਕਨੈਕਸ਼ਨ ਆਵਾਜ਼ ਨੂੰ ਸਾਫ਼ ਰੱਖਦਾ ਹੈ। ਇਹ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਅਤੇ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 5 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਇੰਟਰਨੈੱਟ 'ਤੇ ਬਿਜ਼ਨਸ ਫ਼ੋਨ ਲਾਈਨਾਂ",
+        "ਆਟੋਮੈਟਿਕ ਕਾਲ ਮੀਨੂ (IVR)",
+        "ਕਾਲ ਰਿਕਾਰਡਿੰਗ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 5 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud Telephony / SIP ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Cloud Telephony / SIP ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਇੰਟਰਨੈੱਟ 'ਤੇ ਬਿਜ਼ਨਸ ਫ਼ੋਨ ਲਾਈਨਾਂ, ਆਟੋਮੈਟਿਕ ਕਾਲ ਮੀਨੂ (IVR) ਅਤੇ ਕਾਲ ਰਿਕਾਰਡਿੰਗ।"
+        },
+        {
+          "q": "IVR ਕੀ ਹੈ?",
+          "a": "ਇਹ ਉਹ ਆਟੋਮੈਟਿਕ ਮੀਨੂ ਹੈ ਜੋ ਕਾਲ ਕਰਨ ਵਾਲੇ ਸੁਣਦੇ ਹਨ, ਜਿਵੇਂ \"ਸੇਲਜ਼ ਲਈ 1 ਦਬਾਓ\"। ਇਹ ਹਰ ਕਾਲ ਨੂੰ ਸਹੀ ਵਿਅਕਤੀ ਤੱਕ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੇਰੀਆਂ ਕਾਲਾਂ ਰਿਕਾਰਡ ਹੁੰਦੀਆਂ ਹਨ?",
+          "a": "ਕਾਲ ਰਿਕਾਰਡਿੰਗ ਇਸ ਪ੍ਰੋਡਕਟ ਦੀ ਇੱਕ ਸੁਵਿਧਾ ਹੈ। ਇਸਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰਨੀ ਹੈ, ਇਹ ਤੁਸੀਂ ਤੈਅ ਕਰਦੇ ਹੋ, ਅਤੇ ਕਾਲ ਕਰਨ ਵਾਲਿਆਂ ਨੂੰ ਦੱਸਣਾ ਚਾਹੀਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 5 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Communication",
+        "hi": "संचार",
+        "pa": "ਸੰਚਾਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Features",
+        "hi": "सुविधाएँ",
+        "pa": "ਸੁਵਿਧਾਵਾਂ"
+      },
+      "value": {
+        "en": "IVR menu, call recording",
+        "hi": "IVR मेन्यू, कॉल रिकॉर्डिंग",
+        "pa": "IVR ਮੀਨੂ, ਕਾਲ ਰਿਕਾਰਡਿੰਗ"
+      }
+    },
+    {
+      "label": {
+        "en": "Technology",
+        "hi": "तकनीक",
+        "pa": "ਤਕਨੀਕ"
+      },
+      "value": {
+        "en": "Calls over the internet",
+        "hi": "इंटरनेट पर कॉल",
+        "pa": "ਇੰਟਰਨੈੱਟ 'ਤੇ ਕਾਲਾਂ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per channel",
+        "hi": "प्रति चैनल",
+        "pa": "ਪ੍ਰਤੀ ਚੈਨਲ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "5 days",
+        "hi": "5 दिन",
+        "pa": "5 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 4,
+      "text": {
+        "en": "The menu sends customers to the right person. Fewer missed calls.",
+        "hi": "मेन्यू ग्राहकों को सही व्यक्ति तक भेजता है। मिस्ड कॉल कम हुईं।",
+        "pa": "ਮੀਨੂ ਗਾਹਕਾਂ ਨੂੰ ਸਹੀ ਵਿਅਕਤੀ ਕੋਲ ਭੇਜਦਾ ਹੈ। ਮਿਸਡ ਕਾਲਾਂ ਘਟੀਆਂ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 5,
+      "text": {
+        "en": "Call recordings helped us settle a disagreement quickly.",
+        "hi": "कॉल रिकॉर्डिंग से हमने एक विवाद जल्दी सुलझा लिया।",
+        "pa": "ਕਾਲ ਰਿਕਾਰਡਿੰਗ ਨਾਲ ਅਸੀਂ ਇੱਕ ਵਿਵਾਦ ਜਲਦੀ ਸੁਲਝਾ ਲਿਆ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "Voice quality depends on the broadband, so keep that stable.",
+        "hi": "आवाज़ की गुणवत्ता ब्रॉडबैंड पर निर्भर है, इसलिए उसे स्थिर रखें।",
+        "pa": "ਆਵਾਜ਼ ਦੀ ਗੁਣਵੱਤਾ ਬ੍ਰਾਡਬੈਂਡ 'ਤੇ ਨਿਰਭਰ ਹੈ, ਇਸ ਲਈ ਉਸਨੂੰ ਸਥਿਰ ਰੱਖੋ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 4,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 4,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    }
+  ]
+}

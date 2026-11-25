@@ -1,0 +1,254 @@
+{
+  "productId": "P14",
+  "model3d": {
+    "kind": "phone"
+  },
+  "imageQueries": [
+    "sms text message phone",
+    "mobile notification",
+    "smartphone messaging"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Reach customers by SMS",
+      "description": "Business SMS 10k includes 10,000 SMS a month, alerts and promotions and assisted DLT registration. Send order updates, payment reminders and offers to customers by SMS, up to 10,000 messages a month. Registration for business SMS in India is assisted, so you do not handle the paperwork alone. Send promotional messages only to people who agreed to receive them. Keep each message short and clear, and say who you are. It suits clinics and professional offices, businesses with several sites and small shops and service counters. A GSTIN is required for this product. Installation usually takes about 4 days. The minimum contract is 1 month, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "10,000 SMS a month",
+        "Alerts and promotions",
+        "Assisted DLT registration",
+        "About 4 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Business SMS 10k?",
+          "a": "Business SMS 10k includes 10,000 SMS a month, alerts and promotions and assisted DLT registration."
+        },
+        {
+          "q": "What is DLT registration?",
+          "a": "It is the registration of your sender name and message templates that Indian rules require for business SMS. Support helps you with it."
+        },
+        {
+          "q": "How many messages can I send?",
+          "a": "The pack covers 10,000 SMS per month."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 4 days. The minimum contract is 1 month, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "ग्राहकों तक SMS से पहुँचें",
+      "description": "Business SMS 10k में शामिल हैं: हर महीने 10,000 SMS, अलर्ट और प्रचार और सहायता के साथ DLT रजिस्ट्रेशन। ग्राहकों को ऑर्डर अपडेट, भुगतान रिमाइंडर और ऑफ़र SMS से भेजें, हर महीने 10,000 संदेश तक। भारत में बिज़नेस SMS का रजिस्ट्रेशन सहायता के साथ होता है, इसलिए कागज़ी काम आपको अकेले नहीं करना पड़ता। प्रचार के संदेश सिर्फ़ उन्हीं को भेजें जिन्होंने उन्हें पाने की सहमति दी है। हर संदेश छोटा और साफ़ रखें, और बताएँ कि आप कौन हैं। यह क्लिनिक और प्रोफ़ेशनल दफ़्तर, कई साइट वाले कारोबार और छोटी दुकानों और सर्विस काउंटर के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 4 दिन लगते हैं। न्यूनतम अनुबंध 1 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "हर महीने 10,000 SMS",
+        "अलर्ट और प्रचार",
+        "सहायता के साथ DLT रजिस्ट्रेशन",
+        "इंस्टॉल होने में लगभग 4 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Business SMS 10k में क्या शामिल है?",
+          "a": "Business SMS 10k में शामिल हैं: हर महीने 10,000 SMS, अलर्ट और प्रचार और सहायता के साथ DLT रजिस्ट्रेशन।"
+        },
+        {
+          "q": "DLT रजिस्ट्रेशन क्या है?",
+          "a": "यह आपके भेजने वाले नाम और संदेश टेम्पलेट का रजिस्ट्रेशन है, जो भारत में बिज़नेस SMS के लिए नियमों के अनुसार ज़रूरी है। सपोर्ट इसमें आपकी मदद करता है।"
+        },
+        {
+          "q": "मैं कितने संदेश भेज सकता हूँ?",
+          "a": "यह पैक हर महीने 10,000 SMS कवर करता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 4 दिन लगते हैं। न्यूनतम अनुबंध 1 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਗਾਹਕਾਂ ਤੱਕ SMS ਰਾਹੀਂ ਪਹੁੰਚੋ",
+      "description": "Business SMS 10k ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਹਰ ਮਹੀਨੇ 10,000 SMS, ਅਲਰਟ ਅਤੇ ਪ੍ਰਚਾਰ ਅਤੇ ਸਹਾਇਤਾ ਨਾਲ DLT ਰਜਿਸਟ੍ਰੇਸ਼ਨ। ਗਾਹਕਾਂ ਨੂੰ ਆਰਡਰ ਅੱਪਡੇਟ, ਭੁਗਤਾਨ ਰਿਮਾਈਂਡਰ ਅਤੇ ਆਫ਼ਰ SMS ਰਾਹੀਂ ਭੇਜੋ, ਹਰ ਮਹੀਨੇ 10,000 ਸੁਨੇਹਿਆਂ ਤੱਕ। ਭਾਰਤ ਵਿੱਚ ਬਿਜ਼ਨਸ SMS ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਹਾਇਤਾ ਨਾਲ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ ਕਾਗਜ਼ੀ ਕੰਮ ਤੁਹਾਨੂੰ ਇਕੱਲਿਆਂ ਨਹੀਂ ਕਰਨਾ ਪੈਂਦਾ। ਪ੍ਰਚਾਰ ਦੇ ਸੁਨੇਹੇ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਨੂੰ ਭੇਜੋ ਜਿਨ੍ਹਾਂ ਨੇ ਉਹ ਲੈਣ ਦੀ ਸਹਿਮਤੀ ਦਿੱਤੀ ਹੈ। ਹਰ ਸੁਨੇਹਾ ਛੋਟਾ ਅਤੇ ਸਾਫ਼ ਰੱਖੋ, ਅਤੇ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੌਣ ਹੋ। ਇਹ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ, ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 4 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 1 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਹਰ ਮਹੀਨੇ 10,000 SMS",
+        "ਅਲਰਟ ਅਤੇ ਪ੍ਰਚਾਰ",
+        "ਸਹਾਇਤਾ ਨਾਲ DLT ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 4 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Business SMS 10k ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Business SMS 10k ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਹਰ ਮਹੀਨੇ 10,000 SMS, ਅਲਰਟ ਅਤੇ ਪ੍ਰਚਾਰ ਅਤੇ ਸਹਾਇਤਾ ਨਾਲ DLT ਰਜਿਸਟ੍ਰੇਸ਼ਨ।"
+        },
+        {
+          "q": "DLT ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਕੀ ਹੈ?",
+          "a": "ਇਹ ਤੁਹਾਡੇ ਭੇਜਣ ਵਾਲੇ ਨਾਂ ਅਤੇ ਸੁਨੇਹਾ ਟੈਂਪਲੇਟ ਦੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਹੈ, ਜੋ ਭਾਰਤ ਵਿੱਚ ਬਿਜ਼ਨਸ SMS ਲਈ ਨਿਯਮਾਂ ਮੁਤਾਬਕ ਜ਼ਰੂਰੀ ਹੈ। ਸਪੋਰਟ ਇਸ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਮੈਂ ਕਿੰਨੇ ਸੁਨੇਹੇ ਭੇਜ ਸਕਦਾ ਹਾਂ?",
+          "a": "ਇਹ ਪੈਕ ਹਰ ਮਹੀਨੇ 10,000 SMS ਕਵਰ ਕਰਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 4 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 1 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Communication",
+        "hi": "संचार",
+        "pa": "ਸੰਚਾਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Volume",
+        "hi": "मात्रा",
+        "pa": "ਮਾਤਰਾ"
+      },
+      "value": {
+        "en": "10,000 SMS per month",
+        "hi": "हर महीने 10,000 SMS",
+        "pa": "ਹਰ ਮਹੀਨੇ 10,000 SMS"
+      }
+    },
+    {
+      "label": {
+        "en": "Setup",
+        "hi": "सेटअप",
+        "pa": "ਸੈੱਟਅਪ"
+      },
+      "value": {
+        "en": "DLT registration assisted",
+        "hi": "DLT रजिस्ट्रेशन में सहायता",
+        "pa": "DLT ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਵਿੱਚ ਸਹਾਇਤਾ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per pack",
+        "hi": "प्रति पैक",
+        "pa": "ਪ੍ਰਤੀ ਪੈਕ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "4 days",
+        "hi": "4 दिन",
+        "pa": "4 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "1 month",
+        "hi": "1 महीने",
+        "pa": "1 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, workshop, Ludhiana",
+      "rating": 4,
+      "text": {
+        "en": "Payment reminders by SMS cut our follow-up calls.",
+        "hi": "SMS से भुगतान रिमाइंडर भेजने पर हमारी फ़ॉलो-अप कॉल कम हुईं।",
+        "pa": "SMS ਰਾਹੀਂ ਭੁਗਤਾਨ ਰਿਮਾਈਂਡਰ ਭੇਜਣ ਨਾਲ ਸਾਡੀਆਂ ਫ਼ਾਲੋ-ਅੱਪ ਕਾਲਾਂ ਘਟੀਆਂ।"
+      }
+    },
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 4,
+      "text": {
+        "en": "Support handled the registration. We only signed.",
+        "hi": "रजिस्ट्रेशन सपोर्ट ने संभाला। हमने बस दस्तख़त किए।",
+        "pa": "ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਪੋਰਟ ਨੇ ਸੰਭਾਲੀ। ਅਸੀਂ ਸਿਰਫ਼ ਦਸਤਖ਼ਤ ਕੀਤੇ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 5,
+      "text": {
+        "en": "Good for festival offers to our regular customers.",
+        "hi": "त्योहार के ऑफ़र अपने नियमित ग्राहकों तक पहुँचाने के लिए अच्छा।",
+        "pa": "ਤਿਉਹਾਰ ਦੇ ਆਫ਼ਰ ਆਪਣੇ ਨਿਯਮਿਤ ਗਾਹਕਾਂ ਤੱਕ ਪਹੁੰਚਾਉਣ ਲਈ ਵਧੀਆ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 3,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 4,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 5,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    }
+  ]
+}

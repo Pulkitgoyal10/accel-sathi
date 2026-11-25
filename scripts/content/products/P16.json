@@ -1,0 +1,242 @@
+{
+  "productId": "P16",
+  "model3d": {
+    "kind": "cloud"
+  },
+  "imageQueries": [
+    "email laptop office",
+    "cloud computing",
+    "team video meeting laptop"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Email on your own domain, with documents",
+      "description": "Cloud Email & Office Suite includes business email on your own domain, documents and video meetings. Email on your own domain along with documents and video meetings for your team. Your files and messages stay available from any phone or laptop. Create one account per person and avoid sharing one login among staff. Move your important files here so nothing depends on a single device. It suits clinics and professional offices, businesses with several sites and small manufacturers. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "Business email on your own domain",
+        "Documents",
+        "Video meetings",
+        "About 1 day to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Cloud Email & Office Suite?",
+          "a": "Cloud Email & Office Suite includes business email on your own domain, documents and video meetings."
+        },
+        {
+          "q": "Do I need my own domain?",
+          "a": "Business email uses your own domain. If you do not have one, the Website and Domain product in the catalogue can provide it."
+        },
+        {
+          "q": "How is it billed?",
+          "a": "It is billed per user, so add accounts only for the people who need them."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "अपने डोमेन पर ईमेल, दस्तावेज़ों के साथ",
+      "description": "Cloud Email & Office Suite में शामिल हैं: आपके अपने डोमेन पर बिज़नेस ईमेल, दस्तावेज़ और वीडियो मीटिंग। अपने डोमेन पर ईमेल, साथ में आपकी टीम के लिए दस्तावेज़ और वीडियो मीटिंग। आपकी फ़ाइलें और संदेश किसी भी फ़ोन या लैपटॉप से उपलब्ध रहते हैं। हर व्यक्ति का अलग अकाउंट बनाएँ और स्टाफ़ में एक ही लॉगिन साझा न करें। अपनी ज़रूरी फ़ाइलें यहाँ रखें, ताकि कुछ भी किसी एक डिवाइस पर निर्भर न रहे। यह क्लिनिक और प्रोफ़ेशनल दफ़्तर, कई साइट वाले कारोबार और छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "आपके अपने डोमेन पर बिज़नेस ईमेल",
+        "दस्तावेज़",
+        "वीडियो मीटिंग",
+        "इंस्टॉल होने में लगभग 1 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud Email & Office Suite में क्या शामिल है?",
+          "a": "Cloud Email & Office Suite में शामिल हैं: आपके अपने डोमेन पर बिज़नेस ईमेल, दस्तावेज़ और वीडियो मीटिंग।"
+        },
+        {
+          "q": "क्या मुझे अपना डोमेन चाहिए?",
+          "a": "बिज़नेस ईमेल आपके अपने डोमेन पर चलता है। अगर आपके पास नहीं है, तो कैटलॉग का वेबसाइट और डोमेन प्रोडक्ट वह दे सकता है।"
+        },
+        {
+          "q": "इसका बिल कैसे बनता है?",
+          "a": "इसका बिल प्रति यूज़र बनता है, इसलिए अकाउंट सिर्फ़ उन्हीं के लिए जोड़ें जिन्हें उनकी ज़रूरत है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਈਮੇਲ, ਦਸਤਾਵੇਜ਼ਾਂ ਨਾਲ",
+      "description": "Cloud Email & Office Suite ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਤੁਹਾਡੇ ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਬਿਜ਼ਨਸ ਈਮੇਲ, ਦਸਤਾਵੇਜ਼ ਅਤੇ ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ। ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਈਮੇਲ, ਨਾਲ ਤੁਹਾਡੀ ਟੀਮ ਲਈ ਦਸਤਾਵੇਜ਼ ਅਤੇ ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ। ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਅਤੇ ਸੁਨੇਹੇ ਕਿਸੇ ਵੀ ਫ਼ੋਨ ਜਾਂ ਲੈਪਟਾਪ ਤੋਂ ਉਪਲਬਧ ਰਹਿੰਦੇ ਹਨ। ਹਰ ਵਿਅਕਤੀ ਦਾ ਵੱਖਰਾ ਅਕਾਊਂਟ ਬਣਾਓ ਅਤੇ ਸਟਾਫ਼ ਵਿੱਚ ਇੱਕੋ ਲੌਗਇਨ ਸਾਂਝਾ ਨਾ ਕਰੋ। ਆਪਣੀਆਂ ਜ਼ਰੂਰੀ ਫ਼ਾਈਲਾਂ ਇੱਥੇ ਰੱਖੋ, ਤਾਂ ਜੋ ਕੁਝ ਵੀ ਕਿਸੇ ਇੱਕ ਡਿਵਾਈਸ 'ਤੇ ਨਿਰਭਰ ਨਾ ਰਹੇ। ਇਹ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ, ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਤੁਹਾਡੇ ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਬਿਜ਼ਨਸ ਈਮੇਲ",
+        "ਦਸਤਾਵੇਜ਼",
+        "ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Cloud Email & Office Suite ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Cloud Email & Office Suite ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਤੁਹਾਡੇ ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਬਿਜ਼ਨਸ ਈਮੇਲ, ਦਸਤਾਵੇਜ਼ ਅਤੇ ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ ਆਪਣਾ ਡੋਮੇਨ ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਬਿਜ਼ਨਸ ਈਮੇਲ ਤੁਹਾਡੇ ਆਪਣੇ ਡੋਮੇਨ 'ਤੇ ਚੱਲਦੀ ਹੈ। ਜੇ ਤੁਹਾਡੇ ਕੋਲ ਨਹੀਂ ਹੈ, ਤਾਂ ਕੈਟਾਲਾਗ ਦਾ ਵੈੱਬਸਾਈਟ ਅਤੇ ਡੋਮੇਨ ਪ੍ਰੋਡਕਟ ਉਹ ਦੇ ਸਕਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇਸਦਾ ਬਿੱਲ ਕਿਵੇਂ ਬਣਦਾ ਹੈ?",
+          "a": "ਇਸਦਾ ਬਿੱਲ ਪ੍ਰਤੀ ਯੂਜ਼ਰ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਅਕਾਊਂਟ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਲਈ ਜੋੜੋ ਜਿਨ੍ਹਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੀ ਲੋੜ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Cloud & Productivity",
+        "hi": "क्लाउड और प्रोडक्टिविटी",
+        "pa": "ਕਲਾਊਡ ਅਤੇ ਪ੍ਰੋਡਕਟਿਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Includes",
+        "hi": "शामिल",
+        "pa": "ਸ਼ਾਮਲ"
+      },
+      "value": {
+        "en": "Email, documents, video meetings",
+        "hi": "ईमेल, दस्तावेज़, वीडियो मीटिंग",
+        "pa": "ਈਮੇਲ, ਦਸਤਾਵੇਜ਼, ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per user",
+        "hi": "प्रति यूज़र",
+        "pa": "ਪ੍ਰਤੀ ਯੂਜ਼ਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "1 day",
+        "hi": "1 दिन",
+        "pa": "1 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, salon, Lucknow",
+      "rating": 5,
+      "text": {
+        "en": "Our email now ends with our shop name. It looks professional.",
+        "hi": "हमारा ईमेल अब दुकान के नाम पर ख़त्म होता है। पेशेवर लगता है।",
+        "pa": "ਸਾਡੀ ਈਮੇਲ ਹੁਣ ਦੁਕਾਨ ਦੇ ਨਾਂ 'ਤੇ ਖ਼ਤਮ ਹੁੰਦੀ ਹੈ। ਪੇਸ਼ੇਵਰ ਲੱਗਦੀ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, three-outlet store, Nagpur",
+      "rating": 5,
+      "text": {
+        "en": "Video meetings with suppliers work without extra tools.",
+        "hi": "सप्लायर के साथ वीडियो मीटिंग बिना किसी अतिरिक्त टूल के चलती है।",
+        "pa": "ਸਪਲਾਇਰ ਨਾਲ ਵੀਡੀਓ ਮੀਟਿੰਗਾਂ ਬਿਨਾਂ ਕਿਸੇ ਵਾਧੂ ਟੂਲ ਦੇ ਚੱਲਦੀਆਂ ਹਨ।"
+      }
+    },
+    {
+      "author": "Owner, workshop, Ludhiana",
+      "rating": 4,
+      "text": {
+        "en": "Documents are shared easily across the team.",
+        "hi": "टीम में दस्तावेज़ आसानी से साझा हो जाते हैं।",
+        "pa": "ਟੀਮ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ ਆਸਾਨੀ ਨਾਲ ਸਾਂਝੇ ਹੋ ਜਾਂਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 5,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 3,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    }
+  ]
+}

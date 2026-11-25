@@ -1,0 +1,254 @@
+{
+  "productId": "P25",
+  "model3d": {
+    "kind": "van"
+  },
+  "imageQueries": [
+    "delivery van",
+    "gps tracking map",
+    "logistics truck fleet"
+  ],
+  "locale": {
+    "en": {
+      "headline": "See where every vehicle is",
+      "description": "Fleet Tracker includes a GPS tracker, an IoT SIM and a live dashboard. A GPS tracker with an IoT SIM that shows where each vehicle is on a live dashboard. You can answer customers quickly when they ask where their delivery is. Fix a tracker to every vehicle and tell your drivers about it. Use the live view to plan deliveries and to respond to customers. It suits businesses with several sites and small manufacturers. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 3 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A GPS tracker",
+        "An IoT SIM",
+        "A live dashboard",
+        "About 3 days to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Fleet Tracker?",
+          "a": "Fleet Tracker includes a GPS tracker, an IoT SIM and a live dashboard."
+        },
+        {
+          "q": "How is it billed?",
+          "a": "It is billed per vehicle, so add one tracker for each vehicle you want to follow."
+        },
+        {
+          "q": "Do I need a phone in the vehicle?",
+          "a": "No. The tracker has its own IoT SIM."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 3 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "देखें कि हर वाहन कहाँ है",
+      "description": "Fleet Tracker में शामिल हैं: GPS ट्रैकर, IoT SIM और लाइव डैशबोर्ड। IoT SIM वाला GPS ट्रैकर, जो लाइव डैशबोर्ड पर दिखाता है कि हर वाहन कहाँ है। ग्राहक जब पूछें कि उनकी डिलीवरी कहाँ है, तो आप जल्दी जवाब दे सकते हैं। हर वाहन में ट्रैकर लगाएँ और अपने ड्राइवरों को इसके बारे में बताएँ। डिलीवरी की योजना बनाने और ग्राहकों को जवाब देने के लिए लाइव व्यू का उपयोग करें। यह कई साइट वाले कारोबार और छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "GPS ट्रैकर",
+        "IoT SIM",
+        "लाइव डैशबोर्ड",
+        "इंस्टॉल होने में लगभग 3 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Fleet Tracker में क्या शामिल है?",
+          "a": "Fleet Tracker में शामिल हैं: GPS ट्रैकर, IoT SIM और लाइव डैशबोर्ड।"
+        },
+        {
+          "q": "इसका बिल कैसे बनता है?",
+          "a": "इसका बिल प्रति वाहन बनता है, इसलिए जितने वाहनों को ट्रैक करना है उतने ट्रैकर जोड़ें।"
+        },
+        {
+          "q": "क्या वाहन में फ़ोन चाहिए?",
+          "a": "नहीं। ट्रैकर की अपनी IoT SIM होती है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਵੇਖੋ ਕਿ ਹਰ ਵਾਹਨ ਕਿੱਥੇ ਹੈ",
+      "description": "Fleet Tracker ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: GPS ਟ੍ਰੈਕਰ, IoT SIM ਅਤੇ ਲਾਈਵ ਡੈਸ਼ਬੋਰਡ। IoT SIM ਵਾਲਾ GPS ਟ੍ਰੈਕਰ, ਜੋ ਲਾਈਵ ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਹਰ ਵਾਹਨ ਕਿੱਥੇ ਹੈ। ਗਾਹਕ ਜਦੋਂ ਪੁੱਛਣ ਕਿ ਉਨ੍ਹਾਂ ਦੀ ਡਿਲੀਵਰੀ ਕਿੱਥੇ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਜਲਦੀ ਜਵਾਬ ਦੇ ਸਕਦੇ ਹੋ। ਹਰ ਵਾਹਨ ਵਿੱਚ ਟ੍ਰੈਕਰ ਲਾਓ ਅਤੇ ਆਪਣੇ ਡਰਾਈਵਰਾਂ ਨੂੰ ਇਸ ਬਾਰੇ ਦੱਸੋ। ਡਿਲੀਵਰੀ ਦੀ ਯੋਜਨਾ ਬਣਾਉਣ ਅਤੇ ਗਾਹਕਾਂ ਨੂੰ ਜਵਾਬ ਦੇਣ ਲਈ ਲਾਈਵ ਵਿਊ ਵਰਤੋ। ਇਹ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "GPS ਟ੍ਰੈਕਰ",
+        "IoT SIM",
+        "ਲਾਈਵ ਡੈਸ਼ਬੋਰਡ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 3 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Fleet Tracker ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Fleet Tracker ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: GPS ਟ੍ਰੈਕਰ, IoT SIM ਅਤੇ ਲਾਈਵ ਡੈਸ਼ਬੋਰਡ।"
+        },
+        {
+          "q": "ਇਸਦਾ ਬਿੱਲ ਕਿਵੇਂ ਬਣਦਾ ਹੈ?",
+          "a": "ਇਸਦਾ ਬਿੱਲ ਪ੍ਰਤੀ ਵਾਹਨ ਬਣਦਾ ਹੈ, ਇਸ ਲਈ ਜਿੰਨੇ ਵਾਹਨਾਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰਨਾ ਹੈ ਉਨੇ ਟ੍ਰੈਕਰ ਜੋੜੋ।"
+        },
+        {
+          "q": "ਕੀ ਵਾਹਨ ਵਿੱਚ ਫ਼ੋਨ ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਨਹੀਂ। ਟ੍ਰੈਕਰ ਦੀ ਆਪਣੀ IoT SIM ਹੁੰਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "IoT & Physical",
+        "hi": "IoT और भौतिक",
+        "pa": "IoT ਅਤੇ ਭੌਤਿਕ"
+      }
+    },
+    {
+      "label": {
+        "en": "Connects through",
+        "hi": "कनेक्शन",
+        "pa": "ਕਨੈਕਸ਼ਨ"
+      },
+      "value": {
+        "en": "IoT SIM",
+        "hi": "IoT SIM",
+        "pa": "IoT SIM"
+      }
+    },
+    {
+      "label": {
+        "en": "Dashboard",
+        "hi": "डैशबोर्ड",
+        "pa": "ਡੈਸ਼ਬੋਰਡ"
+      },
+      "value": {
+        "en": "Live view",
+        "hi": "लाइव व्यू",
+        "pa": "ਲਾਈਵ ਵਿਊ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per vehicle",
+        "hi": "प्रति वाहन",
+        "pa": "ਪ੍ਰਤੀ ਵਾਹਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "3 days",
+        "hi": "3 दिन",
+        "pa": "3 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 5,
+      "text": {
+        "en": "I can tell customers exactly where their delivery is.",
+        "hi": "मैं ग्राहकों को ठीक-ठीक बता सकता हूँ कि उनकी डिलीवरी कहाँ है।",
+        "pa": "ਮੈਂ ਗਾਹਕਾਂ ਨੂੰ ਠੀਕ-ਠੀਕ ਦੱਸ ਸਕਦਾ ਹਾਂ ਕਿ ਉਨ੍ਹਾਂ ਦੀ ਡਿਲੀਵਰੀ ਕਿੱਥੇ ਹੈ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 5,
+      "text": {
+        "en": "The dashboard is simple. My drivers accepted it quickly.",
+        "hi": "डैशबोर्ड सरल है। मेरे ड्राइवरों ने इसे जल्दी अपना लिया।",
+        "pa": "ਡੈਸ਼ਬੋਰਡ ਸਰਲ ਹੈ। ਮੇਰੇ ਡਰਾਈਵਰਾਂ ਨੇ ਇਸਨੂੰ ਜਲਦੀ ਅਪਣਾ ਲਿਆ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 4,
+      "text": {
+        "en": "Easy to fit. We tracked three vehicles from day one.",
+        "hi": "लगाना आसान है। हमने पहले दिन से तीन वाहन ट्रैक किए।",
+        "pa": "ਲਾਉਣਾ ਸੌਖਾ ਹੈ। ਅਸੀਂ ਪਹਿਲੇ ਦਿਨ ਤੋਂ ਤਿੰਨ ਵਾਹਨ ਟ੍ਰੈਕ ਕੀਤੇ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 4,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 3,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 4,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    }
+  ]
+}

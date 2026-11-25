@@ -1,0 +1,251 @@
+{
+  "productId": "P21",
+  "model3d": {
+    "kind": "shield"
+  },
+  "imageQueries": [
+    "firewall network security",
+    "server room security",
+    "cyber security lock"
+  ],
+  "locale": {
+    "en": {
+      "headline": "A managed firewall for your site",
+      "description": "Managed Firewall includes a next-generation firewall at your site and management by the Accel SOC. A next-generation firewall installed at your site and managed by the Accel SOC, the security operations team. It watches the traffic going in and out of your network and blocks what should not get through. It protects the whole site, so every device behind it benefits. Share a list of the devices and services you use, so the rules can be set sensibly. It suits small manufacturers, businesses with several sites and clinics and professional offices. A GSTIN is required for this product. Installation usually takes about 10 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A next-generation firewall at your site",
+        "Management by the Accel SOC",
+        "About 10 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Managed Firewall?",
+          "a": "Managed Firewall includes a next-generation firewall at your site and management by the Accel SOC."
+        },
+        {
+          "q": "Who manages the firewall?",
+          "a": "The Accel SOC manages it, so you do not need your own IT team."
+        },
+        {
+          "q": "Will it slow my internet?",
+          "a": "A firewall inspects traffic, so choose a connection speed that suits the size of your site."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 10 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "आपकी साइट के लिए मैनेज्ड फ़ायरवॉल",
+      "description": "Managed Firewall में शामिल हैं: आपकी साइट पर नेक्स्ट-जेनरेशन फ़ायरवॉल और Accel SOC द्वारा प्रबंधन। आपकी साइट पर लगा नेक्स्ट-जेनरेशन फ़ायरवॉल, जिसे Accel SOC, यानी सुरक्षा संचालन टीम, संभालती है। यह आपके नेटवर्क में आने-जाने वाले ट्रैफ़िक पर नज़र रखता है और जो नहीं गुज़रना चाहिए उसे रोकता है। यह पूरी साइट की रक्षा करता है, इसलिए इसके पीछे के हर डिवाइस को फ़ायदा मिलता है। अपने डिवाइस और सेवाओं की सूची दें, ताकि नियम समझदारी से तय हों। यह छोटे निर्माता, कई साइट वाले कारोबार और क्लिनिक और प्रोफ़ेशनल दफ़्तर के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 10 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "आपकी साइट पर नेक्स्ट-जेनरेशन फ़ायरवॉल",
+        "Accel SOC द्वारा प्रबंधन",
+        "इंस्टॉल होने में लगभग 10 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Managed Firewall में क्या शामिल है?",
+          "a": "Managed Firewall में शामिल हैं: आपकी साइट पर नेक्स्ट-जेनरेशन फ़ायरवॉल और Accel SOC द्वारा प्रबंधन।"
+        },
+        {
+          "q": "फ़ायरवॉल कौन संभालता है?",
+          "a": "इसे Accel SOC संभालता है, इसलिए आपको अपनी IT टीम की ज़रूरत नहीं।"
+        },
+        {
+          "q": "क्या यह मेरा इंटरनेट धीमा करेगा?",
+          "a": "फ़ायरवॉल ट्रैफ़िक की जाँच करता है, इसलिए अपनी साइट के आकार के हिसाब से कनेक्शन की स्पीड चुनें।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 10 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਤੁਹਾਡੀ ਸਾਈਟ ਲਈ ਮੈਨੇਜਡ ਫ਼ਾਇਰਵਾਲ",
+      "description": "Managed Firewall ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਤੁਹਾਡੀ ਸਾਈਟ 'ਤੇ ਨੈਕਸਟ-ਜਨਰੇਸ਼ਨ ਫ਼ਾਇਰਵਾਲ ਅਤੇ Accel SOC ਵੱਲੋਂ ਪ੍ਰਬੰਧਨ। ਤੁਹਾਡੀ ਸਾਈਟ 'ਤੇ ਲੱਗਾ ਨੈਕਸਟ-ਜਨਰੇਸ਼ਨ ਫ਼ਾਇਰਵਾਲ, ਜਿਸਨੂੰ Accel SOC, ਯਾਨੀ ਸੁਰੱਖਿਆ ਸੰਚਾਲਨ ਟੀਮ, ਸੰਭਾਲਦੀ ਹੈ। ਇਹ ਤੁਹਾਡੇ ਨੈੱਟਵਰਕ ਵਿੱਚ ਆਉਣ-ਜਾਣ ਵਾਲੇ ਟ੍ਰੈਫ਼ਿਕ 'ਤੇ ਨਜ਼ਰ ਰੱਖਦਾ ਹੈ ਅਤੇ ਜੋ ਨਹੀਂ ਲੰਘਣਾ ਚਾਹੀਦਾ ਉਸਨੂੰ ਰੋਕਦਾ ਹੈ। ਇਹ ਪੂਰੀ ਸਾਈਟ ਦੀ ਰੱਖਿਆ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਇਸਦੇ ਪਿੱਛੇ ਦੇ ਹਰ ਡਿਵਾਈਸ ਨੂੰ ਫ਼ਾਇਦਾ ਮਿਲਦਾ ਹੈ। ਆਪਣੇ ਡਿਵਾਈਸਾਂ ਅਤੇ ਸੇਵਾਵਾਂ ਦੀ ਸੂਚੀ ਦਿਓ, ਤਾਂ ਜੋ ਨਿਯਮ ਸਮਝਦਾਰੀ ਨਾਲ ਤੈਅ ਹੋਣ। ਇਹ ਛੋਟੇ ਨਿਰਮਾਤਾ, ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 10 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਤੁਹਾਡੀ ਸਾਈਟ 'ਤੇ ਨੈਕਸਟ-ਜਨਰੇਸ਼ਨ ਫ਼ਾਇਰਵਾਲ",
+        "Accel SOC ਵੱਲੋਂ ਪ੍ਰਬੰਧਨ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 10 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Managed Firewall ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Managed Firewall ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਤੁਹਾਡੀ ਸਾਈਟ 'ਤੇ ਨੈਕਸਟ-ਜਨਰੇਸ਼ਨ ਫ਼ਾਇਰਵਾਲ ਅਤੇ Accel SOC ਵੱਲੋਂ ਪ੍ਰਬੰਧਨ।"
+        },
+        {
+          "q": "ਫ਼ਾਇਰਵਾਲ ਕੌਣ ਸੰਭਾਲਦਾ ਹੈ?",
+          "a": "ਇਸਨੂੰ Accel SOC ਸੰਭਾਲਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ ਆਪਣੀ IT ਟੀਮ ਦੀ ਲੋੜ ਨਹੀਂ।"
+        },
+        {
+          "q": "ਕੀ ਇਹ ਮੇਰਾ ਇੰਟਰਨੈੱਟ ਹੌਲੀ ਕਰੇਗਾ?",
+          "a": "ਫ਼ਾਇਰਵਾਲ ਟ੍ਰੈਫ਼ਿਕ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਆਪਣੀ ਸਾਈਟ ਦੇ ਆਕਾਰ ਮੁਤਾਬਕ ਕਨੈਕਸ਼ਨ ਦੀ ਸਪੀਡ ਚੁਣੋ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 10 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Security",
+        "hi": "सुरक्षा",
+        "pa": "ਸੁਰੱਖਿਆ"
+      }
+    },
+    {
+      "label": {
+        "en": "Technology",
+        "hi": "तकनीक",
+        "pa": "ਤਕਨੀਕ"
+      },
+      "value": {
+        "en": "Next-generation firewall",
+        "hi": "नेक्स्ट-जेनरेशन फ़ायरवॉल",
+        "pa": "ਨੈਕਸਟ-ਜਨਰੇਸ਼ਨ ਫ਼ਾਇਰਵਾਲ"
+      }
+    },
+    {
+      "label": {
+        "en": "Managed by",
+        "hi": "प्रबंधन",
+        "pa": "ਪ੍ਰਬੰਧਨ"
+      },
+      "value": {
+        "en": "Accel SOC",
+        "hi": "Accel SOC",
+        "pa": "Accel SOC"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per site",
+        "hi": "प्रति साइट",
+        "pa": "ਪ੍ਰਤੀ ਸਾਈਟ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "10 days",
+        "hi": "10 दिन",
+        "pa": "10 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "24 months",
+        "hi": "24 महीने",
+        "pa": "24 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 5,
+      "text": {
+        "en": "We have no IT person. The managed service covers that gap.",
+        "hi": "हमारे पास IT व्यक्ति नहीं है। मैनेज्ड सेवा वह कमी पूरी करती है।",
+        "pa": "ਸਾਡੇ ਕੋਲ IT ਵਿਅਕਤੀ ਨਹੀਂ ਹੈ। ਮੈਨੇਜਡ ਸੇਵਾ ਉਹ ਕਮੀ ਪੂਰੀ ਕਰਦੀ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 5,
+      "text": {
+        "en": "Installation took a few days, but the site feels safer now.",
+        "hi": "इंस्टॉलेशन में कुछ दिन लगे, पर अब साइट ज़्यादा सुरक्षित लगती है।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕੁਝ ਦਿਨ ਲੱਗੇ, ਪਰ ਹੁਣ ਸਾਈਟ ਵੱਧ ਸੁਰੱਖਿਅਤ ਲੱਗਦੀ ਹੈ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 4,
+      "text": {
+        "en": "Our machine network and office network are now protected.",
+        "hi": "हमारा मशीन नेटवर्क और दफ़्तर का नेटवर्क अब सुरक्षित हैं।",
+        "pa": "ਸਾਡਾ ਮਸ਼ੀਨ ਨੈੱਟਵਰਕ ਅਤੇ ਦਫ਼ਤਰ ਦਾ ਨੈੱਟਵਰਕ ਹੁਣ ਸੁਰੱਖਿਅਤ ਹਨ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 5,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, sweet shop, Amritsar",
+      "rating": 3,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    },
+    {
+      "author": "Owner, salon, Lucknow",
+      "rating": 4,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    }
+  ]
+}

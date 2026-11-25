@@ -1,5 +1,5 @@
 import type { SeedConfig } from "./config";
-import { buildProductContent } from "./content-stubs";
+import { buildProductContent } from "./product-content";
 import type { ExtractionDoc } from "./kyc";
 import { buildNudges } from "./nudges";
 import { buildOffers } from "./offers";

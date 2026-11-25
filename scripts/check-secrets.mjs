@@ -95,6 +95,42 @@ try {
   console.warn("[check:secrets] Could not run git ls-files:", e.message);
 }
 
+// 3b. The exact PIXABAY_API_KEY value from .env.local must not appear in ANY tracked (or about-to-be-tracked) file,
+//     text or binary (cached JSON, credits, manifests, images). The value is never printed.
+console.log("[check:secrets] Checking for the Pixabay key value ...");
+try {
+  let pixabayKey = "";
+  const envFile = join(ROOT, ".env.local");
+  if (existsSync(envFile)) {
+    const m = readFileSync(envFile, "utf8").match(/^PIXABAY_API_KEY=(.*)$/m);
+    pixabayKey = m ? m[1].trim().replace(/^["']|["']$/g, "") : "";
+  }
+  if (pixabayKey.length >= 8) {
+    const needle = Buffer.from(pixabayKey);
+    const files = execSync("git ls-files --cached --others --exclude-standard", { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+      .split(/\r?\n/)
+      .map((f) => f.trim())
+      .filter(Boolean);
+    for (const relFile of files) {
+      if (relFile.startsWith(".next/") || relFile.startsWith("node_modules/")) continue;
+      const absFile = join(ROOT, relFile);
+      if (!existsSync(absFile) || statSync(absFile).isDirectory()) continue;
+      let buf;
+      try {
+        buf = readFileSync(absFile);
+      } catch {
+        continue;
+      }
+      if (buf.includes(needle)) {
+        console.error(`[check:secrets] FAIL — the PIXABAY_API_KEY value appears in: ${relFile}`);
+        foundAny = true;
+      }
+    }
+  }
+} catch (e) {
+  console.warn("[check:secrets] Could not run the Pixabay key check:", e.message);
+}
+
 // 4. Check if any .env* files (other than .env.example) are git-tracked
 console.log("[check:secrets] Checking for tracked .env files ...");
 try {

@@ -1,0 +1,242 @@
+{
+  "productId": "P18",
+  "model3d": {
+    "kind": "cloud"
+  },
+  "imageQueries": [
+    "website design laptop",
+    "web design",
+    "online store website"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Your business online, in an afternoon",
+      "description": "Website + Domain Starter includes a domain name, a 5-page website builder and hosting and SSL. Your own domain name, a simple five-page website builder, hosting and an SSL certificate that shows the padlock in the browser. Customers can find your address, hours and services online. Start with the essentials: who you are, what you offer, where you are and how to reach you. You can add more later. It suits small shops and service counters and clinics and professional offices. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 2 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A domain name",
+        "A 5-page website builder",
+        "Hosting and SSL",
+        "About 2 days to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Website + Domain Starter?",
+          "a": "Website + Domain Starter includes a domain name, a 5-page website builder and hosting and SSL."
+        },
+        {
+          "q": "Do I need to know coding?",
+          "a": "No. The builder is made for simple pages without coding."
+        },
+        {
+          "q": "What does SSL do?",
+          "a": "It secures the connection and shows a padlock, so visitors can trust the site."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 2 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "आपका कारोबार ऑनलाइन, एक दोपहर में",
+      "description": "Website + Domain Starter में शामिल हैं: डोमेन नाम, 5 पेज वाला वेबसाइट बिल्डर और होस्टिंग और SSL। आपका अपना डोमेन नाम, पाँच पेज वाला आसान वेबसाइट बिल्डर, होस्टिंग और SSL प्रमाणपत्र, जो ब्राउज़र में ताला दिखाता है। ग्राहक ऑनलाइन आपका पता, समय और सेवाएँ देख सकते हैं। ज़रूरी बातों से शुरू करें: आप कौन हैं, क्या देते हैं, कहाँ हैं और आपसे कैसे संपर्क करें। बाद में और जोड़ सकते हैं। यह छोटी दुकानों और सर्विस काउंटर और क्लिनिक और प्रोफ़ेशनल दफ़्तर के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 2 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "डोमेन नाम",
+        "5 पेज वाला वेबसाइट बिल्डर",
+        "होस्टिंग और SSL",
+        "इंस्टॉल होने में लगभग 2 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Website + Domain Starter में क्या शामिल है?",
+          "a": "Website + Domain Starter में शामिल हैं: डोमेन नाम, 5 पेज वाला वेबसाइट बिल्डर और होस्टिंग और SSL।"
+        },
+        {
+          "q": "क्या मुझे कोडिंग आनी चाहिए?",
+          "a": "नहीं। बिल्डर बिना कोडिंग के सरल पेज बनाने के लिए है।"
+        },
+        {
+          "q": "SSL क्या करता है?",
+          "a": "यह कनेक्शन को सुरक्षित करता है और ताला दिखाता है, ताकि आने वाले साइट पर भरोसा कर सकें।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 2 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਆਨਲਾਈਨ, ਇੱਕ ਦੁਪਹਿਰ ਵਿੱਚ",
+      "description": "Website + Domain Starter ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਡੋਮੇਨ ਨਾਂ, 5 ਪੰਨਿਆਂ ਵਾਲਾ ਵੈੱਬਸਾਈਟ ਬਿਲਡਰ ਅਤੇ ਹੋਸਟਿੰਗ ਅਤੇ SSL। ਤੁਹਾਡਾ ਆਪਣਾ ਡੋਮੇਨ ਨਾਂ, ਪੰਜ ਪੰਨਿਆਂ ਵਾਲਾ ਸੌਖਾ ਵੈੱਬਸਾਈਟ ਬਿਲਡਰ, ਹੋਸਟਿੰਗ ਅਤੇ SSL ਸਰਟੀਫ਼ਿਕੇਟ, ਜੋ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਤਾਲਾ ਦਿਖਾਉਂਦਾ ਹੈ। ਗਾਹਕ ਆਨਲਾਈਨ ਤੁਹਾਡਾ ਪਤਾ, ਸਮਾਂ ਅਤੇ ਸੇਵਾਵਾਂ ਵੇਖ ਸਕਦੇ ਹਨ। ਜ਼ਰੂਰੀ ਗੱਲਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ: ਤੁਸੀਂ ਕੌਣ ਹੋ, ਕੀ ਦਿੰਦੇ ਹੋ, ਕਿੱਥੇ ਹੋ ਅਤੇ ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰਨਾ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਜੋੜ ਸਕਦੇ ਹੋ। ਇਹ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ ਅਤੇ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 2 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਡੋਮੇਨ ਨਾਂ",
+        "5 ਪੰਨਿਆਂ ਵਾਲਾ ਵੈੱਬਸਾਈਟ ਬਿਲਡਰ",
+        "ਹੋਸਟਿੰਗ ਅਤੇ SSL",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 2 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Website + Domain Starter ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Website + Domain Starter ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਡੋਮੇਨ ਨਾਂ, 5 ਪੰਨਿਆਂ ਵਾਲਾ ਵੈੱਬਸਾਈਟ ਬਿਲਡਰ ਅਤੇ ਹੋਸਟਿੰਗ ਅਤੇ SSL।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ ਕੋਡਿੰਗ ਆਉਣੀ ਚਾਹੀਦੀ ਹੈ?",
+          "a": "ਨਹੀਂ। ਬਿਲਡਰ ਬਿਨਾਂ ਕੋਡਿੰਗ ਦੇ ਸਰਲ ਪੰਨੇ ਬਣਾਉਣ ਲਈ ਹੈ।"
+        },
+        {
+          "q": "SSL ਕੀ ਕਰਦਾ ਹੈ?",
+          "a": "ਇਹ ਕਨੈਕਸ਼ਨ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਦਾ ਹੈ ਅਤੇ ਤਾਲਾ ਦਿਖਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਆਉਣ ਵਾਲੇ ਸਾਈਟ 'ਤੇ ਭਰੋਸਾ ਕਰ ਸਕਣ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 2 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Cloud & Productivity",
+        "hi": "क्लाउड और प्रोडक्टिविटी",
+        "pa": "ਕਲਾਊਡ ਅਤੇ ਪ੍ਰੋਡਕਟਿਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Includes",
+        "hi": "शामिल",
+        "pa": "ਸ਼ਾਮਲ"
+      },
+      "value": {
+        "en": "Domain, 5-page builder, hosting, SSL",
+        "hi": "डोमेन, 5 पेज बिल्डर, होस्टिंग, SSL",
+        "pa": "ਡੋਮੇਨ, 5 ਪੰਨਿਆਂ ਦਾ ਬਿਲਡਰ, ਹੋਸਟਿੰਗ, SSL"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per account",
+        "hi": "प्रति अकाउंट",
+        "pa": "ਪ੍ਰਤੀ ਅਕਾਊਂਟ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "2 days",
+        "hi": "2 दिन",
+        "pa": "2 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 5,
+      "text": {
+        "en": "We made our site in one afternoon. Customers find us online now.",
+        "hi": "हमने एक दोपहर में साइट बना ली। अब ग्राहक हमें ऑनलाइन ढूँढ लेते हैं।",
+        "pa": "ਅਸੀਂ ਇੱਕ ਦੁਪਹਿਰ ਵਿੱਚ ਸਾਈਟ ਬਣਾ ਲਈ। ਹੁਣ ਗਾਹਕ ਸਾਨੂੰ ਆਨਲਾਈਨ ਲੱਭ ਲੈਂਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Owner, sweet shop, Amritsar",
+      "rating": 4,
+      "text": {
+        "en": "The padlock in the browser makes visitors feel safe.",
+        "hi": "ब्राउज़र का ताला देखकर आने वालों को सुरक्षित लगता है।",
+        "pa": "ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਤਾਲਾ ਵੇਖ ਕੇ ਆਉਣ ਵਾਲਿਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਲੱਗਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, salon, Lucknow",
+      "rating": 3,
+      "text": {
+        "en": "Simple builder. Five pages were enough for our shop.",
+        "hi": "सरल बिल्डर। हमारी दुकान के लिए पाँच पेज काफ़ी थे।",
+        "pa": "ਸਰਲ ਬਿਲਡਰ। ਸਾਡੀ ਦੁਕਾਨ ਲਈ ਪੰਜ ਪੰਨੇ ਕਾਫ਼ੀ ਸਨ।"
+      }
+    },
+    {
+      "author": "Owner, three-outlet store, Nagpur",
+      "rating": 5,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, workshop, Ludhiana",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 5,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    }
+  ]
+}

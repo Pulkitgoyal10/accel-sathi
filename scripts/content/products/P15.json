@@ -1,0 +1,254 @@
+{
+  "productId": "P15",
+  "model3d": {
+    "kind": "phone"
+  },
+  "imageQueries": [
+    "smartphone chat messaging",
+    "online shopping phone",
+    "customer support chat"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Talk to customers on WhatsApp",
+      "description": "WhatsApp Business API Starter includes a verified WhatsApp channel, a product catalogue and 1,000 conversations a month. A verified WhatsApp channel for your business with a product catalogue, so customers can browse and message you in the app they already use. The starter plan covers 1,000 conversations a month. Reply promptly, and message only customers who have agreed to hear from you. Keep the catalogue up to date so customers see what you really have. It suits small shops and service counters, clinics and professional offices and businesses with several sites. A GSTIN is required for this product. Installation usually takes about 3 days. The minimum contract is 3 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A verified WhatsApp channel",
+        "A product catalogue",
+        "1,000 conversations a month",
+        "About 3 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in WhatsApp Business API Starter?",
+          "a": "WhatsApp Business API Starter includes a verified WhatsApp channel, a product catalogue and 1,000 conversations a month."
+        },
+        {
+          "q": "What is a conversation?",
+          "a": "It is a chat window with one customer. The starter plan covers 1,000 of them each month."
+        },
+        {
+          "q": "Is the channel verified?",
+          "a": "Yes. The channel is set up as a verified business channel as part of installation."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 3 days. The minimum contract is 3 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "ग्राहकों से WhatsApp पर बात करें",
+      "description": "WhatsApp Business API Starter में शामिल हैं: वेरिफ़ाइड WhatsApp चैनल, प्रोडक्ट कैटलॉग और हर महीने 1,000 बातचीत। आपके कारोबार के लिए वेरिफ़ाइड WhatsApp चैनल, प्रोडक्ट कैटलॉग के साथ, ताकि ग्राहक उसी ऐप में देख और संदेश भेज सकें जिसे वे पहले से इस्तेमाल करते हैं। स्टार्टर प्लान हर महीने 1,000 बातचीत कवर करता है। जल्दी जवाब दें, और संदेश सिर्फ़ उन्हीं ग्राहकों को भेजें जिन्होंने आपसे सुनने की सहमति दी है। कैटलॉग अपडेट रखें, ताकि ग्राहक वही देखें जो आपके पास सच में है। यह छोटी दुकानों और सर्विस काउंटर, क्लिनिक और प्रोफ़ेशनल दफ़्तर और कई साइट वाले कारोबार के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 3 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "वेरिफ़ाइड WhatsApp चैनल",
+        "प्रोडक्ट कैटलॉग",
+        "हर महीने 1,000 बातचीत",
+        "इंस्टॉल होने में लगभग 3 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "WhatsApp Business API Starter में क्या शामिल है?",
+          "a": "WhatsApp Business API Starter में शामिल हैं: वेरिफ़ाइड WhatsApp चैनल, प्रोडक्ट कैटलॉग और हर महीने 1,000 बातचीत।"
+        },
+        {
+          "q": "बातचीत का मतलब क्या है?",
+          "a": "यह एक ग्राहक के साथ चैट की अवधि है। स्टार्टर प्लान हर महीने ऐसी 1,000 बातचीत कवर करता है।"
+        },
+        {
+          "q": "क्या चैनल वेरिफ़ाइड है?",
+          "a": "हाँ। इंस्टॉलेशन के हिस्से के रूप में चैनल वेरिफ़ाइड बिज़नेस चैनल के रूप में सेट होता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 3 दिन लगते हैं। न्यूनतम अनुबंध 3 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਗਾਹਕਾਂ ਨਾਲ WhatsApp 'ਤੇ ਗੱਲ ਕਰੋ",
+      "description": "WhatsApp Business API Starter ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਵੈਰੀਫ਼ਾਈਡ WhatsApp ਚੈਨਲ, ਪ੍ਰੋਡਕਟ ਕੈਟਾਲਾਗ ਅਤੇ ਹਰ ਮਹੀਨੇ 1,000 ਗੱਲਬਾਤਾਂ। ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ ਵੈਰੀਫ਼ਾਈਡ WhatsApp ਚੈਨਲ, ਪ੍ਰੋਡਕਟ ਕੈਟਾਲਾਗ ਨਾਲ, ਤਾਂ ਜੋ ਗਾਹਕ ਉਸੇ ਐਪ ਵਿੱਚ ਵੇਖ ਅਤੇ ਸੁਨੇਹਾ ਭੇਜ ਸਕਣ ਜੋ ਉਹ ਪਹਿਲਾਂ ਹੀ ਵਰਤਦੇ ਹਨ। ਸਟਾਰਟਰ ਪਲਾਨ ਹਰ ਮਹੀਨੇ 1,000 ਗੱਲਬਾਤਾਂ ਕਵਰ ਕਰਦਾ ਹੈ। ਜਲਦੀ ਜਵਾਬ ਦਿਓ, ਅਤੇ ਸੁਨੇਹੇ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਗਾਹਕਾਂ ਨੂੰ ਭੇਜੋ ਜਿਨ੍ਹਾਂ ਨੇ ਤੁਹਾਡੇ ਤੋਂ ਸੁਣਨ ਦੀ ਸਹਿਮਤੀ ਦਿੱਤੀ ਹੈ। ਕੈਟਾਲਾਗ ਅੱਪਡੇਟ ਰੱਖੋ, ਤਾਂ ਜੋ ਗਾਹਕ ਉਹੀ ਵੇਖਣ ਜੋ ਤੁਹਾਡੇ ਕੋਲ ਸੱਚਮੁੱਚ ਹੈ। ਇਹ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ, ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਅਤੇ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 3 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਵੈਰੀਫ਼ਾਈਡ WhatsApp ਚੈਨਲ",
+        "ਪ੍ਰੋਡਕਟ ਕੈਟਾਲਾਗ",
+        "ਹਰ ਮਹੀਨੇ 1,000 ਗੱਲਬਾਤਾਂ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 3 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "WhatsApp Business API Starter ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "WhatsApp Business API Starter ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਵੈਰੀਫ਼ਾਈਡ WhatsApp ਚੈਨਲ, ਪ੍ਰੋਡਕਟ ਕੈਟਾਲਾਗ ਅਤੇ ਹਰ ਮਹੀਨੇ 1,000 ਗੱਲਬਾਤਾਂ।"
+        },
+        {
+          "q": "ਗੱਲਬਾਤ ਦਾ ਮਤਲਬ ਕੀ ਹੈ?",
+          "a": "ਇਹ ਇੱਕ ਗਾਹਕ ਨਾਲ ਚੈਟ ਦੀ ਮਿਆਦ ਹੈ। ਸਟਾਰਟਰ ਪਲਾਨ ਹਰ ਮਹੀਨੇ ਅਜਿਹੀਆਂ 1,000 ਗੱਲਬਾਤਾਂ ਕਵਰ ਕਰਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਚੈਨਲ ਵੈਰੀਫ਼ਾਈਡ ਹੈ?",
+          "a": "ਹਾਂ। ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਹਿੱਸੇ ਵਜੋਂ ਚੈਨਲ ਵੈਰੀਫ਼ਾਈਡ ਬਿਜ਼ਨਸ ਚੈਨਲ ਵਜੋਂ ਸੈੱਟ ਹੁੰਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 3 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 3 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Communication",
+        "hi": "संचार",
+        "pa": "ਸੰਚਾਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Volume",
+        "hi": "मात्रा",
+        "pa": "ਮਾਤਰਾ"
+      },
+      "value": {
+        "en": "1,000 conversations per month",
+        "hi": "हर महीने 1,000 बातचीत",
+        "pa": "ਹਰ ਮਹੀਨੇ 1,000 ਗੱਲਬਾਤਾਂ"
+      }
+    },
+    {
+      "label": {
+        "en": "Features",
+        "hi": "सुविधाएँ",
+        "pa": "ਸੁਵਿਧਾਵਾਂ"
+      },
+      "value": {
+        "en": "Verified channel, catalogue",
+        "hi": "वेरिफ़ाइड चैनल, कैटलॉग",
+        "pa": "ਵੈਰੀਫ਼ਾਈਡ ਚੈਨਲ, ਕੈਟਾਲਾਗ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per account",
+        "hi": "प्रति अकाउंट",
+        "pa": "ਪ੍ਰਤੀ ਅਕਾਊਂਟ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "3 days",
+        "hi": "3 दिन",
+        "pa": "3 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "3 months",
+        "hi": "3 महीने",
+        "pa": "3 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, three-outlet store, Nagpur",
+      "rating": 5,
+      "text": {
+        "en": "Customers send orders on WhatsApp and we reply with the catalogue.",
+        "hi": "ग्राहक WhatsApp पर ऑर्डर भेजते हैं और हम कैटलॉग से जवाब देते हैं।",
+        "pa": "ਗਾਹਕ WhatsApp 'ਤੇ ਆਰਡਰ ਭੇਜਦੇ ਹਨ ਅਤੇ ਅਸੀਂ ਕੈਟਾਲਾਗ ਨਾਲ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Owner, workshop, Ludhiana",
+      "rating": 5,
+      "text": {
+        "en": "The verified badge made new customers more comfortable.",
+        "hi": "वेरिफ़ाइड बैज से नए ग्राहक ज़्यादा सहज हुए।",
+        "pa": "ਵੈਰੀਫ਼ਾਈਡ ਬੈਜ ਨਾਲ ਨਵੇਂ ਗਾਹਕ ਵੱਧ ਸਹਿਜ ਹੋਏ।"
+      }
+    },
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 4,
+      "text": {
+        "en": "Easy to start. We answer most questions in a few minutes.",
+        "hi": "शुरू करना आसान था। ज़्यादातर सवालों के जवाब कुछ मिनट में देते हैं।",
+        "pa": "ਸ਼ੁਰੂ ਕਰਨਾ ਸੌਖਾ ਸੀ। ਜ਼ਿਆਦਾਤਰ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਕੁਝ ਮਿੰਟਾਂ ਵਿੱਚ ਦਿੰਦੇ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 4,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 3,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 4,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    }
+  ]
+}

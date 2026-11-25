@@ -15,3 +15,7 @@ test-results/
 playwright-report/
 .DS_Store
 Thumbs.db
+
+# V2a image pipeline: API cache and manual drops (never committed)
+assets/cache/
+assets/raw/

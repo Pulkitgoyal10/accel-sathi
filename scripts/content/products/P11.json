@@ -1,0 +1,239 @@
+{
+  "productId": "P11",
+  "model3d": {
+    "kind": "cloud"
+  },
+  "imageQueries": [
+    "server rack network",
+    "ethernet cable port",
+    "cloud server"
+  ],
+  "locale": {
+    "en": {
+      "headline": "A fixed address for cameras and servers",
+      "description": "Static IP includes a fixed public IP address and use with CCTV, servers or remote access. A fixed public address for your site, so cameras, servers or remote-access tools can always be reached at the same place. It stays the same even when the router restarts. Use it only if something must be reached from outside, such as CCTV viewing or a small server. Keep strong passwords on every device behind it. It suits clinics and professional offices and small manufacturers. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A fixed public IP address",
+        "Use with CCTV, servers or remote access",
+        "About 1 day to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Static IP?",
+          "a": "Static IP includes a fixed public IP address and use with CCTV, servers or remote access."
+        },
+        {
+          "q": "Do I need a static IP for CCTV?",
+          "a": "Only if you want to reach cameras directly from outside. Cloud CCTV from the catalogue is viewed through its mobile app."
+        },
+        {
+          "q": "Is it a separate internet connection?",
+          "a": "No. It is added to a broadband or leased line you already have."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 1 day. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "कैमरों और सर्वर के लिए स्थायी पता",
+      "description": "Static IP में शामिल हैं: स्थायी सार्वजनिक IP पता और CCTV, सर्वर या रिमोट एक्सेस के साथ उपयोग। आपकी साइट के लिए एक स्थायी सार्वजनिक पता, ताकि कैमरे, सर्वर या रिमोट-एक्सेस टूल हमेशा एक ही जगह मिलें। राउटर दोबारा चालू होने पर भी यह नहीं बदलता। इसे तभी लें जब किसी चीज़ तक बाहर से पहुँचना ज़रूरी हो, जैसे CCTV देखना या छोटा सर्वर। इसके पीछे के हर डिवाइस पर मज़बूत पासवर्ड रखें। यह क्लिनिक और प्रोफ़ेशनल दफ़्तर और छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "स्थायी सार्वजनिक IP पता",
+        "CCTV, सर्वर या रिमोट एक्सेस के साथ उपयोग",
+        "इंस्टॉल होने में लगभग 1 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Static IP में क्या शामिल है?",
+          "a": "Static IP में शामिल हैं: स्थायी सार्वजनिक IP पता और CCTV, सर्वर या रिमोट एक्सेस के साथ उपयोग।"
+        },
+        {
+          "q": "क्या CCTV के लिए स्टैटिक IP चाहिए?",
+          "a": "सिर्फ़ तब, जब आप कैमरों तक बाहर से सीधे पहुँचना चाहें। कैटलॉग का क्लाउड CCTV उसके मोबाइल ऐप से देखा जाता है।"
+        },
+        {
+          "q": "क्या यह अलग इंटरनेट कनेक्शन है?",
+          "a": "नहीं। यह आपकी मौजूदा ब्रॉडबैंड या लीज़्ड लाइन में जोड़ा जाता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਕੈਮਰਿਆਂ ਅਤੇ ਸਰਵਰ ਲਈ ਸਥਾਈ ਪਤਾ",
+      "description": "Static IP ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਸਥਾਈ ਜਨਤਕ IP ਪਤਾ ਅਤੇ CCTV, ਸਰਵਰ ਜਾਂ ਰਿਮੋਟ ਐਕਸੈਸ ਨਾਲ ਵਰਤੋਂ। ਤੁਹਾਡੀ ਸਾਈਟ ਲਈ ਇੱਕ ਸਥਾਈ ਜਨਤਕ ਪਤਾ, ਤਾਂ ਜੋ ਕੈਮਰੇ, ਸਰਵਰ ਜਾਂ ਰਿਮੋਟ-ਐਕਸੈਸ ਟੂਲ ਹਮੇਸ਼ਾ ਇੱਕੋ ਥਾਂ ਮਿਲਣ। ਰਾਊਟਰ ਮੁੜ ਚਾਲੂ ਹੋਣ 'ਤੇ ਵੀ ਇਹ ਨਹੀਂ ਬਦਲਦਾ। ਇਸਨੂੰ ਤਾਂ ਹੀ ਲਓ ਜਦੋਂ ਕਿਸੇ ਚੀਜ਼ ਤੱਕ ਬਾਹਰੋਂ ਪਹੁੰਚਣਾ ਜ਼ਰੂਰੀ ਹੋਵੇ, ਜਿਵੇਂ CCTV ਵੇਖਣਾ ਜਾਂ ਛੋਟਾ ਸਰਵਰ। ਇਸਦੇ ਪਿੱਛੇ ਦੇ ਹਰ ਡਿਵਾਈਸ 'ਤੇ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਰੱਖੋ। ਇਹ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਅਤੇ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਸਥਾਈ ਜਨਤਕ IP ਪਤਾ",
+        "CCTV, ਸਰਵਰ ਜਾਂ ਰਿਮੋਟ ਐਕਸੈਸ ਨਾਲ ਵਰਤੋਂ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Static IP ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Static IP ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਸਥਾਈ ਜਨਤਕ IP ਪਤਾ ਅਤੇ CCTV, ਸਰਵਰ ਜਾਂ ਰਿਮੋਟ ਐਕਸੈਸ ਨਾਲ ਵਰਤੋਂ।"
+        },
+        {
+          "q": "ਕੀ CCTV ਲਈ ਸਟੈਟਿਕ IP ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਸਿਰਫ਼ ਉਦੋਂ, ਜਦੋਂ ਤੁਸੀਂ ਕੈਮਰਿਆਂ ਤੱਕ ਬਾਹਰੋਂ ਸਿੱਧਾ ਪਹੁੰਚਣਾ ਚਾਹੋ। ਕੈਟਾਲਾਗ ਦਾ ਕਲਾਊਡ CCTV ਉਸਦੀ ਮੋਬਾਈਲ ਐਪ ਰਾਹੀਂ ਵੇਖਿਆ ਜਾਂਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਇਹ ਵੱਖਰਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਹੈ?",
+          "a": "ਨਹੀਂ। ਇਹ ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਬ੍ਰਾਡਬੈਂਡ ਜਾਂ ਲੀਜ਼ਡ ਲਾਈਨ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Connectivity",
+        "hi": "कनेक्टिविटी",
+        "pa": "ਕਨੈਕਟੀਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Works with",
+        "hi": "इनके साथ चलता है",
+        "pa": "ਇਹਨਾਂ ਨਾਲ ਚੱਲਦਾ ਹੈ"
+      },
+      "value": {
+        "en": "CCTV, servers, remote access",
+        "hi": "CCTV, सर्वर, रिमोट एक्सेस",
+        "pa": "CCTV, ਸਰਵਰ, ਰਿਮੋਟ ਐਕਸੈਸ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per IP address",
+        "hi": "प्रति IP पता",
+        "pa": "ਪ੍ਰਤੀ IP ਪਤਾ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "1 day",
+        "hi": "1 दिन",
+        "pa": "1 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 5,
+      "text": {
+        "en": "I can now check my shop cameras from home at any time.",
+        "hi": "अब मैं घर से कभी भी दुकान के कैमरे देख सकता हूँ।",
+        "pa": "ਹੁਣ ਮੈਂ ਘਰੋਂ ਕਦੇ ਵੀ ਦੁਕਾਨ ਦੇ ਕੈਮਰੇ ਵੇਖ ਸਕਦਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "Setup was quick. The address has not changed since.",
+        "hi": "सेटअप जल्दी हुआ। तब से पता बदला नहीं है।",
+        "pa": "ਸੈੱਟਅਪ ਜਲਦੀ ਹੋਇਆ। ਉਦੋਂ ਤੋਂ ਪਤਾ ਬਦਲਿਆ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 4,
+      "text": {
+        "en": "Useful for our office server. Simple and stable.",
+        "hi": "हमारे दफ़्तर के सर्वर के लिए काम का है। सरल और स्थिर।",
+        "pa": "ਸਾਡੇ ਦਫ਼ਤਰ ਦੇ ਸਰਵਰ ਲਈ ਕੰਮ ਦਾ ਹੈ। ਸਰਲ ਅਤੇ ਸਥਿਰ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 5,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 3,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 4,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    }
+  ]
+}

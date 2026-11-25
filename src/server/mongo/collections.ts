@@ -17,7 +17,7 @@ export const productContentSchema = z.object({
     })
   ),
   specs: z.record(z.string(), z.unknown()),
-  images: z.array(z.object({ src: z.string(), alt: z.string(), w: z.number().int().positive(), h: z.number().int().positive() })),
+  images: z.array(z.object({ src: z.string(), alt: z.string(), w: z.number().int().positive(), h: z.number().int().positive(), blur: z.string().optional() })),
   model3d: z.object({ kind: z.string(), params: z.record(z.string(), z.unknown()) }).optional(),
   badges: z.array(z.string()),
   reviews: z.array(z.object({ author: z.string(), rating: z.number().min(1).max(5), text: localized(z.string()), synthetic: z.literal(true) })),

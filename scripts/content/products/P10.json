@@ -1,0 +1,239 @@
+{
+  "productId": "P10",
+  "model3d": {
+    "kind": "cloud"
+  },
+  "imageQueries": [
+    "network server rack",
+    "network cables switch",
+    "data center network"
+  ],
+  "locale": {
+    "en": {
+      "headline": "One console for every site's internet",
+      "description": "Managed SD-WAN includes central management of links across sites and app-priority routing. One central place to manage the internet links at all your sites. Important apps such as billing and video calls get priority, so they stay smooth when links are busy. It makes sense when several sites must work together. For a single shop, a good broadband line with a backup is usually enough. It suits businesses with several sites. A GSTIN is required for this product. Installation usually takes about 14 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "Central management of links across sites",
+        "App-priority routing",
+        "About 14 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Managed SD-WAN?",
+          "a": "Managed SD-WAN includes central management of links across sites and app-priority routing."
+        },
+        {
+          "q": "How many sites do I need?",
+          "a": "It is designed for businesses with more than one site. The eligibility check shows the exact condition for your business."
+        },
+        {
+          "q": "Does it replace my broadband?",
+          "a": "No. It manages the links you already have across your sites."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 14 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "हर साइट के इंटरनेट के लिए एक कंसोल",
+      "description": "Managed SD-WAN में शामिल हैं: साइटों के लिंकों का केंद्रीय प्रबंधन और ऐप-प्राथमिकता रूटिंग। आपकी सभी साइटों के इंटरनेट लिंक एक ही जगह से संभालने की सुविधा। बिलिंग और वीडियो कॉल जैसे ज़रूरी ऐप को प्राथमिकता मिलती है, इसलिए लिंक व्यस्त होने पर भी वे सुचारु रहते हैं। यह तब सही बैठता है जब कई साइटों को साथ मिलकर काम करना हो। एक अकेली दुकान के लिए आम तौर पर अच्छी ब्रॉडबैंड लाइन और बैकअप काफ़ी होता है। यह कई साइट वाले कारोबार के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 14 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "साइटों के लिंकों का केंद्रीय प्रबंधन",
+        "ऐप-प्राथमिकता रूटिंग",
+        "इंस्टॉल होने में लगभग 14 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Managed SD-WAN में क्या शामिल है?",
+          "a": "Managed SD-WAN में शामिल हैं: साइटों के लिंकों का केंद्रीय प्रबंधन और ऐप-प्राथमिकता रूटिंग।"
+        },
+        {
+          "q": "मुझे कितनी साइटें चाहिए?",
+          "a": "यह एक से ज़्यादा साइट वाले कारोबारों के लिए बना है। पात्रता जाँच आपके कारोबार के लिए सटीक शर्त दिखाती है।"
+        },
+        {
+          "q": "क्या यह मेरे ब्रॉडबैंड की जगह लेता है?",
+          "a": "नहीं। यह आपकी साइटों पर पहले से मौजूद लिंकों को संभालता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 14 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਹਰ ਸਾਈਟ ਦੇ ਇੰਟਰਨੈੱਟ ਲਈ ਇੱਕ ਕੰਸੋਲ",
+      "description": "Managed SD-WAN ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਸਾਈਟਾਂ ਦੇ ਲਿੰਕਾਂ ਦਾ ਕੇਂਦਰੀ ਪ੍ਰਬੰਧਨ ਅਤੇ ਐਪ-ਤਰਜੀਹ ਰੂਟਿੰਗ। ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਸਾਈਟਾਂ ਦੇ ਇੰਟਰਨੈੱਟ ਲਿੰਕ ਇੱਕੋ ਥਾਂ ਤੋਂ ਸੰਭਾਲਣ ਦੀ ਸੁਵਿਧਾ। ਬਿਲਿੰਗ ਅਤੇ ਵੀਡੀਓ ਕਾਲ ਵਰਗੇ ਜ਼ਰੂਰੀ ਐਪਾਂ ਨੂੰ ਤਰਜੀਹ ਮਿਲਦੀ ਹੈ, ਇਸ ਲਈ ਲਿੰਕ ਰੁਝੇਵੇਂ ਵਾਲੇ ਹੋਣ 'ਤੇ ਵੀ ਉਹ ਸੁਚਾਰੂ ਰਹਿੰਦੇ ਹਨ। ਇਹ ਉਦੋਂ ਠੀਕ ਬੈਠਦਾ ਹੈ ਜਦੋਂ ਕਈ ਸਾਈਟਾਂ ਨੂੰ ਮਿਲ ਕੇ ਕੰਮ ਕਰਨਾ ਹੋਵੇ। ਇੱਕ ਇਕੱਲੀ ਦੁਕਾਨ ਲਈ ਆਮ ਤੌਰ 'ਤੇ ਚੰਗੀ ਬ੍ਰਾਡਬੈਂਡ ਲਾਈਨ ਅਤੇ ਬੈਕਅੱਪ ਕਾਫ਼ੀ ਹੁੰਦਾ ਹੈ। ਇਹ ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 14 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "ਸਾਈਟਾਂ ਦੇ ਲਿੰਕਾਂ ਦਾ ਕੇਂਦਰੀ ਪ੍ਰਬੰਧਨ",
+        "ਐਪ-ਤਰਜੀਹ ਰੂਟਿੰਗ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 14 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Managed SD-WAN ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Managed SD-WAN ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: ਸਾਈਟਾਂ ਦੇ ਲਿੰਕਾਂ ਦਾ ਕੇਂਦਰੀ ਪ੍ਰਬੰਧਨ ਅਤੇ ਐਪ-ਤਰਜੀਹ ਰੂਟਿੰਗ।"
+        },
+        {
+          "q": "ਮੈਨੂੰ ਕਿੰਨੀਆਂ ਸਾਈਟਾਂ ਚਾਹੀਦੀਆਂ ਹਨ?",
+          "a": "ਇਹ ਇੱਕ ਤੋਂ ਵੱਧ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰਾਂ ਲਈ ਬਣਿਆ ਹੈ। ਯੋਗਤਾ ਜਾਂਚ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ ਸਹੀ ਸ਼ਰਤ ਦਿਖਾਉਂਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਇਹ ਮੇਰੇ ਬ੍ਰਾਡਬੈਂਡ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ?",
+          "a": "ਨਹੀਂ। ਇਹ ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ 'ਤੇ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਲਿੰਕਾਂ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 14 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Connectivity",
+        "hi": "कनेक्टिविटी",
+        "pa": "ਕਨੈਕਟੀਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Features",
+        "hi": "सुविधाएँ",
+        "pa": "ਸੁਵਿਧਾਵਾਂ"
+      },
+      "value": {
+        "en": "Central console, app-priority routing",
+        "hi": "केंद्रीय कंसोल, ऐप-प्राथमिकता रूटिंग",
+        "pa": "ਕੇਂਦਰੀ ਕੰਸੋਲ, ਐਪ-ਤਰਜੀਹ ਰੂਟਿੰਗ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per site",
+        "hi": "प्रति साइट",
+        "pa": "ਪ੍ਰਤੀ ਸਾਈਟ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "14 days",
+        "hi": "14 दिन",
+        "pa": "14 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "24 months",
+        "hi": "24 महीने",
+        "pa": "24 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "All our outlets are now managed from one screen.",
+        "hi": "हमारे सभी आउटलेट अब एक ही स्क्रीन से संभलते हैं।",
+        "pa": "ਸਾਡੇ ਸਾਰੇ ਆਊਟਲੈੱਟ ਹੁਣ ਇੱਕੋ ਸਕ੍ਰੀਨ ਤੋਂ ਸੰਭਲਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 5,
+      "text": {
+        "en": "Billing traffic gets priority. Staff noticed the difference.",
+        "hi": "बिलिंग ट्रैफ़िक को प्राथमिकता मिलती है। स्टाफ़ ने फ़र्क महसूस किया।",
+        "pa": "ਬਿਲਿੰਗ ਟ੍ਰੈਫ਼ਿਕ ਨੂੰ ਤਰਜੀਹ ਮਿਲਦੀ ਹੈ। ਸਟਾਫ਼ ਨੇ ਫ਼ਰਕ ਮਹਿਸੂਸ ਕੀਤਾ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 4,
+      "text": {
+        "en": "Setup took longer, but fixing problems is now easier.",
+        "hi": "सेटअप में समय लगा, पर अब दिक्कतें ठीक करना आसान है।",
+        "pa": "ਸੈੱਟਅਪ ਵਿੱਚ ਸਮਾਂ ਲੱਗਿਆ, ਪਰ ਹੁਣ ਮੁਸ਼ਕਲਾਂ ਠੀਕ ਕਰਨਾ ਸੌਖਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 4,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 3,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, sweet shop, Amritsar",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    }
+  ]
+}

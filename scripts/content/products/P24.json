@@ -1,0 +1,254 @@
+{
+  "productId": "P24",
+  "model3d": {
+    "kind": "sensor"
+  },
+  "imageQueries": [
+    "iot sensor",
+    "industrial machine factory",
+    "smart factory sensor"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Know what your machines are doing",
+      "description": "Machine Monitoring IoT includes an IoT SIM, a sensor kit and machine uptime and energy-use readings. An IoT SIM with a sensor kit that tracks whether your machines are running and how much energy they use. You see idle time and power use on your phone instead of walking the floor. Start with the one or two machines that matter most, learn from the readings, then add more. Decide in advance who will act when an alert arrives. It suits small manufacturers. A GSTIN is required for this product. Installation usually takes about 10 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "An IoT SIM",
+        "A sensor kit",
+        "Machine uptime and energy-use readings",
+        "About 10 days to install",
+        "A GSTIN is required for this product."
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Machine Monitoring IoT?",
+          "a": "Machine Monitoring IoT includes an IoT SIM, a sensor kit and machine uptime and energy-use readings."
+        },
+        {
+          "q": "What does the kit measure?",
+          "a": "Machine uptime and energy use."
+        },
+        {
+          "q": "Does it need my Wi-Fi?",
+          "a": "No. It comes with an IoT SIM and connects through it."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 10 days. The minimum contract is 24 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "A GSTIN is required for this product."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "जानें कि आपकी मशीनें क्या कर रही हैं",
+      "description": "Machine Monitoring IoT में शामिल हैं: IoT SIM, सेंसर किट और मशीन के चलने के समय और ऊर्जा उपयोग की रीडिंग। IoT SIM के साथ सेंसर किट, जो बताती है कि आपकी मशीनें चल रही हैं या नहीं और कितनी ऊर्जा इस्तेमाल हो रही है। फ़र्श पर घूमने की बजाय आप अपने फ़ोन पर बेकार खड़े रहने का समय और बिजली का उपयोग देखते हैं। सबसे ज़रूरी एक-दो मशीनों से शुरू करें, रीडिंग से सीखें, फिर और जोड़ें। पहले से तय कर लें कि अलर्ट आने पर कौन कार्रवाई करेगा। यह छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी है। इंस्टॉलेशन में आम तौर पर लगभग 10 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "IoT SIM",
+        "सेंसर किट",
+        "मशीन के चलने के समय और ऊर्जा उपयोग की रीडिंग",
+        "इंस्टॉल होने में लगभग 10 दिन",
+        "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+      ],
+      "faqs": [
+        {
+          "q": "Machine Monitoring IoT में क्या शामिल है?",
+          "a": "Machine Monitoring IoT में शामिल हैं: IoT SIM, सेंसर किट और मशीन के चलने के समय और ऊर्जा उपयोग की रीडिंग।"
+        },
+        {
+          "q": "किट क्या मापती है?",
+          "a": "मशीन का चलने का समय और ऊर्जा का उपयोग।"
+        },
+        {
+          "q": "क्या इसे मेरे Wi-Fi की ज़रूरत है?",
+          "a": "नहीं। यह IoT SIM के साथ आता है और उसी से जुड़ता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 10 दिन लगते हैं। न्यूनतम अनुबंध 24 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी है।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਜਾਣੋ ਕਿ ਤੁਹਾਡੀਆਂ ਮਸ਼ੀਨਾਂ ਕੀ ਕਰ ਰਹੀਆਂ ਹਨ",
+      "description": "Machine Monitoring IoT ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: IoT SIM, ਸੈਂਸਰ ਕਿੱਟ ਅਤੇ ਮਸ਼ੀਨ ਦੇ ਚੱਲਣ ਦੇ ਸਮੇਂ ਅਤੇ ਊਰਜਾ ਵਰਤੋਂ ਦੀ ਰੀਡਿੰਗ। IoT SIM ਨਾਲ ਸੈਂਸਰ ਕਿੱਟ, ਜੋ ਦੱਸਦੀ ਹੈ ਕਿ ਤੁਹਾਡੀਆਂ ਮਸ਼ੀਨਾਂ ਚੱਲ ਰਹੀਆਂ ਹਨ ਜਾਂ ਨਹੀਂ ਅਤੇ ਕਿੰਨੀ ਊਰਜਾ ਵਰਤ ਰਹੀਆਂ ਹਨ। ਫ਼ਰਸ਼ 'ਤੇ ਘੁੰਮਣ ਦੀ ਥਾਂ ਤੁਸੀਂ ਆਪਣੇ ਫ਼ੋਨ 'ਤੇ ਬੇਕਾਰ ਖੜ੍ਹੇ ਰਹਿਣ ਦਾ ਸਮਾਂ ਅਤੇ ਬਿਜਲੀ ਦੀ ਵਰਤੋਂ ਵੇਖਦੇ ਹੋ। ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਇੱਕ-ਦੋ ਮਸ਼ੀਨਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਰੀਡਿੰਗ ਤੋਂ ਸਿੱਖੋ, ਫਿਰ ਹੋਰ ਜੋੜੋ। ਪਹਿਲਾਂ ਤੋਂ ਤੈਅ ਕਰ ਲਓ ਕਿ ਅਲਰਟ ਆਉਣ 'ਤੇ ਕੌਣ ਕਾਰਵਾਈ ਕਰੇਗਾ। ਇਹ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 10 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "IoT SIM",
+        "ਸੈਂਸਰ ਕਿੱਟ",
+        "ਮਸ਼ੀਨ ਦੇ ਚੱਲਣ ਦੇ ਸਮੇਂ ਅਤੇ ਊਰਜਾ ਵਰਤੋਂ ਦੀ ਰੀਡਿੰਗ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 10 ਦਿਨ",
+        "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+      ],
+      "faqs": [
+        {
+          "q": "Machine Monitoring IoT ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Machine Monitoring IoT ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: IoT SIM, ਸੈਂਸਰ ਕਿੱਟ ਅਤੇ ਮਸ਼ੀਨ ਦੇ ਚੱਲਣ ਦੇ ਸਮੇਂ ਅਤੇ ਊਰਜਾ ਵਰਤੋਂ ਦੀ ਰੀਡਿੰਗ।"
+        },
+        {
+          "q": "ਕਿੱਟ ਕੀ ਮਾਪਦੀ ਹੈ?",
+          "a": "ਮਸ਼ੀਨ ਦਾ ਚੱਲਣ ਦਾ ਸਮਾਂ ਅਤੇ ਊਰਜਾ ਦੀ ਵਰਤੋਂ।"
+        },
+        {
+          "q": "ਕੀ ਇਸਨੂੰ ਮੇਰੇ Wi-Fi ਦੀ ਲੋੜ ਹੈ?",
+          "a": "ਨਹੀਂ। ਇਹ IoT SIM ਨਾਲ ਆਉਂਦਾ ਹੈ ਅਤੇ ਉਸੇ ਰਾਹੀਂ ਜੁੜਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 10 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 24 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਜ਼ਰੂਰੀ ਹੈ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "IoT & Physical",
+        "hi": "IoT और भौतिक",
+        "pa": "IoT ਅਤੇ ਭੌਤਿਕ"
+      }
+    },
+    {
+      "label": {
+        "en": "Measures",
+        "hi": "क्या मापता है",
+        "pa": "ਕੀ ਮਾਪਦਾ ਹੈ"
+      },
+      "value": {
+        "en": "Machine uptime, energy use",
+        "hi": "मशीन चलने का समय, ऊर्जा उपयोग",
+        "pa": "ਮਸ਼ੀਨ ਚੱਲਣ ਦਾ ਸਮਾਂ, ਊਰਜਾ ਵਰਤੋਂ"
+      }
+    },
+    {
+      "label": {
+        "en": "Connects through",
+        "hi": "कनेक्शन",
+        "pa": "ਕਨੈਕਸ਼ਨ"
+      },
+      "value": {
+        "en": "IoT SIM",
+        "hi": "IoT SIM",
+        "pa": "IoT SIM"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per device",
+        "hi": "प्रति डिवाइस",
+        "pa": "ਪ੍ਰਤੀ ਡਿਵਾਈਸ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "10 days",
+        "hi": "10 दिन",
+        "pa": "10 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "24 months",
+        "hi": "24 महीने",
+        "pa": "24 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "Yes",
+        "hi": "हाँ",
+        "pa": "ਹਾਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 4,
+      "text": {
+        "en": "We found a machine running idle all night and fixed it.",
+        "hi": "हमने देखा कि एक मशीन रात भर बेकार चल रही थी और उसे ठीक किया।",
+        "pa": "ਅਸੀਂ ਵੇਖਿਆ ਕਿ ਇੱਕ ਮਸ਼ੀਨ ਸਾਰੀ ਰਾਤ ਬੇਕਾਰ ਚੱਲ ਰਹੀ ਸੀ ਅਤੇ ਉਸਨੂੰ ਠੀਕ ਕੀਤਾ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 4,
+      "text": {
+        "en": "Installation took time, but now I see the floor on my phone.",
+        "hi": "इंस्टॉलेशन में समय लगा, पर अब मैं फ़ोन पर फ़र्श देखता हूँ।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਸਮਾਂ ਲੱਗਿਆ, ਪਰ ਹੁਣ ਮੈਂ ਫ਼ੋਨ 'ਤੇ ਫ਼ਰਸ਼ ਵੇਖਦਾ ਹਾਂ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "Energy readings helped us plan machine timings.",
+        "hi": "ऊर्जा रीडिंग से हमें मशीनों का समय तय करने में मदद मिली।",
+        "pa": "ਊਰਜਾ ਰੀਡਿੰਗ ਨਾਲ ਸਾਨੂੰ ਮਸ਼ੀਨਾਂ ਦਾ ਸਮਾਂ ਤੈਅ ਕਰਨ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 3,
+      "text": {
+        "en": "Easy to understand, even for someone who is not technical.",
+        "hi": "समझना आसान है, उसके लिए भी जो तकनीकी नहीं है।",
+        "pa": "ਸਮਝਣਾ ਸੌਖਾ ਹੈ, ਉਸ ਲਈ ਵੀ ਜੋ ਤਕਨੀਕੀ ਨਹੀਂ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 4,
+      "text": {
+        "en": "Installation happened on the promised day.",
+        "hi": "इंस्टॉलेशन वादे वाले दिन ही हो गया।",
+        "pa": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਾਅਦੇ ਵਾਲੇ ਦਿਨ ਹੀ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 5,
+      "text": {
+        "en": "Clear explanation of every line. I knew what I was paying for.",
+        "hi": "हर लाइन की साफ़ जानकारी मिली। मुझे पता था मैं किस चीज़ के लिए भुगतान कर रहा हूँ।",
+        "pa": "ਹਰ ਲਾਈਨ ਦੀ ਸਾਫ਼ ਜਾਣਕਾਰੀ ਮਿਲੀ। ਮੈਨੂੰ ਪਤਾ ਸੀ ਮੈਂ ਕਿਸ ਚੀਜ਼ ਲਈ ਭੁਗਤਾਨ ਕਰ ਰਿਹਾ ਹਾਂ।"
+      }
+    }
+  ]
+}

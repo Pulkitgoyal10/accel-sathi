@@ -25,6 +25,7 @@
     "mongo:indexes": "tsx scripts/mongo-indexes.ts",
     "db:seed": "tsx --conditions=react-server scripts/seed/index.ts",
     "demo:reset": "tsx --conditions=react-server scripts/demo-reset.ts",
+    "images:build": "tsx scripts/build-images.ts",
     "seed:report": "tsx --conditions=react-server scripts/seed-report.ts"
   },
   "dependencies": {

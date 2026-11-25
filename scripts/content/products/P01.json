@@ -1,0 +1,263 @@
+{
+  "productId": "P01",
+  "model3d": {
+    "kind": "ont"
+  },
+  "imageQueries": [
+    "wifi router",
+    "fibre optic cable",
+    "office wifi"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Fast, steady internet for your business",
+      "description": "Biz Fibre 100 includes 100 Mbps business fibre and unlimited data. A business internet line that carries billing, UPI, cloud apps and video calls at the same time. A technician sets up the connection and the router at your site. Choose the speed for your busiest hour, not your average hour. Count the people and devices online together. If you have only one link, a backup connection keeps work going when the line is down. It suits small shops and service counters and clinics and professional offices. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 5 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "100 Mbps business fibre",
+        "Unlimited data",
+        "About 5 days to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Biz Fibre 100?",
+          "a": "Biz Fibre 100 includes 100 Mbps business fibre and unlimited data."
+        },
+        {
+          "q": "How do I choose the right speed?",
+          "a": "Count the staff and devices that are online at the same time, and think about video calls and cloud billing. If you are unsure, ask Sathi. The final choice is always yours."
+        },
+        {
+          "q": "What if my main line goes down?",
+          "a": "A backup failover connection can take over automatically. You can add one to your bundle from the catalogue."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 5 days. The minimum contract is 12 months, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "आपके कारोबार के लिए तेज़, स्थिर इंटरनेट",
+      "description": "Biz Fibre 100 में शामिल हैं: 100 Mbps बिज़नेस फ़ाइबर और अनलिमिटेड डेटा। एक बिज़नेस इंटरनेट लाइन जो बिलिंग, UPI, क्लाउड ऐप और वीडियो कॉल एक साथ संभालती है। तकनीशियन आपकी साइट पर कनेक्शन और राउटर सेट करता है। स्पीड अपने सबसे व्यस्त घंटे के हिसाब से चुनें, औसत घंटे के हिसाब से नहीं। गिनें कि कितने लोग और डिवाइस एक साथ ऑनलाइन होते हैं। अगर एक ही लिंक है, तो बैकअप कनेक्शन लाइन बंद होने पर काम चलाए रखता है। यह छोटी दुकानों और सर्विस काउंटर और क्लिनिक और प्रोफ़ेशनल दफ़्तर के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 5 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "100 Mbps बिज़नेस फ़ाइबर",
+        "अनलिमिटेड डेटा",
+        "इंस्टॉल होने में लगभग 5 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Biz Fibre 100 में क्या शामिल है?",
+          "a": "Biz Fibre 100 में शामिल हैं: 100 Mbps बिज़नेस फ़ाइबर और अनलिमिटेड डेटा।"
+        },
+        {
+          "q": "सही स्पीड कैसे चुनूँ?",
+          "a": "गिनें कि एक साथ कितना स्टाफ और कितने डिवाइस ऑनलाइन रहते हैं, और वीडियो कॉल व क्लाउड बिलिंग के बारे में सोचें। अनिश्चित हों तो साथी से पूछें। अंतिम फ़ैसला हमेशा आपका है।"
+        },
+        {
+          "q": "अगर मेरी मुख्य लाइन बंद हो जाए तो?",
+          "a": "बैकअप फ़ेलओवर कनेक्शन अपने आप चालू हो सकता है। आप उसे कैटलॉग से अपने बंडल में जोड़ सकते हैं।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 5 दिन लगते हैं। न्यूनतम अनुबंध 12 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ ਤੇਜ਼, ਸਥਿਰ ਇੰਟਰਨੈੱਟ",
+      "description": "Biz Fibre 100 ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 100 Mbps ਬਿਜ਼ਨਸ ਫ਼ਾਈਬਰ ਅਤੇ ਅਨਲਿਮਿਟਡ ਡੇਟਾ। ਇੱਕ ਬਿਜ਼ਨਸ ਇੰਟਰਨੈੱਟ ਲਾਈਨ ਜੋ ਬਿਲਿੰਗ, UPI, ਕਲਾਊਡ ਐਪ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ ਇੱਕੋ ਸਮੇਂ ਸੰਭਾਲਦੀ ਹੈ। ਟੈਕਨੀਸ਼ੀਅਨ ਤੁਹਾਡੀ ਸਾਈਟ 'ਤੇ ਕਨੈਕਸ਼ਨ ਅਤੇ ਰਾਊਟਰ ਸੈੱਟ ਕਰਦਾ ਹੈ। ਸਪੀਡ ਆਪਣੇ ਸਭ ਤੋਂ ਰੁਝੇਵੇਂ ਵਾਲੇ ਘੰਟੇ ਮੁਤਾਬਕ ਚੁਣੋ, ਔਸਤ ਘੰਟੇ ਮੁਤਾਬਕ ਨਹੀਂ। ਗਿਣੋ ਕਿ ਕਿੰਨੇ ਲੋਕ ਅਤੇ ਡਿਵਾਈਸ ਇਕੱਠੇ ਆਨਲਾਈਨ ਹੁੰਦੇ ਹਨ। ਜੇ ਇੱਕੋ ਲਿੰਕ ਹੈ, ਤਾਂ ਬੈਕਅੱਪ ਕਨੈਕਸ਼ਨ ਲਾਈਨ ਬੰਦ ਹੋਣ 'ਤੇ ਕੰਮ ਚਲਾਈ ਰੱਖਦਾ ਹੈ। ਇਹ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ ਅਤੇ ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 5 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "100 Mbps ਬਿਜ਼ਨਸ ਫ਼ਾਈਬਰ",
+        "ਅਨਲਿਮਿਟਡ ਡੇਟਾ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 5 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Biz Fibre 100 ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Biz Fibre 100 ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 100 Mbps ਬਿਜ਼ਨਸ ਫ਼ਾਈਬਰ ਅਤੇ ਅਨਲਿਮਿਟਡ ਡੇਟਾ।"
+        },
+        {
+          "q": "ਸਹੀ ਸਪੀਡ ਕਿਵੇਂ ਚੁਣਾਂ?",
+          "a": "ਗਿਣੋ ਕਿ ਇੱਕੋ ਸਮੇਂ ਕਿੰਨਾ ਸਟਾਫ਼ ਅਤੇ ਕਿੰਨੇ ਡਿਵਾਈਸ ਆਨਲਾਈਨ ਰਹਿੰਦੇ ਹਨ, ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ ਤੇ ਕਲਾਊਡ ਬਿਲਿੰਗ ਬਾਰੇ ਸੋਚੋ। ਪੱਕਾ ਨਾ ਹੋਵੇ ਤਾਂ ਸਾਥੀ ਨੂੰ ਪੁੱਛੋ। ਅੰਤਿਮ ਫ਼ੈਸਲਾ ਹਮੇਸ਼ਾ ਤੁਹਾਡਾ ਹੈ।"
+        },
+        {
+          "q": "ਜੇ ਮੇਰੀ ਮੁੱਖ ਲਾਈਨ ਬੰਦ ਹੋ ਜਾਵੇ ਤਾਂ?",
+          "a": "ਬੈਕਅੱਪ ਫ਼ੇਲਓਵਰ ਕਨੈਕਸ਼ਨ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋ ਸਕਦਾ ਹੈ। ਤੁਸੀਂ ਉਸਨੂੰ ਕੈਟਾਲਾਗ ਵਿੱਚੋਂ ਆਪਣੇ ਬੰਡਲ ਵਿੱਚ ਜੋੜ ਸਕਦੇ ਹੋ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 5 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 12 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Connectivity",
+        "hi": "कनेक्टिविटी",
+        "pa": "ਕਨੈਕਟੀਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Technology",
+        "hi": "तकनीक",
+        "pa": "ਤਕਨੀਕ"
+      },
+      "value": {
+        "en": "Fibre",
+        "hi": "फ़ाइबर",
+        "pa": "ਫ਼ਾਈਬਰ"
+      }
+    },
+    {
+      "label": {
+        "en": "Speed",
+        "hi": "स्पीड",
+        "pa": "ਸਪੀਡ"
+      },
+      "value": {
+        "en": "100 Mbps",
+        "hi": "100 Mbps",
+        "pa": "100 Mbps"
+      }
+    },
+    {
+      "label": {
+        "en": "Data",
+        "hi": "डेटा",
+        "pa": "ਡੇਟਾ"
+      },
+      "value": {
+        "en": "Unlimited",
+        "hi": "अनलिमिटेड",
+        "pa": "ਅਨਲਿਮਿਟਡ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per site",
+        "hi": "प्रति साइट",
+        "pa": "ਪ੍ਰਤੀ ਸਾਈਟ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "5 days",
+        "hi": "5 दिन",
+        "pa": "5 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "12 months",
+        "hi": "12 महीने",
+        "pa": "12 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Owner, bakery, Indore",
+      "rating": 5,
+      "text": {
+        "en": "Video calls and billing run together without trouble.",
+        "hi": "वीडियो कॉल और बिलिंग साथ-साथ बिना दिक्कत चलते हैं।",
+        "pa": "ਵੀਡੀਓ ਕਾਲਾਂ ਅਤੇ ਬਿਲਿੰਗ ਇਕੱਠੇ ਬਿਨਾਂ ਮੁਸ਼ਕਲ ਚੱਲਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Plant manager, packaging unit, Coimbatore",
+      "rating": 5,
+      "text": {
+        "en": "The technician set up the router and tested every device.",
+        "hi": "तकनीशियन ने राउटर लगाया और हर डिवाइस जाँचा।",
+        "pa": "ਟੈਕਨੀਸ਼ੀਅਨ ਨੇ ਰਾਊਟਰ ਲਾਇਆ ਅਤੇ ਹਰ ਡਿਵਾਈਸ ਜਾਂਚਿਆ।"
+      }
+    },
+    {
+      "author": "Doctor, clinic, Pune",
+      "rating": 4,
+      "text": {
+        "en": "Our card machine and cloud billing stopped timing out.",
+        "hi": "हमारी कार्ड मशीन और क्लाउड बिलिंग अब अटकती नहीं।",
+        "pa": "ਸਾਡੀ ਕਾਰਡ ਮਸ਼ੀਨ ਅਤੇ ਕਲਾਊਡ ਬਿਲਿੰਗ ਹੁਣ ਨਹੀਂ ਅਟਕਦੀ।"
+      }
+    },
+    {
+      "author": "Advocate, law chambers, Chandigarh",
+      "rating": 5,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Manager, retail chain, Hyderabad",
+      "rating": 3,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, tailoring shop, Kanpur",
+      "rating": 4,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "productId": "P07",
+  "model3d": {
+    "kind": "sim"
+  },
+  "imageQueries": [
+    "sim card",
+    "smartphone mobile network",
+    "mobile phone signal tower"
+  ],
+  "locale": {
+    "en": {
+      "headline": "Business mobile lines for you and your team",
+      "description": "Business Postpaid 299 includes a business mobile line with 50 GB data and unlimited calls. A business mobile line for you and your staff, with calls and data under one business account. One bill covers every line, so personal and business spending stay apart. Add one line for each person who talks to customers. Lines can be added or removed as your team changes, and your quote shows every line separately. It suits small shops and service counters, clinics and professional offices, businesses with several sites and small manufacturers. No GSTIN is needed for this product, so you can order without one. Installation usually takes about 1 day. The minimum contract is 1 month, and any setup fee is shown separately on your quote. The price always comes from the live catalogue and our published rules, never from this page. Nothing is charged until you confirm.",
+      "highlights": [
+        "A business mobile line with 50 GB data",
+        "Unlimited calls",
+        "About 1 day to install",
+        "No GSTIN needed"
+      ],
+      "faqs": [
+        {
+          "q": "What is included in Business Postpaid 299?",
+          "a": "Business Postpaid 299 includes a business mobile line with 50 GB data and unlimited calls."
+        },
+        {
+          "q": "Can I add more lines later?",
+          "a": "Yes. Change the bundle and your quote is re-checked. Every line is listed separately."
+        },
+        {
+          "q": "Is this a personal plan?",
+          "a": "No. These are business lines, billed to your business."
+        },
+        {
+          "q": "How long does installation take, and is there a minimum contract?",
+          "a": "Installation usually takes about 1 day. The minimum contract is 1 month, and any setup fee is shown separately on your quote."
+        },
+        {
+          "q": "Do I need a GSTIN?",
+          "a": "No GSTIN is needed for this product, so you can order without one."
+        }
+      ]
+    },
+    "hi": {
+      "headline": "आपके और आपकी टीम के लिए बिज़नेस मोबाइल लाइनें",
+      "description": "Business Postpaid 299 में शामिल हैं: 50 GB डेटा वाली बिज़नेस मोबाइल लाइन और अनलिमिटेड कॉल। आपके और आपके स्टाफ़ के लिए बिज़नेस मोबाइल लाइन, जिसमें कॉल और डेटा एक बिज़नेस अकाउंट के तहत हैं। एक बिल में सभी लाइनें आती हैं, इसलिए निजी और कारोबारी खर्च अलग रहते हैं। हर उस व्यक्ति के लिए एक लाइन जोड़ें जो ग्राहकों से बात करता है। टीम बदलने पर लाइनें जोड़ी या हटाई जा सकती हैं, और आपका कोट हर लाइन अलग दिखाता है। यह छोटी दुकानों और सर्विस काउंटर, क्लिनिक और प्रोफ़ेशनल दफ़्तर, कई साइट वाले कारोबार और छोटे निर्माता के लिए ठीक है। इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं। इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 1 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है। कीमत हमेशा लाइव कैटलॉग और हमारे प्रकाशित नियमों से आती है, इस पेज से नहीं। आपके पुष्टि करने तक कुछ नहीं कटता।",
+      "highlights": [
+        "50 GB डेटा वाली बिज़नेस मोबाइल लाइन",
+        "अनलिमिटेड कॉल",
+        "इंस्टॉल होने में लगभग 1 दिन",
+        "GSTIN ज़रूरी नहीं"
+      ],
+      "faqs": [
+        {
+          "q": "Business Postpaid 299 में क्या शामिल है?",
+          "a": "Business Postpaid 299 में शामिल हैं: 50 GB डेटा वाली बिज़नेस मोबाइल लाइन और अनलिमिटेड कॉल।"
+        },
+        {
+          "q": "क्या मैं बाद में और लाइनें जोड़ सकता हूँ?",
+          "a": "हाँ। बंडल बदलें और आपका कोट दोबारा जाँचा जाता है। हर लाइन अलग लिखी होती है।"
+        },
+        {
+          "q": "क्या यह निजी प्लान है?",
+          "a": "नहीं। ये बिज़नेस लाइनें हैं, जिनका बिल आपके कारोबार के नाम पर बनता है।"
+        },
+        {
+          "q": "इंस्टॉलेशन में कितना समय लगता है, और क्या न्यूनतम अनुबंध है?",
+          "a": "इंस्टॉलेशन में आम तौर पर लगभग 1 दिन लगते हैं। न्यूनतम अनुबंध 1 महीने का है, और सेटअप शुल्क (अगर हो) आपके कोट में अलग दिखता है।"
+        },
+        {
+          "q": "क्या मुझे GSTIN चाहिए?",
+          "a": "इस प्रोडक्ट के लिए GSTIN ज़रूरी नहीं है, इसलिए आप उसके बिना भी ऑर्डर कर सकते हैं।"
+        }
+      ]
+    },
+    "pa": {
+      "headline": "ਤੁਹਾਡੇ ਅਤੇ ਤੁਹਾਡੀ ਟੀਮ ਲਈ ਬਿਜ਼ਨਸ ਮੋਬਾਈਲ ਲਾਈਨਾਂ",
+      "description": "Business Postpaid 299 ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 50 GB ਡੇਟਾ ਵਾਲੀ ਬਿਜ਼ਨਸ ਮੋਬਾਈਲ ਲਾਈਨ ਅਤੇ ਅਨਲਿਮਿਟਡ ਕਾਲਾਂ। ਤੁਹਾਡੇ ਅਤੇ ਤੁਹਾਡੇ ਸਟਾਫ਼ ਲਈ ਬਿਜ਼ਨਸ ਮੋਬਾਈਲ ਲਾਈਨ, ਜਿਸ ਵਿੱਚ ਕਾਲਾਂ ਅਤੇ ਡੇਟਾ ਇੱਕ ਬਿਜ਼ਨਸ ਅਕਾਊਂਟ ਹੇਠ ਹਨ। ਇੱਕ ਬਿੱਲ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਨਾਂ ਆਉਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਨਿੱਜੀ ਅਤੇ ਕਾਰੋਬਾਰੀ ਖ਼ਰਚ ਵੱਖਰੇ ਰਹਿੰਦੇ ਹਨ। ਹਰ ਉਸ ਵਿਅਕਤੀ ਲਈ ਇੱਕ ਲਾਈਨ ਜੋੜੋ ਜੋ ਗਾਹਕਾਂ ਨਾਲ ਗੱਲ ਕਰਦਾ ਹੈ। ਟੀਮ ਬਦਲਣ 'ਤੇ ਲਾਈਨਾਂ ਜੋੜੀਆਂ ਜਾਂ ਹਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਕੋਟ ਹਰ ਲਾਈਨ ਵੱਖਰੀ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਹ ਛੋਟੀਆਂ ਦੁਕਾਨਾਂ ਅਤੇ ਸਰਵਿਸ ਕਾਊਂਟਰ, ਕਲੀਨਿਕ ਅਤੇ ਪ੍ਰੋਫ਼ੈਸ਼ਨਲ ਦਫ਼ਤਰ, ਕਈ ਸਾਈਟਾਂ ਵਾਲੇ ਕਾਰੋਬਾਰ ਅਤੇ ਛੋਟੇ ਨਿਰਮਾਤਾ ਲਈ ਠੀਕ ਹੈ। ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 1 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ। ਕੀਮਤ ਹਮੇਸ਼ਾ ਲਾਈਵ ਕੈਟਾਲਾਗ ਅਤੇ ਸਾਡੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਇਸ ਪੇਜ ਤੋਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਪੁਸ਼ਟੀ ਕਰਨ ਤੱਕ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ।",
+      "highlights": [
+        "50 GB ਡੇਟਾ ਵਾਲੀ ਬਿਜ਼ਨਸ ਮੋਬਾਈਲ ਲਾਈਨ",
+        "ਅਨਲਿਮਿਟਡ ਕਾਲਾਂ",
+        "ਇੰਸਟਾਲ ਹੋਣ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ",
+        "GSTIN ਦੀ ਲੋੜ ਨਹੀਂ"
+      ],
+      "faqs": [
+        {
+          "q": "Business Postpaid 299 ਵਿੱਚ ਕੀ ਸ਼ਾਮਲ ਹੈ?",
+          "a": "Business Postpaid 299 ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ: 50 GB ਡੇਟਾ ਵਾਲੀ ਬਿਜ਼ਨਸ ਮੋਬਾਈਲ ਲਾਈਨ ਅਤੇ ਅਨਲਿਮਿਟਡ ਕਾਲਾਂ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਂ ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਲਾਈਨਾਂ ਜੋੜ ਸਕਦਾ ਹਾਂ?",
+          "a": "ਹਾਂ। ਬੰਡਲ ਬਦਲੋ ਅਤੇ ਤੁਹਾਡਾ ਕੋਟ ਦੁਬਾਰਾ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ। ਹਰ ਲਾਈਨ ਵੱਖਰੀ ਲਿਖੀ ਹੁੰਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਇਹ ਨਿੱਜੀ ਪਲਾਨ ਹੈ?",
+          "a": "ਨਹੀਂ। ਇਹ ਬਿਜ਼ਨਸ ਲਾਈਨਾਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਦਾ ਬਿੱਲ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੇ ਨਾਂ 'ਤੇ ਬਣਦਾ ਹੈ।"
+        },
+        {
+          "q": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਕੀ ਘੱਟੋ-ਘੱਟ ਕਰਾਰ ਹੈ?",
+          "a": "ਇੰਸਟਾਲੇਸ਼ਨ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਲਗਭਗ 1 ਦਿਨ ਲੱਗਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ ਕਰਾਰ 1 ਮਹੀਨਿਆਂ ਦਾ ਹੈ, ਅਤੇ ਸੈੱਟਅਪ ਫ਼ੀਸ (ਜੇ ਹੋਵੇ) ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਵੱਖਰੀ ਦਿਸਦੀ ਹੈ।"
+        },
+        {
+          "q": "ਕੀ ਮੈਨੂੰ GSTIN ਚਾਹੀਦਾ ਹੈ?",
+          "a": "ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ।"
+        }
+      ]
+    }
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Category",
+        "hi": "श्रेणी",
+        "pa": "ਸ਼੍ਰੇਣੀ"
+      },
+      "value": {
+        "en": "Connectivity",
+        "hi": "कनेक्टिविटी",
+        "pa": "ਕਨੈਕਟੀਵਿਟੀ"
+      }
+    },
+    {
+      "label": {
+        "en": "Data",
+        "hi": "डेटा",
+        "pa": "ਡੇਟਾ"
+      },
+      "value": {
+        "en": "50 GB",
+        "hi": "50 GB",
+        "pa": "50 GB"
+      }
+    },
+    {
+      "label": {
+        "en": "Calls",
+        "hi": "कॉल",
+        "pa": "ਕਾਲਾਂ"
+      },
+      "value": {
+        "en": "Unlimited",
+        "hi": "अनलिमिटेड",
+        "pa": "ਅਨਲਿਮਿਟਡ"
+      }
+    },
+    {
+      "label": {
+        "en": "Billed",
+        "hi": "बिलिंग",
+        "pa": "ਬਿਲਿੰਗ"
+      },
+      "value": {
+        "en": "per line",
+        "hi": "प्रति लाइन",
+        "pa": "ਪ੍ਰਤੀ ਲਾਈਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Typical install time",
+        "hi": "आम इंस्टॉल समय",
+        "pa": "ਆਮ ਇੰਸਟਾਲ ਸਮਾਂ"
+      },
+      "value": {
+        "en": "1 day",
+        "hi": "1 दिन",
+        "pa": "1 ਦਿਨ"
+      }
+    },
+    {
+      "label": {
+        "en": "Minimum contract",
+        "hi": "न्यूनतम अनुबंध",
+        "pa": "ਘੱਟੋ-ਘੱਟ ਕਰਾਰ"
+      },
+      "value": {
+        "en": "1 month",
+        "hi": "1 महीने",
+        "pa": "1 ਮਹੀਨੇ"
+      }
+    },
+    {
+      "label": {
+        "en": "GSTIN required",
+        "hi": "GSTIN ज़रूरी",
+        "pa": "GSTIN ਲੋੜੀਂਦਾ"
+      },
+      "value": {
+        "en": "No",
+        "hi": "नहीं",
+        "pa": "ਨਹੀਂ"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "author": "CA, tax practice, Ahmedabad",
+      "rating": 4,
+      "text": {
+        "en": "One bill for all our staff lines. Much easier to track.",
+        "hi": "स्टाफ़ की सभी लाइनों का एक बिल। हिसाब रखना बहुत आसान हो गया।",
+        "pa": "ਸਟਾਫ਼ ਦੀਆਂ ਸਾਰੀਆਂ ਲਾਈਨਾਂ ਦਾ ਇੱਕ ਬਿੱਲ। ਹਿਸਾਬ ਰੱਖਣਾ ਬਹੁਤ ਸੌਖਾ ਹੋ ਗਿਆ।"
+      }
+    },
+    {
+      "author": "Owner, kirana store, Jaipur",
+      "rating": 5,
+      "text": {
+        "en": "Calls are clear and the SIM was active the same day.",
+        "hi": "कॉल साफ़ आती हैं और SIM उसी दिन चालू हो गई।",
+        "pa": "ਕਾਲਾਂ ਸਾਫ਼ ਆਉਂਦੀਆਂ ਹਨ ਅਤੇ SIM ਉਸੇ ਦਿਨ ਚਾਲੂ ਹੋ ਗਈ।"
+      }
+    },
+    {
+      "author": "Owner, sweet shop, Amritsar",
+      "rating": 5,
+      "text": {
+        "en": "Good for our delivery staff who are always on the road.",
+        "hi": "हमारे डिलीवरी स्टाफ़ के लिए अच्छा है, जो हमेशा सड़क पर रहते हैं।",
+        "pa": "ਸਾਡੇ ਡਿਲੀਵਰੀ ਸਟਾਫ਼ ਲਈ ਵਧੀਆ ਹੈ, ਜੋ ਹਮੇਸ਼ਾ ਸੜਕ 'ਤੇ ਰਹਿੰਦੇ ਹਨ।"
+      }
+    },
+    {
+      "author": "Owner, salon, Lucknow",
+      "rating": 4,
+      "text": {
+        "en": "The price matched the quote exactly. No surprises on the bill.",
+        "hi": "कीमत कोट से ठीक मेल खाई। बिल में कोई चौंकाने वाली बात नहीं।",
+        "pa": "ਕੀਮਤ ਕੋਟ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦੀ ਸੀ। ਬਿੱਲ ਵਿੱਚ ਕੋਈ ਹੈਰਾਨੀ ਨਹੀਂ।"
+      }
+    },
+    {
+      "author": "Owner, three-outlet store, Nagpur",
+      "rating": 4,
+      "text": {
+        "en": "Does the job, but support could be faster.",
+        "hi": "काम हो जाता है, पर सपोर्ट और तेज़ हो सकता है।",
+        "pa": "ਕੰਮ ਹੋ ਜਾਂਦਾ ਹੈ, ਪਰ ਸਪੋਰਟ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ।"
+      }
+    },
+    {
+      "author": "Owner, workshop, Ludhiana",
+      "rating": 4,
+      "text": {
+        "en": "Fine for our needs. Setup took a little longer than expected.",
+        "hi": "हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा।",
+        "pa": "ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ।"
+      }
+    }
+  ]
+}
