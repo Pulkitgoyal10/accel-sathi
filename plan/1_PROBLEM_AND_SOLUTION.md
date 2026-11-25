@@ -32,11 +32,13 @@ Two further leaks compound the above:
 
 ## 3. The solution — design principle
 
-**Explain, Decide, Forget.**
+**Explain, Decide, Remember only with consent.**
 
 - **Explain** — an AI layer (Gemini, with a template fallback) narrates what's happening, in the user's language, in plain words. It never has write access to a price, an eligibility result, or a KYC outcome.
-- **Decide** — a deterministic, versioned rules engine in plain TypeScript computes every eligibility check, every price, every KYC cross-check result. Every decision returns a named rule ID, a rule version, and a human-readable reason — never a bare true/false.
-- **Forget** — the server stores nothing about the person. State lives in the browser tab (`sessionStorage`) and in short-lived signed tokens (2-hour life). No accounts, no customer database.
+- **Decide** — a deterministic, versioned rules engine in plain TypeScript computes every eligibility check, every price, every KYC cross-check result. Every decision returns a named rule ID, a rule version, and a human-readable reason — never a bare true/false. Prices and eligibility come only from the catalogue and the rules, and every order and payment recomputes them.
+- **Remember only with consent** — a visitor is a guest by default. An account is offered, never forced before checkout, and the journey up to a price needs none. If the visitor chooses to save something, we keep the minimum: phone and email encrypted at rest with a separate hash for lookup, and the GSTIN stored masked (first 2, nine bullets, last 4) plus a hash, never in full. Each stored purpose has a record in a consent ledger, and the visitor can export and delete their data. Documents are never stored as images; only the extracted fields are kept, and they expire after 30 days.
+
+**Status, stated honestly.** This is the principle v2 builds to. The deployed `v1-demo-stable` still stores nothing about the person: state lives in the browser tab (`sessionStorage`) and in short-lived signed tokens (2-hour life). The database, the optional account, the consent ledger, and export and delete are built in the v2 phases (V1 data platform, V3 accounts and the Privacy Center) and are described here as the design, not as shipped features, until those tasks are marked done in `plan/v2/PROGRESS.md`.
 
 This principle is the direct, defensible answer to the hardest objection a judge can raise: **how do you strip choices from a customer legally and explainably, without an opaque AI making the call.** The rules engine, not the model, makes every compliance-relevant decision, and every exclusion a user sees can be traced to a specific rule and its legal or policy basis (see section 6).
 

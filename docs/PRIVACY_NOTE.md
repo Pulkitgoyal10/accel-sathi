@@ -6,9 +6,17 @@
 
 ---
 
-### In Plain Words: We Do Not Store Personal Data
+### In Plain Words: We Remember Only With Your Consent
 
-Accel Sathi is designed under the **&ldquo;Explain, Decide, Forget&rdquo;** architecture. The server has **zero database of people**, zero user accounts, and zero saved documents. State lives entirely within your browser tab during your session. When you close the tab, your journey data vanishes.
+Accel Sathi follows the principle **&ldquo;Explain, Decide, Remember only with consent&rdquo;**. You are a guest by default. An account is offered, never forced before checkout, and you can get to a price without one. We keep something about you only if you choose to save it, and only for the purpose you agreed to.
+
+**What is true today.** The deployed prototype (`v1-demo-stable`) still stores **nothing** about you on the server: no database of people, no accounts, no saved documents. State lives in your browser tab and disappears when you close it. The account, saved data and Privacy Center described below are built in version 2 and apply only once they are live; until then this notice's &ldquo;Server Storage: zero&rdquo; line below is the one that holds.
+
+**What version 2 will do, if you choose to save:**
+- **Minimum data.** Phone and email are encrypted when stored, with a separate one-way hash used only to find your record. A GSTIN is stored masked (first 2 characters, nine bullets, last 4) plus a hash, never in full.
+- **A consent record for every purpose.** Each thing we keep has an entry saying what, why, when and which version of this notice you agreed to. No consent, no storage.
+- **Export and delete.** You can download your data and delete it from the product.
+- **No document images.** We never store a document as an image. Only the fields read from it are kept, and they expire automatically after **30 days**.
 
 ---
 
@@ -36,7 +44,7 @@ Every piece of data serves one specific, immediate purpose:
 
 ### 4. How to Delete Your Data
 
-Because no data is stored on our servers, deletion is instantaneous:
+Today, because no data is stored on our servers, deletion is instantaneous. (In version 2, saved data is also deletable from the Privacy Center.)
 - Simply close your browser tab, or tap **&ldquo;Reset Journey&rdquo;**.
 - All journey data, answers, and temporary tokens are immediately purged from your device.
 
@@ -45,7 +53,7 @@ Because no data is stored on our servers, deletion is instantaneous:
 Under the DPDP Act 2023:
 - **Prior, Explicit Consent:** In Step 4, you must check separate, un-ticked boxes before any document analysis occurs.
 - **Purpose Limitation:** Your data is never cross-sold, shared with data brokers, or used to train third-party machine learning models.
-- **Right to Withdraw:** You may withdraw consent at any point by closing the session.
+- **Right to Withdraw:** You may withdraw consent at any point by closing the session. In version 2, you can also withdraw any saved consent in the Privacy Center, and the data held for it is removed.
 
 ### 6. What is Real vs. What is Simulated
 
