@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { parseCatalogue, type Product } from "@/domain/catalogue";
+import { quote } from "@/domain/quote";
 import {
   ADDON_SLOTS,
   addonCandidates,
@@ -73,6 +74,29 @@ describe("domain/addonCandidates", () => {
       const line = next.items.find((i) => i.productId === addon.productId)!;
       expect(line.unitPriceInr).toBe(addon.unitPriceInr);
       expect(line.quantity).toBe(addon.quantity);
+    }
+  });
+
+  it("each card's monthly, setup and term figures equal what the re-quote actually changes", () => {
+    const clinicBundle = buildBundle(clinic, { categories: ["Connectivity"] }, { catalogue, priceMode: "mid" });
+    for (const [profile, bundle] of [[kirana, kiranaBundle()], [clinic, clinicBundle]] as const) {
+      const before = quote(bundle);
+      for (const addon of addonCandidates(profile, bundle, catalogue)) {
+        const next = buildBundle(
+          profile,
+          { productIds: [...bundle.items.map((i) => i.productId), addon.productId] },
+          { catalogue, priceMode: "mid" },
+        );
+        const after = quote(next);
+        expect(after.monthlyTotalInr - before.monthlyTotalInr, addon.productId).toBe(addon.addedMonthlyInr);
+        expect(after.oneTimeSetupInr - before.oneTimeSetupInr, addon.productId).toBe(addon.addedSetupInr);
+        expect(after.contractMonths, addon.productId).toBe(addon.contractMonthsAfter);
+        expect(before.contractMonths, addon.productId).toBe(addon.contractMonthsNow);
+        if (addon.alsoAdds) {
+          const dep = next.items.find((i) => i.productId === addon.alsoAdds!.productId)!;
+          expect(dep.totalMonthlyInr).toBe(addon.alsoAdds.monthlyInr);
+        }
+      }
     }
   });
 

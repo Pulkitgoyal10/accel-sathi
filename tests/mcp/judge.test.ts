@@ -69,7 +69,8 @@ describe("judge MCP tools", () => {
   });
 });
 
-describe("judge MCP boundary", () => {
+// Starting an ESLint engine cold takes 4-7 s under full-suite load; the 5 s default flaked.
+describe("judge MCP boundary", { timeout: 30_000 }, () => {
   it("src/domain cannot import from mcp/", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(

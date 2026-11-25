@@ -486,6 +486,7 @@ export function Step3Quote({
                   </div>
                   <p className="text-[11px] text-[var(--color-muted)] mt-0.5" data-testid="addon-price">
                     {t("receipt.addonPrice", {
+                      total: formatInr(addon.addedMonthlyInr),
                       price: formatInr(addon.unitPriceInr),
                       unit: addon.unit,
                       qty: addon.quantity,
@@ -493,7 +494,21 @@ export function Step3Quote({
                   </p>
                   {addon.alsoAdds && (
                     <p className="text-[11px] font-semibold text-[var(--color-warning)] mt-0.5" data-testid="addon-also-adds">
-                      {t("receipt.addonAlsoAdds", { name: addon.alsoAdds.productName })}
+                      {t("receipt.addonAlsoAdds", {
+                        name: addon.alsoAdds.productName,
+                        price: formatInr(addon.alsoAdds.monthlyInr),
+                      })}
+                    </p>
+                  )}
+                  {/* Disclose every effect of the tap before it happens: setup fee and term. */}
+                  {addon.addedSetupInr > 0 && (
+                    <p className="text-[11px] font-semibold text-[var(--color-warning)] mt-0.5" data-testid="addon-setup">
+                      {t("receipt.addonSetup", { amount: formatInr(addon.addedSetupInr) })}
+                    </p>
+                  )}
+                  {addon.contractMonthsAfter > addon.contractMonthsNow && (
+                    <p className="text-[11px] font-semibold text-[var(--color-warning)] mt-0.5" data-testid="addon-term">
+                      {t("receipt.addonTerm", { after: addon.contractMonthsAfter, now: addon.contractMonthsNow })}
                     </p>
                   )}
                 </div>

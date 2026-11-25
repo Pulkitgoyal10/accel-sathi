@@ -285,8 +285,10 @@ Added or changed in task R2a (2026-11-25). Hindi and Punjabi below are machine-d
 
 | Key / source | English (EN) | Hindi (हिन्दी) | Punjabi (ਪੰਜਾਬੀ) | Status |
 | --- | --- | --- | --- | --- |
-| receipt.addonPrice | +{price}/month ({unit}, × {qty}) | +{price}/महीना ({unit}, × {qty}) | +{price}/ਮਹੀਨਾ ({unit}, × {qty}) | pending review |
-| receipt.addonAlsoAdds | Also adds {name} (rule R_DEP) | साथ में {name} भी जुड़ेगा (नियम R_DEP) | ਨਾਲ {name} ਵੀ ਜੁੜੇਗਾ (ਨਿਯਮ R_DEP) | pending review |
+| receipt.addonPrice | +{total}/month ({price} {unit} × {qty}) | +{total}/महीना ({price} {unit} × {qty}) | +{total}/ਮਹੀਨਾ ({price} {unit} × {qty}) | pending review (changed: total first) |
+| receipt.addonAlsoAdds | Also adds {name}, +{price}/month (rule R_DEP) | साथ में {name} भी जुड़ेगा, +{price}/महीना (नियम R_DEP) | ਨਾਲ {name} ਵੀ ਜੁੜੇਗਾ, +{price}/ਮਹੀਨਾ (ਨਿਯਮ R_DEP) | pending review (changed: price added) |
+| receipt.addonSetup | +{amount} one-time setup | +{amount} एक बार का सेटअप शुल्क | +{amount} ਇੱਕ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ ਖਰਚਾ | pending review (new) |
+| receipt.addonTerm | Contract becomes {after} months (now {now}) | अनुबंध {after} महीने का हो जाएगा (अभी {now} महीने) | ਇਕਰਾਰਨਾਮਾ {after} ਮਹੀਨਿਆਂ ਦਾ ਹੋ ਜਾਵੇਗਾ (ਹੁਣ {now} ਮਹੀਨੇ) | pending review (new) |
 | receipt.rulesUpdated | Updated by rules: {rules} | नियमों से अपडेट: {rules} | ਨਿਯਮਾਂ ਨਾਲ ਅੱਪਡੇਟ: {rules} | pending review |
 | receipt.rulesUnchanged | Re-quoted by the rules; no rule outcome changed | नियमों ने कोटेशन फिर से बनाया; किसी नियम का नतीजा नहीं बदला | ਨਿਯਮਾਂ ਨੇ ਕੋਟੇਸ਼ਨ ਮੁੜ ਬਣਾਇਆ; ਕਿਸੇ ਨਿਯਮ ਦਾ ਨਤੀਜਾ ਨਹੀਂ ਬਦਲਿਆ | pending review |
 | receipt.addonError | Could not update the quote. Your previous bundle is unchanged. | कोटेशन अपडेट नहीं हो सका। आपका पिछला बंडल वैसा ही है। | ਕੋਟੇਸ਼ਨ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡਾ ਪਿਛਲਾ ਪੈਕੇਜ ਉਵੇਂ ਹੀ ਹੈ। | pending review |

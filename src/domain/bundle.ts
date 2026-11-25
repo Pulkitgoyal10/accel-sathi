@@ -147,6 +147,14 @@ export function getProductPrice(product: Product, mode: "mid" | "min" | "max" = 
 }
 
 /**
+ * One-time setup fee for a bundle line. Shared by buildBundle and addonCandidates so the
+ * add-on card shows exactly the setup fee a re-quote would add.
+ */
+export function setupFeeFor(product: Product, profile: BusinessProfile): number {
+  return product.oneTimeSetupInr * (product.unit.includes("per site") ? profile.numSites : 1);
+}
+
+/**
  * R_DEP auto-add: the cheapest eligible product from `product.requiresOneOf`, or null.
  * Shared by buildBundle and addonCandidates so the add-on card discloses exactly what
  * a re-quote would add.
@@ -231,7 +239,7 @@ export function buildBundle(
       quantity: qty,
       unitPriceInr: unitPrice,
       totalMonthlyInr: unitPrice * qty,
-      oneTimeSetupInr: product.oneTimeSetupInr * (product.unit.includes("per site") ? profile.numSites : 1),
+      oneTimeSetupInr: setupFeeFor(product, profile),
       minContractMonths: product.minContractMonths,
       typicalInstallDays: product.typicalInstallDays,
       reason,
@@ -312,7 +320,7 @@ export function buildBundle(
           quantity: qty,
           unitPriceInr: bestPrice,
           totalMonthlyInr: bestPrice * qty,
-          oneTimeSetupInr: best.oneTimeSetupInr * (best.unit.includes("per site") ? profile.numSites : 1),
+          oneTimeSetupInr: setupFeeFor(best, profile),
           minContractMonths: best.minContractMonths,
           typicalInstallDays: best.typicalInstallDays,
           reason: `Added automatically as prerequisite connectivity base for ${product.productName}`,
@@ -396,7 +404,14 @@ export interface AddonCandidate {
   /** Unit price at the bundle's price mode (same getProductPrice as buildBundle). */
   unitPriceInr: number;
   /** What R_DEP would auto-add because no prerequisite is in the bundle, if anything. */
-  alsoAdds?: { productId: string; productName: string };
+  alsoAdds?: { productId: string; productName: string; monthlyInr: number };
+  /** Everything one tap adds to the monthly total: this product plus any R_DEP line. */
+  addedMonthlyInr: number;
+  /** One-time setup fee one tap adds (this product plus any R_DEP line). */
+  addedSetupInr: number;
+  /** Contract term (months) before and after the tap; differs when the add-on has a longer minimum. */
+  contractMonthsNow: number;
+  contractMonthsAfter: number;
 }
 
 /**
@@ -415,27 +430,49 @@ export function addonCandidates(
   const catalogueMap = new Map<string, Product>(catalogue.map(p => [p.productId, p]));
   const inBundle = new Set(bundle.items.map(i => i.productId));
   const out: AddonCandidate[] = [];
+  // Same term rule as buildBundle (max of minContractMonths) and quote() (12 when empty).
+  const termOf = (months: number[]) => {
+    const m = months.length > 0 ? Math.max(...months) : 0;
+    return m > 0 ? m : 12;
+  };
+  const currentTerms = bundle.items.map(i => i.minContractMonths);
 
   for (const product of catalogue) {
     if (!slots.includes(product.slot) || inBundle.has(product.productId)) continue;
     if (!evaluate(product, profile, { checkDependencies: false }).eligible) continue;
 
     let alsoAdds: AddonCandidate["alsoAdds"];
+    let prereq: Product | undefined;
     const deps = product.requiresOneOf ?? [];
     if (deps.length > 0 && !deps.some(id => inBundle.has(id))) {
       const pick = pickPrerequisite(product, profile, catalogueMap, priceMode);
       if (!pick) continue;
-      alsoAdds = { productId: pick.product.productId, productName: pick.product.productName };
+      prereq = pick.product;
+      alsoAdds = {
+        productId: pick.product.productId,
+        productName: pick.product.productName,
+        monthlyInr: pick.price * calculateQuantity(pick.product, profile),
+      };
     }
 
+    const quantity = calculateQuantity(product, profile);
+    const unitPriceInr = getProductPrice(product, priceMode);
     out.push({
       productId: product.productId,
       productName: product.productName,
       slot: product.slot,
       unit: product.unit,
-      quantity: calculateQuantity(product, profile),
-      unitPriceInr: getProductPrice(product, priceMode),
+      quantity,
+      unitPriceInr,
       ...(alsoAdds ? { alsoAdds } : {}),
+      addedMonthlyInr: unitPriceInr * quantity + (alsoAdds?.monthlyInr ?? 0),
+      addedSetupInr: setupFeeFor(product, profile) + (prereq ? setupFeeFor(prereq, profile) : 0),
+      contractMonthsNow: termOf(currentTerms),
+      contractMonthsAfter: termOf([
+        ...currentTerms,
+        product.minContractMonths,
+        ...(prereq ? [prereq.minContractMonths] : []),
+      ]),
     });
   }
 

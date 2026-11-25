@@ -210,9 +210,9 @@ describe("Step3Quote add-ons: rendered from the API, re-quoted by rules", () => 
     for (const a of initial.addons) {
       const card = screen.getByTestId(`addon-${a.productId}`);
       expect(within(card).getByTestId("addon-name")).toHaveTextContent(a.productName);
-      expect(within(card).getByTestId("addon-price")).toHaveTextContent(`+${inr(a.unitPriceInr)}/month (${a.unit}, × ${a.quantity})`);
+      expect(within(card).getByTestId("addon-price")).toHaveTextContent(`+${inr(a.addedMonthlyInr)}/month (${inr(a.unitPriceInr)} ${a.unit} × ${a.quantity})`);
       if (a.alsoAdds) {
-        expect(within(card).getByTestId("addon-also-adds")).toHaveTextContent(`Also adds ${a.alsoAdds.productName} (rule R_DEP)`);
+        expect(within(card).getByTestId("addon-also-adds")).toHaveTextContent(`Also adds ${a.alsoAdds.productName}, +${inr(a.alsoAdds.monthlyInr)}/month (rule R_DEP)`);
       } else {
         expect(within(card).queryByTestId("addon-also-adds")).toBeNull();
       }
@@ -255,6 +255,36 @@ describe("Step3Quote add-ons: rendered from the API, re-quoted by rules", () => 
     const line = lastResponse!.bundle.items.find((i) => i.productId === cctv.productId)!;
     expect(line.unitPriceInr).toBe(cctv.unitPriceInr);
     expect(lastResponse!.bundle.monthlyTotalInr - initial.bundle.monthlyTotalInr).toBe(line.totalMonthlyInr);
+  });
+
+  it("every card discloses, before the tap, exactly what the re-quote then adds: monthly, setup fee and term", async () => {
+    const initial = renderKirana();
+    for (const a of initial.addons) {
+      const card = screen.getByTestId(`addon-${a.productId}`);
+      if (a.addedSetupInr > 0) {
+        expect(within(card).getByTestId("addon-setup")).toHaveTextContent(`+${inr(a.addedSetupInr)} one-time setup`);
+      } else {
+        expect(within(card).queryByTestId("addon-setup")).toBeNull();
+      }
+      if (a.contractMonthsAfter > a.contractMonthsNow) {
+        expect(within(card).getByTestId("addon-term")).toHaveTextContent(`Contract becomes ${a.contractMonthsAfter} months (now ${a.contractMonthsNow})`);
+      } else {
+        expect(within(card).queryByTestId("addon-term")).toBeNull();
+      }
+    }
+
+    // CCTV on the AirFiber kirana: the card must announce the setup fee and the longer term.
+    const cctv = initial.addons.find((a) => a.slot === "cctv")!;
+    expect(cctv.addedSetupInr).toBeGreaterThan(0);
+    expect(cctv.contractMonthsAfter).toBeGreaterThan(cctv.contractMonthsNow);
+    const before = quote(initial.bundle);
+    fireEvent.click(screen.getByTestId(`addon-${cctv.productId}`));
+    await waitFor(() => expect(screen.getByTestId(`addon-${cctv.productId}`)).toHaveAttribute("aria-pressed", "true"));
+    const after = lastResponse!.quote;
+    expect(after.monthlyTotalInr - before.monthlyTotalInr).toBe(cctv.addedMonthlyInr);
+    expect(after.oneTimeSetupInr - before.oneTimeSetupInr).toBe(cctv.addedSetupInr);
+    expect(after.contractMonths).toBe(cctv.contractMonthsAfter);
+    expect(before.contractMonths).toBe(cctv.contractMonthsNow);
   });
 
   it("shows an error and keeps the bundle when the re-quote fails", async () => {
