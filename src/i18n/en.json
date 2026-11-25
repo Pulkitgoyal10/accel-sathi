@@ -528,5 +528,21 @@
     "trustLink": "How the trust model works →",
     "trustCtaTitle": "Don't take our word for it",
     "trustCta": "Try to break it yourself: four live attacks →"
+  },
+  "journeyNav": {
+    "back": "Go back",
+    "startOver": "Start over",
+    "startOverTitle": "Start over?",
+    "startOverBody": "This clears your answers and any order on this phone and takes you back to step 1.",
+    "startOverConfirm": "Yes, start over",
+    "cancel": "Keep my answers",
+    "goBackTo": "Go back to {step}",
+    "startNewOrder": "Start a new order",
+    "orderLocked": "Your order is placed. This step is now read-only.",
+    "resumeTitle": "Continue your order",
+    "resumeStep": "Step {step} of 5",
+    "resumeCta": "Continue",
+    "stepOf": "Step {step} of 5",
+    "loading": "Loading your journey"
   }
 }

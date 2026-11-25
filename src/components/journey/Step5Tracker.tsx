@@ -35,6 +35,10 @@ interface Step5TrackerProps {
   /** Business segment (micro|prof|multi|mfg), sent only for the anonymous demand signal. */
   segment?: string;
   onBackToKyc: () => void;
+  /** Called once an order exists (placed now, or restored from this tab). */
+  onOrderPlaced?: () => void;
+  /** Clears the journey and returns to S1. Shown instead of "Back to KYC" once an order exists. */
+  onStartNewOrder?: () => void;
   onHandoffClick: () => void;
 }
 
@@ -56,6 +60,8 @@ export function Step5Tracker({
   tradeName,
   segment,
   onBackToKyc,
+  onOrderPlaced,
+  onStartNewOrder,
   onHandoffClick: _onHandoffClick
 }: Step5TrackerProps) {
   const { t } = useLocale();
@@ -89,10 +95,13 @@ export function Step5Tracker({
           const parsed = JSON.parse(saved);
           if (parsed?.orderId && parsed?.tracker) {
             setOrderData(parsed);
+            onOrderPlaced?.();
           }
         } catch {}
       }
     }
+    // Runs once on mount; the callback only reports a restored order to the journey page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Demo speed timer: cycles through milestones 0 -> 1 -> 2 -> 3 every 2.5 seconds
@@ -144,6 +153,7 @@ export function Step5Tracker({
         };
 
         setOrderData(orderSummary);
+        onOrderPlaced?.();
         if (typeof window !== "undefined") {
           sessionStorage.setItem("accel_sathi_order", JSON.stringify(orderSummary));
         }
@@ -619,12 +629,14 @@ export function Step5Tracker({
         </div>
       </div>
 
-      {/* Back to KYC button */}
+      {/* Once an order exists there is no way back to KYC: start a new order instead. */}
       <button
-        onClick={onBackToKyc}
+        type="button"
+        data-testid="start-new-order"
+        onClick={onStartNewOrder}
         className="w-full py-2.5 text-xs font-semibold text-[#5B6475] hover:text-[#0F1A2E] text-center transition-colors min-h-[44px] flex items-center justify-center"
       >
-        ← {t("step5_tracker.btnBackKyc")}
+        {t("journeyNav.startNewOrder")}
       </button>
     </div>
   );

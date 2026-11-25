@@ -33,7 +33,7 @@ test.describe("browse: GST-free quick browse", () => {
     await first.getByRole("button", { name: "Pick this" }).click();
 
     // S1 still runs, GSTIN optional.
-    await expect(page).toHaveURL(/\/journey$/);
+    await expect(page).toHaveURL(/\/journey([?]step=1)?$/);
     await page.getByRole("button", { name: "I don't have a GSTIN" }).click();
     await page.getByRole("button", { name: "Continue to Advisor" }).click();
 

@@ -56,6 +56,8 @@ interface Step2AdvisorProps {
   onProceedToQuote: (result: AdvisorResultPayload) => void;
   onBack: () => void;
   onHandoffClick: () => void;
+  /** Called whenever an answer changes, so the journey can keep them when the visitor goes back. */
+  onAnswersChange?: (answers: AdvisorAnswers) => void;
 }
 
 // Minimal browser speech recognition interface to avoid any
@@ -104,6 +106,7 @@ export function Step2Advisor({
   onProceedToQuote,
   onBack,
   onHandoffClick,
+  onAnswersChange,
 }: Step2AdvisorProps) {
   const { locale, t } = useLocale();
   const formatInr = (n: number) =>
@@ -128,6 +131,21 @@ export function Step2Advisor({
   const [privacyNoticeVisible, setPrivacyNoticeVisible] = useState(false);
   const recognitionRef = useRef<ISpeechRecognitionInstance | null>(null);
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Report answers upward (E1): going back and forward must keep them.
+  useEffect(() => {
+    onAnswersChange?.({
+      businessType,
+      segment: initialAnswers.segment,
+      employeeCount,
+      numSites,
+      needsCategories: needs,
+      currentSetup: currentInternet,
+      monthlySpend: spend,
+      freeText,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [businessType, employeeCount, numSites, needs, currentInternet, spend, freeText]);
 
   // Loading & generation state
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -428,6 +446,7 @@ export function Step2Advisor({
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setBusinessType(opt.id)}
                   className={`text-left text-xs p-3 rounded-xl border-2 transition-all min-h-[48px] flex items-center justify-between ${
                     selected
@@ -465,6 +484,7 @@ export function Step2Advisor({
                 <button
                   key={opt.val}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setEmployeeCount(opt.val)}
                   className={`text-xs px-3.5 py-2.5 rounded-full border-2 transition-all min-h-[44px] flex items-center gap-1.5 ${
                     selected

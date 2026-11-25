@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { DemoBanner } from "@/components/ui/DemoBanner";
 import { DemoMenu } from "@/components/demo/DemoMenu";
+import { JourneyBackButton, JourneyOverflowMenu } from "@/components/journey/JourneyHeaderControls";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import type { TranslationKey } from "@/lib/i18n";
@@ -31,11 +32,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Top bar */}
       <header className="sticky top-0 z-30 bg-white border-b border-[var(--color-border)] shadow-sm">
         <div className="container flex h-14 items-center justify-between gap-4">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-[var(--color-ink)] shrink-0">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--color-brand)] text-white text-xs font-black">AS</span>
-            <span>Accel Sathi</span>
-          </Link>
+          {/* Journey only: back arrow at the left of the logo row */}
+          <div className="flex items-center gap-1 shrink-0">
+            <JourneyBackButton />
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2 font-bold text-lg text-[var(--color-ink)] shrink-0">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--color-brand)] text-white text-xs font-black">AS</span>
+              <span>Accel Sathi</span>
+            </Link>
+          </div>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
@@ -58,6 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Right: lang switch + mobile menu */}
           <div className="flex items-center gap-2">
             <LanguageSwitch className="hidden sm:flex" />
+            <JourneyOverflowMenu />
             <button
               className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--color-muted)] hover:bg-[var(--color-bg)] transition-colors"
               onClick={() => setMenuOpen((o) => !o)}

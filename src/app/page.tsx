@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,12 +19,16 @@ import {
   Zap,
 } from "lucide-react";
 import aggregatesData from "@/data/aggregates.json";
+import { readSavedProgress } from "@/lib/journeyStorage";
 
 export default function LandingPage() {
   const { t } = useLocale();
+  // E1: a visitor with saved progress in this tab sees a "Continue your order" card.
+  const [savedStep, setSavedStep] = useState<number | undefined>(undefined);
 
   useEffect(() => {
     document.title = "Accel Sathi — Business Telecom, One Sitting";
+    setSavedStep(readSavedProgress());
   }, []);
 
   // Live values from src/data/aggregates.json (Zero row-level data)
@@ -60,6 +64,26 @@ export default function LandingPage() {
 
   return (
     <div className="has-sticky-cta">
+      {savedStep !== undefined && (
+        <section className="container pt-6" aria-label={t("journeyNav.resumeTitle")}>
+          <div
+            data-testid="resume-card"
+            className="mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] bg-white p-4 shadow-xs"
+          >
+            <div>
+              <p className="text-sm font-bold text-[var(--color-ink)]">{t("journeyNav.resumeTitle")}</p>
+              <p className="text-xs text-[var(--color-muted)]">{t("journeyNav.resumeStep", { step: savedStep })}</p>
+            </div>
+            <Link
+              href={`/journey?step=${savedStep}`}
+              className="inline-flex min-h-[44px] items-center rounded-[12px] bg-[var(--color-brand)] px-4 text-sm font-semibold text-white"
+            >
+              {t("journeyNav.resumeCta")}
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* Hero */}
       <section className="container pt-10 pb-8 md:pt-16 md:pb-12">
         <div className="max-w-3xl mx-auto text-center space-y-4">

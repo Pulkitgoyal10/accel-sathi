@@ -41,10 +41,14 @@ export interface QuoteSelectionPayload {
   quoteToken?: string;
   payYearly: boolean;
   spreadSetupFee: boolean;
+  /** Add-ons the visitor tapped, kept so S3 looks the same after going back. */
+  addedAddons?: AddonCandidate[];
 }
 
 interface Step3QuoteProps {
   initialResult: AdvisorResultPayload;
+  /** The visitor's earlier S3 choices, restored when they come back to this step. */
+  initialSelection?: QuoteSelectionPayload;
   onProceedToKyc: (selection: QuoteSelectionPayload) => void;
   onBack: () => void;
   onHandoffClick: () => void;
@@ -52,22 +56,23 @@ interface Step3QuoteProps {
 
 export function Step3Quote({
   initialResult,
+  initialSelection,
   onProceedToKyc,
   onBack,
   onHandoffClick,
 }: Step3QuoteProps) {
   const { t } = useLocale();
 
-  const [bundle, setBundle] = useState<BundleResult>(initialResult.bundle);
-  const [quoteData, setQuoteData] = useState<QuoteResult>(initialResult.quote);
+  const [bundle, setBundle] = useState<BundleResult>(initialSelection?.bundle ?? initialResult.bundle);
+  const [quoteData, setQuoteData] = useState<QuoteResult>(initialSelection?.quote ?? initialResult.quote);
   const [traceId, setTraceId] = useState<string | undefined>(initialResult.traceId);
-  const [quoteToken, setQuoteToken] = useState<string | undefined>(initialResult.quoteToken);
+  const [quoteToken, setQuoteToken] = useState<string | undefined>(initialSelection?.quoteToken ?? initialResult.quoteToken);
   const explanation = initialResult.explanation || "";
   const source = initialResult.source || "template";
 
   // Toggles
-  const [payYearly, setPayYearly] = useState(false);
-  const [spreadSetupFee, setSpreadSetupFee] = useState(false);
+  const [payYearly, setPayYearly] = useState(initialSelection?.payYearly ?? false);
+  const [spreadSetupFee, setSpreadSetupFee] = useState(initialSelection?.spreadSetupFee ?? false);
 
   // Accordion expands
   const [heldExpanded, setHeldExpanded] = useState(false);
@@ -77,7 +82,7 @@ export function Step3Quote({
 
   // Add-ons (from the API) and the rule diff after a toggle
   const [addons, setAddons] = useState<AddonCandidate[]>(initialResult.addons ?? []);
-  const [addedAddons, setAddedAddons] = useState<AddonCandidate[]>([]);
+  const [addedAddons, setAddedAddons] = useState<AddonCandidate[]>(initialSelection?.addedAddons ?? []);
   const [ruleChange, setRuleChange] = useState<string[] | null>(null);
   const [addonBusy, setAddonBusy] = useState(false);
   const [addonError, setAddonError] = useState(false);
@@ -544,7 +549,7 @@ export function Step3Quote({
           type="button"
           variant="primary"
           size="lg"
-          onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
+          onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee, addedAddons })}
           className="w-full sm:flex-1 min-h-[48px]"
         >
           {t("quoteUi.cta", { step: 4 })}
@@ -564,7 +569,7 @@ export function Step3Quote({
       {/* Mobile Sticky CTA */}
       <StickyCTA
         label={t("quoteUi.cta", { step: 4 })}
-        onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee })}
+        onClick={() => onProceedToKyc({ bundle, quote: quoteData, quoteToken, payYearly, spreadSetupFee, addedAddons })}
       />
     </div>
   );
