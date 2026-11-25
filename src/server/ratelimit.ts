@@ -2,6 +2,7 @@ import "server-only";
 
 import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
+import { getRatelimit } from "./redis";
 
 export type RateLimitCategory = "lookups" | "ai" | "writes" | "feed";
 
@@ -83,23 +84,10 @@ export async function checkRateLimit(
   const hashedKey = hashClientKey(clientIp, category);
   const now = Date.now();
 
-  // If Upstash Redis is configured in production
-  if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+  // Upstash Redis when configured: one shared client and one Ratelimit per category.
+  const ratelimit = getRatelimit(category, config.max);
+  if (ratelimit) {
     try {
-      const { Redis } = await import("@upstash/redis");
-      const { Ratelimit } = await import("@upstash/ratelimit");
-
-      const redis = new Redis({
-        url: process.env.UPSTASH_REDIS_REST_URL,
-        token: process.env.UPSTASH_REDIS_REST_TOKEN,
-      });
-
-      const ratelimit = new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(config.max, "60 s"),
-        prefix: `sathi:rl:${category}`,
-      });
-
       const res = await ratelimit.limit(hashedKey);
       const resetSeconds = Math.max(1, Math.ceil((res.reset - now) / 1000));
 

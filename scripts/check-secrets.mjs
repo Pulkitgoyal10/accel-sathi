@@ -19,8 +19,8 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1"
 // Patterns to search for (compiled once)
 const SECRET_PATTERNS = [
   { name: "GEMINI_API_KEY", re: /AIza[0-9A-Za-z_-]{35}/g },
-  // Postgres connection URLs that embed a password (user:password@host)
-  { name: "POSTGRES_URL_WITH_PASSWORD", re: /postgres(?:ql)?:\/\/[^\s:@/'"`]+:[^\s@/'"`]+@/g },
+  // Postgres connection URLs that embed a password (user:password@host); template placeholders like ${x} are ignored
+  { name: "POSTGRES_URL_WITH_PASSWORD", re: /postgres(?:ql)?:\/\/[^\s:@/'"`${}]+:[^\s@/'"`${}]+@/g },
   // long base64-like tokens. Skips only docs/lighthouse-*.json (base64 screenshots);
   // those files are still scanned for GEMINI_API_KEY.
   {
