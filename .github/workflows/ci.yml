@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+# Read-only token. gitleaks-action lists the PR's commits on pull_request events,
+# which needs pull-requests: read (it failed with 403 without it).
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   audit-and-test:
     name: Lint, Typecheck, Test, Audit & Build
