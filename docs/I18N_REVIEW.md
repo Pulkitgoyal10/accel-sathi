@@ -1554,3 +1554,63 @@ The product detail page /products/[id]. Rule messages shown under each verdict c
 | pdp.ratingSummary | out of 5, average of {n} sample ratings | 5 में से, {n} नमूना रेटिंग का औसत | 5 ਵਿੱਚੋਂ, {n} ਨਮੂਨਾ ਰੇਟਿੰਗਾਂ ਦੀ ਔਸਤ | pending review (V2c) |
 | pdp.starsLabel | {n} stars | {n} स्टार | {n} ਸਟਾਰ | pending review (V2c) |
 | pdp.sample | Sample | नमूना | ਨਮੂਨਾ | pending review (V2c) |
+
+## V2d changes — pending review
+
+Header, phone tab bar, compare tray and page, and the search window. `products.compareCount` and `products.clearCompare` were removed.
+
+| Key | English | Hindi | Punjabi | Status |
+|---|---|---|---|---|
+| header.nav.products | Products | प्रोडक्ट | ਪ੍ਰੋਡਕਟ | pending review (V2d) |
+| header.nav.journey | Journey | सफ़र | ਸਫ਼ਰ | pending review (V2d) |
+| header.nav.whatsapp | WhatsApp | व्हाट्सएप | ਵਟਸਐਪ | pending review (V2d) |
+| header.nav.impact | Impact | प्रभाव | ਪ੍ਰਭਾਵ | pending review (V2d) |
+| header.nav.console | Console | कंसोल | ਕੰਸੋਲ | pending review (V2d) |
+| header.nav.trust | Trust | भरोसा | ਭਰੋਸਾ | pending review (V2d) |
+| header.search | Search | खोजें | ਖੋਜੋ | pending review (V2d) |
+| header.notifications | Notifications | सूचनाएँ | ਸੂਚਨਾਵਾਂ | pending review (V2d) |
+| header.account | Account | खाता | ਖਾਤਾ | pending review (V2d) |
+| header.menu | Menu | मेनू | ਮੀਨੂ | pending review (V2d) |
+| header.comingSoon | coming soon | जल्द आ रहा है | ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ | pending review (V2d) |
+| tabbar.label | Main sections | मुख्य हिस्से | ਮੁੱਖ ਹਿੱਸੇ | pending review (V2d) |
+| tabbar.home | Home | होम | ਹੋਮ | pending review (V2d) |
+| tabbar.products | Products | प्रोडक्ट | ਪ੍ਰੋਡਕਟ | pending review (V2d) |
+| tabbar.ask | Ask Sathi | साथी से पूछें | ਸਾਥੀ ਨੂੰ ਪੁੱਛੋ | pending review (V2d) |
+| tabbar.cart | Cart | कार्ट | ਕਾਰਟ | pending review (V2d) |
+| tabbar.account | Account | खाता | ਖਾਤਾ | pending review (V2d) |
+| tabbar.close | Close | बंद करें | ਬੰਦ ਕਰੋ | pending review (V2d) |
+| tabbar.cartTitle | Your bundle | आपका बंडल | ਤੁਹਾਡਾ ਬੰਡਲ | pending review (V2d) |
+| tabbar.cartEmpty | Nothing added yet. | अभी कुछ नहीं जोड़ा गया। | ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਜੋੜਿਆ। | pending review (V2d) |
+| tabbar.browse | Browse products | प्रोडक्ट देखें | ਪ੍ਰੋਡਕਟ ਵੇਖੋ | pending review (V2d) |
+| tabbar.remove | Remove {name} | {name} हटाएँ | {name} ਹਟਾਓ | pending review (V2d) |
+| tabbar.cartNote | Saved in this browser tab only. Your quote shows the prices and total. | सिर्फ़ इस ब्राउज़र टैब में सेव है। कीमत और कुल आपके कोट में दिखेंगे। | ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਟੈਬ ਵਿੱਚ ਸੇਵ ਹੈ। ਕੀਮਤ ਅਤੇ ਕੁੱਲ ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਦਿਸਣਗੇ। | pending review (V2d) |
+| tabbar.askSoon | Ask Sathi is coming soon. For now, use search or the journey. | साथी से पूछना जल्द आ रहा है। अभी खोज या सफ़र का इस्तेमाल करें। | ਸਾਥੀ ਨੂੰ ਪੁੱਛਣਾ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ। ਹਾਲੇ ਖੋਜ ਜਾਂ ਸਫ਼ਰ ਵਰਤੋ। | pending review (V2d) |
+| tabbar.accountSoon | Accounts are coming soon. You can use everything here without one. | खाते जल्द आ रहे हैं। यहाँ सब कुछ बिना खाते के इस्तेमाल कर सकते हैं। | ਖਾਤੇ ਜਲਦੀ ਆ ਰਹੇ ਹਨ। ਇੱਥੇ ਸਭ ਕੁਝ ਬਿਨਾਂ ਖਾਤੇ ਦੇ ਵਰਤ ਸਕਦੇ ਹੋ। | pending review (V2d) |
+| compare.title | Compare products | प्रोडक्ट की तुलना | ਪ੍ਰੋਡਕਟਾਂ ਦੀ ਤੁਲਨਾ | pending review (V2d) |
+| compare.selected | {n} of {max} selected to compare | तुलना के लिए {max} में से {n} चुने | ਤੁਲਨਾ ਲਈ {max} ਵਿੱਚੋਂ {n} ਚੁਣੇ | pending review (V2d) |
+| compare.needTwo | Pick one more. | एक और चुनें। | ਇੱਕ ਹੋਰ ਚੁਣੋ। | pending review (V2d) |
+| compare.clear | Clear | हटाएँ | ਹਟਾਓ | pending review (V2d) |
+| compare.remove | Remove {name} from compare | {name} को तुलना से हटाएँ | {name} ਨੂੰ ਤੁਲਨਾ ਤੋਂ ਹਟਾਓ | pending review (V2d) |
+| compare.removeShort | Remove | हटाएँ | ਹਟਾਓ | pending review (V2d) |
+| compare.go | Compare ({n}) | तुलना ({n}) | ਤੁਲਨਾ ({n}) | pending review (V2d) |
+| compare.truncated | Only the first {max} products are shown. | सिर्फ़ पहले {max} प्रोडक्ट दिखाए गए हैं। | ਸਿਰਫ਼ ਪਹਿਲੇ {max} ਪ੍ਰੋਡਕਟ ਦਿਖਾਏ ਗਏ ਹਨ। | pending review (V2d) |
+| compare.unknown | Some items in the link were not products and were left out. | लिंक की कुछ चीज़ें प्रोडक्ट नहीं थीं, इसलिए छोड़ दी गईं। | ਲਿੰਕ ਦੀਆਂ ਕੁਝ ਚੀਜ਼ਾਂ ਪ੍ਰੋਡਕਟ ਨਹੀਂ ਸਨ, ਇਸ ਲਈ ਛੱਡ ਦਿੱਤੀਆਂ। | pending review (V2d) |
+| compare.empty | Choose at least {min} products to compare. | तुलना के लिए कम से कम {min} प्रोडक्ट चुनें। | ਤੁਲਨਾ ਲਈ ਘੱਟੋ-ਘੱਟ {min} ਪ੍ਰੋਡਕਟ ਚੁਣੋ। | pending review (V2d) |
+| compare.choose | Choose products | प्रोडक्ट चुनें | ਪ੍ਰੋਡਕਟ ਚੁਣੋ | pending review (V2d) |
+| compare.price | Monthly price | महीने की कीमत | ਮਹੀਨੇ ਦੀ ਕੀਮਤ | pending review (V2d) |
+| compare.range | Catalogue price range per month | कैटलॉग की महीने की कीमत-सीमा | ਕੈਟਾਲਾਗ ਦੀ ਮਹੀਨੇ ਦੀ ਕੀਮਤ-ਸੀਮਾ | pending review (V2d) |
+| compare.setup | One-time setup fee | एक बार का सेटअप शुल्क | ਇੱਕ ਵਾਰ ਦੀ ਸੈੱਟਅੱਪ ਫ਼ੀਸ | pending review (V2d) |
+| compare.install | Installation (estimate) | इंस्टॉलेशन (अनुमान) | ਇੰਸਟਾਲੇਸ਼ਨ (ਅੰਦਾਜ਼ਾ) | pending review (V2d) |
+| compare.installDays | {min} to {max} days | {min} से {max} दिन | {min} ਤੋਂ {max} ਦਿਨ | pending review (V2d) |
+| compare.bundle | Your bundle | आपका बंडल | ਤੁਹਾਡਾ ਬੰਡਲ | pending review (V2d) |
+| compare.add | Add | जोड़ें | ਜੋੜੋ | pending review (V2d) |
+| compare.added | Added | जुड़ गया | ਜੁੜ ਗਿਆ | pending review (V2d) |
+| palette.placeholder | Search products, pages, questions… | प्रोडक्ट, पेज, सवाल खोजें… | ਪ੍ਰੋਡਕਟ, ਪੇਜ, ਸਵਾਲ ਖੋਜੋ… | pending review (V2d) |
+| palette.error | Some search results could not be loaded. | खोज के कुछ नतीजे लोड नहीं हो सके। | ਖੋਜ ਦੇ ਕੁਝ ਨਤੀਜੇ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। | pending review (V2d) |
+| palette.empty | Nothing found. | कुछ नहीं मिला। | ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ। | pending review (V2d) |
+| palette.products | Products | प्रोडक्ट | ਪ੍ਰੋਡਕਟ | pending review (V2d) |
+| palette.pages | Pages | पेज | ਪੇਜ | pending review (V2d) |
+| palette.faqs | Questions | सवाल | ਸਵਾਲ | pending review (V2d) |
+| palette.page.verify | Verify a price | कीमत जाँचें | ਕੀਮਤ ਜਾਂਚੋ | pending review (V2d) |
+| palette.page.breakIt | Try to break it | तोड़ने की कोशिश करें | ਤੋੜਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ | pending review (V2d) |
+| palette.page.apiDocs | API documentation | API दस्तावेज़ | API ਦਸਤਾਵੇਜ਼ | pending review (V2d) |

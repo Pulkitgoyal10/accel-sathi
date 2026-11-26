@@ -3,8 +3,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import * as Accordion from "@radix-ui/react-accordion";
-import { AlertTriangle, ArrowLeft, Check, ChevronDown, CircleHelp, MessageCircle, Plus, Star, XCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, CircleHelp, MessageCircle, Plus, Star, XCircle } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
@@ -310,19 +310,14 @@ export function ProductDetail({ product, catalogue, content, popularity, ordersT
         <>
           <Card className="space-y-1">
             <h2 className="text-lg font-bold">{t("pdp.faq")}</h2>
-            <Accordion.Root type="single" collapsible>
+            <Accordion type="single" collapsible>
               {copy.faqs.map((f, i) => (
-                <Accordion.Item key={f.q} value={`faq-${i}`} className="border-b border-[var(--color-border)] last:border-0">
-                  <Accordion.Header>
-                    <Accordion.Trigger className="group flex min-h-[44px] w-full items-center justify-between gap-3 py-2 text-left text-sm font-semibold">
-                      {f.q}
-                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
-                    </Accordion.Trigger>
-                  </Accordion.Header>
-                  <Accordion.Content className="pb-3 text-sm leading-relaxed text-[var(--color-muted)]">{f.a}</Accordion.Content>
-                </Accordion.Item>
+                <AccordionItem key={f.q} value={`faq-${i}`}>
+                  <AccordionTrigger>{f.q}</AccordionTrigger>
+                  <AccordionContent>{f.a}</AccordionContent>
+                </AccordionItem>
               ))}
-            </Accordion.Root>
+            </Accordion>
           </Card>
 
           {reviews && reviews.total > 0 && (
@@ -371,7 +366,7 @@ export function ProductDetail({ product, catalogue, content, popularity, ordersT
       {/* Phones: price and the main action stay in reach. */}
       <div
         className="fixed inset-x-0 bottom-0 z-40 space-y-2 border-t border-[var(--color-border)] bg-white px-4 pt-2 shadow-lg sm:hidden"
-        style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
+        style={{ bottom: "var(--tabbar-h)", paddingBottom: "max(0.5rem, calc(env(safe-area-inset-bottom) + 0.5rem - var(--tabbar-h)))" }}
         data-testid="sticky-bar"
       >
         {bundle.notice && (

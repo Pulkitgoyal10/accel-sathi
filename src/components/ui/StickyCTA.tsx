@@ -27,10 +27,12 @@ export function StickyCTA({
   const { t } = useLocale();
   return (
     <div
+      // Above the phone tab bar when it is showing.
+      style={{ bottom: "var(--tabbar-h)" }}
       className={cn(
         "fixed bottom-0 inset-x-0 z-40 md:hidden",
         "bg-white border-t border-[var(--color-border)] px-4 pt-3",
-        "pb-[calc(1rem+env(safe-area-inset-bottom))]",
+        "pb-[max(1rem,calc(env(safe-area-inset-bottom)+1rem-var(--tabbar-h)))]",
         className
       )}
     >

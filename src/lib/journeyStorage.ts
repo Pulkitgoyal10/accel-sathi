@@ -1,7 +1,7 @@
 /**
  * Browser-tab journey state helpers (E1). sessionStorage only: nothing here leaves the tab.
  */
-import { BROWSE_PICK_KEY, JOURNEY_STATE_KEY } from "@/lib/browsePick";
+import { BROWSE_PICK_KEY, JOURNEY_STATE_KEY, startJourneyWithPicks, type BrowsePick } from "@/lib/browsePick";
 import { ORDER_KEY_STORAGE } from "@/lib/orderKey";
 
 export const ORDER_STORAGE_KEY = "accel_sathi_order";
@@ -25,6 +25,12 @@ export function clearJourneyStorage(): void {
   } catch {
     // Storage unavailable: nothing to clear.
   }
+}
+
+/** Starts a price journey for these picks. After an order the old journey is locked, so it is cleared. */
+export function beginPriceJourney(picks: readonly BrowsePick[]): void {
+  if (hasStoredOrder()) clearJourneyStorage();
+  startJourneyWithPicks(picks);
 }
 
 export function hasStoredOrder(): boolean {

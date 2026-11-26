@@ -149,7 +149,7 @@ export function DemoMenuInner() {
   return (
     <>
       {/* Floating Trigger Button */}
-      <aside aria-label="Demo controls" className="fixed bottom-4 right-4 z-50">
+      <aside aria-label="Demo controls" className="fixed bottom-4 right-4 z-50" style={{ bottom: "calc(var(--tabbar-h) + 1rem)" }}>
         <button
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--color-ink)] text-white shadow-lg border border-white/20 hover:bg-[#1A2744] active:scale-95 transition-all text-xs font-bold min-h-[44px]"

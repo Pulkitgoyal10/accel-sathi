@@ -2,9 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CompareTray } from "@/components/compare/CompareTray";
+import { useCompare } from "@/components/compare/useCompare";
 import { Card } from "@/components/ui/Card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { Pill } from "@/components/ui/Pill";
 import { useLocale } from "@/context/LocaleContext";
 import { splitByGstin } from "@/domain/browse";
@@ -30,7 +33,6 @@ import { ProductCard } from "./ProductCard";
 import { categoryKey, SEGMENT_KEYS } from "./labels";
 import { useBundlePicks } from "./useBundlePicks";
 
-const MAX_COMPARE = 3;
 const SEGMENTS = Object.keys(SEGMENT_KEYS) as (keyof typeof SEGMENT_KEYS)[];
 
 interface ProductsExplorerProps {
@@ -60,7 +62,7 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
   const [sort, setSort] = useState<SortKey>("fit");
   const [query, setQuery] = useState("");
   const [savedProfile, setSavedProfile] = useState<BusinessProfile | undefined>(undefined);
-  const [compare, setCompare] = useState<string[]>([]);
+  const compare = useCompare();
 
   const byId = useMemo(() => new Map(products.map((p) => [p.productId, p])), [products]);
 
@@ -115,10 +117,9 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
   const update = (patch: Partial<ListingFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const clearFilters = () => setFilters(NO_FILTERS);
 
-  const toggleCompare = (id: string) =>
-    setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < MAX_COMPARE ? [...c, id] : c));
-
-  const barOpen = picks.length > 0 || compare.length > 0;
+  const compareItems = compare.ids.filter((id) => byId.has(id)).map((id) => byId.get(id)!);
+  const barOpen = picks.length > 0 || compareItems.length > 0;
+  const category = filters.category ?? "all";
 
   return (
     <div className={`container max-w-5xl space-y-4 py-5 ${barOpen ? "pb-48" : "pb-10"}`}>
@@ -156,20 +157,16 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
         />
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t("products.categoriesLabel")}>
-        {[null, ...categories].map((c) => (
-          <button
-            key={c ?? "all"}
-            type="button"
-            aria-pressed={filters.category === c}
-            className={`${chip} ${filters.category === c ? chipOn : chipOff}`}
-            onClick={() => update({ category: c })}
-          >
-            {c === null ? t("products.allCategories") : t(categoryKey(c))}
-          </button>
-        ))}
-      </div>
+      <Tabs value={category} onValueChange={(v) => update({ category: v === "all" ? null : v })} className="space-y-4">
+        <TabsList aria-label={t("products.categoriesLabel")}>
+          {[null, ...categories].map((c) => (
+            <TabsTrigger key={c ?? "all"} value={c ?? "all"}>
+              {c === null ? t("products.allCategories") : t(categoryKey(c))}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
+        <TabsContent value={category} className="space-y-4">
       <Card padding="sm" className="space-y-3">
         <button
           type="button"
@@ -315,10 +312,10 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
                   ordersToday={todayCounts[p.productId] ?? 0}
                   picked={bundle.has(p.productId)}
                   pickDisabled={bundle.blocked(p.productId)}
-                  compared={compare.includes(p.productId)}
-                  compareDisabled={!compare.includes(p.productId) && compare.length >= MAX_COMPARE}
+                  compared={compare.has(p.productId)}
+                  compareDisabled={compare.blocked(p.productId)}
                   onTogglePick={() => bundle.toggle(p.productId)}
-                  onToggleCompare={() => toggleCompare(p.productId)}
+                  onToggleCompare={() => compare.toggle(p.productId)}
                   priority={i < 2}
                 />
               </li>
@@ -327,29 +324,20 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
         </ul>
       )}
 
+        </TabsContent>
+      </Tabs>
+
       {barOpen && (
         <div
           className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white px-4 pt-3 shadow-lg"
-          style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+          style={{ bottom: "var(--tabbar-h)", paddingBottom: "max(0.75rem, calc(env(safe-area-inset-bottom) + 0.75rem - var(--tabbar-h)))" }}
           data-testid="bundle-bar"
         >
           <div className="mx-auto max-w-5xl space-y-2">
             <p className="text-xs text-[var(--color-muted)]" aria-live="polite">
               {bundle.notice}
             </p>
-            {compare.length > 0 && (
-              <p className="flex items-center justify-between gap-2 text-xs text-[var(--color-ink)]">
-                <span>{t("products.compareCount", { n: compare.length, max: MAX_COMPARE })}</span>
-                <button
-                  type="button"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
-                  onClick={() => setCompare([])}
-                  aria-label={t("products.clearCompare")}
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </p>
-            )}
+            {compareItems.length > 0 && <CompareTray items={compareItems} onRemove={compare.toggle} onClear={compare.clear} />}
             {picks.length > 0 && (
               <Button type="button" size="lg" className="text-base" onClick={bundle.getPrice}>
                 {t("products.getPrice", { n: picks.length })}

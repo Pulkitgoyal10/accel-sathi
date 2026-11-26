@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Link2, Lock, Plus, Star } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
 import { getProductMidPrice, type Product } from "@/domain/catalogue";
@@ -28,8 +29,6 @@ interface ProductCardProps {
   onToggleCompare: () => void;
   priority?: boolean;
 }
-
-const badge = "text-[11px] font-semibold rounded-full px-2 py-0.5 inline-flex items-center gap-1";
 
 export function ProductCard(props: ProductCardProps) {
   const { product, extra, gstinReason, picked } = props;
@@ -66,27 +65,27 @@ export function ProductCard(props: ProductCardProps) {
 
         <div className="flex flex-wrap gap-1.5">
           {gstinReason ? (
-            <span className={`${badge} bg-[#FEF3C7] text-[var(--color-warning)]`}>
+            <Badge variant="warning">
               <Lock className="w-3 h-3" aria-hidden="true" />
               {t("browse.needsGstin")}
-            </span>
+            </Badge>
           ) : (
-            <span className={`${badge} bg-[#E6F4EF] text-[#0d6347]`}>
+            <Badge variant="success">
               <Check className="w-3 h-3" aria-hidden="true" />
               {t("browse.noGstin")}
-            </span>
+            </Badge>
           )}
           {product.requiresOneOf.length > 0 && (
-            <span className={`${badge} bg-[var(--color-bg)] text-[var(--color-muted)]`}>
+            <Badge variant="neutral">
               <Link2 className="w-3 h-3" aria-hidden="true" />
               {t("products.needsBase")}
-            </span>
+            </Badge>
           )}
           {props.fitsChosenBusiness && (
-            <span className={`${badge} bg-[var(--color-brand-tint)] text-[#9B001D]`}>
+            <Badge variant="brand">
               <Star className="w-3 h-3" aria-hidden="true" />
               {t("products.fitsBadge")}
-            </span>
+            </Badge>
           )}
         </div>
 

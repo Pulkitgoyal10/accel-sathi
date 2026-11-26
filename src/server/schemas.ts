@@ -139,3 +139,6 @@ export const TrackerQuerySchema = z.object({
 
 /** POST /api/verify (R5). Defined with its response schema in src/lib/verifyContract.ts. */
 export { VerifyRequestSchema } from "@/lib/verifyContract";
+
+/** GET /api/search-index (V2d): only the language. */
+export const SearchIndexQuerySchema = z.object({ lang: z.enum(["en", "hi", "pa"]) }).strict();

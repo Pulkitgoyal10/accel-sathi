@@ -589,8 +589,6 @@
     "full": "You can add up to {n} products.",
     "getPrice": "Get my price ({n} added)",
     "compare": "Compare",
-    "compareCount": "{n} of {max} selected to compare. The side-by-side view is not built yet.",
-    "clearCompare": "Clear compare selection",
     "hiddenByFilters": "More matches hidden by your filters: {n}",
     "clearFilters": "Clear filters",
     "empty": "No products match.",
@@ -680,5 +678,70 @@
     "ratingSummary": "out of 5, average of {n} sample ratings",
     "starsLabel": "{n} stars",
     "sample": "Sample"
+  },
+  "header": {
+    "nav": {
+      "products": "Products",
+      "journey": "Journey",
+      "whatsapp": "WhatsApp",
+      "impact": "Impact",
+      "console": "Console",
+      "trust": "Trust"
+    },
+    "search": "Search",
+    "notifications": "Notifications",
+    "account": "Account",
+    "menu": "Menu",
+    "comingSoon": "coming soon"
+  },
+  "tabbar": {
+    "label": "Main sections",
+    "home": "Home",
+    "products": "Products",
+    "ask": "Ask Sathi",
+    "cart": "Cart",
+    "account": "Account",
+    "close": "Close",
+    "cartTitle": "Your bundle",
+    "cartEmpty": "Nothing added yet.",
+    "browse": "Browse products",
+    "remove": "Remove {name}",
+    "cartNote": "Saved in this browser tab only. Your quote shows the prices and total.",
+    "askSoon": "Ask Sathi is coming soon. For now, use search or the journey.",
+    "accountSoon": "Accounts are coming soon. You can use everything here without one."
+  },
+  "compare": {
+    "title": "Compare products",
+    "selected": "{n} of {max} selected to compare",
+    "needTwo": "Pick one more.",
+    "clear": "Clear",
+    "remove": "Remove {name} from compare",
+    "removeShort": "Remove",
+    "go": "Compare ({n})",
+    "truncated": "Only the first {max} products are shown.",
+    "unknown": "Some items in the link were not products and were left out.",
+    "empty": "Choose at least {min} products to compare.",
+    "choose": "Choose products",
+    "price": "Monthly price",
+    "range": "Catalogue price range per month",
+    "setup": "One-time setup fee",
+    "install": "Installation (estimate)",
+    "installDays": "{min} to {max} days",
+    "bundle": "Your bundle",
+    "add": "Add",
+    "added": "Added"
+  },
+  "palette": {
+    "placeholder": "Search products, pages, questions…",
+    "error": "Some search results could not be loaded.",
+    "empty": "Nothing found.",
+    "products": "Products",
+    "pages": "Pages",
+    "faqs": "Questions",
+    "page": {
+      "verify": "Verify a price",
+      "breakIt": "Try to break it",
+      "apiDocs": "API documentation"
+    }
   }
 }

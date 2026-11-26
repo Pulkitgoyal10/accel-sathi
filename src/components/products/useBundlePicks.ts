@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import type { Product } from "@/domain/catalogue";
 import { addPick, MAX_PICKS } from "@/domain/listing";
-import { readBrowsePicks, saveBrowsePicks, startJourneyWithPicks } from "@/lib/browsePick";
-import { clearJourneyStorage, hasStoredOrder } from "@/lib/journeyStorage";
+import { PICKS_EVENT, readBrowsePicks, saveBrowsePicks } from "@/lib/browsePick";
+import { beginPriceJourney } from "@/lib/journeyStorage";
 
 /** The bundle a visitor is putting together on the product pages (kept in this tab only). */
 export function useBundlePicks(products: Product[]) {
@@ -17,8 +17,12 @@ export function useBundlePicks(products: Product[]) {
   const [notice, setNotice] = useState("");
 
   // Read after mount, so the server and first client render agree.
+  // The cart in the tab bar can change them too.
   useEffect(() => {
-    setPicks(readBrowsePicks().map((p) => p.productId).filter((id) => byId.has(id)));
+    const sync = () => setPicks(readBrowsePicks().map((p) => p.productId).filter((id) => byId.has(id)));
+    sync();
+    window.addEventListener(PICKS_EVENT, sync);
+    return () => window.removeEventListener(PICKS_EVENT, sync);
   }, [byId]);
 
   const named = (ids: readonly string[]) => ids.map((id) => ({ productId: id, productName: byId.get(id)!.productName }));
@@ -50,9 +54,7 @@ export function useBundlePicks(products: Product[]) {
     /** Full only blocks products that would not replace a pick in their own slot. */
     blocked: (id: string) => !picks.includes(id) && !addPick(picks, id, products).includes(id),
     getPrice() {
-      // After an order the old journey is locked, so a new bundle starts clean.
-      if (hasStoredOrder()) clearJourneyStorage();
-      startJourneyWithPicks(named(picks));
+      beginPriceJourney(named(picks));
       router.push("/journey");
     },
   };

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import * as Dialog from "@radix-ui/react-dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { Box, ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
@@ -100,12 +100,14 @@ export function ProductGallery({ images, productName }: { images: DetailImage[];
       </div>
       <p className="text-xs text-[var(--color-muted)]">{t("products.photoNote")}</p>
 
-      <Dialog.Root open={zoomed !== null} onOpenChange={(open) => !open && setZoomed(null)}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black" />
-          <Dialog.Content className="fixed inset-0 z-50 flex flex-col gap-2 p-3" aria-describedby={undefined}>
+      <Dialog open={zoomed !== null} onOpenChange={(open) => !open && setZoomed(null)}>
+          <DialogContent
+            overlayClassName="bg-black"
+            className="inset-0 left-0 top-0 flex w-full max-w-none translate-x-0 flex-col gap-2 rounded-none bg-transparent p-3 shadow-none"
+            aria-describedby={undefined}
+          >
             <div className="flex items-center justify-between gap-2">
-              <Dialog.Title className="truncate text-sm font-bold text-white">{productName}</Dialog.Title>
+              <DialogTitle className="truncate text-sm font-bold text-white">{productName}</DialogTitle>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -116,9 +118,9 @@ export function ProductGallery({ images, productName }: { images: DetailImage[];
                 >
                   {magnified ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}
                 </button>
-                <Dialog.Close className={round} aria-label={t("pdp.close")}>
+                <DialogClose className={round} aria-label={t("pdp.close")}>
                   <X className="h-5 w-5" />
-                </Dialog.Close>
+                </DialogClose>
               </div>
             </div>
             {zoomed !== null && (
@@ -132,9 +134,8 @@ export function ProductGallery({ images, productName }: { images: DetailImage[];
                 />
               </div>
             )}
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+          </DialogContent>
+      </Dialog>
     </section>
   );
 }

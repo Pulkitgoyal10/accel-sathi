@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -69,7 +70,8 @@ export function JourneyOverflowMenu() {
         )}
       </div>
 
-      {confirmOpen && (
+      {/* On document.body: inside the header's stacking layer, bottom bars would cover its buttons. */}
+      {confirmOpen && createPortal(
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" role="presentation">
           <div
             role="dialog"
@@ -107,7 +109,8 @@ export function JourneyOverflowMenu() {
               </Button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

@@ -14,6 +14,13 @@ export interface BrowsePick {
 const PRODUCT_ID = /^P\d{2}$/;
 const MAX_STORED = 5;
 
+/** Fired in this tab whenever the picks change, so the cart badge and cards stay in step. */
+export const PICKS_EVENT = "accel:picks-changed";
+
+function announce(): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(PICKS_EVENT));
+}
+
 function toPick(value: unknown): BrowsePick | undefined {
   if (!value || typeof value !== "object") return undefined;
   const { productId, productName } = value as Partial<BrowsePick>;
@@ -29,6 +36,7 @@ export function saveBrowsePicks(picks: readonly BrowsePick[]): void {
   } catch {
     // Storage unavailable: the journey simply starts without picks.
   }
+  announce();
 }
 
 /** New picks need a new price, so the journey restarts at S1. */
@@ -59,4 +67,5 @@ export function clearBrowsePick(): void {
   } catch {
     // Ignore.
   }
+  announce();
 }

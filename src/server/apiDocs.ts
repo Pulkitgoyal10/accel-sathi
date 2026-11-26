@@ -10,6 +10,7 @@ import {
   QuoteRequestSchema,
   TrackerQuerySchema,
   VerifyRequestSchema,
+  SearchIndexQuerySchema,
 } from "@/server/schemas";
 
 export interface ApiDocEntry {
@@ -94,6 +95,12 @@ export function buildApiDocs(): ApiDocEntry[] {
       summary: "Request a human handoff. Simulated WhatsApp / callback.",
       schema: toSchema(HandoffSchema),
       example: { reason: "Demo reason", preferredLanguage: "en", currentStep: "S3" },
+    },
+    {
+      method: "GET", path: "/api/search-index", inputIn: "query",
+      summary: "Public product names, highlights and questions for the search palette. No prices. Rate limited.",
+      schema: toSchema(SearchIndexQuerySchema),
+      example: { lang: "en" },
     },
     {
       method: "GET", path: "/api/health", inputIn: "none",

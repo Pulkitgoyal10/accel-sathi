@@ -57,6 +57,15 @@ body {
   border-radius: 4px;
 }
 
+/* ── Phone tab bar ───────────────────────────────────────────────────
+   While the bar is on screen, other bottom-fixed controls sit above it. It is 56px + 1px border. */
+:root { --tabbar-h: 0px; }
+@media (max-width: 767.98px) {
+  html:has(#mobile-tabbar:not([data-hidden="true"])) {
+    --tabbar-h: calc(57px + env(safe-area-inset-bottom));
+  }
+}
+
 /* ── Typography helpers ─────────────────────────────────────────────── */
 [lang="hi"], .lang-hi {
   font-family: var(--font-devanagari);

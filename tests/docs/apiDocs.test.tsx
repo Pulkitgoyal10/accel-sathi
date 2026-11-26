@@ -48,6 +48,7 @@ describe("/docs/api", () => {
       "/api/handoff": schemas.HandoffSchema,
       "/api/lookup/gstin": schemas.GstinLookupSchema,
       "/api/verify": schemas.VerifyRequestSchema,
+      "/api/search-index": schemas.SearchIndexQuerySchema,
     };
     for (const d of buildApiDocs()) {
       if (!d.schema) continue;
