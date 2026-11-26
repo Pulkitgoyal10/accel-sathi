@@ -50,6 +50,7 @@ export function cartView(entries: readonly CartEntry[], profile: CartProfile | u
           totalMonthlyInr: i.totalMonthlyInr,
           oneTimeSetupInr: i.oneTimeSetupInr,
           addedFor: parent ? { productId: parent, productName: nameOf(parent) } : null,
+          offer: i.offer ?? null,
         };
       }),
       held: priced.bundle.held.map((h) => ({

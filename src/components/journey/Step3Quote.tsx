@@ -25,6 +25,9 @@ import type { AdvisorResultPayload } from "./Step2Advisor";
 import aggregates from "@/data/aggregates.json";
 import { ReadAloud } from "./ReadAloud";
 import { VerifyPriceLink } from "./VerifyPriceLink";
+import { OfferStrip } from "@/components/offers/OfferStrip";
+import { PriceHeld } from "@/components/offers/PriceHeld";
+import { cartProfileSchema } from "@/lib/cartContract";
 
 /** Profile segment code -> segmentTable.segment label in aggregates.json. */
 const SEGMENT_TABLE_LABEL: Record<string, string> = {
@@ -277,6 +280,11 @@ export function Step3Quote({
             </span>
           </div>
 
+          <PriceHeld quoteToken={quoteToken} />
+          <OfferStrip
+            productIds={bundle.items.map((item) => item.productId)}
+            profile={cartProfileSchema.safeParse({ gstinStatus: null, ...initialResult.profile }).data}
+          />
           {quoteToken && <VerifyPriceLink quoteToken={quoteToken} />}
         </div>
 

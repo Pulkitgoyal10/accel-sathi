@@ -35,6 +35,8 @@ const line = z.strictObject({
   oneTimeSetupInr: money,
   /** Set on a line R_DEP added: the product in the cart that needs it. */
   addedFor: z.strictObject({ productId, productName: z.string() }).nullable(),
+  /** A demo offer rule that waived this line's setup fee. */
+  offer: z.strictObject({ ruleId: z.string(), waivedSetupInr: money }).nullable(),
 });
 
 const held = z.strictObject({

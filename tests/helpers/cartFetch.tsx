@@ -41,6 +41,7 @@ export function fakeCartApi(options: { start?: string[]; account?: CartData["acc
             productId: i.productId, productName: i.productName, unit: i.unit, quantity: i.quantity, unitPriceInr: i.unitPriceInr,
             totalMonthlyInr: i.totalMonthlyInr, oneTimeSetupInr: i.oneTimeSetupInr,
             addedFor: dep ? { productId: dep.addedFor, productName: name(dep.addedFor) } : null,
+            offer: i.offer ?? null,
           };
         }),
         held: priced.bundle.held.map((h) => ({ productId: h.productId, productName: h.productName, reasons: h.reasons })),
@@ -59,6 +60,7 @@ export function fakeCartApi(options: { start?: string[]; account?: CartData["acc
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
       if (url === "/api/account/me") return reply({ ok: true, otpMode: "demo", signedIn: false, guest: false });
+      if (url === "/api/offers") return reply({ ok: true, offers: [], pickedToday: [] });
       if (url !== "/api/cart") throw new Error(`unexpected request: ${url}`);
       const request = JSON.parse(String(init!.body)) as CartRequest;
       state.requests.push(request);

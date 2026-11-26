@@ -9,11 +9,12 @@
  */
 
 import type { Product } from "./catalogue";
+import { OFFER_RULE_VERSION } from "./offerRules";
 import type { BusinessProfile, EvaluationContext } from "./eligibility";
 
 export const RULE_VERSION = "1.0.0";
 
-export type RuleKind = "eligibility" | "kyc";
+export type RuleKind = "eligibility" | "kyc" | "offer";
 
 /** What one eligibility rule says about one product. ruleId/version/decision are added by evaluate(). */
 export interface RuleVerdict {
@@ -184,6 +185,8 @@ export const RULE_REGISTRY: readonly RuleEntry[] = [
   { id: "R_TERM", version: RULE_VERSION, kind: "eligibility", title: "Minimum contract term",
     checks: "States the minimum contract length; informational, never excludes.", basis: COMMERCIAL, run: ruleTerm },
 
+  { id: "R_OFFER_WIFI", version: OFFER_RULE_VERSION, kind: "offer", title: "Demo offer: Secure Wi-Fi setup fee waived",
+    checks: "A managed Wi-Fi line in the bundle has its own one-time setup fee waived. No other price changes.", basis: "Demo offer made up for this prototype." },
   { id: "KYC_DOC_PRESENT", version: RULE_VERSION, kind: "kyc", title: "Document present and legible",
     checks: "Each required document is uploaded and readable (OCR confidence at least 0.6).", basis: KYC_NOTE },
   { id: "KYC_GSTIN_REGISTRY", version: RULE_VERSION, kind: "kyc", title: "GSTIN format and registry status",

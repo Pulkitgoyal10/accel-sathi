@@ -38,6 +38,8 @@ test.describe("R2a: add-ons from the catalogue", () => {
 
   test("sticky CTA never covers the end of the quote screen", async ({ page }) => {
     await openKiranaQuote(page);
+    // The offer strip arrives after the quote and makes the page taller (V4d).
+    await expect(page.getByTestId("offer-strip")).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const cta = page.locator("div.fixed.bottom-0").filter({ hasText: "Continue to Smart KYC" });
     // The sticky bar is mobile-only (StickyCTA is `md:hidden`, 768 px and up). On wider screens

@@ -108,6 +108,7 @@ test.describe("V2d: phone tab bar, compare and search", () => {
     expect(sticky.y + sticky.height).toBeLessThanOrEqual((await bar.boundingBox())!.y + 0.5);
 
     await page.goto("/products");
+    await page.waitForLoadState("networkidle");
     await page.getByRole("searchbox").focus();
     await expect(bar).toBeHidden();
     await page.getByRole("searchbox").blur();

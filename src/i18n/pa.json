@@ -1021,5 +1021,17 @@
     "outcome_double": "ਦੋ ਵਾਰ ਟੈਪ",
     "badUpi": "ramesh@upi ਵਰਗੀ ਡੈਮੋ UPI ID ਲਿਖੋ।",
     "failed": "ਟੈਸਟ ਭੁਗਤਾਨ ਨਹੀਂ ਚੱਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "offers": {
+    "title": "ਆਫ਼ਰ",
+    "demo": "ਡੈਮੋ ਆਫ਼ਰ",
+    "realRule": "ਕੀਮਤ ਦਾ ਨਿਯਮ",
+    "setupWaived": "ਸੈੱਟਅੱਪ ਫ਼ੀਸ ਮਾਫ਼: {amount} ਦੀ ਬੱਚਤ",
+    "lineWaived": "ਸੈੱਟਅੱਪ ਫ਼ੀਸ {amount} ਮਾਫ਼",
+    "yearlyAmount": "ਇਸ ਕਾਰਟ 'ਤੇ ਸਾਲ ਵਿੱਚ {amount}",
+    "installSlot": "3 ਦਿਨਾਂ ਅੰਦਰ ਸਲਾਟ ਲਈ {day} ਤੋਂ ਪਹਿਲਾਂ ਇੰਸਟਾਲੇਸ਼ਨ ਬੁੱਕ ਕਰੋ (ਅੰਦਾਜ਼ਾ)",
+    "pickedToday": "ਅੱਜ {name} ਵਾਲੇ ਆਰਡਰ: {n}",
+    "priceHeld": "ਕੀਮਤ {time} ਤੱਕ ਪੱਕੀ",
+    "priceExpired": "ਇਸ ਕੀਮਤ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ। ਕੋਟ ਤਾਜ਼ਾ ਕਰੋ।"
   }
 }

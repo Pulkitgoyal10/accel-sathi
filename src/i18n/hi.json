@@ -1021,5 +1021,17 @@
     "outcome_double": "दो बार टैप",
     "badUpi": "ramesh@upi जैसी डेमो UPI ID लिखें।",
     "failed": "टेस्ट भुगतान नहीं चला। कृपया फिर कोशिश करें।"
+  },
+  "offers": {
+    "title": "ऑफ़र",
+    "demo": "डेमो ऑफ़र",
+    "realRule": "कीमत का नियम",
+    "setupWaived": "सेटअप शुल्क माफ़: {amount} की बचत",
+    "lineWaived": "सेटअप शुल्क {amount} माफ़",
+    "yearlyAmount": "इस कार्ट पर साल में {amount}",
+    "installSlot": "3 दिन के भीतर स्लॉट के लिए {day} से पहले इंस्टॉलेशन बुक करें (अनुमान)",
+    "pickedToday": "आज {name} वाले ऑर्डर: {n}",
+    "priceHeld": "कीमत {time} तक पक्की",
+    "priceExpired": "इस कीमत की अवधि खत्म हो गई। कोट ताज़ा करें।"
   }
 }

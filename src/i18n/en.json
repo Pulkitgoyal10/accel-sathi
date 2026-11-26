@@ -1021,5 +1021,17 @@
     "outcome_double": "Double tap",
     "badUpi": "Enter a demo UPI ID such as ramesh@upi.",
     "failed": "The test payment did not run. Please try again."
+  },
+  "offers": {
+    "title": "Offers",
+    "demo": "Demo offer",
+    "realRule": "Pricing rule",
+    "setupWaived": "Setup fee waived: you save {amount}",
+    "lineWaived": "Setup fee {amount} waived",
+    "yearlyAmount": "{amount} a year on this cart",
+    "installSlot": "Book installation before {day} for a slot within 3 days (estimate)",
+    "pickedToday": "Orders today with {name}: {n}",
+    "priceHeld": "Price held for {time}",
+    "priceExpired": "This price has expired. Refresh your quote."
   }
 }

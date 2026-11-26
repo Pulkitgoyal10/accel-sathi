@@ -47,7 +47,7 @@ test.describe("V3c: account and privacy", () => {
     await expect(page).toHaveURL(/\/account$/);
     await expect(page.getByRole("heading", { name: "My quotes" })).toBeVisible();
     await expect(page.getByTestId("saved-quote").first()).toBeVisible();
-    await expect(page.getByTestId("account-orders")).toContainText("will appear here");
+    await expect(page.getByTestId("account-orders")).toContainText("View my orders");
     await expect(page.getByTestId("account-profile")).toBeVisible();
     // No full GSTIN anywhere on the page.
     expect(await page.locator("main").innerText()).not.toMatch(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/);

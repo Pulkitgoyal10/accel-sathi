@@ -15,6 +15,8 @@ import { unitKey } from "@/components/products/labels";
 import { useLocale } from "@/context/LocaleContext";
 import { MAX_PICKS } from "@/domain/listing";
 import { announceAccountChange, fetchMe } from "@/lib/accountClient";
+import { currentCartProfile } from "@/lib/cartClient";
+import { OfferStrip } from "@/components/offers/OfferStrip";
 import type { CartData } from "@/lib/cartContract";
 import { useCart } from "./useCart";
 
@@ -43,7 +45,7 @@ type Priced = NonNullable<CartData["priced"]>;
 
 function RuleLink({ id }: { id: string }) {
   return (
-    <Link href={`/trust#rule-${id}`} className="inline-flex min-h-[44px] items-center px-1 font-mono text-xs font-bold text-[#B30022] underline">
+    <Link href={`/trust#rule-${id}`} className="inline-flex min-h-[44px] items-center px-1 font-mono text-xs font-bold text-[#B30022] underline underline-offset-4">
       {id}
     </Link>
   );
@@ -214,6 +216,8 @@ export function CartScreen({ popular, popularIsCounted }: CartScreenProps) {
         </>
       ) : (
         <>
+          {!pending && <OfferStrip productIds={items} profile={currentCartProfile()} />}
+
           <ul className="space-y-3" data-testid="cart-lines">
             {lines.map((l) => (
               <li key={l.productId} data-testid="cart-line" data-product-id={l.productId}>
@@ -229,6 +233,12 @@ export function CartScreen({ popular, popularIsCounted }: CartScreenProps) {
                     {t("cart.quantity", { qty: l.quantity, price: money(l.unitPriceInr) })} · {t(unitKey(l.unit))}
                   </p>
                   {l.oneTimeSetupInr > 0 && <p className="text-xs text-[var(--color-muted)]">{t("cart.lineSetup", { amount: money(l.oneTimeSetupInr) })}</p>}
+                  {l.offer && (
+                    <p className="flex flex-wrap items-center gap-1 text-xs font-semibold text-[var(--color-success)]" data-testid="line-offer">
+                      {t("offers.lineWaived", { amount: money(l.offer.waivedSetupInr) })} ({t("offers.demo")} ·{" "}
+                      <RuleLink id={l.offer.ruleId} />)
+                    </p>
+                  )}
                   {l.addedFor ? (
                     <p className="flex flex-wrap items-center gap-1" data-testid="dependency-note">
                       <Badge variant="neutral">

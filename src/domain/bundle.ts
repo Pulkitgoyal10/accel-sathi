@@ -9,6 +9,7 @@ import { getProductMidPrice } from "./catalogue";
 import type { BusinessProfile, EligibilityReason } from "./eligibility";
 import { evaluate } from "./eligibility";
 import type { RankedAlternative } from "./ranking";
+import { setupAfterOffers, type SetupWaiver } from "./offerRules";
 import { rankAlternatives, segmentFitOf } from "./ranking";
 
 export interface BundleItem {
@@ -24,6 +25,8 @@ export interface BundleItem {
   typicalInstallDays: number;
   reason: string;
   isDependencyAddition?: boolean;
+  /** A price rule that waived this line's setup fee. oneTimeSetupInr is already without it. */
+  offer?: SetupWaiver;
 }
 
 export interface HeldProduct {
@@ -154,6 +157,12 @@ export function setupFeeFor(product: Product, profile: BusinessProfile): number 
   return product.oneTimeSetupInr * (product.unit.includes("per site") ? profile.numSites : 1);
 }
 
+/** The setup fields of a bundle line, after any setup-fee offer rule. */
+function setupLine(product: Product, profile: BusinessProfile): { oneTimeSetupInr: number; offer?: SetupWaiver } {
+  const { setupInr, offer } = setupAfterOffers(product, setupFeeFor(product, profile));
+  return { oneTimeSetupInr: setupInr, ...(offer ? { offer } : {}) };
+}
+
 /**
  * R_DEP auto-add: the cheapest eligible product from `product.requiresOneOf`, or null.
  * Shared by buildBundle and addonCandidates so the add-on card discloses exactly what
@@ -239,7 +248,7 @@ export function buildBundle(
       quantity: qty,
       unitPriceInr: unitPrice,
       totalMonthlyInr: unitPrice * qty,
-      oneTimeSetupInr: setupFeeFor(product, profile),
+      ...setupLine(product, profile),
       minContractMonths: product.minContractMonths,
       typicalInstallDays: product.typicalInstallDays,
       reason,
@@ -320,7 +329,7 @@ export function buildBundle(
           quantity: qty,
           unitPriceInr: bestPrice,
           totalMonthlyInr: bestPrice * qty,
-          oneTimeSetupInr: setupFeeFor(best, profile),
+          ...setupLine(best, profile),
           minContractMonths: best.minContractMonths,
           typicalInstallDays: best.typicalInstallDays,
           reason: `Added automatically as prerequisite connectivity base for ${product.productName}`,
@@ -466,7 +475,7 @@ export function addonCandidates(
       unitPriceInr,
       ...(alsoAdds ? { alsoAdds } : {}),
       addedMonthlyInr: unitPriceInr * quantity + (alsoAdds?.monthlyInr ?? 0),
-      addedSetupInr: setupFeeFor(product, profile) + (prereq ? setupFeeFor(prereq, profile) : 0),
+      addedSetupInr: setupLine(product, profile).oneTimeSetupInr + (prereq ? setupLine(prereq, profile).oneTimeSetupInr : 0),
       contractMonthsNow: termOf(currentTerms),
       contractMonthsAfter: termOf([
         ...currentTerms,

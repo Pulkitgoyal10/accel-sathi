@@ -1926,3 +1926,18 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 | order.signInList | Sign in to see your orders. | अपने ऑर्डर देखने के लिए साइन इन करें। | ਆਪਣੇ ਆਰਡਰ ਦੇਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। |
 | account.ordersText | See the status, receipt and installation plan of each order. | हर ऑर्डर की स्थिति, रसीद और इंस्टॉलेशन योजना देखें। | ਹਰ ਆਰਡਰ ਦੀ ਸਥਿਤੀ, ਰਸੀਦ ਅਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਯੋਜਨਾ ਦੇਖੋ। |
 | account.ordersLink | View my orders | मेरे ऑर्डर देखें | ਮੇਰੇ ਆਰਡਰ ਦੇਖੋ |
+
+### V4d offers (Hindi and Punjabi pending human review)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| offers.title | Offers | ऑफ़र | ਆਫ਼ਰ |
+| offers.demo | Demo offer | डेमो ऑफ़र | ਡੈਮੋ ਆਫ਼ਰ |
+| offers.realRule | Pricing rule | कीमत का नियम | ਕੀਮਤ ਦਾ ਨਿਯਮ |
+| offers.setupWaived | Setup fee waived: you save {amount} | सेटअप शुल्क माफ़: {amount} की बचत | ਸੈੱਟਅੱਪ ਫ਼ੀਸ ਮਾਫ਼: {amount} ਦੀ ਬੱਚਤ |
+| offers.lineWaived | Setup fee {amount} waived | सेटअप शुल्क {amount} माफ़ | ਸੈੱਟਅੱਪ ਫ਼ੀਸ {amount} ਮਾਫ਼ |
+| offers.yearlyAmount | {amount} a year on this cart | इस कार्ट पर साल में {amount} | ਇਸ ਕਾਰਟ 'ਤੇ ਸਾਲ ਵਿੱਚ {amount} |
+| offers.installSlot | Book installation before {day} for a slot within 3 days (estimate) | 3 दिन के भीतर स्लॉट के लिए {day} से पहले इंस्टॉलेशन बुक करें (अनुमान) | 3 ਦਿਨਾਂ ਅੰਦਰ ਸਲਾਟ ਲਈ {day} ਤੋਂ ਪਹਿਲਾਂ ਇੰਸਟਾਲੇਸ਼ਨ ਬੁੱਕ ਕਰੋ (ਅੰਦਾਜ਼ਾ) |
+| offers.pickedToday | Orders today with {name}: {n} | आज {name} वाले ऑर्डर: {n} | ਅੱਜ {name} ਵਾਲੇ ਆਰਡਰ: {n} |
+| offers.priceHeld | Price held for {time} | कीमत {time} तक पक्की | ਕੀਮਤ {time} ਤੱਕ ਪੱਕੀ |
+| offers.priceExpired | This price has expired. Refresh your quote. | इस कीमत की अवधि खत्म हो गई। कोट ताज़ा करें। | ਇਸ ਕੀਮਤ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ। ਕੋਟ ਤਾਜ਼ਾ ਕਰੋ। |

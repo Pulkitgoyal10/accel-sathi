@@ -20,7 +20,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V4a | Guest cart (Redis) → merge on sign-in; `/cart` bundle page | V4_commerce | V2c, V3a | normal | A | 1.5 | — | [x] 2026-11-27 |
 | V4b | Checkout + `createOrder` transaction (recompute, idempotency UNIQUE, outbox) | V4_commerce | V4a | PLAN FIRST | A | 1.5 | — | [x] 2026-11-27 |
 | V4c | Mock payments: adapter, `/pay/mock`, signed webhook, expiry, receipt | V4_commerce | V4b | PLAN FIRST | A | 2 | `PAYMENT_PROVIDER`, `MOCK_WEBHOOK_SECRET` | [x] 2026-11-27 |
-| V4d | Offers engine (pure) + Demo offer badges + urgency nudges | V4_commerce | V4c | normal | A | 1 | — | [ ] |
+| V4d | Offers engine (pure) + Demo offer badges + urgency nudges | V4_commerce | V4c | normal | A | 1 | — | [x] 2026-11-27 |
 | V5a | Outbox relay + QStash jobs + order-status progression | V5_notifications | V4c | PLAN FIRST | B | 2 | `QSTASH_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | [ ] |
 | V5b | Notifications: bell centre, Web Push (consent), email | V5_notifications | V5a | normal | B | 2 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | [ ] |
 | V6a | AI diagnosis + Gemini key + Redis daily cap + explanation cache | V6_ai_agent | V1c | normal | A | 1 | **`GEMINI_API_KEY`, `GEMINI_MODEL`** (you give these here) | [ ] |

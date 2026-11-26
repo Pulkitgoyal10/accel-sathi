@@ -62,6 +62,8 @@ export interface QuoteResult {
   setupFeeSpreadMonthlyInr: number;
   contractMonths: number;
   yearlyPlan: YearlyPlanQuote;
+  /** Offer rules that changed this price. All are demo offers. */
+  appliedOffers: { ruleId: string; productId: string; productName: string; waivedSetupInr: number }[];
   receipt: SathiReceipt;
 }
 
@@ -113,6 +115,9 @@ export function quote(bundle: BundleResult, options: QuoteOptions = {}): QuoteRe
     const ruleIds: string[] = ["R_TIER", "R_EMP", "R_SITES", "R_TERM"];
     if (item.isDependencyAddition) {
       ruleIds.push("R_DEP");
+    }
+    if (item.offer) {
+      ruleIds.push(item.offer.ruleId);
     }
 
     return {
@@ -174,6 +179,9 @@ export function quote(bundle: BundleResult, options: QuoteOptions = {}): QuoteRe
       annualTotalInr,
       annualSavingsInr,
     },
+    appliedOffers: bundle.items.flatMap((i) =>
+      i.offer ? [{ ruleId: i.offer.ruleId, productId: i.productId, productName: i.productName, waivedSetupInr: i.offer.waivedSetupInr }] : []
+    ),
     receipt: {
       lines,
       heldLines,

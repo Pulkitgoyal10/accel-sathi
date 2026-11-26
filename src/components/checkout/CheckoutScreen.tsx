@@ -11,6 +11,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { Pill } from "@/components/ui/Pill";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { CART_KEY } from "@/components/cart/useCart";
+import { PriceHeld } from "@/components/offers/PriceHeld";
 import { useLocale } from "@/context/LocaleContext";
 import { announceAccountChange, fetchMe } from "@/lib/accountClient";
 import { currentCartProfile } from "@/lib/cartClient";
@@ -320,6 +321,7 @@ export function CheckoutScreen() {
           {t("cart.term", { n: priced.contractMonths })} · {t("cart.gst")}
           {billing === "yearly" ? ` · ${t("cart.yearlyToConfirm")}` : ""}
         </p>
+        <PriceHeld quoteToken={review!.quoteToken ?? undefined} />
         {problem && (
           <p role="alert" className="text-sm font-semibold text-[var(--color-danger)]" data-testid="checkout-problem">
             {t(`checkout.${problem}`)}
