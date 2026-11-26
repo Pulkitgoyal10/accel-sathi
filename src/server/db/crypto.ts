@@ -43,6 +43,12 @@ export function decryptPII(payload: string, key?: Buffer): string {
   return Buffer.concat([decipher.update(Buffer.from(parts[3], "base64url")), decipher.final()]).toString("utf8");
 }
 
+/** Tamper seal (hex) for a stored record. A separate derived key, so a lookup hash can never pass as a seal. */
+export function sealRecord(canonical: string, key?: Buffer): string {
+  const sealKey = createHmac("sha256", resolveKey(key)).update("accel-sathi:record-seal:v1").digest();
+  return createHmac("sha256", sealKey).update(canonical).digest("hex");
+}
+
 /** Deterministic lookup hash (hex). The HMAC key is derived from the encryption key with a label. */
 export function hashLookup(value: string, key?: Buffer): string {
   const k = resolveKey(key);

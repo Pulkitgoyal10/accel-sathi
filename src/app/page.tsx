@@ -20,11 +20,17 @@ import {
 } from "lucide-react";
 import aggregatesData from "@/data/aggregates.json";
 import { readSavedProgress } from "@/lib/journeyStorage";
+import dynamic from "next/dynamic";
+
+// Loaded after the page, so the landing page does not carry the account code in its first load.
+const AccountResumeCard = dynamic(() => import("@/components/account/AccountResumeCard").then((m) => m.AccountResumeCard), { ssr: false });
 
 export default function LandingPage() {
   const { t } = useLocale();
   // E1: a visitor with saved progress in this tab sees a "Continue your order" card.
   const [savedStep, setSavedStep] = useState<number | undefined>(undefined);
+  // V3b: a signed-in visitor's account card replaces the this-tab card.
+  const [accountCard, setAccountCard] = useState(false);
 
   useEffect(() => {
     document.title = "Accel Sathi — Business Telecom, One Sitting";
@@ -64,7 +70,8 @@ export default function LandingPage() {
 
   return (
     <div className="has-sticky-cta">
-      {savedStep !== undefined && (
+      <AccountResumeCard onShown={setAccountCard} />
+      {savedStep !== undefined && !accountCard && (
         <section className="container pt-6" aria-label={t("journeyNav.resumeTitle")}>
           <div
             data-testid="resume-card"

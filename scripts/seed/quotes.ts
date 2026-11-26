@@ -1,6 +1,8 @@
 import type * as s from "../../src/server/db/schema";
+import { toQuoteProfile } from "../../src/server/quoteIntegrity";
+import { sealSavedQuote } from "../../src/server/quotes/seal";
 import { count, DAY_MS, VOLUMES, type SeedConfig } from "./config";
-import { priceForOrThrow } from "./pricing";
+import { priceForOrThrow, toBusinessProfile } from "./pricing";
 import type { SeedProfile } from "./profiles";
 import { allocate, fakerFor, pad, sha } from "./rng";
 
@@ -52,13 +54,20 @@ export function buildQuotes(cfg: SeedConfig, profiles: SeedProfile[]): QuotesOut
     const createdAt = new Date(cfg.today.getTime() - ageDays * DAY_MS + f.number.int({ min: 8 * 3600, max: 20 * 3600 }) * 1000);
     const priced = priceForOrThrow(o.p, f);
     const id = `qt_${pad(i)}`;
-    quotes.push({
+    const fields = {
       id,
-      userId: o.p.userId,
       quoteTokenHash: sha(`seed-quote:${id}`),
       items: priced.items.map((it) => ({ id: it.productId, qty: it.qty })),
+      profile: toQuoteProfile(toBusinessProfile(o.p)),
       monthlyTotalPaise: priced.monthlyPaise,
+      oneTimeSetupPaise: Math.round(priced.q.oneTimeSetupInr * 100),
+      contractMonths: priced.q.contractMonths,
       expiresAt: new Date(createdAt.getTime() + QUOTE_LIFETIME_DAYS * DAY_MS),
+    };
+    quotes.push({
+      ...fields,
+      userId: o.p.userId,
+      seal: sealSavedQuote(fields, cfg.piiKey),
       status: expired ? "EXPIRED" : "ACTIVE",
       createdAt,
       source: "seed",

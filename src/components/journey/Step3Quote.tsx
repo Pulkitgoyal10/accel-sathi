@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
@@ -45,6 +45,9 @@ export interface QuoteSelectionPayload {
   addedAddons?: AddonCandidate[];
 }
 
+/** What is priced on screen right now. */
+export type LiveQuote = Pick<QuoteSelectionPayload, "bundle" | "quote" | "quoteToken">;
+
 interface Step3QuoteProps {
   initialResult: AdvisorResultPayload;
   /** The visitor's earlier S3 choices, restored when they come back to this step. */
@@ -52,6 +55,10 @@ interface Step3QuoteProps {
   onProceedToKyc: (selection: QuoteSelectionPayload) => void;
   onBack: () => void;
   onHandoffClick: () => void;
+  /** Reports the bundle and signed quote on screen, at first and after every add-on change. */
+  onQuoteChange?: (live: LiveQuote) => void;
+  /** Called after each add-on change that the server priced. */
+  onAddonChange?: () => void;
 }
 
 export function Step3Quote({
@@ -60,6 +67,8 @@ export function Step3Quote({
   onProceedToKyc,
   onBack,
   onHandoffClick,
+  onQuoteChange,
+  onAddonChange,
 }: Step3QuoteProps) {
   const { t } = useLocale();
 
@@ -73,6 +82,10 @@ export function Step3Quote({
   // Toggles
   const [payYearly, setPayYearly] = useState(initialSelection?.payYearly ?? false);
   const [spreadSetupFee, setSpreadSetupFee] = useState(initialSelection?.spreadSetupFee ?? false);
+
+  useEffect(() => {
+    onQuoteChange?.({ bundle, quote: quoteData, quoteToken });
+  }, [bundle, quoteData, quoteToken, onQuoteChange]);
 
   // Accordion expands
   const [heldExpanded, setHeldExpanded] = useState(false);
@@ -172,6 +185,7 @@ export function Step3Quote({
         setAddedAddons((prev) =>
           selected ? prev.filter((a) => a.productId !== addon.productId) : [...prev, addon],
         );
+        onAddonChange?.();
       } else {
         setAddonError(true);
       }

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
 import { Step1Gstin, type GstinConfirmData } from "@/components/journey/Step1Gstin";
 import { Step2Advisor, type AdvisorAnswers, type AdvisorResultPayload } from "@/components/journey/Step2Advisor";
-import { Step3Quote, type QuoteSelectionPayload } from "@/components/journey/Step3Quote";
+import { Step3Quote, type LiveQuote, type QuoteSelectionPayload } from "@/components/journey/Step3Quote";
 import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { Step5Tracker } from "@/components/journey/Step5Tracker";
 import { HandoffModal } from "@/components/journey/HandoffModal";
@@ -86,6 +86,10 @@ function JourneyFlow() {
   const [handoffOpen, setHandoffOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [browsePicks, setBrowsePicks] = useState<BrowsePick[]>([]);
+  // The price step's current bundle (add-ons included) and how often its add-ons changed.
+  const [liveQuote, setLiveQuote] = useState<LiveQuote | undefined>(undefined);
+  const [addonChanges, setAddonChanges] = useState(0);
+  const countAddonChange = useCallback(() => setAddonChanges((n) => n + 1), []);
 
   // Steps we left with router.push, so "back" can use real history (router.back) when the
   // previous history entry is the previous step, and fall back to replace otherwise.
@@ -162,9 +166,19 @@ function JourneyFlow() {
     }
   }, [currentStep]);
 
+  // Leaving the price step ends that visit: S3 restores its choices from the accepted selection.
+  useEffect(() => {
+    if (currentStep === 3) return;
+    setLiveQuote(undefined);
+    setAddonChanges(0);
+  }, [currentStep]);
+
+  const quoteOnScreen = currentStep === 3 ? liveQuote : undefined;
+  const quoteToken = quoteOnScreen ? quoteOnScreen.quoteToken : (quoteSelection ?? advisorResult)?.quoteToken;
+
   /** What a signed-in visitor's account keeps: coded answers and product IDs. No GSTIN, name or text. */
   const journeySnapshot = useCallback((): JourneySnapshot => {
-    const bundle = quoteSelection?.bundle ?? advisorResult?.bundle;
+    const bundle = quoteOnScreen?.bundle ?? quoteSelection?.bundle ?? advisorResult?.bundle;
     const segment = advisorAnswers?.segment;
     return {
       step: currentStep,
@@ -177,7 +191,7 @@ function JourneyFlow() {
       },
       items: (bundle?.items ?? []).map((i) => ({ id: i.productId, qty: i.quantity })),
     };
-  }, [currentStep, advisorAnswers, advisorResult, quoteSelection]);
+  }, [currentStep, advisorAnswers, advisorResult, quoteSelection, quoteOnScreen]);
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -311,6 +325,8 @@ function JourneyFlow() {
         <Step3Quote
           initialResult={advisorResult}
           initialSelection={quoteSelection}
+          onQuoteChange={setLiveQuote}
+          onAddonChange={countAddonChange}
           onProceedToKyc={handleQuoteProceed}
           onBack={goBack}
           onHandoffClick={() => setHandoffOpen(true)}
@@ -333,6 +349,7 @@ function JourneyFlow() {
     <div
       className="min-h-[calc(100dvh-4rem)] bg-[var(--color-background)] py-4 sm:py-6 px-3 sm:px-4"
       data-step={currentStep}
+      style={{ paddingBottom: "calc(var(--nudge-space, 0px) + 1.5rem)" }}
       // The first thing the visitor does here starts an anonymous session. Page loads do not.
       onPointerDownCapture={() => void ensureGuestSession()}
       onKeyDownCapture={() => void ensureGuestSession()}
@@ -347,7 +364,13 @@ function JourneyFlow() {
           />
         </div>
 
-        {currentStep === 3 && advisorResult && !locked && <SaveProgressCard snapshot={journeySnapshot} />}
+        <SaveProgressCard
+          snapshot={journeySnapshot}
+          step={currentStep}
+          locked={locked}
+          quoteToken={quoteToken}
+          addonChanges={addonChanges}
+        />
 
         {/* After an order exists, S1-S4 are read-only: nothing can be changed or re-submitted. */}
         {locked && currentStep < 5 && (

@@ -9,6 +9,7 @@ export type RateLimitCategory =
   | "ai"
   | "writes"
   | "feed"
+  | "nudge"
   | "otpSendIp"
   | "otpSendContact"
   | "otpVerifyIp"
@@ -27,6 +28,7 @@ export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: num
   ai:      { max: 20, windowMs: 60 * 1000 },
   writes:  { max: 30, windowMs: 60 * 1000 },
   feed:    { max: 30, windowMs: 60 * 1000 },
+  nudge:   { max: 30, windowMs: 60 * 1000 },
   otpSendIp:        { max: 10, windowMs: 60 * 1000 },
   otpSendContact:   { max: 5,  windowMs: 15 * 60 * 1000 },
   otpVerifyIp:      { max: 20, windowMs: 60 * 1000 },

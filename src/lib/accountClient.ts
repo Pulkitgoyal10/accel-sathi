@@ -1,10 +1,14 @@
 /** Browser calls for sign-in. Contacts and codes go only in POST bodies, never in a URL or in storage. */
 import {
   meResponseSchema,
+  nudgeResponseSchema,
+  resumeResponseSchema,
   sendResponseSchema,
   verifyResponseSchema,
   type AccountUser,
   type MeResponse,
+  type NudgeResponse,
+  type ResumeResponse,
 } from "@/lib/accountContract";
 import type { Locale } from "@/lib/i18n";
 
@@ -132,5 +136,52 @@ export async function signOut(): Promise<boolean> {
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+// ---- V3b: nudges, saved quotes, resume ----
+
+/** Fired in this tab after sign-in or sign-out, so every part of the page can look again. */
+export const ACCOUNT_EVENT = "accel:account-changed";
+export function announceAccountChange(): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(ACCOUNT_EVENT));
+}
+
+export interface NudgeQuestion {
+  moments: ("quote_shown" | "quote_engaged" | "kyc_started" | "return_visit")[];
+  addonChanges?: number;
+  secondsOnQuote?: number;
+  orderPlaced?: boolean;
+}
+
+/** Null when there is nothing to show, or nudges are unavailable: a nudge is never worth an error. */
+export async function askNudge(question: NudgeQuestion): Promise<NudgeResponse["nudge"]> {
+  try {
+    await guest;
+    const res = await fetch("/api/account/nudge", json(question));
+    const parsed = nudgeResponseSchema.safeParse(await res.json());
+    return parsed.success ? parsed.data.nudge : null;
+  } catch {
+    return null;
+  }
+}
+
+/** True only when the server stored the quote. `keepalive` lets it finish while the page is being left. */
+export async function saveQuoteToAccount(quoteToken: string, keepalive = false): Promise<boolean> {
+  try {
+    const res = await fetch("/api/account/quotes", { ...json({ quoteToken }), keepalive });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchResume(): Promise<ResumeResponse | null> {
+  try {
+    const res = await fetch("/api/account/resume", { cache: "no-store" });
+    const parsed = resumeResponseSchema.safeParse(await res.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
   }
 }

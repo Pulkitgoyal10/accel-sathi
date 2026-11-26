@@ -1657,3 +1657,31 @@ Header, phone tab bar, compare tray and page, and the search window. `products.c
 | signIn.error_DELIVERY_UNAVAILABLE | Codes cannot be sent right now. You can continue as a guest. | अभी कोड नहीं भेजे जा सकते। आप मेहमान के रूप में आगे बढ़ सकते हैं। | ਹਾਲੇ ਕੋਡ ਨਹੀਂ ਭੇਜੇ ਜਾ ਸਕਦੇ। ਤੁਸੀਂ ਮਹਿਮਾਨ ਵਜੋਂ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ। | pending review (V3a) |
 | signIn.error_UNKNOWN | Something went wrong. Try again, or continue as a guest. | कुछ गड़बड़ हुई। फिर कोशिश करें, या मेहमान के रूप में आगे बढ़ें। | ਕੁਝ ਗੜਬੜ ਹੋਈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਮਹਿਮਾਨ ਵਜੋਂ ਅੱਗੇ ਵਧੋ। | pending review (V3a) |
 | tabbar.accountSoon (changed) | Your account page is coming soon. To save your progress, tap Save on your price. | आपके खाते का पेज जल्द आ रहा है। प्रगति सेव करने के लिए अपनी कीमत पर "सेव करें" दबाएँ। | ਤੁਹਾਡੇ ਖਾਤੇ ਦਾ ਪੰਨਾ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ। ਤਰੱਕੀ ਸੇਵ ਕਰਨ ਲਈ ਆਪਣੀ ਕੀਮਤ 'ਤੇ "ਸੇਵ ਕਰੋ" ਦਬਾਓ। | pending review (V3a) |
+
+
+## V3b: nudges, saved quotes, resume (needs human review)
+
+| Key | English | Hindi | Punjabi |
+|---|---|---|---|
+| nudge.save_after_quote_title | Save this quote | यह कोट सेव करें | ਇਹ ਕੋਟ ਸੇਵ ਕਰੋ |
+| nudge.save_after_quote_body | This price can be ordered for 2 hours. Sign in to keep the quote. It is checked again when you reopen it. | इस कीमत पर 2 घंटे तक ऑर्डर किया जा सकता है। कोट रखने के लिए साइन इन करें। दोबारा खोलने पर इसकी फिर से जाँच होती है। | ਇਸ ਕੀਮਤ 'ਤੇ 2 ਘੰਟੇ ਤੱਕ ਆਰਡਰ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਕੋਟ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। ਦੁਬਾਰਾ ਖੋਲ੍ਹਣ 'ਤੇ ਇਸ ਦੀ ਫਿਰ ਜਾਂਚ ਹੁੰਦੀ ਹੈ। |
+| nudge.save_custom_bundle_title | Don't lose your custom bundle | अपना बनाया बंडल न खोएँ | ਆਪਣਾ ਬਣਾਇਆ ਬੰਡਲ ਨਾ ਗੁਆਓ |
+| nudge.save_custom_bundle_body | Sign in to keep this bundle and its price on your account. | इस बंडल और इसकी कीमत को अपने खाते में रखने के लिए साइन इन करें। | ਇਸ ਬੰਡਲ ਅਤੇ ਇਸ ਦੀ ਕੀਮਤ ਨੂੰ ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। |
+| nudge.save_kyc_progress_title | Save your progress | अपनी प्रगति सेव करें | ਆਪਣੀ ਤਰੱਕੀ ਸੇਵ ਕਰੋ |
+| nudge.save_kyc_progress_body | Sign in to keep your step and your plan. Documents are never stored. | अपना चरण और प्लान रखने के लिए साइन इन करें। दस्तावेज़ कभी स्टोर नहीं किए जाते। | ਆਪਣਾ ਕਦਮ ਅਤੇ ਪਲਾਨ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। ਦਸਤਾਵੇਜ਼ ਕਦੇ ਸਟੋਰ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ। |
+| nudge.signIn | Sign in to save | सेव करने के लिए साइन इन करें | ਸੇਵ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ |
+| nudge.later | Not now | अभी नहीं | ਹੁਣ ਨਹੀਂ |
+| resume.title | Continue where you left off | जहाँ छोड़ा था, वहीं से आगे बढ़ें | ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ, ਉੱਥੋਂ ਅੱਗੇ ਵਧੋ |
+| resume.waiting | Your {amount} quote is waiting | आपका {amount} वाला कोट आपका इंतज़ार कर रहा है | ਤੁਹਾਡਾ {amount} ਵਾਲਾ ਕੋਟ ਤੁਹਾਡੀ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ |
+| resume.savedQuote | Saved quote: {amount} a month, saved on {date} | सेव किया कोट: {amount} प्रति माह, {date} को सेव किया | ਸੇਵ ਕੀਤਾ ਕੋਟ: {amount} ਪ੍ਰਤੀ ਮਹੀਨਾ, {date} ਨੂੰ ਸੇਵ ਕੀਤਾ |
+| resume.open | Open saved quote | सेव किया कोट खोलें | ਸੇਵ ਕੀਤਾ ਕੋਟ ਖੋਲ੍ਹੋ |
+| resume.opening | Checking the price… | कीमत जाँची जा रही है… | ਕੀਮਤ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ… |
+| resume.verified | Checked just now: today's rules give the same items and the same price. | अभी जाँचा गया: आज के नियमों से वही आइटम और वही कीमत मिलती है। | ਹੁਣੇ ਜਾਂਚਿਆ ਗਿਆ: ਅੱਜ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਉਹੀ ਆਈਟਮ ਅਤੇ ਉਹੀ ਕੀਮਤ ਮਿਲਦੀ ਹੈ। |
+| resume.useQuote | Continue with this quote | इसी कोट के साथ आगे बढ़ें | ਇਸੇ ਕੋਟ ਨਾਲ ਅੱਗੇ ਵਧੋ |
+| resume.changed | Prices changed — get a fresh quote | कीमतें बदल गई हैं — नया कोट लें | ਕੀਮਤਾਂ ਬਦਲ ਗਈਆਂ ਹਨ — ਨਵਾਂ ਕੋਟ ਲਓ |
+| resume.fresh | Get a fresh quote | नया कोट लें | ਨਵਾਂ ਕੋਟ ਲਓ |
+| resume.error | The quote could not be opened just now. Try again. | कोट अभी नहीं खुल सका। फिर कोशिश करें। | ਕੋਟ ਹੁਣੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| resume.demo | Demo data | डेमो डेटा | ਡੈਮੋ ਡੇਟਾ |
+| signIn.saveQuote | Save quote | कोट सेव करें | ਕੋਟ ਸੇਵ ਕਰੋ |
+| signIn.quoteSaved | Quote saved to your account. | कोट आपके खाते में सेव हो गया। | ਕੋਟ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ। |
+| signIn.quoteSaveFailed | This quote could not be saved. Get a fresh quote and try again. | यह कोट सेव नहीं हो सका। नया कोट लेकर फिर कोशिश करें। | ਇਹ ਕੋਟ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਨਵਾਂ ਕੋਟ ਲੈ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |

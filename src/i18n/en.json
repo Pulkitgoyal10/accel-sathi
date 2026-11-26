@@ -781,6 +781,32 @@
     "error_RATE_LIMITED": "Too many requests. Wait a few minutes and try again.",
     "error_PHONE_DEMO_ONLY": "Mobile sign-in works only in the demo.",
     "error_DELIVERY_UNAVAILABLE": "Codes cannot be sent right now. You can continue as a guest.",
-    "error_UNKNOWN": "Something went wrong. Try again, or continue as a guest."
+    "error_UNKNOWN": "Something went wrong. Try again, or continue as a guest.",
+    "saveQuote": "Save quote",
+    "quoteSaved": "Quote saved to your account.",
+    "quoteSaveFailed": "This quote could not be saved. Get a fresh quote and try again."
+  },
+  "nudge": {
+    "save_after_quote_title": "Save this quote",
+    "save_after_quote_body": "This price can be ordered for 2 hours. Sign in to keep the quote. It is checked again when you reopen it.",
+    "save_custom_bundle_title": "Don't lose your custom bundle",
+    "save_custom_bundle_body": "Sign in to keep this bundle and its price on your account.",
+    "save_kyc_progress_title": "Save your progress",
+    "save_kyc_progress_body": "Sign in to keep your step and your plan. Documents are never stored.",
+    "signIn": "Sign in to save",
+    "later": "Not now"
+  },
+  "resume": {
+    "title": "Continue where you left off",
+    "waiting": "Your {amount} quote is waiting",
+    "savedQuote": "Saved quote: {amount} a month, saved on {date}",
+    "open": "Open saved quote",
+    "opening": "Checking the price…",
+    "verified": "Checked just now: today's rules give the same items and the same price.",
+    "useQuote": "Continue with this quote",
+    "changed": "Prices changed — get a fresh quote",
+    "fresh": "Get a fresh quote",
+    "error": "The quote could not be opened just now. Try again.",
+    "demo": "Demo data"
   }
 }

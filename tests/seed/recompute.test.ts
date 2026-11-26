@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { recomputeFromQuoteToken, toQuoteProfile } from "../../src/server/quoteIntegrity";
+import { openQuote } from "../../src/server/quotes/savedQuotes";
+import { TEST_PII_KEY } from "../helpers/pg";
 import { seedFresh, rowsOf, type Seeded } from "./helpers";
 
 let s: Seeded;
@@ -68,5 +70,16 @@ describe("seeded prices are always recomputed, never seeded", () => {
   it("order payments carry the recomputed total", async () => {
     const bad = await rowsOf(s, "select p.id from payments p join orders o on o.id = p.order_id where p.amount_paise <> o.total_paise");
     expect(bad).toHaveLength(0);
+  });
+});
+
+describe("seeded saved quotes reopen like live ones (V3b)", () => {
+  it("every unexpired demo quote is genuine and matches under the seed key", async () => {
+    const rows = await rowsOf(s, "select id, user_id from saved_quotes where status = 'ACTIVE' order by id limit 40");
+    expect(rows.length).toBeGreaterThan(5);
+    for (const r of rows) {
+      const opened = await openQuote(s.pg.db as never, String(r.user_id), String(r.id), "seed-test", TEST_PII_KEY);
+      expect(opened, String(r.id)).toMatchObject({ genuine: true, matches: true });
+    }
   });
 });

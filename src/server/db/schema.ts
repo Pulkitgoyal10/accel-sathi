@@ -166,6 +166,11 @@ export const savedQuotes = pgTable(
     quoteTokenHash: text("quote_token_hash").notNull(),
     items: jsonb("items").notNull(), // ids + qty only
     monthlyTotalPaise: bigint("monthly_total_paise", { mode: "number" }).notNull(),
+    // What a recompute needs (V3b). A row without a seal cannot be reopened.
+    profile: jsonb("profile"), // enums and counts only (QuoteTokenProfile)
+    oneTimeSetupPaise: bigint("one_time_setup_paise", { mode: "number" }),
+    contractMonths: integer("contract_months"),
+    seal: text("seal"), // keyed hash over the saved fields: any later change is detected
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     status: text("status").notNull().default("ACTIVE"),
     createdAt: createdAt(),
