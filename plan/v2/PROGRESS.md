@@ -11,7 +11,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V1c | Cache layer: `cached()` + tags + stampede lock + deep health + lint boundary | V1_data_platform | V1a, V1b | normal | A | 1 | — | [x] 2026-11-26 |
 | V1d | Big mock data: seed + reset scripts (MOCK_DATA_SPEC) | V1_data_platform | V1c | PLAN FIRST | A | 2.5 | — | [x] 2026-11-26 |
 | V2a | Product content en/hi/pa in Mongo + image pipeline + credits | V2_products | V1d | normal | A | 2 | image source (optional): `PIXABAY_API_KEY` / `IMAGE_SOURCE` | [x] 2026-11-26 |
-| V2b | `/products` listing: categories, filters, sort (TOPSIS fit), Fuse search | V2_products | V2a | normal | A | 1.5 | — | [ ] |
+| V2b | `/products` listing: categories, filters, sort (TOPSIS fit), Fuse search | V2_products | V2a | normal | A | 1.5 | — | [x] 2026-11-26 |
 | V2c | `/products/[id]` detail: gallery, specs, FAQ, eligibility badge, bought-together, sample reviews | V2_products | V2b | normal | A | 2 | — | [ ] |
 | V2d | Header + nav redesign, mobile tab bar, compare tray, cmdk search | V2_products | V2c | normal | A | 1.5 | — | [ ] |
 | V3a | Better Auth: anonymous session, email OTP + demo code, linking | V3_accounts | V1a | PLAN FIRST | A | 2 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `OTP_MODE`, `RESEND_API_KEY` (optional), `PII_ENC_KEY` | [ ] |

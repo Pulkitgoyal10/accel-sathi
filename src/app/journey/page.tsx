@@ -19,7 +19,7 @@ import {
   type JourneyNavState,
   type JourneyStep,
 } from "@/domain/journeyNav";
-import { JOURNEY_STATE_KEY, readBrowsePick, type BrowsePick } from "@/lib/browsePick";
+import { JOURNEY_STATE_KEY, readBrowsePicks, type BrowsePick } from "@/lib/browsePick";
 import {
   NAV_BACK_EVENT,
   NAV_START_OVER_EVENT,
@@ -83,7 +83,7 @@ function JourneyFlow() {
   const [hasOrder, setHasOrder] = useState(false);
   const [handoffOpen, setHandoffOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [browsePick, setBrowsePick] = useState<BrowsePick | undefined>(undefined);
+  const [browsePicks, setBrowsePicks] = useState<BrowsePick[]>([]);
 
   // Steps we left with router.push, so "back" can use real history (router.back) when the
   // previous history entry is the previous step, and fall back to replace otherwise.
@@ -93,7 +93,7 @@ function JourneyFlow() {
   // Restore state from sessionStorage on mount (client only)
   useEffect(() => {
     document.title = "Customer Journey · Accel Sathi";
-    setBrowsePick(readBrowsePick());
+    setBrowsePicks(readBrowsePicks());
     setHasOrder(hasStoredOrder());
     try {
       const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
@@ -205,7 +205,7 @@ function JourneyFlow() {
     setQuoteSelection(undefined);
     setKycSummary(undefined);
     setHasOrder(false);
-    setBrowsePick(undefined);
+    setBrowsePicks([]);
     router.replace(stepUrl(1), { scroll: false });
     scrollTop();
   }, [router]);
@@ -279,7 +279,7 @@ function JourneyFlow() {
       {currentStep === 2 && (
         <Step2Advisor
           initialAnswers={advisorAnswers ?? defaultAnswers}
-          pickedProduct={browsePick}
+          pickedProducts={browsePicks}
           onAnswersChange={setAdvisorAnswers}
           onProceedToQuote={handleAdvisorProceed}
           onBack={goBack}

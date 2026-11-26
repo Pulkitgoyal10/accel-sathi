@@ -51,8 +51,8 @@ export interface AdvisorResultPayload {
 
 interface Step2AdvisorProps {
   initialAnswers?: AdvisorAnswers;
-  /** A product the user picked on /browse; it is sent with the advisor request. */
-  pickedProduct?: { productId: string; productName: string };
+  /** Products the user added on /products; they are sent with the advisor request. */
+  pickedProducts?: { productId: string; productName: string }[];
   onProceedToQuote: (result: AdvisorResultPayload) => void;
   onBack: () => void;
   onHandoffClick: () => void;
@@ -102,7 +102,7 @@ type VoiceState = "idle" | "listening" | "processing" | "error";
 
 export function Step2Advisor({
   initialAnswers = {},
-  pickedProduct,
+  pickedProducts = [],
   onProceedToQuote,
   onBack,
   onHandoffClick,
@@ -283,7 +283,7 @@ export function Step2Advisor({
           needsCategories: needs,
           currentSetup: currentInternet,
           monthlySpend: spend,
-          ...(pickedProduct ? { pickedProductIds: [pickedProduct.productId] } : {}),
+          ...(pickedProducts.length > 0 ? { pickedProductIds: pickedProducts.map((p) => p.productId) } : {}),
         },
         language: locale,
       };
@@ -409,13 +409,13 @@ export function Step2Advisor({
         </div>
       </div>
 
-      {pickedProduct && (
+      {pickedProducts.length > 0 && (
         <div
           className="mb-4 rounded-[var(--radius-card)] border border-[var(--color-brand)] bg-[var(--color-brand-tint)] p-4"
           data-testid="browse-picked"
         >
           <p className="text-sm font-bold text-[var(--color-ink)]">
-            {t("browse.picked", { name: pickedProduct.productName })}
+            {t("browse.picked", { name: pickedProducts.map((p) => p.productName).join(", ") })}
           </p>
           <p className="text-xs text-[var(--color-muted)] mt-0.5">{t("browse.pickedNote")}</p>
         </div>

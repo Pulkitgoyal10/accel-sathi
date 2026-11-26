@@ -1,5 +1,5 @@
 /**
- * Carries a product picked on /browse into the journey, using sessionStorage only.
+ * Carries the products added on /products into the journey, using sessionStorage only.
  * Nothing leaves the browser tab until the advisor request is made.
  */
 
@@ -12,35 +12,45 @@ export interface BrowsePick {
 }
 
 const PRODUCT_ID = /^P\d{2}$/;
+const MAX_STORED = 5;
 
-export function saveBrowsePick(pick: BrowsePick): void {
+function toPick(value: unknown): BrowsePick | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { productId, productName } = value as Partial<BrowsePick>;
+  if (typeof productId !== "string" || !PRODUCT_ID.test(productId) || typeof productName !== "string") return undefined;
+  return { productId, productName: productName.slice(0, 80) };
+}
+
+/** Stores the bundle picks. It does not touch the journey (see startJourneyWithPicks). */
+export function saveBrowsePicks(picks: readonly BrowsePick[]): void {
   try {
-    sessionStorage.setItem(BROWSE_PICK_KEY, JSON.stringify(pick));
-    // A new pick starts a fresh journey at S1.
-    sessionStorage.removeItem(JOURNEY_STATE_KEY);
+    if (picks.length === 0) sessionStorage.removeItem(BROWSE_PICK_KEY);
+    else sessionStorage.setItem(BROWSE_PICK_KEY, JSON.stringify(picks.slice(0, MAX_STORED)));
   } catch {
-    // Storage unavailable: the journey simply starts without a pick.
+    // Storage unavailable: the journey simply starts without picks.
   }
 }
 
-export function readBrowsePick(): BrowsePick | undefined {
+/** New picks need a new price, so the journey restarts at S1. */
+export function startJourneyWithPicks(picks: readonly BrowsePick[]): void {
+  saveBrowsePicks(picks);
+  try {
+    sessionStorage.removeItem(JOURNEY_STATE_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+export function readBrowsePicks(): BrowsePick[] {
   try {
     const raw = sessionStorage.getItem(BROWSE_PICK_KEY);
-    if (!raw) return undefined;
+    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    if (
-      parsed && typeof parsed === "object" &&
-      typeof (parsed as BrowsePick).productId === "string" &&
-      PRODUCT_ID.test((parsed as BrowsePick).productId) &&
-      typeof (parsed as BrowsePick).productName === "string"
-    ) {
-      const { productId, productName } = parsed as BrowsePick;
-      return { productId, productName: productName.slice(0, 80) };
-    }
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    return list.map(toPick).filter((p): p is BrowsePick => p !== undefined).slice(0, MAX_STORED);
   } catch {
-    // Ignore corrupt storage.
+    return []; // Ignore corrupt storage.
   }
-  return undefined;
 }
 
 export function clearBrowsePick(): void {

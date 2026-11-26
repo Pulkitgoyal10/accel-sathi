@@ -10,27 +10,27 @@ test.describe("browse: GST-free quick browse", () => {
   test("browse: pick a product, run the journey, see it on the S3 receipt @prod", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Browse without the form" }).first().click();
-    await expect(page).toHaveURL(/\/browse$/);
+    await expect(page).toHaveURL(/\/products\?nogstin=1$/);
 
     // Computed count, never a literal.
-    const available = page.getByTestId("browse-available");
-    const n = await available.count();
+    const cards = page.getByTestId("product-card");
+    await expect(cards.first()).toBeVisible();
+    const n = await cards.count();
     expect(n).toBeGreaterThan(0);
-    await expect(page.getByTestId("browse-count")).toContainText(`${n} of`);
+    await expect(page.getByTestId("products-count")).toContainText(`${n} of`);
 
-    // Toggle reveals the rest, each with R_GSTIN's reason.
-    const toggle = page.getByTestId("browse-toggle");
-    await expect(toggle).toContainText(`Show all`);
-    await toggle.click();
-    const need = page.getByTestId("browse-need-gstin");
-    expect(await need.count()).toBeGreaterThan(0);
-    await expect(need.first()).toContainText("R_GSTIN");
-    await expect(toggle).toContainText(`Hide the ${await need.count()} that need a GSTIN`);
+    // Turning the filter off reveals the rest, with R_GSTIN's reason.
+    await page.getByTestId("filter-nogstin").click();
+    await expect.poll(() => cards.count()).toBeGreaterThan(n);
+    await expect(cards.filter({ hasText: "R_GSTIN" })).toHaveCount((await cards.count()) - n);
+    await page.getByTestId("filter-nogstin").click();
+    await expect.poll(() => cards.count()).toBe(n);
 
-    // Pick the first available product.
-    const first = available.first();
+    // Add the first product and ask for the price.
+    const first = cards.first();
     const pickedName = (await first.getByRole("heading").innerText()).trim();
-    await first.getByRole("button", { name: "Pick this" }).click();
+    await first.getByRole("button", { name: "Add to bundle" }).click();
+    await page.getByRole("button", { name: "Get my price (1 added)" }).click();
 
     // S1 still runs, GSTIN optional.
     await expect(page).toHaveURL(/\/journey([?]step=1)?$/);

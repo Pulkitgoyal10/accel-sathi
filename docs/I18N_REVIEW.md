@@ -1420,3 +1420,80 @@ No prices appear in this copy; prices are rendered from the catalogue at runtime
 | P25.review.6 | Fine for our needs. Setup took a little longer than expected. | हमारी ज़रूरत के लिए ठीक है। सेटअप में उम्मीद से थोड़ा ज़्यादा समय लगा। | ਸਾਡੀ ਲੋੜ ਲਈ ਠੀਕ ਹੈ। ਸੈੱਟਅਪ ਵਿੱਚ ਉਮੀਦ ਤੋਂ ਥੋੜ੍ਹਾ ਵੱਧ ਸਮਾਂ ਲੱਗਿਆ। | pending review (V2a) |
 
 <!-- V2A-PRODUCT-CONTENT:END -->
+
+## V2b changes — pending review
+
+The /products page (it replaces the /browse list). `SEARCH_SUGGESTIONS` and the synonym table in `src/lib/productSearch.ts` also need a native check.
+
+| Key | English | Hindi | Punjabi | Status |
+|---|---|---|---|---|
+| products.title | All products | सभी प्रोडक्ट | ਸਾਰੇ ਪ੍ਰੋਡਕਟ | pending review (V2b) |
+| products.intro | Compare what your business can order. No form first. | देखें और तुलना करें कि आपका कारोबार क्या ऑर्डर कर सकता है। पहले कोई फ़ॉर्म नहीं। | ਵੇਖੋ ਅਤੇ ਤੁਲਨਾ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਕੀ ਆਰਡਰ ਕਰ ਸਕਦਾ ਹੈ। ਪਹਿਲਾਂ ਕੋਈ ਫ਼ਾਰਮ ਨਹੀਂ। | pending review (V2b) |
+| products.demoData | Demo data | डेमो डेटा | ਡੈਮੋ ਡੇਟਾ | pending review (V2b) |
+| products.photoNote | Photos are for illustration only. | फ़ोटो सिर्फ़ उदाहरण के लिए हैं। | ਫ਼ੋਟੋਆਂ ਸਿਰਫ਼ ਮਿਸਾਲ ਲਈ ਹਨ। | pending review (V2b) |
+| products.searchLabel | Search products | प्रोडक्ट खोजें | ਪ੍ਰੋਡਕਟ ਖੋਜੋ | pending review (V2b) |
+| products.searchPlaceholder | Search: wifi, camera, bill… | खोजें: वाई-फाई, कैमरा, बिल… | ਖੋਜੋ: ਵਾਈ-ਫਾਈ, ਕੈਮਰਾ, ਬਿੱਲ… | pending review (V2b) |
+| products.categoriesLabel | Categories | श्रेणियाँ | ਸ਼੍ਰੇਣੀਆਂ | pending review (V2b) |
+| products.allCategories | All | सभी | ਸਾਰੇ | pending review (V2b) |
+| products.cat.connectivity | Connectivity | कनेक्टिविटी | ਕਨੈਕਟਿਵਿਟੀ | pending review (V2b) |
+| products.cat.communication | Communication | संचार | ਸੰਚਾਰ | pending review (V2b) |
+| products.cat.cloud | Cloud & Productivity | क्लाउड और कामकाज | ਕਲਾਊਡ ਅਤੇ ਕੰਮਕਾਜ | pending review (V2b) |
+| products.cat.security | Security | सुरक्षा | ਸੁਰੱਖਿਆ | pending review (V2b) |
+| products.cat.iot | IoT & Physical | IoT और उपकरण | IoT ਅਤੇ ਉਪਕਰਣ | pending review (V2b) |
+| products.fitsLabel | Fits my business | मेरे कारोबार के लिए | ਮੇਰੇ ਕਾਰੋਬਾਰ ਲਈ | pending review (V2b) |
+| products.fromAnswers | • from your journey answers | • आपकी यात्रा के जवाबों से | • ਤੁਹਾਡੇ ਸਫ਼ਰ ਦੇ ਜਵਾਬਾਂ ਤੋਂ | pending review (V2b) |
+| products.segment.micro | Shop / Kirana | दुकान / किराना | ਦੁਕਾਨ / ਕਰਿਆਨਾ | pending review (V2b) |
+| products.segment.prof | Clinic / Office | क्लिनिक / ऑफ़िस | ਕਲੀਨਿਕ / ਦਫ਼ਤਰ | pending review (V2b) |
+| products.segment.multi | Multi-branch | कई शाखाएँ | ਕਈ ਸ਼ਾਖਾਵਾਂ | pending review (V2b) |
+| products.segment.mfg | Factory / Workshop | कारखाना / वर्कशॉप | ਕਾਰਖਾਨਾ / ਵਰਕਸ਼ਾਪ | pending review (V2b) |
+| products.fitsBadge | Fits your business | आपके कारोबार के लिए | ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਲਈ | pending review (V2b) |
+| products.needsBase | Needs a base connection | बेस कनेक्शन ज़रूरी | ਬੇਸ ਕਨੈਕਸ਼ਨ ਲੋੜੀਂਦਾ | pending review (V2b) |
+| products.installLabel | Install time | इंस्टॉल समय | ਇੰਸਟਾਲ ਸਮਾਂ | pending review (V2b) |
+| products.withinDays | Within {n} days | {n} दिन के अंदर | {n} ਦਿਨਾਂ ਦੇ ਅੰਦਰ | pending review (V2b) |
+| products.priceLabel | Price per month | महीने की कीमत | ਮਹੀਨੇ ਦੀ ਕੀਮਤ | pending review (V2b) |
+| products.any | Any | कोई भी | ਕੋਈ ਵੀ | pending review (V2b) |
+| products.priceUnder500 | Under ₹500 | ₹500 से कम | ₹500 ਤੋਂ ਘੱਟ | pending review (V2b) |
+| products.price500to2000 | ₹500 to ₹1,999 | ₹500 से ₹1,999 | ₹500 ਤੋਂ ₹1,999 | pending review (V2b) |
+| products.priceFrom2000 | ₹2,000 or more | ₹2,000 या ज़्यादा | ₹2,000 ਜਾਂ ਵੱਧ | pending review (V2b) |
+| products.sortLabel | Sort by | क्रम | ਕ੍ਰਮ | pending review (V2b) |
+| products.sort.fit | Best fit | सबसे सही | ਸਭ ਤੋਂ ਢੁਕਵਾਂ | pending review (V2b) |
+| products.sort.price | Price: low to high | कीमत: कम से ज़्यादा | ਕੀਮਤ: ਘੱਟ ਤੋਂ ਵੱਧ | pending review (V2b) |
+| products.sort.popular | Popular today | आज लोकप्रिय | ਅੱਜ ਮਸ਼ਹੂਰ | pending review (V2b) |
+| products.sort.install | Fastest install | सबसे जल्दी इंस्टॉल | ਸਭ ਤੋਂ ਤੇਜ਼ ਇੰਸਟਾਲ | pending review (V2b) |
+| products.fitNote | Best fit for {segment}: a fixed rule weighs price, fit, install time and demo popularity. | {segment} के लिए सबसे सही: एक तय नियम कीमत, उपयुक्तता, इंस्टॉल समय और डेमो लोकप्रियता को तौलता है। | {segment} ਲਈ ਸਭ ਤੋਂ ਢੁਕਵਾਂ: ਇੱਕ ਤੈਅ ਨਿਯਮ ਕੀਮਤ, ਢੁਕਵੇਂਪਣ, ਇੰਸਟਾਲ ਸਮੇਂ ਅਤੇ ਡੈਮੋ ਮਸ਼ਹੂਰੀ ਨੂੰ ਤੋਲਦਾ ਹੈ। | pending review (V2b) |
+| products.fitNoteNoSegment | Choose your business type to personalise Best fit. For now it weighs price and install time. | सबसे सही क्रम अपने हिसाब से पाने के लिए कारोबार का प्रकार चुनें। अभी यह कीमत और इंस्टॉल समय देखता है। | ਸਭ ਤੋਂ ਢੁਕਵਾਂ ਕ੍ਰਮ ਆਪਣੇ ਮੁਤਾਬਕ ਲਈ ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਚੁਣੋ। ਹੁਣ ਇਹ ਕੀਮਤ ਅਤੇ ਇੰਸਟਾਲ ਸਮਾਂ ਵੇਖਦਾ ਹੈ। | pending review (V2b) |
+| products.noOrdersToday | No orders yet today, so these are in catalogue order. | आज अभी तक कोई ऑर्डर नहीं, इसलिए ये कैटलॉग के क्रम में हैं। | ਅੱਜ ਹਾਲੇ ਕੋਈ ਆਰਡਰ ਨਹੀਂ, ਇਸ ਲਈ ਇਹ ਕੈਟਾਲਾਗ ਦੇ ਕ੍ਰਮ ਵਿੱਚ ਹਨ। | pending review (V2b) |
+| products.searchSortNote | While you search, the best match comes first. | खोजते समय सबसे सही नतीजा पहले आता है। | ਖੋਜਦੇ ਸਮੇਂ ਸਭ ਤੋਂ ਢੁਕਵਾਂ ਨਤੀਜਾ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ। | pending review (V2b) |
+| products.count | {n} of {total} products | {total} में से {n} प्रोडक्ट | {total} ਵਿੱਚੋਂ {n} ਪ੍ਰੋਡਕਟ | pending review (V2b) |
+| products.priceNote | Prices shown are the middle of each catalogue price range. Your quote shows the exact total. | दिखाई गई कीमत हर कैटलॉग कीमत-सीमा का बीच का मान है। सही कुल आपके कोट में दिखेगा। | ਦਿਖਾਈ ਕੀਮਤ ਹਰ ਕੈਟਾਲਾਗ ਕੀਮਤ-ਸੀਮਾ ਦਾ ਵਿਚਕਾਰਲਾ ਮੁੱਲ ਹੈ। ਸਹੀ ਕੁੱਲ ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਦਿਸੇਗਾ। | pending review (V2b) |
+| products.installEstimate | About {n} days to install (estimate) | इंस्टॉल में लगभग {n} दिन (अनुमान) | ਇੰਸਟਾਲ ਵਿੱਚ ਲਗਭਗ {n} ਦਿਨ (ਅੰਦਾਜ਼ਾ) | pending review (V2b) |
+| products.ordersToday | Orders today with this: {n} | इस प्रोडक्ट वाले आज के ऑर्डर: {n} | ਇਸ ਪ੍ਰੋਡਕਟ ਵਾਲੇ ਅੱਜ ਦੇ ਆਰਡਰ: {n} | pending review (V2b) |
+| products.add | Add to bundle | बंडल में जोड़ें | ਬੰਡਲ ਵਿੱਚ ਜੋੜੋ | pending review (V2b) |
+| products.added | Added · tap to remove | जुड़ गया · हटाने के लिए दबाएँ | ਜੁੜ ਗਿਆ · ਹਟਾਉਣ ਲਈ ਦਬਾਓ | pending review (V2b) |
+| products.replaced | {new} replaces {old}: they do the same job. | {old} की जगह {new}: दोनों एक ही काम करते हैं। | {old} ਦੀ ਥਾਂ {new}: ਦੋਵੇਂ ਇੱਕੋ ਕੰਮ ਕਰਦੇ ਹਨ। | pending review (V2b) |
+| products.full | You can add up to {n} products. | आप ज़्यादा से ज़्यादा {n} प्रोडक्ट जोड़ सकते हैं। | ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ {n} ਪ੍ਰੋਡਕਟ ਜੋੜ ਸਕਦੇ ਹੋ। | pending review (V2b) |
+| products.getPrice | Get my price ({n} added) | मेरी कीमत देखें ({n} जुड़े) | ਮੇਰੀ ਕੀਮਤ ਵੇਖੋ ({n} ਜੁੜੇ) | pending review (V2b) |
+| products.compare | Compare | तुलना करें | ਤੁਲਨਾ ਕਰੋ | pending review (V2b) |
+| products.compareCount | {n} of {max} selected to compare. The side-by-side view is not built yet. | तुलना के लिए {max} में से {n} चुने। साथ-साथ देखने वाला पेज अभी नहीं बना है। | ਤੁਲਨਾ ਲਈ {max} ਵਿੱਚੋਂ {n} ਚੁਣੇ। ਨਾਲ-ਨਾਲ ਵੇਖਣ ਵਾਲਾ ਪੇਜ ਹਾਲੇ ਨਹੀਂ ਬਣਿਆ। | pending review (V2b) |
+| products.clearCompare | Clear compare selection | तुलना का चुनाव हटाएँ | ਤੁਲਨਾ ਦੀ ਚੋਣ ਹਟਾਓ | pending review (V2b) |
+| products.hiddenByFilters | More matches hidden by your filters: {n} | आपके फ़िल्टर से छिपे और नतीजे: {n} | ਤੁਹਾਡੇ ਫ਼ਿਲਟਰਾਂ ਨਾਲ ਲੁਕੇ ਹੋਰ ਨਤੀਜੇ: {n} | pending review (V2b) |
+| products.clearFilters | Clear filters | फ़िल्टर हटाएँ | ਫ਼ਿਲਟਰ ਹਟਾਓ | pending review (V2b) |
+| products.empty | No products match. | कोई प्रोडक्ट नहीं मिला। | ਕੋਈ ਪ੍ਰੋਡਕਟ ਨਹੀਂ ਮਿਲਿਆ। | pending review (V2b) |
+| products.try | Try one of these: | इनमें से कोई आज़माएँ: | ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਅਜ਼ਮਾਓ: | pending review (V2b) |
+| products.showAll | Show all products | सभी प्रोडक्ट दिखाएँ | ਸਾਰੇ ਪ੍ਰੋਡਕਟ ਦਿਖਾਓ | pending review (V2b) |
+| products.contentError | Some product details could not be loaded. Prices and rules are not affected. | प्रोडक्ट की कुछ जानकारी लोड नहीं हो सकी। कीमत और नियमों पर कोई असर नहीं है। | ਪ੍ਰੋਡਕਟ ਦੀ ਕੁਝ ਜਾਣਕਾਰੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੀਮਤ ਅਤੇ ਨਿਯਮਾਂ 'ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ। | pending review (V2b) |
+| products.unit.site | per site | प्रति साइट | ਪ੍ਰਤੀ ਸਾਈਟ | pending review (V2b) |
+| products.unit.line | per line | प्रति लाइन | ਪ੍ਰਤੀ ਲਾਈਨ | pending review (V2b) |
+| products.unit.ip | per IP | प्रति IP | ਪ੍ਰਤੀ IP | pending review (V2b) |
+| products.unit.channel | per channel | प्रति चैनल | ਪ੍ਰਤੀ ਚੈਨਲ | pending review (V2b) |
+| products.unit.number | per number | प्रति नंबर | ਪ੍ਰਤੀ ਨੰਬਰ | pending review (V2b) |
+| products.unit.pack | per pack | प्रति पैक | ਪ੍ਰਤੀ ਪੈਕ | pending review (V2b) |
+| products.unit.account | per account | प्रति खाता | ਪ੍ਰਤੀ ਖਾਤਾ | pending review (V2b) |
+| products.unit.user | per user | प्रति यूज़र | ਪ੍ਰਤੀ ਯੂਜ਼ਰ | pending review (V2b) |
+| products.unit.counter | per counter | प्रति काउंटर | ਪ੍ਰਤੀ ਕਾਊਂਟਰ | pending review (V2b) |
+| products.unit.device | per device | प्रति डिवाइस | ਪ੍ਰਤੀ ਡਿਵਾਈਸ | pending review (V2b) |
+| products.unit.camera | per camera | प्रति कैमरा | ਪ੍ਰਤੀ ਕੈਮਰਾ | pending review (V2b) |
+| products.unit.vehicle | per vehicle | प्रति वाहन | ਪ੍ਰਤੀ ਵਾਹਨ | pending review (V2b) |
+| browse.pickedNote | Your choices will be added to your quote. Sathi may add a base connection they need. | आपकी पसंद आपके कोट में जुड़ेगी। साथी उनके लिए ज़रूरी बेस कनेक्शन जोड़ सकता है। | ਤੁਹਾਡੀ ਪਸੰਦ ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਜੁੜੇਗੀ। ਸਾਥੀ ਉਨ੍ਹਾਂ ਲਈ ਲੋੜੀਂਦਾ ਬੇਸ ਕਨੈਕਸ਼ਨ ਜੋੜ ਸਕਦਾ ਹੈ। | pending review (V2b) |
+
+| products.installOneDay | About 1 day to install (estimate) | इंस्टॉल में लगभग 1 दिन (अनुमान) | ਇੰਸਟਾਲ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ (ਅੰਦਾਜ਼ਾ) | pending review (V2b) |

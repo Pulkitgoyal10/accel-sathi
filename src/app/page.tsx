@@ -121,7 +121,7 @@ export default function LandingPage() {
           {/* GST-free quick browse */}
           <p className="pt-1">
             <Link
-              href="/browse"
+              href="/products?nogstin=1"
               className="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-[#B30022] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] rounded-lg"
             >
               {t("browse.landingLink")}
