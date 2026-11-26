@@ -1,6 +1,7 @@
 import "server-only";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import type { NotificationKind } from "@/domain/notifications";
 import * as s from "../db/schema";
 import type { AnyPgDb } from "../db/types";
 import { notify } from "../notifications/notify";
@@ -14,13 +15,13 @@ export interface OutboxMessage {
 
 const orderPayload = z.object({ orderId: z.string().min(1), status: z.enum(s.ORDER_STATUSES).optional() });
 
-const BY_TOPIC: Record<string, string> = {
+const BY_TOPIC: Record<string, NotificationKind> = {
   OrderCreated: "order_placed",
   PaymentCaptured: "payment_received",
   PaymentFailed: "payment_failed",
   OrderExpired: "order_cancelled",
 };
-const BY_STATUS: Record<string, string> = { CONFIRMED: "docs_verified", INSTALLING: "install_booked", LIVE: "line_live" };
+const BY_STATUS: Record<string, NotificationKind> = { CONFIRMED: "docs_verified", INSTALLING: "install_booked", LIVE: "line_live" };
 
 /**
  * What one outbox row causes. Safe to run more than once. The demand signal and product popularity

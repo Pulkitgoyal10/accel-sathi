@@ -7,6 +7,7 @@ import { logSafe } from "@/server/logSafe";
 import { getSpecimenKycData, getGstinRecord, getUdyamRecord } from "@/server/data";
 import { evaluateKyc } from "@/domain/kyc";
 import { kycOutcomes, logDecision, TRACE_HEADER } from "@/server/decisionTrace";
+import { notifyKycAttention } from "@/server/notifications/kyc";
 
 export async function POST(req: NextRequest) {
   const start = Date.now();
@@ -44,6 +45,8 @@ export async function POST(req: NextRequest) {
 
     logSafe.request("POST", "/api/kyc/evaluate", 200, Date.now() - start);
     logDecision(validation.traceId, "/api/kyc/evaluate", kycOutcomes(result));
+
+    await notifyKycAttention(req.headers, applicantId, result);
 
     return jsonResponse({
       ok: true,

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Bookmark, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { PushPrompt } from "@/components/notifications/PushPrompt";
 import { useLocale } from "@/context/LocaleContext";
 import {
   ACCOUNT_EVENT,
@@ -180,6 +181,11 @@ export function SaveProgressCard({ snapshot, step, locked, quoteToken, addonChan
                     {t("signIn.saveQuote")}
                   </Button>
                 )
+              )}
+              {quoteSaved && (
+                <div className="w-full">
+                  <PushPrompt />
+                </div>
               )}
               {saveProblem === "failed" && (
                 <p role="alert" className="w-full text-sm text-[var(--color-danger)]">

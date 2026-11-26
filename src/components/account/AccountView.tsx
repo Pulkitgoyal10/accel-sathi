@@ -70,7 +70,6 @@ function Sections({ overview }: { overview: Overview }) {
         )}
       </section>
 
-      {/* V5 fills notifications. It does not say "none": demo accounts do have some stored. */}
       <section className={card} aria-labelledby="orders-title" data-testid="account-orders">
         <h2 id="orders-title" className={heading}>
           {t("account.ordersTitle")}
@@ -84,7 +83,10 @@ function Sections({ overview }: { overview: Overview }) {
         <h2 id="notes-title" className={heading}>
           {t("account.notificationsTitle")}
         </h2>
-        <p className={muted}>{t("account.notificationsSoon")}</p>
+        <p className={muted}>{t("account.notificationsText")}</p>
+        <Link href="/account/notifications" className={`${primaryLink} mt-3 w-full`}>
+          {t("account.notificationsLink")}
+        </Link>
       </section>
 
       <section className={card} aria-labelledby="profile-title" data-testid="account-profile">

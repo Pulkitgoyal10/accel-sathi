@@ -4,8 +4,9 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
+import { Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
 import { useCart } from "@/components/cart/useCart";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Badge } from "@/components/ui/Badge";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { JourneyBackButton, JourneyOverflowMenu } from "@/components/journey/JourneyHeaderControls";
@@ -21,7 +22,7 @@ const iconButton =
 
 /**
  * One header for every width. From 1280 px the six links sit in the bar; below that they live in
- * the menu. The language switch joins the bar from 768 px, bell and account from 640 px.
+ * the menu. The language switch joins the bar from 768 px, account from 640 px; the bell is always there.
  */
 export function SiteHeader() {
   const { t } = useLocale();
@@ -54,8 +55,6 @@ export function SiteHeader() {
     setMenuOpen(false);
     setSearchOpen(false);
   }, [pathname]);
-
-  const soon = (label: string) => `${label} (${t("header.comingSoon")})`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-white shadow-sm" data-testid="site-header">
@@ -93,10 +92,7 @@ export function SiteHeader() {
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
           <LanguageSwitch className="hidden md:flex" />
-          {/* Placeholder: notifications arrive in V5b. */}
-          <button type="button" disabled className={cn(iconButton, "hidden opacity-50 sm:inline-flex")} aria-label={soon(t("header.notifications"))} title={soon(t("header.notifications"))} data-testid="header-bell">
-            <Bell className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <NotificationBell className={iconButton} current={pathname === "/account/notifications"} />
           {/* Phones have the Cart tab instead. */}
           <Link
             href="/cart"
@@ -159,7 +155,6 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <p className="px-4 pt-2 text-xs text-[var(--color-muted)] sm:hidden">{soon(t("header.notifications"))}</p>
         </div>
       )}
       {searchUsed && <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />}

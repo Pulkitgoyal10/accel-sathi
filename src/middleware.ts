@@ -30,6 +30,7 @@ export function middleware(request: NextRequest) {
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "connect-src 'self'",
+    "worker-src 'self'", // the notification service worker (public/sw.js)
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

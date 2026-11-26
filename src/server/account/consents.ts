@@ -24,5 +24,8 @@ export async function setConsent(db: AnyPgDb, userId: string, purpose: Purpose, 
     await mine.removeSavedProgress();
     await clearNudgeCooldowns(userId);
   } else if (purpose === "analytics") await mine.removeEvents();
-  else if (purpose === "notifications") await mine.removePushSubscriptions();
+  else if (purpose === "notifications") {
+    await mine.removePushSubscriptions();
+    await mine.removeNotices("kyc_%");
+  } else if (purpose === "marketing") await mine.removeNotices("offer_%");
 }

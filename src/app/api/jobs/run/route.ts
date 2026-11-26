@@ -4,6 +4,7 @@ import { getAuthDb } from "@/server/auth/auth";
 import { otpMode } from "@/server/auth/demo";
 import { relayOutbox } from "@/server/jobs/outboxRelay";
 import { progressOrders } from "@/server/jobs/progressOrders";
+import { runReminders } from "@/server/jobs/reminders";
 import { logSafe } from "@/server/logSafe";
 import { signedInAccount } from "@/server/orders/account";
 import { expirePendingOrders } from "@/server/payments/settle";
@@ -30,6 +31,7 @@ export async function POST(request: NextRequest) {
       ? (await progressOrders(db, { fastForwardUserId: account.userId })).moved
       : (await progressOrders(db)).moved;
     const { published } = await relayOutbox(db);
+    await runReminders(db);
     return jsonResponse({ ok: true, expired: expired.length, moved, published });
   } catch (error) {
     logSafe.error("Running jobs failed", error);

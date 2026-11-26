@@ -9,6 +9,7 @@ import { z } from "zod";
 import { CART_KEY } from "@/components/cart/useCart";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { PushPrompt } from "@/components/notifications/PushPrompt";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Pill } from "@/components/ui/Pill";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -187,6 +188,8 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
           </Card>
         )}
       </div>
+
+      {order.status !== "CANCELLED" && <PushPrompt />}
 
       {order.timeline.length > 0 && (
         <Card className="space-y-2" data-testid="order-updates">

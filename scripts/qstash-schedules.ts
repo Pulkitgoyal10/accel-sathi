@@ -21,6 +21,7 @@ const SCHEDULES = [
   { job: "outbox-relay", cron: frequent },
   { job: "progress-orders", cron: frequent },
   { job: "expire-pending", cron: "*/5 * * * *" },
+  { job: "reminders", cron: "45 * * * *" },
   { job: "rollups", cron: "15 * * * *" },
   { job: "retention", cron: "30 20 * * *" }, // 02:00 IST
 ];

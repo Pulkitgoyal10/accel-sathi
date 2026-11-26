@@ -1,5 +1,6 @@
 import "server-only";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
+import { and, asc, desc, eq, inArray, like } from "drizzle-orm";
 import * as s from "../db/schema";
 import type { AnyPgDb } from "../db/types";
 
@@ -14,6 +15,10 @@ export function forUser(db: AnyPgDb, userId: string) {
     quotes: s.savedQuotes.userId,
     orders: s.orders.userId,
     notifications: s.notifications.userId,
+  };
+
+  const mine_removeNotices = async (kindPattern: string) => {
+    await db.delete(s.notifications).where(and(eq(s.notifications.userId, userId), like(s.notifications.kind, kindPattern)));
   };
 
   return {
@@ -143,6 +148,16 @@ export function forUser(db: AnyPgDb, userId: string) {
       const gone = rows.filter((r) => !kept.has(r.id)).map((r) => r.id);
       if (gone.length > 0) await db.delete(s.cartItems).where(inArray(s.cartItems.id, gone));
     },
+    /** One browser, one owner: whoever is signed in on it now takes over its endpoint. */
+    async savePushSubscription(endpoint: string, keys: { p256dh: string; auth: string }) {
+      await db
+        .insert(s.pushSubscriptions)
+        .values({ id: `psub_${randomUUID()}`, userId, endpoint, keys })
+        .onConflictDoUpdate({ target: s.pushSubscriptions.endpoint, set: { userId, keys, createdAt: new Date() } });
+    },
+    async removePushSubscription(endpoint: string) {
+      await db.delete(s.pushSubscriptions).where(and(eq(s.pushSubscriptions.userId, userId), eq(s.pushSubscriptions.endpoint, endpoint)));
+    },
     pushSubscriptions() {
       return db.select().from(s.pushSubscriptions).where(eq(s.pushSubscriptions.userId, userId));
     },
@@ -161,7 +176,9 @@ export function forUser(db: AnyPgDb, userId: string) {
       await db.delete(s.savedQuotes).where(eq(s.savedQuotes.userId, userId));
       await db.delete(s.journeyStates).where(eq(s.journeyStates.userId, userId));
       await db.delete(s.carts).where(eq(s.carts.userId, userId));
+      await mine_removeNotices("quote_%");
     },
+    removeNotices: (kindPattern: string) => mine_removeNotices(kindPattern),
     async removeEvents() {
       await db.delete(s.events).where(eq(s.events.userId, userId));
     },

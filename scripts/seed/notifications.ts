@@ -6,7 +6,7 @@ import { allocate, fakerFor, pad } from "./rng";
 import type { Quote } from "./types";
 
 type Notification = typeof s.notifications.$inferInsert;
-type Note = { kind: string; title: string; body: string };
+type Note = { kind: string; title: string; body: string; vars?: Record<string, string> };
 
 const ORDER_NOTES: Record<string, Note> = {
   PENDING: { kind: "order_placed", title: "Order placed", body: "We have your order. Complete payment to confirm it." },
@@ -32,31 +32,33 @@ export function buildNotifications(cfg: SeedConfig, orders: OrderMeta[], quotes:
   const add = (userId: string, n: Note, link: string | null, at: Date, forceUnread = false) => {
     const id = `ntf_${pad(seq++, 6)}`;
     if (forceUnread) fixedUnread.add(id);
-    out.push({ id, userId, kind: n.kind, title: n.title, body: n.body, link, createdAt: at, source: "seed" });
+    out.push({ id, userId, kind: n.kind, title: n.title, body: n.body, vars: n.vars ?? null, link, createdAt: at, source: "seed" });
   };
 
   for (const o of orders) {
     if (!o.profile.registered) continue;
-    const link = `/track?order=${o.id}`;
+    const link = `/order/${o.id}`;
+    const day = (at: Date) => at.toISOString().slice(0, 10);
+    const note = (n: Note): Note => ({ ...n, vars: { orderId: o.id, date: day(new Date(o.createdAt.getTime() + o.installDays * D)) } });
     if (o.persona === "kavya") {
-      add(o.profile.userId, ORDER_NOTES.INSTALLING, link, new Date(o.createdAt.getTime() + 2 * D), true);
-      add(o.profile.userId, ORDER_NOTES.LIVE, link, new Date(o.createdAt.getTime() + o.installDays * D), true);
+      add(o.profile.userId, note(ORDER_NOTES.INSTALLING), link, new Date(o.createdAt.getTime() + 2 * D), true);
+      add(o.profile.userId, note(ORDER_NOTES.LIVE), link, new Date(o.createdAt.getTime() + o.installDays * D), true);
       continue;
     }
     // Placed, plus the current milestone (not every step), plus cancellation.
-    add(o.profile.userId, ORDER_NOTES.PENDING, link, o.createdAt);
-    if (o.status !== "PENDING" && o.status !== "CANCELLED") add(o.profile.userId, ORDER_NOTES[o.status], link, new Date(o.createdAt.getTime() + (STEPS.indexOf(o.status) + 1) * 6 * H));
-    if (o.status === "CANCELLED") add(o.profile.userId, ORDER_NOTES.CANCELLED, link, new Date(o.createdAt.getTime() + 2 * D));
+    add(o.profile.userId, note(ORDER_NOTES.PENDING), link, o.createdAt);
+    if (o.status !== "PENDING" && o.status !== "CANCELLED") add(o.profile.userId, note(ORDER_NOTES[o.status]), link, new Date(o.createdAt.getTime() + (STEPS.indexOf(o.status) + 1) * 6 * H));
+    if (o.status === "CANCELLED") add(o.profile.userId, note(ORDER_NOTES.CANCELLED), link, new Date(o.createdAt.getTime() + 2 * D));
     if (o.persona === "anita")
-      add(o.profile.userId, { kind: "payment_failed", title: "Payment failed", body: "Your payment did not go through. Retry to keep your slot." }, `/pay?order=${o.id}`, new Date(o.createdAt.getTime() + 5 * 60_000));
+      add(o.profile.userId, note({ kind: "payment_failed", title: "Payment failed", body: "Your payment did not go through. Retry to keep your slot." }), link, new Date(o.createdAt.getTime() + 5 * 60_000));
   }
   quotes.forEach((q, i) => {
     if (q.profile.persona === "kavya") return; // Dr. Kavya has exactly the 2 documented notifications
     const row = quoteRows[i];
-    const link = `/quote/${q.id}`;
-    add(q.profile.userId, { kind: "quote_saved", title: "Quote saved", body: "Your quote is saved. We re-check the price when you open it." }, link, row.createdAt as Date);
+    const link = "/account";
+    add(q.profile.userId, { kind: "quote_saved", title: "Quote saved", body: "Your quote is saved. We re-check the price when you open it.", vars: {} }, link, row.createdAt as Date);
     if (row.status === "ACTIVE" && !q.persona)
-      add(q.profile.userId, { kind: "quote_expiring", title: "Quote expiring soon", body: "Your saved quote expires soon. Review it before it does." }, link, new Date((row.expiresAt as Date).getTime() - 2 * D));
+      add(q.profile.userId, { kind: "quote_expiring", title: "Quote expiring soon", body: "Your saved quote expires soon. Review it before it does.", vars: { date: (row.expiresAt as Date).toISOString().slice(0, 10) } }, link, new Date((row.expiresAt as Date).getTime() - 2 * D));
   });
 
   const free = out.filter((r) => !fixedUnread.has(r.id as string));

@@ -1948,3 +1948,44 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 |---|---|---|---|
 | order.updates | Status updates | स्थिति के अपडेट | ਸਥਿਤੀ ਦੇ ਅੱਪਡੇਟ |
 | order.simClock | Simulated clock: installation steps move in minutes, not days | सिम्युलेटेड घड़ी: इंस्टॉलेशन के चरण दिनों में नहीं, मिनटों में बढ़ते हैं | ਸਿਮੂਲੇਟਿਡ ਘੜੀ: ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਪੜਾਅ ਦਿਨਾਂ ਵਿੱਚ ਨਹੀਂ, ਮਿੰਟਾਂ ਵਿੱਚ ਅੱਗੇ ਵਧਦੇ ਹਨ |
+
+### V5b notifications (Hindi and Punjabi pending human review; message templates are in src/lib/notificationTemplates.ts)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| notify.bellCount | Notifications, {n} unread | सूचनाएँ, {n} अपठित | ਸੂਚਨਾਵਾਂ, {n} ਨਾ ਪੜ੍ਹੀਆਂ |
+| notify.unread | Unread: | अपठित: | ਨਾ ਪੜ੍ਹੀ: |
+| notify.markAll | Mark all as read | सब पढ़ा हुआ करें | ਸਭ ਪੜ੍ਹੀਆਂ ਕਰੋ |
+| notify.today | Today | आज | ਅੱਜ |
+| notify.yesterday | Yesterday | कल | ਕੱਲ੍ਹ |
+| notify.empty | No notifications yet. | अभी कोई सूचना नहीं है। | ਹਾਲੇ ਕੋਈ ਸੂਚਨਾ ਨਹੀਂ ਹੈ। |
+| notify.error | We could not load your notifications. | आपकी सूचनाएँ लोड नहीं हो सकीं। | ਤੁਹਾਡੀਆਂ ਸੂਚਨਾਵਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। |
+| notify.signIn | Sign in to see your notifications. | अपनी सूचनाएँ देखने के लिए साइन इन करें। | ਆਪਣੀਆਂ ਸੂਚਨਾਵਾਂ ਵੇਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। |
+| notify.pushCard | Want installation updates on this phone? | क्या इंस्टॉलेशन के अपडेट इस फ़ोन पर चाहिए? | ਕੀ ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਅੱਪਡੇਟ ਇਸ ਫ਼ੋਨ 'ਤੇ ਚਾਹੀਦੇ ਹਨ? |
+| notify.pushStart | See how it works | देखें यह कैसे काम करता है | ਵੇਖੋ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ |
+| notify.pushLater | Not now | अभी नहीं | ਹੁਣੇ ਨਹੀਂ |
+| notify.sheetTitle | Updates without calling us | बिना कॉल किए अपडेट | ਬਿਨਾਂ ਕਾਲ ਕੀਤੇ ਅੱਪਡੇਟ |
+| notify.close | Close | बंद करें | ਬੰਦ ਕਰੋ |
+| notify.sheetWhy | If you allow notifications, this phone tells you when something changes, so you do not have to call and ask. | अगर आप सूचनाओं की अनुमति देते हैं, तो कुछ बदलने पर यह फ़ोन आपको बताएगा, ताकि आपको कॉल करके पूछना न पड़े। | ਜੇ ਤੁਸੀਂ ਸੂਚਨਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ ਹੋ, ਤਾਂ ਕੁਝ ਬਦਲਣ 'ਤੇ ਇਹ ਫ਼ੋਨ ਤੁਹਾਨੂੰ ਦੱਸੇਗਾ, ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਕੇ ਪੁੱਛਣਾ ਨਾ ਪਵੇ। |
+| notify.sheetOrders | Payment and installation steps of your order | आपके ऑर्डर के भुगतान और इंस्टॉलेशन के चरण | ਤੁਹਾਡੇ ਆਰਡਰ ਦੇ ਭੁਗਤਾਨ ਅਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਪੜਾਅ |
+| notify.sheetAttention | Anything that needs you, such as a failed payment or a KYC fix | जिस काम में आपकी ज़रूरत हो, जैसे भुगतान न होना या KYC में सुधार | ਜਿਸ ਕੰਮ ਵਿੱਚ ਤੁਹਾਡੀ ਲੋੜ ਹੋਵੇ, ਜਿਵੇਂ ਭੁਗਤਾਨ ਨਾ ਹੋਣਾ ਜਾਂ KYC ਵਿੱਚ ਸੁਧਾਰ |
+| notify.sheetNoAds | No offers, unless you separately switch on marketing | कोई ऑफ़र नहीं, जब तक आप मार्केटिंग अलग से चालू न करें | ਕੋਈ ਆਫ਼ਰ ਨਹੀਂ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਮਾਰਕੀਟਿੰਗ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਚਾਲੂ ਨਾ ਕਰੋ |
+| notify.sheetConsent | Tapping Allow records your consent for notifications: on this phone, and by email to your sign-in email if email is set up. We store this device's push address. Switch it off any time in the Privacy Center. | 'अनुमति दें' दबाने पर सूचनाओं के लिए आपकी सहमति दर्ज होती है: इस फ़ोन पर, और ईमेल सेवा चालू हो तो आपके साइन-इन ईमेल पर। हम इस डिवाइस का पुश पता सेव करते हैं। इसे कभी भी प्राइवेसी सेंटर में बंद करें। | 'ਇਜਾਜ਼ਤ ਦਿਓ' ਦਬਾਉਣ 'ਤੇ ਸੂਚਨਾਵਾਂ ਲਈ ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਦਰਜ ਹੁੰਦੀ ਹੈ: ਇਸ ਫ਼ੋਨ 'ਤੇ, ਅਤੇ ਈਮੇਲ ਸੇਵਾ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਤੁਹਾਡੇ ਸਾਈਨ-ਇਨ ਈਮੇਲ 'ਤੇ। ਅਸੀਂ ਇਸ ਡਿਵਾਈਸ ਦਾ ਪੁਸ਼ ਪਤਾ ਸੇਵ ਕਰਦੇ ਹਾਂ। ਇਸਨੂੰ ਕਦੇ ਵੀ ਪ੍ਰਾਈਵੇਸੀ ਸੈਂਟਰ ਵਿੱਚ ਬੰਦ ਕਰੋ। |
+| notify.sheetAllow | Allow notifications | सूचनाओं की अनुमति दें | ਸੂਚਨਾਵਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ |
+| notify.pushOn | Notifications are on for this phone. | इस फ़ोन पर सूचनाएँ चालू हैं। | ਇਸ ਫ਼ੋਨ 'ਤੇ ਸੂਚਨਾਵਾਂ ਚਾਲੂ ਹਨ। |
+| notify.pushDenied | Notifications stay off. You can still see every update in the bell. | सूचनाएँ बंद रहेंगी। आप हर अपडेट घंटी में देख सकते हैं। | ਸੂਚਨਾਵਾਂ ਬੰਦ ਰਹਿਣਗੀਆਂ। ਤੁਸੀਂ ਹਰ ਅੱਪਡੇਟ ਘੰਟੀ ਵਿੱਚ ਵੇਖ ਸਕਦੇ ਹੋ। |
+| notify.pushFailed | We could not turn notifications on. Your updates are still in the bell. | सूचनाएँ चालू नहीं हो सकीं। आपके अपडेट घंटी में मिलेंगे। | ਸੂਚਨਾਵਾਂ ਚਾਲੂ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਤੁਹਾਡੇ ਅੱਪਡੇਟ ਘੰਟੀ ਵਿੱਚ ਮਿਲਣਗੇ। |
+
+### V5b account page (Hindi and Punjabi pending human review)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| account.notificationsText | Order, payment and quote updates, all in one place. | ऑर्डर, भुगतान और कोट के अपडेट, सब एक जगह। | ਆਰਡਰ, ਭੁਗਤਾਨ ਅਤੇ ਕੋਟ ਦੇ ਅੱਪਡੇਟ, ਸਭ ਇੱਕ ਥਾਂ। |
+| account.notificationsLink | View notifications | सूचनाएँ देखें | ਸੂਚਨਾਵਾਂ ਵੇਖੋ |
+
+### V5b Privacy Center wording (Hindi and Punjabi pending human review)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| account.consent_notifications_help | Push and email messages about your orders, payments and KYC. The in-app bell shows order and quote updates without this. | आपके ऑर्डर, भुगतान और KYC के पुश और ईमेल संदेश। ऑर्डर और कोट के अपडेट ऐप की घंटी में इसके बिना भी दिखते हैं। | ਤੁਹਾਡੇ ਆਰਡਰ, ਭੁਗਤਾਨ ਅਤੇ KYC ਦੇ ਪੁਸ਼ ਅਤੇ ਈਮੇਲ ਸੁਨੇਹੇ। ਆਰਡਰ ਅਤੇ ਕੋਟ ਦੇ ਅੱਪਡੇਟ ਐਪ ਦੀ ਘੰਟੀ ਵਿੱਚ ਇਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਦਿਖਦੇ ਹਨ। |
+| account.off_notifications | Push sign-ups and KYC notices on this account are deleted now. | इस खाते के पुश साइन-अप और KYC सूचनाएँ अभी हटा दी जाएँगी। | ਇਸ ਖਾਤੇ ਦੇ ਪੁਸ਼ ਸਾਈਨ-ਅੱਪ ਅਤੇ KYC ਸੂਚਨਾਵਾਂ ਹੁਣੇ ਹਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ। |

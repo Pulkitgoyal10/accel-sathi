@@ -113,7 +113,7 @@ Claude Code runs `npx.cmd web-push generate-vapid-keys` and shows you **only the
 ```
 VAPID_PUBLIC_KEY=...      (safe to expose)
 VAPID_PRIVATE_KEY=...     (secret)
-VAPID_SUBJECT=mailto:your-email@example.com
+VAPID_SUBJECT=mailto:your-email@example.com   (or the site's https URL; the local file uses the site URL)
 ```
 
 ## §8 Gemini — Google AI Studio (task V6a) ⭐

@@ -9,6 +9,8 @@ import { QuoteTokenPayloadSchema, QuoteTokenProfileSchema, verifyQuoteToken } fr
 import { forUser } from "../account/forUser";
 import type * as s from "../db/schema";
 import type { AnyPgDb } from "../db/types";
+import { logSafe } from "../logSafe";
+import { notify } from "../notifications/notify";
 import { sealSavedQuote } from "./seal";
 
 export const SAVED_QUOTE_DAYS = 14;
@@ -51,6 +53,12 @@ export async function saveQuote(db: AnyPgDb, userId: string, token: string, key?
     expiresAt: new Date(now.getTime() + SAVED_QUOTE_DAYS * DAY_MS),
   };
   await mine.addQuote({ ...fields, createdAt: now, seal: sealSavedQuote(fields, key) });
+  // Written straight into the user's own rows (no outbox row naming the quote outlives a deletion).
+  try {
+    await notify(db, { id: `ntf_saved_${fields.id}`, userId, kind: "quote_saved", link: "/account", now });
+  } catch (error) {
+    logSafe.error("Writing the saved-quote notification failed", error);
+  }
   return { ok: true, id: fields.id, monthlyTotalInr };
 }
 

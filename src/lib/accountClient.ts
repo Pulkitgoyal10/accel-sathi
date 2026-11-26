@@ -15,6 +15,7 @@ import {
   type ResumeResponse,
 } from "@/lib/accountContract";
 import type { Locale } from "@/lib/i18n";
+import { disablePush } from "@/lib/pushClient";
 
 export type SignInError =
   | "INVALID_CONTACT"
@@ -134,6 +135,8 @@ export async function saveJourneyState(snapshot: JourneySnapshot): Promise<boole
 
 export async function signOut(): Promise<boolean> {
   try {
+    // While still signed in: a shared phone must not keep receiving this account's messages.
+    await disablePush();
     const res = await fetch("/api/auth/sign-out", json({}));
     // The next journey action may start a new guest session.
     if (res.ok) guest = undefined;
@@ -211,6 +214,7 @@ export async function changeConsent(purpose: ConsentKey, granted: boolean): Prom
   try {
     const res = await fetch("/api/account/consents", json({ purpose, granted }));
     const parsed = consentResponseSchema.safeParse(await res.json());
+    if (parsed.success && purpose === "notifications" && !granted) await disablePush();
     return parsed.success ? parsed.data.consents : null;
   } catch {
     return null;
