@@ -11,12 +11,10 @@ import { splitByGstin } from "@/domain/browse";
 import type { Product } from "@/domain/catalogue";
 import type { BusinessProfile } from "@/domain/eligibility";
 import {
-  addPick,
   filterListing,
   fitsBusiness,
   INSTALL_LIMITS,
   listingCategories,
-  MAX_PICKS,
   NO_FILTERS,
   SORT_KEYS,
   sortListing,
@@ -24,14 +22,13 @@ import {
   type PriceBand,
   type SortKey,
 } from "@/domain/listing";
-import { readBrowsePicks, saveBrowsePicks, startJourneyWithPicks } from "@/lib/browsePick";
-import { clearJourneyStorage, hasStoredOrder } from "@/lib/journeyStorage";
 import type { ListingExtras } from "@/lib/productListing";
 import { buildSearchIndex, SEARCH_SUGGESTIONS, searchProducts } from "@/lib/productSearch";
 import { readSavedProfile } from "@/lib/savedProfile";
 import { translations } from "@/lib/i18n";
 import { ProductCard } from "./ProductCard";
 import { categoryKey, SEGMENT_KEYS } from "./labels";
+import { useBundlePicks } from "./useBundlePicks";
 
 const MAX_COMPARE = 3;
 const SEGMENTS = Object.keys(SEGMENT_KEYS) as (keyof typeof SEGMENT_KEYS)[];
@@ -56,14 +53,14 @@ const select =
 export function ProductsExplorer({ products, extras, contentFailed, todayCounts, popularity, noGstinParam }: ProductsExplorerProps) {
   const { t, locale } = useLocale();
   const router = useRouter();
+  const bundle = useBundlePicks(products);
+  const { picks } = bundle;
 
   const [filters, setFilters] = useState<ListingFilters>({ ...NO_FILTERS, noGstinOnly: noGstinParam !== "0" });
   const [sort, setSort] = useState<SortKey>("fit");
   const [query, setQuery] = useState("");
   const [savedProfile, setSavedProfile] = useState<BusinessProfile | undefined>(undefined);
-  const [picks, setPicks] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
-  const [notice, setNotice] = useState("");
 
   const byId = useMemo(() => new Map(products.map((p) => [p.productId, p])), [products]);
 
@@ -71,11 +68,10 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
   useEffect(() => {
     const profile = readSavedProfile();
     setSavedProfile(profile);
-    setPicks(readBrowsePicks().map((p) => p.productId).filter((id) => byId.has(id)));
     if (noGstinParam === undefined && profile?.hasGstin && profile.gstinStatus === "Active") {
       setFilters((f) => ({ ...f, noGstinOnly: false }));
     }
-  }, [byId, noGstinParam]);
+  }, [noGstinParam]);
 
   // R_GSTIN's own reason, per product that needs a GSTIN.
   const gstinReasons = useMemo(
@@ -119,35 +115,8 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
   const update = (patch: Partial<ListingFilters>) => setFilters((f) => ({ ...f, ...patch }));
   const clearFilters = () => setFilters(NO_FILTERS);
 
-  function storePicks(next: string[]) {
-    setPicks(next);
-    saveBrowsePicks(next.map((id) => ({ productId: id, productName: byId.get(id)!.productName })));
-  }
-
-  function togglePick(product: Product) {
-    if (picks.includes(product.productId)) {
-      storePicks(picks.filter((id) => id !== product.productId));
-      setNotice("");
-      return;
-    }
-    const next = addPick(picks, product.productId, products);
-    const replaced = picks.find((id) => !next.includes(id));
-    setNotice(
-      replaced ? t("products.replaced", { new: product.productName, old: byId.get(replaced)!.productName }) : ""
-    );
-    storePicks(next);
-  }
-
   const toggleCompare = (id: string) =>
     setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < MAX_COMPARE ? [...c, id] : c));
-
-  function getPrice() {
-    const chosen = picks.map((id) => ({ productId: id, productName: byId.get(id)!.productName }));
-    // After an order the old journey is locked, so a new bundle starts clean.
-    if (hasStoredOrder()) clearJourneyStorage();
-    startJourneyWithPicks(chosen);
-    router.push("/journey");
-  }
 
   const barOpen = picks.length > 0 || compare.length > 0;
 
@@ -336,7 +305,6 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
       ) : (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, i) => {
-            const picked = picks.includes(p.productId);
             return (
               <li key={p.productId}>
                 <ProductCard
@@ -345,12 +313,11 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
                   gstinReason={gstinReasons.get(p.productId)}
                   fitsChosenBusiness={!!segment && fitsBusiness(p, segment, savedProfile)}
                   ordersToday={todayCounts[p.productId] ?? 0}
-                  picked={picked}
-                  // Full only blocks products that would not replace a pick in their own slot.
-                  pickDisabled={!picked && !addPick(picks, p.productId, products).includes(p.productId)}
+                  picked={bundle.has(p.productId)}
+                  pickDisabled={bundle.blocked(p.productId)}
                   compared={compare.includes(p.productId)}
                   compareDisabled={!compare.includes(p.productId) && compare.length >= MAX_COMPARE}
-                  onTogglePick={() => togglePick(p)}
+                  onTogglePick={() => bundle.toggle(p.productId)}
                   onToggleCompare={() => toggleCompare(p.productId)}
                   priority={i < 2}
                 />
@@ -368,8 +335,7 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
         >
           <div className="mx-auto max-w-5xl space-y-2">
             <p className="text-xs text-[var(--color-muted)]" aria-live="polite">
-              {notice}
-              {picks.length >= MAX_PICKS ? ` ${t("products.full", { n: MAX_PICKS })}` : ""}
+              {bundle.notice}
             </p>
             {compare.length > 0 && (
               <p className="flex items-center justify-between gap-2 text-xs text-[var(--color-ink)]">
@@ -385,7 +351,7 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
               </p>
             )}
             {picks.length > 0 && (
-              <Button type="button" size="lg" className="text-base" onClick={getPrice}>
+              <Button type="button" size="lg" className="text-base" onClick={bundle.getPrice}>
                 {t("products.getPrice", { n: picks.length })}
               </Button>
             )}

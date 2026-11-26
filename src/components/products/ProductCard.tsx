@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Check, Link2, Lock, Plus, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
@@ -41,19 +42,27 @@ export function ProductCard(props: ProductCardProps) {
       data-testid="product-card"
       data-product-id={product.productId}
     >
-      <Image
-        src={extra.image.src}
-        alt={product.productName}
-        width={800}
-        height={533}
-        sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-        className="w-full h-auto aspect-[3/2] object-cover bg-[var(--color-bg)]"
-        priority={props.priority}
-        {...(extra.image.blur ? { placeholder: "blur" as const, blurDataURL: extra.image.blur } : {})}
-      />
+      {/* The photo is a second way in for pointers; the name below is the keyboard and screen reader link. */}
+      <div className="relative">
+        <Image
+          src={extra.image.src}
+          alt={product.productName}
+          width={800}
+          height={533}
+          sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+          className="w-full h-auto aspect-[3/2] object-cover bg-[var(--color-bg)]"
+          priority={props.priority}
+          {...(extra.image.blur ? { placeholder: "blur" as const, blurDataURL: extra.image.blur } : {})}
+        />
+        <Link href={`/products/${product.productId}`} className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
+      </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <p className="text-[11px] font-medium text-[var(--color-muted)]">{t(categoryKey(product.category))}</p>
-        <h2 className="text-base font-bold leading-snug text-[var(--color-ink)]">{product.productName}</h2>
+        <h2 className="text-base font-bold leading-snug text-[var(--color-ink)]">
+          <Link href={`/products/${product.productId}`} className="inline-flex min-h-[44px] items-center underline-offset-2 hover:underline">
+            {product.productName}
+          </Link>
+        </h2>
 
         <div className="flex flex-wrap gap-1.5">
           {gstinReason ? (

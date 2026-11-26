@@ -1497,3 +1497,60 @@ The /products page (it replaces the /browse list). `SEARCH_SUGGESTIONS` and the 
 | browse.pickedNote | Your choices will be added to your quote. Sathi may add a base connection they need. | आपकी पसंद आपके कोट में जुड़ेगी। साथी उनके लिए ज़रूरी बेस कनेक्शन जोड़ सकता है। | ਤੁਹਾਡੀ ਪਸੰਦ ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਜੁੜੇਗੀ। ਸਾਥੀ ਉਨ੍ਹਾਂ ਲਈ ਲੋੜੀਂਦਾ ਬੇਸ ਕਨੈਕਸ਼ਨ ਜੋੜ ਸਕਦਾ ਹੈ। | pending review (V2b) |
 
 | products.installOneDay | About 1 day to install (estimate) | इंस्टॉल में लगभग 1 दिन (अनुमान) | ਇੰਸਟਾਲ ਵਿੱਚ ਲਗਭਗ 1 ਦਿਨ (ਅੰਦਾਜ਼ਾ) | pending review (V2b) |
+
+## V2c changes — pending review
+
+The product detail page /products/[id]. Rule messages shown under each verdict come from the rule registry and stay in English.
+
+| Key | English | Hindi | Punjabi | Status |
+|---|---|---|---|---|
+| pdp.back | All products | सभी प्रोडक्ट | ਸਾਰੇ ਪ੍ਰੋਡਕਟ | pending review (V2c) |
+| pdp.gallery | Product photos | प्रोडक्ट की फ़ोटो | ਪ੍ਰੋਡਕਟ ਦੀਆਂ ਫ਼ੋਟੋਆਂ | pending review (V2c) |
+| pdp.photoPosition | {n} of {total} | {total} में से {n} | {total} ਵਿੱਚੋਂ {n} | pending review (V2c) |
+| pdp.prevPhoto | Previous photo | पिछली फ़ोटो | ਪਿਛਲੀ ਫ਼ੋਟੋ | pending review (V2c) |
+| pdp.nextPhoto | Next photo | अगली फ़ोटो | ਅਗਲੀ ਫ਼ੋਟੋ | pending review (V2c) |
+| pdp.zoomPhoto | Zoom photo {n} | फ़ोटो {n} बड़ी करें | ਫ਼ੋਟੋ {n} ਵੱਡੀ ਕਰੋ | pending review (V2c) |
+| pdp.zoomIn | Zoom in | ज़ूम बढ़ाएँ | ਜ਼ੂਮ ਵਧਾਓ | pending review (V2c) |
+| pdp.zoomOut | Zoom out | ज़ूम घटाएँ | ਜ਼ੂਮ ਘਟਾਓ | pending review (V2c) |
+| pdp.close | Close | बंद करें | ਬੰਦ ਕਰੋ | pending review (V2c) |
+| pdp.view3d | 3D view (coming soon) | 3D दृश्य (जल्द) | 3D ਦ੍ਰਿਸ਼ (ਜਲਦੀ) | pending review (V2c) |
+| pdp.askSathi | Ask Sathi about this (coming soon) | इसके बारे में साथी से पूछें (जल्द) | ਇਸ ਬਾਰੇ ਸਾਥੀ ਤੋਂ ਪੁੱਛੋ (ਜਲਦੀ) | pending review (V2c) |
+| pdp.setupFee | One-time setup fee: {amount} | एक बार का सेटअप शुल्क: {amount} | ਇੱਕ ਵਾਰ ਦੀ ਸੈੱਟਅੱਪ ਫ਼ੀਸ: {amount} | pending review (V2c) |
+| pdp.noSetupFee | No setup fee | कोई सेटअप शुल्क नहीं | ਕੋਈ ਸੈੱਟਅੱਪ ਫ਼ੀਸ ਨਹੀਂ | pending review (V2c) |
+| pdp.priceNote | Middle of the catalogue range {low} to {high}. Your quote shows the exact total. | कैटलॉग सीमा {low} से {high} का बीच का मान। सही कुल आपके कोट में दिखेगा। | ਕੈਟਾਲਾਗ ਸੀਮਾ {low} ਤੋਂ {high} ਦਾ ਵਿਚਕਾਰਲਾ ਮੁੱਲ। ਸਹੀ ਕੁੱਲ ਤੁਹਾਡੇ ਕੋਟ ਵਿੱਚ ਦਿਸੇਗਾ। | pending review (V2c) |
+| pdp.installRange | Installation for this product: {min} to {max} days (estimate) | इस प्रोडक्ट का इंस्टॉलेशन: {min} से {max} दिन (अनुमान) | ਇਸ ਪ੍ਰੋਡਕਟ ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ: {min} ਤੋਂ {max} ਦਿਨ (ਅੰਦਾਜ਼ਾ) | pending review (V2c) |
+| pdp.worksForYou | Works for you? | आपके लिए ठीक है? | ਤੁਹਾਡੇ ਲਈ ਠੀਕ ਹੈ? | pending review (V2c) |
+| pdp.status.works | ✓ Yes | ✓ हाँ | ✓ ਹਾਂ | pending review (V2c) |
+| pdp.status.depends | It depends | यह निर्भर करता है | ਇਹ ਨਿਰਭਰ ਕਰਦਾ ਹੈ | pending review (V2c) |
+| pdp.status.blocked | Not yet | अभी नहीं | ਹਾਲੇ ਨਹੀਂ | pending review (V2c) |
+| pdp.rule.R_GSTIN.pass | GSTIN check passed | GSTIN जाँच पास | GSTIN ਜਾਂਚ ਪਾਸ | pending review (V2c) |
+| pdp.rule.R_GSTIN.fail | Needs an active GSTIN | चालू GSTIN ज़रूरी है | ਚਾਲੂ GSTIN ਲੋੜੀਂਦਾ ਹੈ | pending review (V2c) |
+| pdp.rule.R_TIER.pass | Available in your city type | आपके शहर के प्रकार में उपलब्ध | ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੀ ਕਿਸਮ ਵਿੱਚ ਉਪਲਬਧ | pending review (V2c) |
+| pdp.rule.R_TIER.fail | Not available in your city type | आपके शहर के प्रकार में उपलब्ध नहीं | ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੀ ਕਿਸਮ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ | pending review (V2c) |
+| pdp.rule.R_EMP.pass | Staff count is enough | स्टाफ़ की संख्या काफ़ी है | ਸਟਾਫ਼ ਦੀ ਗਿਣਤੀ ਕਾਫ਼ੀ ਹੈ | pending review (V2c) |
+| pdp.rule.R_EMP.fail | Needs more staff than you have | आपसे ज़्यादा स्टाफ़ ज़रूरी है | ਤੁਹਾਡੇ ਤੋਂ ਵੱਧ ਸਟਾਫ਼ ਲੋੜੀਂਦਾ ਹੈ | pending review (V2c) |
+| pdp.rule.R_SITES.pass | Number of sites is enough | साइटों की संख्या काफ़ी है | ਸਾਈਟਾਂ ਦੀ ਗਿਣਤੀ ਕਾਫ਼ੀ ਹੈ | pending review (V2c) |
+| pdp.rule.R_SITES.fail | Needs more sites than you have | आपसे ज़्यादा साइटें ज़रूरी हैं | ਤੁਹਾਡੇ ਤੋਂ ਵੱਧ ਸਾਈਟਾਂ ਲੋੜੀਂਦੀਆਂ ਹਨ | pending review (V2c) |
+| pdp.rule.R_TERM.pass | Contract term is fine | अनुबंध अवधि ठीक है | ਕਰਾਰ ਦੀ ਮਿਆਦ ਠੀਕ ਹੈ | pending review (V2c) |
+| pdp.rule.R_TERM.fail | Needs a longer contract | लंबा अनुबंध ज़रूरी है | ਲੰਮਾ ਕਰਾਰ ਲੋੜੀਂਦਾ ਹੈ | pending review (V2c) |
+| pdp.unchecked.R_EMP | Not checked yet: needs at least {n} staff | अभी जाँचा नहीं: कम से कम {n} स्टाफ़ ज़रूरी | ਹਾਲੇ ਜਾਂਚਿਆ ਨਹੀਂ: ਘੱਟੋ-ਘੱਟ {n} ਸਟਾਫ਼ ਲੋੜੀਂਦਾ | pending review (V2c) |
+| pdp.unchecked.R_SITES | Not checked yet: needs at least {n} sites | अभी जाँचा नहीं: कम से कम {n} साइटें ज़रूरी | ਹਾਲੇ ਜਾਂਚਿਆ ਨਹੀਂ: ਘੱਟੋ-ਘੱਟ {n} ਸਾਈਟਾਂ ਲੋੜੀਂਦੀਆਂ | pending review (V2c) |
+| pdp.unchecked.R_TIER | Not checked yet: only in Tier {n} cities | अभी जाँचा नहीं: सिर्फ़ टियर {n} शहरों में | ਹਾਲੇ ਜਾਂਚਿਆ ਨਹੀਂ: ਸਿਰਫ਼ ਟੀਅਰ {n} ਸ਼ਹਿਰਾਂ ਵਿੱਚ | pending review (V2c) |
+| pdp.needsOneOf | Also needs one of: {names} | इनमें से एक भी ज़रूरी है: {names} | ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵੀ ਲੋੜੀਂਦਾ ਹੈ: {names} | pending review (V2c) |
+| pdp.basisSaved | Based on your journey answers in this tab. | इस टैब में आपकी यात्रा के जवाबों के आधार पर। | ਇਸ ਟੈਬ ਵਿੱਚ ਤੁਹਾਡੇ ਸਫ਼ਰ ਦੇ ਜਵਾਬਾਂ ਦੇ ਆਧਾਰ 'ਤੇ। | pending review (V2c) |
+| pdp.basisGuest | Checked as a guest without a GSTIN. Complete the journey for your own result. | बिना GSTIN वाले मेहमान के रूप में जाँचा गया। अपना नतीजा पाने के लिए यात्रा पूरी करें। | ਬਿਨਾਂ GSTIN ਵਾਲੇ ਮਹਿਮਾਨ ਵਜੋਂ ਜਾਂਚਿਆ ਗਿਆ। ਆਪਣਾ ਨਤੀਜਾ ਲੈਣ ਲਈ ਸਫ਼ਰ ਪੂਰਾ ਕਰੋ। | pending review (V2c) |
+| pdp.highlights | Highlights | ख़ास बातें | ਖ਼ਾਸ ਗੱਲਾਂ | pending review (V2c) |
+| pdp.specs | Specifications | विवरण | ਵੇਰਵੇ | pending review (V2c) |
+| pdp.together | Frequently bought together | अक्सर साथ में खरीदे जाते हैं | ਅਕਸਰ ਨਾਲ ਖਰੀਦੇ ਜਾਂਦੇ ਹਨ | pending review (V2c) |
+| pdp.togetherSaved | Picked by fixed rules for your answers, then by demo order counts. | आपके जवाबों पर तय नियमों से चुने गए, फिर डेमो ऑर्डर की गिनती से। | ਤੁਹਾਡੇ ਜਵਾਬਾਂ 'ਤੇ ਤੈਅ ਨਿਯਮਾਂ ਨਾਲ ਚੁਣੇ ਗਏ, ਫਿਰ ਡੈਮੋ ਆਰਡਰਾਂ ਦੀ ਗਿਣਤੀ ਨਾਲ। | pending review (V2c) |
+| pdp.togetherGuest | Suggested by fixed rules, then demo order counts. Only products even a one-person business without a GSTIN can order. | तय नियमों से सुझाए गए, फिर डेमो ऑर्डर की गिनती से। सिर्फ़ वे प्रोडक्ट जो बिना GSTIN वाला एक व्यक्ति का कारोबार भी ऑर्डर कर सकता है। | ਤੈਅ ਨਿਯਮਾਂ ਨਾਲ ਸੁਝਾਏ ਗਏ, ਫਿਰ ਡੈਮੋ ਆਰਡਰਾਂ ਦੀ ਗਿਣਤੀ ਨਾਲ। ਸਿਰਫ਼ ਉਹ ਪ੍ਰੋਡਕਟ ਜੋ ਬਿਨਾਂ GSTIN ਵਾਲਾ ਇੱਕ ਵਿਅਕਤੀ ਦਾ ਕਾਰੋਬਾਰ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦਾ ਹੈ। | pending review (V2c) |
+| pdp.togetherEmpty | No add-ons to suggest for this product. | इस प्रोडक्ट के लिए कोई ऐड-ऑन सुझाव नहीं है। | ਇਸ ਪ੍ਰੋਡਕਟ ਲਈ ਕੋਈ ਐਡ-ਆਨ ਸੁਝਾਅ ਨਹੀਂ। | pending review (V2c) |
+| pdp.relationBase | The base connection a quote would add | वह बेस कनेक्शन जो कोट में जुड़ेगा | ਉਹ ਬੇਸ ਕਨੈਕਸ਼ਨ ਜੋ ਕੋਟ ਵਿੱਚ ਜੁੜੇਗਾ | pending review (V2c) |
+| pdp.relationAddon | Optional add-on | वैकल्पिक ऐड-ऑन | ਚੋਣਵਾਂ ਐਡ-ਆਨ | pending review (V2c) |
+| pdp.alsoAdds | Also adds {name}: {price} a month | {name} भी जुड़ेगा: {price} महीना | {name} ਵੀ ਜੁੜੇਗਾ: {price} ਮਹੀਨਾ | pending review (V2c) |
+| pdp.faq | Questions and answers | सवाल-जवाब | ਸਵਾਲ-ਜਵਾਬ | pending review (V2c) |
+| pdp.reviews | Sample reviews (demo) | नमूना रिव्यू (डेमो) | ਨਮੂਨਾ ਰਿਵਿਊ (ਡੈਮੋ) | pending review (V2c) |
+| pdp.reviewsNote | These are made-up examples for the demo, not reviews from real customers. | ये डेमो के लिए बनाए गए उदाहरण हैं, असली ग्राहकों के रिव्यू नहीं। | ਇਹ ਡੈਮੋ ਲਈ ਬਣਾਈਆਂ ਮਿਸਾਲਾਂ ਹਨ, ਅਸਲ ਗਾਹਕਾਂ ਦੇ ਰਿਵਿਊ ਨਹੀਂ। | pending review (V2c) |
+| pdp.ratingSummary | out of 5, average of {n} sample ratings | 5 में से, {n} नमूना रेटिंग का औसत | 5 ਵਿੱਚੋਂ, {n} ਨਮੂਨਾ ਰੇਟਿੰਗਾਂ ਦੀ ਔਸਤ | pending review (V2c) |
+| pdp.starsLabel | {n} stars | {n} स्टार | {n} ਸਟਾਰ | pending review (V2c) |
+| pdp.sample | Sample | नमूना | ਨਮੂਨਾ | pending review (V2c) |

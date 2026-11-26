@@ -612,5 +612,73 @@
       "vehicle": "per vehicle"
     },
     "installOneDay": "About 1 day to install (estimate)"
+  },
+  "pdp": {
+    "back": "All products",
+    "gallery": "Product photos",
+    "photoPosition": "{n} of {total}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "zoomPhoto": "Zoom photo {n}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "close": "Close",
+    "view3d": "3D view (coming soon)",
+    "askSathi": "Ask Sathi about this (coming soon)",
+    "setupFee": "One-time setup fee: {amount}",
+    "noSetupFee": "No setup fee",
+    "priceNote": "Middle of the catalogue range {low} to {high}. Your quote shows the exact total.",
+    "installRange": "Installation for this product: {min} to {max} days (estimate)",
+    "worksForYou": "Works for you?",
+    "status": {
+      "works": "✓ Yes",
+      "depends": "It depends",
+      "blocked": "Not yet"
+    },
+    "rule": {
+      "R_GSTIN": {
+        "pass": "GSTIN check passed",
+        "fail": "Needs an active GSTIN"
+      },
+      "R_TIER": {
+        "pass": "Available in your city type",
+        "fail": "Not available in your city type"
+      },
+      "R_EMP": {
+        "pass": "Staff count is enough",
+        "fail": "Needs more staff than you have"
+      },
+      "R_SITES": {
+        "pass": "Number of sites is enough",
+        "fail": "Needs more sites than you have"
+      },
+      "R_TERM": {
+        "pass": "Contract term is fine",
+        "fail": "Needs a longer contract"
+      }
+    },
+    "unchecked": {
+      "R_EMP": "Not checked yet: needs at least {n} staff",
+      "R_SITES": "Not checked yet: needs at least {n} sites",
+      "R_TIER": "Not checked yet: only in Tier {n} cities"
+    },
+    "needsOneOf": "Also needs one of: {names}",
+    "basisSaved": "Based on your journey answers in this tab.",
+    "basisGuest": "Checked as a guest without a GSTIN. Complete the journey for your own result.",
+    "highlights": "Highlights",
+    "specs": "Specifications",
+    "together": "Frequently bought together",
+    "togetherSaved": "Picked by fixed rules for your answers, then by demo order counts.",
+    "togetherGuest": "Suggested by fixed rules, then demo order counts. Only products even a one-person business without a GSTIN can order.",
+    "togetherEmpty": "No add-ons to suggest for this product.",
+    "relationBase": "The base connection a quote would add",
+    "relationAddon": "Optional add-on",
+    "alsoAdds": "Also adds {name}: {price} a month",
+    "faq": "Questions and answers",
+    "reviews": "Sample reviews (demo)",
+    "reviewsNote": "These are made-up examples for the demo, not reviews from real customers.",
+    "ratingSummary": "out of 5, average of {n} sample ratings",
+    "starsLabel": "{n} stars",
+    "sample": "Sample"
   }
 }
