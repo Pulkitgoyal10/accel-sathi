@@ -1,0 +1,136 @@
+/** Browser calls for sign-in. Contacts and codes go only in POST bodies, never in a URL or in storage. */
+import {
+  meResponseSchema,
+  sendResponseSchema,
+  verifyResponseSchema,
+  type AccountUser,
+  type MeResponse,
+} from "@/lib/accountContract";
+import type { Locale } from "@/lib/i18n";
+
+export type SignInError =
+  | "INVALID_CONTACT"
+  | "INVALID_OTP"
+  | "OTP_EXPIRED"
+  | "TOO_MANY_ATTEMPTS"
+  | "RATE_LIMITED"
+  | "PHONE_DEMO_ONLY"
+  | "DELIVERY_UNAVAILABLE"
+  | "UNKNOWN";
+
+const KNOWN: readonly SignInError[] = [
+  "INVALID_CONTACT",
+  "INVALID_OTP",
+  "OTP_EXPIRED",
+  "TOO_MANY_ATTEMPTS",
+  "RATE_LIMITED",
+  "PHONE_DEMO_ONLY",
+  "DELIVERY_UNAVAILABLE",
+];
+
+const json = (body: unknown, method = "POST"): RequestInit => ({
+  method,
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+async function errorOf(res: Response): Promise<SignInError> {
+  const body = (await res.json().catch(() => null)) as { code?: unknown } | null;
+  return KNOWN.find((k) => k === body?.code) ?? "UNKNOWN";
+}
+
+export async function fetchMe(): Promise<MeResponse | null> {
+  try {
+    const res = await fetch("/api/account/me", { cache: "no-store" });
+    const parsed = meResponseSchema.safeParse(await res.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+let guest: Promise<void> | undefined;
+
+/**
+ * Gives this visitor an anonymous session (no personal data). Called on the first thing they do in
+ * the journey, never on page load, so crawlers create nothing. One attempt per page; failure is
+ * silent because the whole journey works without a session.
+ */
+export function ensureGuestSession(): Promise<void> {
+  guest ??= (async () => {
+    const me = await fetchMe();
+    if (!me || me.signedIn || me.guest) return;
+    await fetch("/api/auth/sign-in/anonymous", json({}));
+  })().catch(() => undefined);
+  return guest;
+}
+
+/** Tests only. */
+export function _resetGuestSession(): void {
+  guest = undefined;
+}
+
+export async function requestCode(
+  channel: "email" | "phone",
+  contact: string
+): Promise<{ ok: true; demoCode?: string } | { ok: false; error: SignInError }> {
+  try {
+    // A guest session still being created must finish first, so sign-in can link it.
+    await guest;
+    const res = await fetch("/api/account/otp/send", json({ channel, contact, consent: true }));
+    if (!res.ok) return { ok: false, error: await errorOf(res) };
+    const parsed = sendResponseSchema.safeParse(await res.json());
+    return parsed.success ? { ok: true, demoCode: parsed.data.demoCode } : { ok: false, error: "UNKNOWN" };
+  } catch {
+    return { ok: false, error: "UNKNOWN" };
+  }
+}
+
+export async function submitCode(
+  channel: "email" | "phone",
+  contact: string,
+  code: string,
+  language: Locale
+): Promise<{ ok: true; user: AccountUser } | { ok: false; error: SignInError }> {
+  try {
+    const res = await fetch("/api/account/otp/verify", json({ channel, contact, code, consent: true, language }));
+    if (!res.ok) return { ok: false, error: await errorOf(res) };
+    const parsed = verifyResponseSchema.safeParse(await res.json());
+    return parsed.success ? { ok: true, user: parsed.data.user } : { ok: false, error: "UNKNOWN" };
+  } catch {
+    return { ok: false, error: "UNKNOWN" };
+  }
+}
+
+export interface JourneySnapshot {
+  step: number;
+  answers?: {
+    segment?: string;
+    employeeCount?: number;
+    numSites?: number;
+    needsCategories?: string[];
+    currentSetup?: string;
+  };
+  items: { id: string; qty: number }[];
+}
+
+/** True only when the server confirmed it stored the snapshot. */
+export async function saveJourneyState(snapshot: JourneySnapshot): Promise<boolean> {
+  try {
+    const res = await fetch("/api/account/journey-state", json(snapshot, "PUT"));
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function signOut(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/auth/sign-out", json({}));
+    // The next journey action may start a new guest session.
+    if (res.ok) guest = undefined;
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

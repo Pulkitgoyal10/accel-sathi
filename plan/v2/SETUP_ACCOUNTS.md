@@ -63,10 +63,17 @@
 
 ## §4 Auth secrets + Resend (task V3a)
 
-1. Generate two random secrets in PowerShell (run twice and copy each):
+1. Generate two random secrets in PowerShell. They are **different sizes**.
+
+   `BETTER_AUTH_SECRET` (48 bytes):
    ```powershell
-   [Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))
+   node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
    ```
+   `PII_ENC_KEY` must be **exactly 32 bytes**, or sign-in and seeding stop with an error:
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
+   After setting or changing `PII_ENC_KEY`, run `npm.cmd run demo:reset`, so the demo accounts are encrypted with it. Changing it later makes existing accounts unreadable.
 2. `.env.local`:
    ```
    BETTER_AUTH_SECRET=<first value>

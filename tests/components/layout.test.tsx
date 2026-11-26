@@ -99,6 +99,6 @@ describe("phone tab bar", () => {
     expect(screen.getByRole("dialog")).toHaveTextContent("coming soon");
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Account" }));
-    expect(screen.getByRole("dialog")).toHaveTextContent("Accounts are coming soon");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Your account page is coming soon");
   });
 });

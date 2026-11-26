@@ -69,7 +69,7 @@ describe("seeding is idempotent and demo:reset restores the exact state", () => 
 
   it("reset removes seeded rows only, then re-seeding restores the same data", async () => {
     // A live (non-seed) row must survive the reset.
-    await s.pg.db.insert(schema.users).values({ id: "usr_live_1", emailHash: "live-hash" });
+    await s.pg.db.insert(schema.users).values({ id: "usr_live_1", email: "live-hash@pii.invalid", emailHash: "live-hash" });
     const before = await fp();
     await resetSeeded(s.pg.db as never, s.mongo);
     for (const t of WITH_SOURCE) expect(Number((await rowsOf(s, `select count(*)::int as n from ${t} where source = 'seed'`))[0].n), t).toBe(0);

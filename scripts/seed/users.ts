@@ -69,17 +69,22 @@ export function buildUsers(cfg: SeedConfig, profiles: SeedProfile[]): UsersOut {
       phoneEnc = encryptPII(maskedPhone(phone.slice(-4)), cfg.piiKey);
     }
 
+    const emailHash = email ? hashLookup(email, cfg.piiKey) : null;
     users.push({
       id: p.userId,
-      email: email ? encryptPII(email, cfg.piiKey) : null,
-      emailHash: email ? hashLookup(email, cfg.piiKey) : null,
+      // Better Auth's address is a stand-in, never the real one (src/server/auth/contact.ts).
+      email: `${emailHash ?? `anon-${p.userId}`}@pii.invalid`,
+      emailVerified: p.registered,
+      emailEnc: email ? encryptPII(email, cfg.piiKey) : null,
+      emailHash,
       phoneEnc,
       phoneHash,
-      name: p.registered ? name : null,
+      name: p.registered ? name : "Anonymous",
       language: p.language,
       role: persona?.role ?? "user",
       isAnonymous: !p.registered,
       createdAt,
+      updatedAt: createdAt,
       source: "seed",
     });
 

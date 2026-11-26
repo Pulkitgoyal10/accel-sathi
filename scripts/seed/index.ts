@@ -4,12 +4,13 @@
  * Prod refuses unless ALLOW_PROD_SEED=yes is set in the same command.
  */
 import { makeConfig } from "./config";
-import { connect, parseTarget } from "./connect";
+import { connect, loadLocalEnv, parseTarget } from "./connect";
 import { seedAll } from "./load";
 import { buildWorld } from "./world";
 
 async function main() {
   const target = parseTarget(process.argv.slice(2));
+  loadLocalEnv();
   const cfg = makeConfig();
   if (cfg.usingDemoKey) console.warn("PII_ENC_KEY is not set: seeded hashes use the fixed demo key. Re-run demo:reset after setting it.");
   const t0 = Date.now();

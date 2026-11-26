@@ -1,37 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { checkOrigin } from "@/lib/originCheck";
 
 export function middleware(request: NextRequest) {
-  // 1. Same-Origin CORS enforcement for API endpoints
-  if (request.nextUrl.pathname.startsWith("/api/")) {
-    const origin = request.headers.get("origin");
-    const host = request.headers.get("host");
-    if (origin && host) {
-      try {
-        const originHost = new URL(origin).host;
-        if (originHost !== host) {
-          return new NextResponse(
-            JSON.stringify({ ok: false, code: "CORS_FORBIDDEN", message: "Cross-origin requests are not allowed." }),
-            {
-              status: 403,
-              headers: {
-                "Content-Type": "application/json",
-                "Cache-Control": "no-store, no-cache, must-revalidate",
-              },
-            }
-          );
-        }
-      } catch {
-        return new NextResponse(
-          JSON.stringify({ ok: false, code: "INVALID_ORIGIN", message: "Invalid Origin header." }),
-          {
-            status: 400,
-            headers: {
-              "Content-Type": "application/json",
-              "Cache-Control": "no-store, no-cache, must-revalidate",
-            },
-          }
-        );
-      }
+  // 1. Origin check: every API request, and every mutating request on any route (CSRF).
+  const isApi = request.nextUrl.pathname.startsWith("/api/");
+  const mutating = !["GET", "HEAD", "OPTIONS"].includes(request.method);
+  if (isApi || mutating) {
+    const verdict = checkOrigin(request.method, request.headers);
+    if (verdict !== "ok") {
+      const body =
+        verdict === "cross_origin"
+          ? { ok: false, code: "CORS_FORBIDDEN", message: "Cross-origin requests are not allowed." }
+          : { ok: false, code: "INVALID_ORIGIN", message: "Invalid Origin header." };
+      return new NextResponse(JSON.stringify(body), {
+        status: verdict === "cross_origin" ? 403 : 400,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store, no-cache, must-revalidate" },
+      });
     }
   }
 

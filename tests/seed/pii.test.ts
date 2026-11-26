@@ -14,6 +14,8 @@ const PHONE = /(?<![\d])(?:\+?91[\s-]?)?[6-9]\d{9}(?![\d])/;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const GSTIN = /\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/;
 const LONG_DIGITS = /\d{9,}/;
+/** Anonymous users' stand-in address, built from the row id: not anyone's email. */
+const ANON_STAND_IN = new RegExp("^anon-usr_[0-9]+@pii[.]invalid$");
 const TABLES = [
   "users", "business_profiles", "consents", "saved_quotes", "orders", "order_items", "order_events", "payments",
   "notifications", "kyc_cases", "handoffs", "events", "daily_funnel_stats", "audit_log",
@@ -27,7 +29,7 @@ function scan(label: string, raw: string) {
   expect(PHONE.test(text), `${label}: raw phone number`).toBe(false);
   expect(GSTIN.test(text), `${label}: full GSTIN`).toBe(false);
   expect(LONG_DIGITS.test(text), `${label}: 9+ digit run`).toBe(false);
-  for (const m of text.match(EMAIL) ?? []) expect(m.endsWith("@demo.test"), `${label}: email ${m}`).toBe(true);
+  for (const m of text.match(EMAIL) ?? []) expect(m.endsWith("@demo.test") || ANON_STAND_IN.test(m), `${label}: email ${m}`).toBe(true);
 }
 
 describe("no raw personal data anywhere", () => {
@@ -47,10 +49,11 @@ describe("no raw personal data anywhere", () => {
   });
 
   it("encrypted columns hold only demo.test emails and masked phones", async () => {
-    const users = await rowsOf(s, "select email, phone_enc, email_hash, phone_hash from users where is_anonymous = false");
+    const users = await rowsOf(s, "select email, email_enc, phone_enc, email_hash, phone_hash from users where is_anonymous = false");
     expect(users.length).toBeGreaterThan(5);
     for (const u of users) {
-      expect(decryptPII(String(u.email), TEST_PII_KEY)).toMatch(/@demo\.test$/);
+      expect(decryptPII(String(u.email_enc), TEST_PII_KEY)).toMatch(/@demo\.test$/);
+      expect(String(u.email)).toBe(`${u.email_hash}@pii.invalid`);
       expect(decryptPII(String(u.phone_enc), TEST_PII_KEY)).toMatch(/^\+91 •{6} \d{4}$/);
       expect(String(u.email_hash)).toMatch(/^[0-9a-f]{64}$/);
       expect(String(u.phone_hash)).toMatch(/^[0-9a-f]{64}$/);
@@ -72,6 +75,10 @@ describe("no raw personal data anywhere", () => {
   it("anonymous users carry no contact details at all", async () => {
     const anon = await rowsOf(s, "select * from users where is_anonymous = true");
     expect(anon.length).toBeGreaterThan(0);
-    for (const u of anon) expect([u.email, u.phone_hash, u.phone_enc, u.name]).toEqual([null, null, null, null]);
+    // Better Auth needs an address and a name: the address is a stand-in made from the row id, not a contact.
+    for (const u of anon) {
+      expect([u.email_enc, u.email_hash, u.phone_hash, u.phone_enc]).toEqual([null, null, null, null]);
+      expect([u.name, u.email]).toEqual(["Anonymous", `anon-${u.id}@pii.invalid`]);
+    }
   });
 });

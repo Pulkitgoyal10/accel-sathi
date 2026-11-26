@@ -4,13 +4,14 @@
  * and cache:* Redis keys, then re-seeds. Run before every rehearsal and the live demo.
  */
 import { makeConfig } from "./seed/config";
-import { connect, parseTarget } from "./seed/connect";
+import { connect, loadLocalEnv, parseTarget } from "./seed/connect";
 import { clearRedis } from "./seed/redis-warm";
 import { resetSeeded, seedAll } from "./seed/load";
 import { buildWorld } from "./seed/world";
 
 async function main() {
   const target = parseTarget(process.argv.slice(2));
+  loadLocalEnv();
   const cfg = makeConfig();
   const t0 = Date.now();
   const conn = await connect(target);

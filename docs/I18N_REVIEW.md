@@ -1614,3 +1614,46 @@ Header, phone tab bar, compare tray and page, and the search window. `products.c
 | palette.page.verify | Verify a price | कीमत जाँचें | ਕੀਮਤ ਜਾਂਚੋ | pending review (V2d) |
 | palette.page.breakIt | Try to break it | तोड़ने की कोशिश करें | ਤੋੜਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ | pending review (V2d) |
 | palette.page.apiDocs | API documentation | API दस्तावेज़ | API ਦਸਤਾਵੇਜ਼ | pending review (V2d) |
+
+### V3a sign-in (Hindi and Punjabi pending human review)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Status |
+|---|---|---|---|---|
+| signIn.cardText | Save your progress with a free account. You can also carry on as a guest. | मुफ़्त खाते से अपनी प्रगति सेव करें। आप मेहमान के रूप में भी आगे बढ़ सकते हैं। | ਮੁਫ਼ਤ ਖਾਤੇ ਨਾਲ ਆਪਣੀ ਤਰੱਕੀ ਸੇਵ ਕਰੋ। ਤੁਸੀਂ ਮਹਿਮਾਨ ਵਜੋਂ ਵੀ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ। | pending review (V3a) |
+| signIn.save | Save | सेव करें | ਸੇਵ ਕਰੋ | pending review (V3a) |
+| signIn.title | Save your progress | अपनी प्रगति सेव करें | ਆਪਣੀ ਤਰੱਕੀ ਸੇਵ ਕਰੋ | pending review (V3a) |
+| signIn.intro | Sign in with a one-time code. No password. | एक बार के कोड से साइन इन करें। पासवर्ड नहीं चाहिए। | ਇੱਕ ਵਾਰ ਵਾਲੇ ਕੋਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ। ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ। | pending review (V3a) |
+| signIn.method | Sign-in method | साइन इन का तरीका | ਸਾਈਨ ਇਨ ਦਾ ਤਰੀਕਾ | pending review (V3a) |
+| signIn.useEmail | Email | ईमेल | ਈਮੇਲ | pending review (V3a) |
+| signIn.usePhone | Mobile | मोबाइल | ਮੋਬਾਈਲ | pending review (V3a) |
+| signIn.emailLabel | Email address | ईमेल पता | ਈਮੇਲ ਪਤਾ | pending review (V3a) |
+| signIn.phoneLabel | 10-digit mobile number | 10 अंकों का मोबाइल नंबर | 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ | pending review (V3a) |
+| signIn.consent | I agree that Accel Sathi may keep an account for me: my email or mobile number (encrypted) and my saved progress. | मैं सहमत हूँ कि Accel Sathi मेरा खाता रख सकता है: मेरा ईमेल या मोबाइल नंबर (एन्क्रिप्टेड) और मेरी सेव की गई प्रगति। | ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ Accel Sathi ਮੇਰਾ ਖਾਤਾ ਰੱਖ ਸਕਦਾ ਹੈ: ਮੇਰਾ ਈਮੇਲ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ (ਐਨਕ੍ਰਿਪਟਿਡ) ਅਤੇ ਮੇਰੀ ਸੇਵ ਕੀਤੀ ਤਰੱਕੀ। | pending review (V3a) |
+| signIn.sendCode | Send code | कोड भेजें | ਕੋਡ ਭੇਜੋ | pending review (V3a) |
+| signIn.sending | Sending… | भेज रहे हैं… | ਭੇਜ ਰਹੇ ਹਾਂ… | pending review (V3a) |
+| signIn.codeTitle | Enter the code | कोड डालें | ਕੋਡ ਭਰੋ | pending review (V3a) |
+| signIn.codeLabel | 6-digit code | 6 अंकों का कोड | 6 ਅੰਕਾਂ ਦਾ ਕੋਡ | pending review (V3a) |
+| signIn.codeNote | The code works for 10 minutes and allows 5 tries. | कोड 10 मिनट तक चलता है और 5 बार कोशिश कर सकते हैं। | ਕੋਡ 10 ਮਿੰਟ ਚੱਲਦਾ ਹੈ ਅਤੇ 5 ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ। | pending review (V3a) |
+| signIn.demoLabel | Simulated — demo code | सिम्युलेटेड — डेमो कोड | ਸਿਮੂਲੇਟਡ — ਡੈਮੋ ਕੋਡ | pending review (V3a) |
+| signIn.demoNote | No message is sent in this demo. Type the code shown here. | इस डेमो में कोई संदेश नहीं भेजा जाता। यहाँ दिखाया गया कोड लिखें। | ਇਸ ਡੈਮੋ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। ਇੱਥੇ ਦਿਖਾਇਆ ਕੋਡ ਲਿਖੋ। | pending review (V3a) |
+| signIn.verify | Verify and sign in | जाँचें और साइन इन करें | ਜਾਂਚੋ ਅਤੇ ਸਾਈਨ ਇਨ ਕਰੋ | pending review (V3a) |
+| signIn.verifying | Checking… | जाँच हो रही है… | ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ… | pending review (V3a) |
+| signIn.change | Change email or number | ईमेल या नंबर बदलें | ਈਮੇਲ ਜਾਂ ਨੰਬਰ ਬਦਲੋ | pending review (V3a) |
+| signIn.resend | Send a new code | नया कोड भेजें | ਨਵਾਂ ਕੋਡ ਭੇਜੋ | pending review (V3a) |
+| signIn.guest | Continue as guest | मेहमान के रूप में आगे बढ़ें | ਮਹਿਮਾਨ ਵਜੋਂ ਅੱਗੇ ਵਧੋ | pending review (V3a) |
+| signIn.close | Close | बंद करें | ਬੰਦ ਕਰੋ | pending review (V3a) |
+| signIn.doneTitle | You are signed in | आप साइन इन हो गए हैं | ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਹੋ ਗਏ ਹੋ | pending review (V3a) |
+| signIn.signedInAs | Signed in as {name} | {name} के रूप में साइन इन | {name} ਵਜੋਂ ਸਾਈਨ ਇਨ | pending review (V3a) |
+| signIn.doneSaved | Your journey choices are saved to your account. This price stays on your screen. | आपके सफ़र के चुनाव आपके खाते में सेव हो गए हैं। यह कीमत आपकी स्क्रीन पर बनी रहेगी। | ਤੁਹਾਡੇ ਸਫ਼ਰ ਦੀਆਂ ਚੋਣਾਂ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਹੋ ਗਈਆਂ ਹਨ। ਇਹ ਕੀਮਤ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ 'ਤੇ ਰਹੇਗੀ। | pending review (V3a) |
+| signIn.doneNotSaved | Your journey could not be saved to the account just now. This price stays on your screen. | अभी आपका सफ़र खाते में सेव नहीं हो सका। यह कीमत आपकी स्क्रीन पर बनी रहेगी। | ਹਾਲੇ ਤੁਹਾਡਾ ਸਫ਼ਰ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇਹ ਕੀਮਤ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ 'ਤੇ ਰਹੇਗੀ। | pending review (V3a) |
+| signIn.done | Done | ठीक है | ਠੀਕ ਹੈ | pending review (V3a) |
+| signIn.signOut | Sign out | साइन आउट | ਸਾਈਨ ਆਊਟ | pending review (V3a) |
+| signIn.error_INVALID_CONTACT | Check the email address or mobile number and try again. | ईमेल पता या मोबाइल नंबर जाँचें और फिर कोशिश करें। | ਈਮੇਲ ਪਤਾ ਜਾਂ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (V3a) |
+| signIn.error_INVALID_OTP | That code is not right. Check it, or send a new code. | यह कोड सही नहीं है। कोड जाँचें या नया कोड भेजें। | ਇਹ ਕੋਡ ਸਹੀ ਨਹੀਂ ਹੈ। ਕੋਡ ਜਾਂਚੋ ਜਾਂ ਨਵਾਂ ਕੋਡ ਭੇਜੋ। | pending review (V3a) |
+| signIn.error_OTP_EXPIRED | That code has expired. Send a new code. | इस कोड का समय खत्म हो गया है। नया कोड भेजें। | ਇਸ ਕੋਡ ਦਾ ਸਮਾਂ ਖਤਮ ਹੋ ਗਿਆ ਹੈ। ਨਵਾਂ ਕੋਡ ਭੇਜੋ। | pending review (V3a) |
+| signIn.error_TOO_MANY_ATTEMPTS | Too many wrong tries. Send a new code. | बहुत बार गलत कोड डाला गया। नया कोड भेजें। | ਬਹੁਤ ਵਾਰ ਗਲਤ ਕੋਡ ਭਰਿਆ ਗਿਆ। ਨਵਾਂ ਕੋਡ ਭੇਜੋ। | pending review (V3a) |
+| signIn.error_RATE_LIMITED | Too many requests. Wait a few minutes and try again. | बहुत ज़्यादा अनुरोध। कुछ मिनट रुककर फिर कोशिश करें। | ਬਹੁਤ ਜ਼ਿਆਦਾ ਬੇਨਤੀਆਂ। ਕੁਝ ਮਿੰਟ ਰੁਕ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | pending review (V3a) |
+| signIn.error_PHONE_DEMO_ONLY | Mobile sign-in works only in the demo. | मोबाइल से साइन इन सिर्फ़ डेमो में चलता है। | ਮੋਬਾਈਲ ਨਾਲ ਸਾਈਨ ਇਨ ਸਿਰਫ਼ ਡੈਮੋ ਵਿੱਚ ਚੱਲਦਾ ਹੈ। | pending review (V3a) |
+| signIn.error_DELIVERY_UNAVAILABLE | Codes cannot be sent right now. You can continue as a guest. | अभी कोड नहीं भेजे जा सकते। आप मेहमान के रूप में आगे बढ़ सकते हैं। | ਹਾਲੇ ਕੋਡ ਨਹੀਂ ਭੇਜੇ ਜਾ ਸਕਦੇ। ਤੁਸੀਂ ਮਹਿਮਾਨ ਵਜੋਂ ਅੱਗੇ ਵਧ ਸਕਦੇ ਹੋ। | pending review (V3a) |
+| signIn.error_UNKNOWN | Something went wrong. Try again, or continue as a guest. | कुछ गड़बड़ हुई। फिर कोशिश करें, या मेहमान के रूप में आगे बढ़ें। | ਕੁਝ ਗੜਬੜ ਹੋਈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਮਹਿਮਾਨ ਵਜੋਂ ਅੱਗੇ ਵਧੋ। | pending review (V3a) |
+| tabbar.accountSoon (changed) | Your account page is coming soon. To save your progress, tap Save on your price. | आपके खाते का पेज जल्द आ रहा है। प्रगति सेव करने के लिए अपनी कीमत पर "सेव करें" दबाएँ। | ਤੁਹਾਡੇ ਖਾਤੇ ਦਾ ਪੰਨਾ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ। ਤਰੱਕੀ ਸੇਵ ਕਰਨ ਲਈ ਆਪਣੀ ਕੀਮਤ 'ਤੇ "ਸੇਵ ਕਰੋ" ਦਬਾਓ। | pending review (V3a) |

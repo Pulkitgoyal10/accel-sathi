@@ -75,7 +75,7 @@ export async function resetSeeded(db: AnyPgDb, mongo: MongoDb | null, log: Log =
   const order: PgTable[] = [
     s.auditLog, s.dailyFunnelStats, s.events, s.handoffs, s.kycCases, s.notifications, s.pushSubscriptions,
     s.payments, s.orderEvents, s.orderItems, s.orders, s.cartItems, s.carts, s.savedQuotes, s.consents,
-    s.businessProfiles,
+    s.businessProfiles, s.journeyStates,
     s.users, // sessions and accounts of seeded users cascade with them
   ];
   for (const t of order) await db.delete(t).where(eq((t as unknown as { source: never }).source, "seed" as never));

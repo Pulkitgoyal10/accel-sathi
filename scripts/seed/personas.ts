@@ -1,6 +1,6 @@
 import type { Lang, SegCode } from "./aggregates";
 
-export const DEMO_CODE = "246810"; // works only when OTP_MODE=demo (wired in V3a)
+export const DEMO_CODE = "246810"; // works only when OTP_MODE=demo (src/server/auth/demo.ts)
 
 export interface Persona {
   key: "ramesh" | "kavya" | "gurpreet" | "anita" | "arjun";

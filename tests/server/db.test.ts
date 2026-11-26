@@ -23,7 +23,7 @@ describe("migrations", () => {
     );
     const have = new Set(res.rows.map((r) => r.tablename));
     for (const t of tables) expect(have.has(getTableName(t))).toBe(true);
-    expect(tables.length).toBe(22);
+    expect(tables.length).toBe(23);
   });
 
   it("every seedable table has source text default 'live'", () => {
@@ -65,10 +65,11 @@ describe("UNIQUE constraints", () => {
 describe("one insert/select per table", () => {
   it("round-trips a row in every table", async () => {
     const d = ctx.db;
-    await d.insert(s.users).values({ id: "u1", emailHash: "eh", phoneHash: "ph" });
-    await d.insert(s.sessions).values({ id: "se1", userId: "u1", tokenHash: "th", expiresAt: new Date(Date.now() + 1e6) });
+    await d.insert(s.users).values({ id: "u1", email: "u1@pii.invalid", emailHash: "eh", phoneHash: "ph" });
+    await d.insert(s.sessions).values({ id: "se1", userId: "u1", token: "tk", expiresAt: new Date(Date.now() + 1e6) });
     await d.insert(s.accounts).values({ id: "a1", userId: "u1", providerId: "otp", accountId: "x" });
-    await d.insert(s.verifications).values({ id: "v1", identifierHash: "i", valueHash: "v", expiresAt: new Date(Date.now() + 1e6) });
+    await d.insert(s.verifications).values({ id: "v1", identifier: "i", value: "v", expiresAt: new Date(Date.now() + 1e6) });
+    await d.insert(s.journeyStates).values({ userId: "u1", step: 3, items: [{ id: "P01", qty: 1 }] });
     await d.insert(s.businessProfiles).values({ id: "bp1", userId: "u1", gstinMasked: "27•••••••••1Z5", gstinHash: "gh" });
     await d.insert(s.consents).values({ id: "c1", userId: "u1", purpose: "save_progress", granted: true, version: "1" });
     await d.insert(s.savedQuotes).values({ id: "q1", userId: "u1", quoteTokenHash: "qh", items: [{ id: "p", qty: 1 }], monthlyTotalPaise: 49900, expiresAt: new Date(Date.now() + 1e6) });

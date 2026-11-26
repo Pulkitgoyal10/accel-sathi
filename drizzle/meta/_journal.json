@@ -15,6 +15,13 @@
       "when": 1795639295113,
       "tag": "0001_fluffy_skaar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795709137401,
+      "tag": "0002_v3a_better_auth",
+      "breakpoints": true
     }
   ]
 }

@@ -10,6 +10,11 @@ import type { WarmRedis } from "./redis-warm";
 
 export type Target = "dev" | "prod";
 
+/** Must run before makeConfig(): the seed has to hash and encrypt with the same PII_ENC_KEY as the app. */
+export function loadLocalEnv(file = ".env.local"): void {
+  if (existsSync(file)) process.loadEnvFile(file);
+}
+
 export function parseTarget(argv: string[]): Target {
   const arg = argv.find((a) => a.startsWith("--target="));
   const t = arg ? arg.slice("--target=".length) : "dev";
@@ -26,7 +31,7 @@ export interface Conn {
 }
 
 export async function connect(target: Target): Promise<Conn> {
-  if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+  loadLocalEnv();
   const mongoDb = process.env.MONGODB_DB || "accel_dev";
   if (target === "prod") {
     if (process.env.ALLOW_PROD_SEED !== "yes") throw new Error("Refusing to seed prod: set ALLOW_PROD_SEED=yes in the same command (VFINAL only, after the human types go).");

@@ -708,7 +708,7 @@
     "remove": "Remove {name}",
     "cartNote": "Saved in this browser tab only. Your quote shows the prices and total.",
     "askSoon": "Ask Sathi is coming soon. For now, use search or the journey.",
-    "accountSoon": "Accounts are coming soon. You can use everything here without one."
+    "accountSoon": "Your account page is coming soon. To save your progress, tap Save on your price."
   },
   "compare": {
     "title": "Compare products",
@@ -743,5 +743,44 @@
       "breakIt": "Try to break it",
       "apiDocs": "API documentation"
     }
+  },
+  "signIn": {
+    "cardText": "Save your progress with a free account. You can also carry on as a guest.",
+    "save": "Save",
+    "title": "Save your progress",
+    "intro": "Sign in with a one-time code. No password.",
+    "method": "Sign-in method",
+    "useEmail": "Email",
+    "usePhone": "Mobile",
+    "emailLabel": "Email address",
+    "phoneLabel": "10-digit mobile number",
+    "consent": "I agree that Accel Sathi may keep an account for me: my email or mobile number (encrypted) and my saved progress.",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeTitle": "Enter the code",
+    "codeLabel": "6-digit code",
+    "codeNote": "The code works for 10 minutes and allows 5 tries.",
+    "demoLabel": "Simulated — demo code",
+    "demoNote": "No message is sent in this demo. Type the code shown here.",
+    "verify": "Verify and sign in",
+    "verifying": "Checking…",
+    "change": "Change email or number",
+    "resend": "Send a new code",
+    "guest": "Continue as guest",
+    "close": "Close",
+    "doneTitle": "You are signed in",
+    "signedInAs": "Signed in as {name}",
+    "doneSaved": "Your journey choices are saved to your account. This price stays on your screen.",
+    "doneNotSaved": "Your journey could not be saved to the account just now. This price stays on your screen.",
+    "done": "Done",
+    "signOut": "Sign out",
+    "error_INVALID_CONTACT": "Check the email address or mobile number and try again.",
+    "error_INVALID_OTP": "That code is not right. Check it, or send a new code.",
+    "error_OTP_EXPIRED": "That code has expired. Send a new code.",
+    "error_TOO_MANY_ATTEMPTS": "Too many wrong tries. Send a new code.",
+    "error_RATE_LIMITED": "Too many requests. Wait a few minutes and try again.",
+    "error_PHONE_DEMO_ONLY": "Mobile sign-in works only in the demo.",
+    "error_DELIVERY_UNAVAILABLE": "Codes cannot be sent right now. You can continue as a guest.",
+    "error_UNKNOWN": "Something went wrong. Try again, or continue as a guest."
   }
 }

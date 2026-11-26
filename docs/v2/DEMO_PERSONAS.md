@@ -5,7 +5,7 @@ Everything about them is fictional, labelled `source = 'seed'` in the database a
 
 **Sign-in (from V3a):** email `<name>@demo.test` and the **demo code `246810`**.
 The demo code works **only when `OTP_MODE=demo`**. With any other value it is rejected.
-Until V3a wires sign-in, the personas exist in the database but nobody can sign in as them.
+Sign in from the journey: reach your price (step 3) and tap **Save**. The personas are found only if the data was seeded with the same `PII_ENC_KEY` the app uses.
 
 | # | Persona | Email | Business | Language | What they show |
 |---|---|---|---|---|---|

@@ -11,6 +11,8 @@ import { Step3Quote, type QuoteSelectionPayload } from "@/components/journey/Ste
 import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { Step5Tracker } from "@/components/journey/Step5Tracker";
 import { HandoffModal } from "@/components/journey/HandoffModal";
+import { SaveProgressCard } from "@/components/account/SaveProgressCard";
+import { ensureGuestSession, type JourneySnapshot } from "@/lib/accountClient";
 import { maskGstin } from "@/domain/gstin";
 import {
   isOrderLocked,
@@ -159,6 +161,23 @@ function JourneyFlow() {
       if (stack.length > 0 && stack[stack.length - 1] === currentStep) stack.pop();
     }
   }, [currentStep]);
+
+  /** What a signed-in visitor's account keeps: coded answers and product IDs. No GSTIN, name or text. */
+  const journeySnapshot = useCallback((): JourneySnapshot => {
+    const bundle = quoteSelection?.bundle ?? advisorResult?.bundle;
+    const segment = advisorAnswers?.segment;
+    return {
+      step: currentStep,
+      answers: advisorAnswers && {
+        segment: segment && ["micro", "prof", "multi", "mfg"].includes(segment) ? segment : undefined,
+        employeeCount: advisorAnswers.employeeCount,
+        numSites: advisorAnswers.numSites,
+        needsCategories: advisorAnswers.needsCategories,
+        currentSetup: advisorAnswers.currentSetup,
+      },
+      items: (bundle?.items ?? []).map((i) => ({ id: i.productId, qty: i.quantity })),
+    };
+  }, [currentStep, advisorAnswers, advisorResult, quoteSelection]);
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -314,6 +333,9 @@ function JourneyFlow() {
     <div
       className="min-h-[calc(100dvh-4rem)] bg-[var(--color-background)] py-4 sm:py-6 px-3 sm:px-4"
       data-step={currentStep}
+      // The first thing the visitor does here starts an anonymous session. Page loads do not.
+      onPointerDownCapture={() => void ensureGuestSession()}
+      onKeyDownCapture={() => void ensureGuestSession()}
     >
       <div className="max-w-3xl mx-auto">
         {/* Progress Stepper: finished steps are buttons that go back */}
@@ -324,6 +346,8 @@ function JourneyFlow() {
             goBackLabel={(label) => t("journeyNav.goBackTo", { step: label })}
           />
         </div>
+
+        {currentStep === 3 && advisorResult && !locked && <SaveProgressCard snapshot={journeySnapshot} />}
 
         {/* After an order exists, S1-S4 are read-only: nothing can be changed or re-submitted. */}
         {locked && currentStep < 5 && (

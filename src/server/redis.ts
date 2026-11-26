@@ -30,14 +30,14 @@ export function getRedis(): CacheRedis | null {
 const limiters = new Map<string, Ratelimit>();
 
 /** One Ratelimit per category, reused across requests. Null when Redis is not configured. */
-export function getRatelimit(category: string, max: number): Ratelimit | null {
+export function getRatelimit(category: string, max: number, windowSeconds = 60): Ratelimit | null {
   if (override !== undefined || !getRedis()) return null;
-  const key = `${category}:${max}`;
+  const key = `${category}:${max}:${windowSeconds}`;
   let rl = limiters.get(key);
   if (!rl) {
     rl = new Ratelimit({
       redis: client as Redis,
-      limiter: Ratelimit.slidingWindow(max, "60 s"),
+      limiter: Ratelimit.slidingWindow(max, `${windowSeconds} s`),
       prefix: `sathi:rl:${category}`,
     });
     limiters.set(key, rl);

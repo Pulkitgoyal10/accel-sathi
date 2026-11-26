@@ -98,3 +98,11 @@ body {
 :root {
   --sticky-cta-height: 5rem;
 }
+
+/* The sign-in drawer (vaul) must not slide for visitors who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-vaul-drawer], [data-vaul-overlay] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

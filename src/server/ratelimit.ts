@@ -4,7 +4,15 @@ import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getRatelimit } from "./redis";
 
-export type RateLimitCategory = "lookups" | "ai" | "writes" | "feed";
+export type RateLimitCategory =
+  | "lookups"
+  | "ai"
+  | "writes"
+  | "feed"
+  | "otpSendIp"
+  | "otpSendContact"
+  | "otpVerifyIp"
+  | "otpVerifyContact";
 
 export interface RateLimitResult {
   success: boolean;
@@ -13,12 +21,16 @@ export interface RateLimitResult {
   resetSeconds: number;
 }
 
-// Limits per minute
+// Per minute, except the two per-contact sign-in limits (15 minutes). For those the key is the contact hash.
 export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: number }> = {
   lookups: { max: 10, windowMs: 60 * 1000 },
   ai:      { max: 20, windowMs: 60 * 1000 },
   writes:  { max: 30, windowMs: 60 * 1000 },
   feed:    { max: 30, windowMs: 60 * 1000 },
+  otpSendIp:        { max: 10, windowMs: 60 * 1000 },
+  otpSendContact:   { max: 5,  windowMs: 15 * 60 * 1000 },
+  otpVerifyIp:      { max: 20, windowMs: 60 * 1000 },
+  otpVerifyContact: { max: 10, windowMs: 15 * 60 * 1000 },
 };
 
 // In-Memory Fallback Map
@@ -85,7 +97,7 @@ export async function checkRateLimit(
   const now = Date.now();
 
   // Upstash Redis when configured: one shared client and one Ratelimit per category.
-  const ratelimit = getRatelimit(category, config.max);
+  const ratelimit = getRatelimit(category, config.max, config.windowMs / 1000);
   if (ratelimit) {
     try {
       const res = await ratelimit.limit(hashedKey);
