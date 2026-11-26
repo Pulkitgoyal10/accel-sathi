@@ -7,32 +7,40 @@ import "server-only";
  * 1. AI only extracts structured JSON and explains pre-calculated recommendations.
  * 2. Pure domain rules decide eligibility, bundle items, pricing, and KYC.
  * 3. AI never receives unredacted personal identifiers or documents.
- * 4. Strict limits: input <= 500 chars, output <= 400 tokens, 8s timeout, daily cap.
+ * 4. Strict limits: input <= 500 chars, output <= 400 tokens, 8s timeout, daily cap + per-caller limit.
  * 5. Deterministic fallback to template explanations on any failure or missing key.
  */
 
-import { GoogleGenAI } from "@google/genai";
+import { createHash } from "node:crypto";
+import { GoogleGenAI, type GenerateContentConfig, type GenerateContentParameters, type ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import { scrubPii } from "./scrubber";
 import { logSafe } from "./logSafe";
 import { checkExplanation } from "./explanationGuard";
+import { admitAiCall, _setAiCountForTests } from "./aiLimits";
+import { cached, _resetCacheForTests } from "./cache";
 
 // Hard limits
 export const AI_TIMEOUT_MS = 8000;
 export const MAX_OUTPUT_TOKENS = 400;
 
 // Default model — overridable via GEMINI_MODEL env var
-const DEFAULT_MODEL = "gemini-3.8-flash";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+export const DEFAULT_MODEL = "gemini-3.8-flash";
+/** Lighter models, in order. Used when the primary is unknown, over quota or erroring. */
+export const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+
+/** Part of the explanation cache key: bump it whenever the explanation prompt changes. */
+export const EXPLAIN_PROMPT_VERSION = "explain-v2";
+export const EXPLAIN_CACHE_TTL_S = 24 * 60 * 60;
+
+export function getAiApiKey(): string | null {
+  const key = process.env.GEMINI_API_KEY;
+  return key && key !== "dummy_key_for_build" && key !== "test_key" ? key : null;
+}
 
 // Startup log: log AI mode once at module load (key value never logged)
 (function logAiStartup() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  const configured =
-    Boolean(apiKey) &&
-    apiKey !== "dummy_key_for_build" &&
-    apiKey !== "test_key";
-  if (configured) {
+  if (getAiApiKey()) {
     logSafe.info(`AI: enabled (model: ${process.env.GEMINI_MODEL || DEFAULT_MODEL})`);
   } else {
     logSafe.info("AI: disabled (template mode)");
@@ -74,52 +82,21 @@ export interface ExplanationResult {
   templateReason?: string;
 }
 
+export interface AiCallOptions {
+  /** Signed-in user ID or guest IP, for the per-minute limit. */
+  caller?: string;
+}
+
 export interface ExtractionResult {
   profile: ExtractedProfile;
   source: "ai" | "template";
   templateReason?: string;
 }
 
-// Global daily cap tracker
-interface DailyAiUsage {
-  date: string;
-  count: number;
-}
-
-let dailyUsage: DailyAiUsage = {
-  date: new Date().toISOString().slice(0, 10),
-  count: 0,
-};
-
-export function getDailyAiUsage(): { date: string; count: number; cap: number; remaining: number } {
-  const today = new Date().toISOString().slice(0, 10);
-  if (dailyUsage.date !== today) {
-    dailyUsage = { date: today, count: 0 };
-  }
-  const cap = parseInt(process.env.AI_DAILY_CAP || "300", 10);
-  return {
-    date: today,
-    count: dailyUsage.count,
-    cap,
-    remaining: Math.max(0, cap - dailyUsage.count),
-  };
-}
-
+/** Tests only: preset today's AI call count and drop cached explanations. */
 export function resetDailyUsageForTesting(count = 0) {
-  dailyUsage = {
-    date: new Date().toISOString().slice(0, 10),
-    count,
-  };
-}
-
-function checkAndIncrementDailyCap(): boolean {
-  const usage = getDailyAiUsage();
-  if (usage.count >= usage.cap) {
-    logSafe.warn(`AI Daily Cap reached (${usage.count}/${usage.cap}). Falling back to template.`);
-    return false;
-  }
-  dailyUsage.count += 1;
-  return true;
+  _setAiCountForTests(count);
+  _resetCacheForTests();
 }
 
 /**
@@ -135,19 +112,24 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs = AI_TIMEOUT_MS): Promise
 }
 
 /**
- * Classify AI error messages into short codes for safe logging.
- * Never logs the full error message which may contain key hints.
+ * Classify AI errors into short codes for safe logging. The HTTP status wins over the message:
+ * a quota message also contains the word "model", which must not read as "model not found".
+ * Never logs the full error message, which may contain key hints.
  */
-export function classifyAiError(msg: string): string {
+export function classifyAiError(msg: string, status?: number): string {
+  if (status === 401 || status === 403) return "AUTH_FAILED";
+  if (status === 404) return "MODEL_NOT_FOUND";
+  if (status === 429) return "QUOTA_EXCEEDED";
+  if (status !== undefined && status >= 500) return "UNAVAILABLE";
   const m = msg.toLowerCase();
   if (m.includes("403") || m.includes("api_key_invalid") || m.includes("permission_denied") || m.includes("unauthorized")) {
     return "AUTH_FAILED";
   }
-  if (m.includes("404") || m.includes("not_found") || m.includes("model")) {
-    return "MODEL_NOT_FOUND";
-  }
   if (m.includes("429") || m.includes("quota") || m.includes("rate_limit") || m.includes("resource_exhausted")) {
     return "QUOTA_EXCEEDED";
+  }
+  if (m.includes("404") || m.includes("not_found") || m.includes("not found")) {
+    return "MODEL_NOT_FOUND";
   }
   if (m.includes("timed out") || m.includes("timeout") || m.includes("deadline")) {
     return "TIMEOUT";
@@ -155,40 +137,50 @@ export function classifyAiError(msg: string): string {
   if (m.includes("json") || m.includes("parse") || m.includes("syntax")) {
     return "INVALID_JSON";
   }
+  if (/\b50[0234]\b/.test(m) || m.includes("unavailable") || m.includes("overloaded")) {
+    return "UNAVAILABLE";
+  }
   if (m.includes("network") || m.includes("econnreset") || m.includes("enotfound") || m.includes("fetch")) {
     return "NETWORK_ERROR";
   }
   return "UNKNOWN_ERROR";
 }
 
+export function aiErrorCode(err: unknown): string {
+  const status = (err as { status?: unknown } | null)?.status;
+  return classifyAiError(err instanceof Error ? err.message : String(err), typeof status === "number" ? status : undefined);
+}
+
+/** Gemini 3 models "think" by default, which is slow and eats the 400-token output budget. */
+function configFor(model: string, config: GenerateContentConfig | undefined): GenerateContentConfig | undefined {
+  return /^gemini-3/.test(model) ? { ...config, thinkingConfig: { thinkingLevel: "MINIMAL" as ThinkingLevel } } : config;
+}
+
 /**
- * Generate content with automatic single fallback to gemini-3.5-flash-lite on 404/429
+ * One model request with an 8s timeout and a short fallback list:
+ * - unknown model id (404): try the next model in the list;
+ * - over quota (429) or server error (5xx): retry ONCE on the next, lighter model;
+ * - anything else: throw.
  */
-async function generateContentWithFallback(
+export async function generateContentWithFallback(
   ai: GoogleGenAI,
   primaryModel: string,
-  params: { contents: string; config?: Record<string, unknown> }
+  params: Omit<GenerateContentParameters, "model">
 ) {
-  try {
-    return await withTimeout(
-      ai.models.generateContent({
-        ...params,
-        model: primaryModel,
-      })
-    );
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    const code = classifyAiError(errorMsg);
-    if ((code === "MODEL_NOT_FOUND" || code === "QUOTA_EXCEEDED") && primaryModel !== FALLBACK_MODEL) {
-      logSafe.warn(`AI model ${primaryModel} failed with [${code}]. Retrying once with ${FALLBACK_MODEL}...`);
-      return await withTimeout(
-        ai.models.generateContent({
-          ...params,
-          model: FALLBACK_MODEL,
-        })
-      );
+  const chain = Array.from(new Set([primaryModel, ...FALLBACK_MODELS]));
+  let busyRetried = false;
+  for (let i = 0; ; i++) {
+    const model = chain[i];
+    try {
+      return await withTimeout(ai.models.generateContent({ ...params, model, config: configFor(model, params.config) }));
+    } catch (err: unknown) {
+      const code = aiErrorCode(err);
+      const busy = code === "QUOTA_EXCEEDED" || code === "UNAVAILABLE";
+      const retry = i + 1 < chain.length && (code === "MODEL_NOT_FOUND" || (busy && !busyRetried));
+      if (!retry) throw err;
+      if (busy) busyRetried = true;
+      logSafe.warn(`AI model ${model} failed with [${code}]. Retrying with ${chain[i + 1]}...`);
     }
-    throw err;
   }
 }
 
@@ -273,7 +265,8 @@ export function extractProfileFromRules(
  */
 export async function extractProfile(
   userText: string,
-  languageHint: "en" | "hi" | "pa" = "en"
+  languageHint: "en" | "hi" | "pa" = "en",
+  opts: AiCallOptions = {}
 ): Promise<ExtractionResult> {
   const scrubbed = scrubPii(userText);
   if (!scrubbed || scrubbed.trim().length === 0) {
@@ -291,8 +284,8 @@ export async function extractProfile(
     };
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === "dummy_key_for_build" || apiKey === "test_key") {
+  const apiKey = getAiApiKey();
+  if (!apiKey) {
     return {
       profile: extractProfileFromRules(scrubbed, languageHint),
       source: "template",
@@ -300,11 +293,12 @@ export async function extractProfile(
     };
   }
 
-  if (!checkAndIncrementDailyCap()) {
+  const refusal = await admitAiCall(opts.caller);
+  if (refusal) {
     return {
       profile: extractProfileFromRules(scrubbed, languageHint),
       source: "template",
-      templateReason: "AI daily cap exceeded",
+      templateReason: refusal,
     };
   }
 
@@ -376,8 +370,7 @@ CRITICAL SAFETY & INTEGRITY RULES:
       source: "ai",
     };
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    const errorCode = classifyAiError(errorMsg);
+    const errorCode = aiErrorCode(err);
     logSafe.warn(`AI extraction failed [${errorCode}]. Falling back to template.`);
     return {
       profile: extractProfileFromRules(scrubbed, languageHint),
@@ -452,10 +445,11 @@ export function getTemplateExplanation(
  */
 export async function explainRecommendation(
   structuredSummary: StructuredSummaryForExplanation,
-  language: "en" | "hi" | "pa" = "en"
+  language: "en" | "hi" | "pa" = "en",
+  opts: AiCallOptions = {}
 ): Promise<ExplanationResult> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === "dummy_key_for_build" || apiKey === "test_key") {
+  const apiKey = getAiApiKey();
+  if (!apiKey) {
     return {
       text: getTemplateExplanation(structuredSummary, language),
       source: "template",
@@ -463,11 +457,55 @@ export async function explainRecommendation(
     };
   }
 
-  if (!checkAndIncrementDailyCap()) {
+  // Only accepted AI text is cached: a fallback leaves through TemplateInstead, so the next
+  // request tries the model again.
+  try {
+    return await cached(explanationCacheKey(structuredSummary, language), EXPLAIN_CACHE_TTL_S, async () => {
+      const result = await explainWithModel(apiKey, structuredSummary, language, opts);
+      if (result.source !== "ai") throw new TemplateInstead(result);
+      return result;
+    });
+  } catch (err) {
+    if (err instanceof TemplateInstead) return err.result;
+    throw err;
+  }
+}
+
+class TemplateInstead extends Error {
+  constructor(public result: ExplanationResult) {
+    super("template");
+  }
+}
+
+/** Everything the explanation may mention is in the key, so a cached text can never be about another quote. */
+export function explanationCacheKey(s: StructuredSummaryForExplanation, language: "en" | "hi" | "pa"): string {
+  const facts = [
+    s.bundleItems.map((i) => [i.productName, i.quantity, i.monthlyInr, i.reason]),
+    s.monthlyTotalInr,
+    s.setupFeeInr,
+    s.contractMonths,
+    s.businessType,
+    s.employees,
+    s.sites,
+    s.installRangeDays ?? null,
+    language,
+    EXPLAIN_PROMPT_VERSION,
+  ];
+  return `ai:explain:${createHash("sha256").update(JSON.stringify(facts)).digest("hex")}`;
+}
+
+async function explainWithModel(
+  apiKey: string,
+  structuredSummary: StructuredSummaryForExplanation,
+  language: "en" | "hi" | "pa",
+  opts: AiCallOptions
+): Promise<ExplanationResult> {
+  const refusal = await admitAiCall(opts.caller);
+  if (refusal) {
     return {
       text: getTemplateExplanation(structuredSummary, language),
       source: "template",
-      templateReason: "AI daily cap reached",
+      templateReason: refusal,
     };
   }
 
@@ -494,6 +532,8 @@ INSTRUCTIONS:
 1. Speak in a respectful, transparent, and direct tone suitable for a small business or kirana store owner.
 2. Provide exactly 3 to 5 short plain sentences in ${language === "hi" ? "Hindi" : language === "pa" ? "Punjabi" : "English"}.
 3. Highlight the transparent price of ₹${structuredSummary.monthlyTotalInr.toLocaleString("en-IN")} and zero hidden fees.
+5. Never write about yourself choosing ("I chose", "I selected", "I picked", "मैंने ... चुना", "ਮੈਂ ... ਚੁਣਿਆ"). Say "this bundle was recommended".
+6. Never use the words free, instant, immediate or guarantee, in any language.
 4. Output PLAIN TEXT ONLY. Do not output markdown headers, bullet points, asterisks, or quotes.`;
 
     const response = await generateContentWithFallback(ai, model, {
@@ -531,8 +571,7 @@ INSTRUCTIONS:
       source: "ai",
     };
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    const errorCode = classifyAiError(errorMsg);
+    const errorCode = aiErrorCode(err);
     logSafe.warn(`AI explanation failed [${errorCode}]. Falling back to template.`);
     return {
       text: getTemplateExplanation(structuredSummary, language),

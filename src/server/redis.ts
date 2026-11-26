@@ -10,6 +10,8 @@ export interface CacheRedis {
   sadd(key: string, ...members: string[]): Promise<unknown>;
   smembers(key: string): Promise<string[]>;
   expire(key: string, seconds: number): Promise<unknown>;
+  /** Used by the AI daily cap. Without it the cap is counted in memory. */
+  incr?(key: string): Promise<number>;
   ping(): Promise<unknown>;
 }
 

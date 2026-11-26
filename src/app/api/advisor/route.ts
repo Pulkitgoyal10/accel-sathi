@@ -13,10 +13,10 @@ import { scrubPii } from "@/server/scrubber";
 import {
   extractProfile,
   explainRecommendation,
-  getTemplateExplanation,
   type StructuredSummaryForExplanation,
 } from "@/server/ai";
 import { logSafe } from "@/server/logSafe";
+import { aiCaller } from "@/server/aiCaller";
 import { AdvisorResponseSchema } from "@/lib/advisorContract";
 import type { Product } from "@/domain/catalogue";
 import type { BusinessProfile } from "@/domain/eligibility";
@@ -65,6 +65,7 @@ export async function POST(request: NextRequest) {
 
   const { text, userText, answers, buttonAnswers, gstinContext, language = "en", state } = validation.data;
   const { traceId } = validation;
+  const caller = await aiCaller(request.headers, validation.clientIp);
   const effectiveText = text || userText;
   const effectiveAnswers = answers || buttonAnswers;
 
@@ -90,7 +91,7 @@ export async function POST(request: NextRequest) {
   if (effectiveText && effectiveText.trim().length > 0) {
     const scrubbedText = scrubPii(effectiveText);
     aiInput = scrubbedText;
-    const extraction = await extractProfile(scrubbedText, language);
+    const extraction = await extractProfile(scrubbedText, language, { caller });
 
     source = extraction.source;
     templateReason = extraction.templateReason;
@@ -188,17 +189,14 @@ export async function POST(request: NextRequest) {
     installRangeDays: { min: timeline.installRangeMinDays, max: timeline.installRangeMaxDays },
   };
 
-  // Generate explanation
-  let explanationText: string;
-  if (source === "ai") {
-    const explanationResult = await explainRecommendation(structuredSummary, language);
-    explanationText = explanationResult.text;
-    source = explanationResult.source;
-    // R4: a guard rejection (GUARD_<reason>) or AI failure is shown as the template tag's reason.
-    if (explanationResult.templateReason) templateReason = explanationResult.templateReason;
-  } else {
-    explanationText = getTemplateExplanation(structuredSummary, language);
-  }
+  // The explanation does not depend on free text: button-only journeys get an AI explanation too.
+  // The tag on screen says which one the buyer is reading.
+  const explanationResult = await explainRecommendation(structuredSummary, language, { caller });
+  const explanationText = explanationResult.text;
+  source = explanationResult.source;
+  // R4: a guard rejection (GUARD_<reason>) or AI failure is shown as the template tag's reason.
+  if (source === "ai") templateReason = undefined;
+  else templateReason = explanationResult.templateReason ?? templateReason;
 
   // Determine next question in the advisor sequence
   let nextQuestion = "q6_spend";
