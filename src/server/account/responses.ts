@@ -17,6 +17,8 @@ const order = z.strictObject({
   id: text,
   status: text,
   totalInr: money.nullable(),
+  billing: text.nullable(),
+  install: z.strictObject({ city: text, area: text }).nullable(),
   cancelReason: text.nullable(),
   createdAt: maybeAt,
   items: lines,

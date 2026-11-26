@@ -16,7 +16,6 @@ import { useLocale } from "@/context/LocaleContext";
 import { MAX_PICKS } from "@/domain/listing";
 import { announceAccountChange, fetchMe } from "@/lib/accountClient";
 import type { CartData } from "@/lib/cartContract";
-import { beginPriceJourney } from "@/lib/journeyStorage";
 import { useCart } from "./useCart";
 
 const SignInSheet = dynamic(() => import("@/components/account/SignInSheet").then((m) => m.SignInSheet), { ssr: false });
@@ -127,13 +126,8 @@ export function CartScreen({ popular, popularIsCounted }: CartScreenProps) {
     list.filter((l) => items.includes(l.addedFor?.productId ?? l.productId));
   const lines = priced ? shown(priced.lines) : [];
   const held = priced ? shown(priced.held) : [];
-  const canCheckout = !pending && lines.length > 0 && items.length <= MAX_PICKS;
-
-  function checkout() {
-    const named = new Map([...lines, ...held].map((l) => [l.productId, l.productName]));
-    beginPriceJourney(items.map((id) => ({ productId: id, productName: named.get(id) ?? id })));
-    router.push("/journey");
-  }
+  const canCheckout = !pending && lines.length > 0;
+  const checkout = () => router.push("/checkout");
 
   const checkoutButton = (testId: string) => (
     <Button type="button" size="lg" className="w-full text-base" disabled={!canCheckout} onClick={checkout} data-testid={testId}>
@@ -294,11 +288,6 @@ export function CartScreen({ popular, popularIsCounted }: CartScreenProps) {
                 <Totals priced={priced} billing={billing} />
               )}
             </div>
-            {items.length > MAX_PICKS && (
-              <p role="alert" className="text-sm text-[var(--color-danger)]">
-                {t("cart.tooMany", { n: MAX_PICKS })}
-              </p>
-            )}
             <div className="hidden sm:block">{checkoutButton("checkout-inline")}</div>
             <p className="text-xs text-[var(--color-muted)]">{t("cart.checkoutNote")}</p>
           </Card>

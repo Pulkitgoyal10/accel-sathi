@@ -1,4 +1,5 @@
 import { type NextRequest } from "next/server";
+import { orderPlace } from "@/server/account/orderPlace";
 import { notFound, readLimit, RECORD_ID } from "@/server/account/readRoute";
 import { orderResponseSchema } from "@/server/account/responses";
 import { requireAccount } from "@/server/auth/session";
@@ -28,6 +29,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           id: order.id,
           status: order.status,
           totalInr: rupees(order.totalPaise),
+          ...orderPlace(order.details),
           cancelReason: order.cancelReason,
           createdAt: order.createdAt.toISOString(),
           items: items.map((i) => ({ productId: i.productId, qty: i.qty, unitInr: rupees(i.unitPaise) })),

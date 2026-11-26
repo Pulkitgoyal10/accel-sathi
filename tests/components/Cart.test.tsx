@@ -133,12 +133,11 @@ describe("/cart", () => {
     expect(await screen.findAllByTestId("cart-line")).toHaveLength(1);
   });
 
-  it("Checkout takes the cart's products to the journey", async () => {
+  it("Checkout opens the checkout page", async () => {
     fakeCartApi({ start: ["P04", "P23"] });
     renderCart();
     fireEvent.click(await screen.findByTestId("checkout-inline"));
-    expect(readBrowsePicks().map((p) => p.productId)).toEqual(["P04", "P23"]);
-    expect(push).toHaveBeenCalledWith("/journey");
+    expect(push).toHaveBeenCalledWith("/checkout");
   });
 
   it("a guest asking to save for later is offered sign-in, and the item stays in the cart", async () => {

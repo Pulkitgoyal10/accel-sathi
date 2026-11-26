@@ -5,6 +5,8 @@ import { validateRequest, jsonResponse } from "@/server/routeHandler";
 import { verifyConsentToken, verifyQuoteToken, signOrderToken } from "@/server/tokens";
 import { recomputeFromQuoteToken } from "@/server/quoteIntegrity";
 import { computeTrackerTimeline } from "@/domain/tracker";
+import { signedInAccount } from "@/server/orders/account";
+import { placeStoredOrder } from "@/server/orders/placeStoredOrder";
 import { logSafe } from "@/server/logSafe";
 import { recordOrder, isDemandSegment } from "@/server/demandSignal";
 import {
@@ -35,7 +37,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Only tokens and enums are read from the body: never a price, product name or mask.
-  const { consentToken, quoteToken, yearly, segment } = validation.data;
+  const { consentToken, quoteToken, yearly, segment, paymentMethod, install } = validation.data;
   const orderDateIso = process.env.DEMO_TODAY || "2026-07-15";
 
   // 0. Idempotency key: absent is fine, malformed is refused before anything else runs.
@@ -76,7 +78,29 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 3. Idempotent replay, only now that both tokens verified (a replay never skips them).
+  // 3. Signed in: the order is stored (createOrder), and the database enforces idempotency.
+  //    A guest's order stays a signed token only: nothing about it is written to a database.
+  const account = await signedInAccount(request.headers);
+  if (account) {
+    return placeStoredOrder({
+      ...account,
+      idempotencyKey: idemKey,
+      requestHash: bodyHash,
+      quote: quoteResult.payload,
+      billing: yearly ? "yearly" : "monthly",
+      paymentMethod: paymentMethod ?? null,
+      install: install ?? null,
+      segment,
+      orderDate: orderDateIso,
+      startedAt: start,
+    });
+  }
+  // The checkout page sends an install place. It must never quietly get an order that is not stored.
+  if (install) {
+    return jsonResponse({ ok: false, code: "SIGN_IN_REQUIRED", message: "Sign in to check out." }, 401);
+  }
+
+  // 4. Idempotent replay, only now that both tokens verified (a replay never skips them).
   if (idemKey) {
     const stored = await getStoredOrder(idemKey);
     if (stored) {

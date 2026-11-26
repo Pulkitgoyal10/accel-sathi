@@ -1810,3 +1810,65 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 | cart.toastSaved | {name} saved for later | {name} बाद के लिए रखा गया | {name} ਬਾਅਦ ਲਈ ਰੱਖਿਆ ਗਿਆ |
 | cart.toastFull | Your cart is full. Remove a product first. | आपका कार्ट भरा है। पहले कोई उत्पाद हटाएँ। | ਤੁਹਾਡਾ ਕਾਰਟ ਭਰਿਆ ਹੈ। ਪਹਿਲਾਂ ਕੋਈ ਉਤਪਾਦ ਹਟਾਓ। |
 | cart.toastFailed | The cart could not be updated. Your change was undone. | कार्ट अपडेट नहीं हो सका। आपका बदलाव वापस ले लिया गया। | ਕਾਰਟ ਅਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡਾ ਬਦਲਾਅ ਵਾਪਸ ਲੈ ਲਿਆ ਗਿਆ। |
+
+### V4b checkout and order (Hindi and Punjabi pending human review)
+
+`cart.checkoutNote` changed (checkout is now its own page); `cart.tooMany` was removed.
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| checkout.title | Checkout | चेकआउट | ਚੈੱਕਆਊਟ |
+| checkout.loading | Preparing your checkout | आपका चेकआउट तैयार हो रहा है | ਤੁਹਾਡਾ ਚੈੱਕਆਊਟ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ |
+| checkout.signInTitle | Sign in to check out | चेकआउट के लिए साइन इन करें | ਚੈੱਕਆਊਟ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ |
+| checkout.signInText | An order is kept on your account so you can pay and track it. You can also order as a guest in the guided journey. | ऑर्डर आपके खाते में रखा जाता है ताकि आप भुगतान और ट्रैक कर सकें। आप गाइडेड यात्रा में मेहमान के रूप में भी ऑर्डर कर सकते हैं। | ਆਰਡਰ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਭੁਗਤਾਨ ਅਤੇ ਟਰੈਕ ਕਰ ਸਕੋ। ਤੁਸੀਂ ਗਾਈਡਡ ਸਫ਼ਰ ਵਿੱਚ ਮਹਿਮਾਨ ਵਜੋਂ ਵੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹੋ। |
+| checkout.signIn | Sign in | साइन इन करें | ਸਾਈਨ ਇਨ ਕਰੋ |
+| checkout.asGuest | Order as a guest | मेहमान के रूप में ऑर्डर करें | ਮਹਿਮਾਨ ਵਜੋਂ ਆਰਡਰ ਕਰੋ |
+| checkout.signedInDone | You can finish your checkout now. | अब आप चेकआउट पूरा कर सकते हैं। | ਹੁਣ ਤੁਸੀਂ ਚੈੱਕਆਊਟ ਪੂਰਾ ਕਰ ਸਕਦੇ ਹੋ। |
+| checkout.review | Your items | आपकी चीज़ें | ਤੁਹਾਡੀਆਂ ਚੀਜ਼ਾਂ |
+| checkout.editCart | Change cart | कार्ट बदलें | ਕਾਰਟ ਬਦਲੋ |
+| checkout.business | Business profile | व्यवसाय प्रोफ़ाइल | ਕਾਰੋਬਾਰ ਪ੍ਰੋਫ਼ਾਈਲ |
+| checkout.businessLine | People: {employees} · Sites: {sites} | लोग: {employees} · जगह: {sites} | ਲੋਕ: {employees} · ਥਾਵਾਂ: {sites} |
+| checkout.noGstin | No GSTIN | GSTIN नहीं | GSTIN ਨਹੀਂ |
+| checkout.hasGstin | GSTIN: {status} | GSTIN: {status} | GSTIN: {status} |
+| checkout.gstinMasked | Saved GSTIN: {masked} | सेव किया GSTIN: {masked} | ਸੇਵ ਕੀਤਾ GSTIN: {masked} |
+| checkout.install | Installation place | इंस्टॉलेशन की जगह | ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਥਾਂ |
+| checkout.installNote | Demo: city and area only. Please do not type a real address. | डेमो: केवल शहर और इलाका। कृपया असली पता न लिखें। | ਡੈਮੋ: ਸਿਰਫ਼ ਸ਼ਹਿਰ ਅਤੇ ਇਲਾਕਾ। ਕਿਰਪਾ ਕਰਕੇ ਅਸਲੀ ਪਤਾ ਨਾ ਲਿਖੋ। |
+| checkout.city | City | शहर | ਸ਼ਹਿਰ |
+| checkout.chooseCity | Choose a city | शहर चुनें | ਸ਼ਹਿਰ ਚੁਣੋ |
+| checkout.area | Area or market | इलाका या बाज़ार | ਇਲਾਕਾ ਜਾਂ ਬਾਜ਼ਾਰ |
+| checkout.areaHint | For example: Main Market | जैसे: मेन मार्केट | ਜਿਵੇਂ: ਮੇਨ ਮਾਰਕੀਟ |
+| checkout.payment | Payment method | भुगतान का तरीका | ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ |
+| checkout.paymentNote | Simulated. No money moves and no card or bank details are asked for. | सिम्युलेटेड। कोई पैसा नहीं कटता और कार्ड या बैंक की जानकारी नहीं माँगी जाती। | ਸਿਮੂਲੇਟਡ। ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਕੱਟਿਆ ਜਾਂਦਾ ਅਤੇ ਕਾਰਡ ਜਾਂ ਬੈਂਕ ਦੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮੰਗੀ ਜਾਂਦੀ। |
+| checkout.method_upi_qr | UPI QR code | UPI QR कोड | UPI QR ਕੋਡ |
+| checkout.method_upi_id | UPI ID | UPI ID | UPI ID |
+| checkout.method_autopay | UPI Autopay (monthly) | UPI ऑटोपे (मासिक) | UPI ਆਟੋਪੇ (ਮਹੀਨਾਵਾਰ) |
+| checkout.method_card_test | Test card | टेस्ट कार्ड | ਟੈਸਟ ਕਾਰਡ |
+| checkout.consent | Your consent | आपकी सहमति | ਤੁਹਾਡੀ ਸਹਿਮਤੀ |
+| checkout.consent_advisor | Use my business answers to price this order. | इस ऑर्डर की कीमत के लिए मेरे व्यवसाय के जवाब इस्तेमाल करें। | ਇਸ ਆਰਡਰ ਦੀ ਕੀਮਤ ਲਈ ਮੇਰੇ ਕਾਰੋਬਾਰ ਦੇ ਜਵਾਬ ਵਰਤੋ। |
+| checkout.consent_kyc | Check my business details (KYC) for this order. | इस ऑर्डर के लिए मेरी व्यवसाय जानकारी (KYC) जाँचें। | ਇਸ ਆਰਡਰ ਲਈ ਮੇਰੀ ਕਾਰੋਬਾਰ ਜਾਣਕਾਰੀ (KYC) ਜਾਂਚੋ। |
+| checkout.consent_order_tracking | Keep this order on my account, with the city and area, so I can pay and track it. | इस ऑर्डर को शहर और इलाके के साथ मेरे खाते में रखें, ताकि मैं भुगतान और ट्रैक कर सकूँ। | ਇਸ ਆਰਡਰ ਨੂੰ ਸ਼ਹਿਰ ਅਤੇ ਇਲਾਕੇ ਸਮੇਤ ਮੇਰੇ ਖਾਤੇ ਵਿੱਚ ਰੱਖੋ, ਤਾਂ ਜੋ ਮੈਂ ਭੁਗਤਾਨ ਅਤੇ ਟਰੈਕ ਕਰ ਸਕਾਂ। |
+| checkout.firstPayment | To pay now (first {period} + setup) | अभी देना है (पहला {period} + सेटअप) | ਹੁਣ ਦੇਣਾ ਹੈ (ਪਹਿਲਾ {period} + ਸੈੱਟਅੱਪ) |
+| checkout.periodMonth | month | महीना | ਮਹੀਨਾ |
+| checkout.periodYear | year | साल | ਸਾਲ |
+| checkout.placeOrder | Place order | ऑर्डर करें | ਆਰਡਰ ਕਰੋ |
+| checkout.placing | Placing your order… | आपका ऑर्डर हो रहा है… | ਤੁਹਾਡਾ ਆਰਡਰ ਹੋ ਰਿਹਾ ਹੈ… |
+| checkout.missing | Choose a city, enter an area and tick all three consents. | शहर चुनें, इलाका लिखें और तीनों सहमतियाँ टिक करें। | ਸ਼ਹਿਰ ਚੁਣੋ, ਇਲਾਕਾ ਲਿਖੋ ਅਤੇ ਤਿੰਨੋਂ ਸਹਿਮਤੀਆਂ ਟਿੱਕ ਕਰੋ। |
+| checkout.badArea | Enter an area name without long numbers. | लंबे नंबर के बिना इलाके का नाम लिखें। | ਲੰਬੇ ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ ਇਲਾਕੇ ਦਾ ਨਾਮ ਲਿਖੋ। |
+| checkout.stale | Prices or your cart changed. We refreshed this page; please check and place the order again. | कीमतें या आपका कार्ट बदल गया है। हमने पेज ताज़ा कर दिया है; कृपया जाँचकर फिर ऑर्डर करें। | ਕੀਮਤਾਂ ਜਾਂ ਤੁਹਾਡਾ ਕਾਰਟ ਬਦਲ ਗਿਆ ਹੈ। ਅਸੀਂ ਪੰਨਾ ਤਾਜ਼ਾ ਕਰ ਦਿੱਤਾ ਹੈ; ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਕੇ ਫਿਰ ਆਰਡਰ ਕਰੋ। |
+| checkout.failed | The order could not be placed. Nothing was charged. Please try again. | ऑर्डर नहीं हो सका। कोई पैसा नहीं कटा। कृपया फिर कोशिश करें। | ਆਰਡਰ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਕੱਟਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| checkout.empty | Your cart has nothing that can be ordered. | आपके कार्ट में ऑर्डर करने लायक कुछ नहीं है। | ਤੁਹਾਡੇ ਕਾਰਟ ਵਿੱਚ ਆਰਡਰ ਕਰਨ ਯੋਗ ਕੁਝ ਨਹੀਂ ਹੈ। |
+| order.title | Order {id} | ऑर्डर {id} | ਆਰਡਰ {id} |
+| order.loading | Loading your order | आपका ऑर्डर लोड हो रहा है | ਤੁਹਾਡਾ ਆਰਡਰ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ |
+| order.notFound | This order is not on your account. | यह ऑर्डर आपके खाते में नहीं है। | ਇਹ ਆਰਡਰ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਨਹੀਂ ਹੈ। |
+| order.signIn | Sign in to see this order. | यह ऑर्डर देखने के लिए साइन इन करें। | ਇਹ ਆਰਡਰ ਦੇਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। |
+| order.error | The order could not be loaded. | ऑर्डर लोड नहीं हो सका। | ਆਰਡਰ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। |
+| order.items | Items | चीज़ें | ਚੀਜ਼ਾਂ |
+| order.firstPayment | First payment | पहला भुगतान | ਪਹਿਲਾ ਭੁਗਤਾਨ |
+| order.installAt | Install at: {area}, {city} | इंस्टॉल की जगह: {area}, {city} | ਇੰਸਟਾਲ ਦੀ ਥਾਂ: {area}, {city} |
+| order.status_PENDING | Waiting for payment | भुगतान का इंतज़ार | ਭੁਗਤਾਨ ਦੀ ਉਡੀਕ |
+| order.status_PAID | Paid | भुगतान हो गया | ਭੁਗਤਾਨ ਹੋ ਗਿਆ |
+| order.status_CONFIRMED | Confirmed | पक्का हो गया | ਪੱਕਾ ਹੋ ਗਿਆ |
+| order.status_INSTALLING | Installing | इंस्टॉल हो रहा है | ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ |
+| order.status_LIVE | Live | चालू | ਚਾਲੂ |
+| order.status_CANCELLED | Cancelled | रद्द | ਰੱਦ |
+| checkout.simulated | Simulated | सिम्युलेटेड | ਸਿਮੂਲੇਟਡ |

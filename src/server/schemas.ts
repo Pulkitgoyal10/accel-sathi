@@ -92,6 +92,16 @@ export const OrderRequestSchema = z.object({
   yearly: z.boolean().optional(),
   // Business segment, used only for the anonymous demand signal. Never affects the order.
   segment: z.string().max(20).optional(),
+  /** Signed-in checkout only: how the visitor wants to pay (Simulated). */
+  paymentMethod: z.enum(["upi_qr", "upi_id", "autopay", "card_test"]).optional(),
+  /** Signed-in checkout only: demo install place, city and area. No street address is accepted. */
+  install: z
+    .object({
+      city: z.string().trim().regex(/^[A-Za-z][A-Za-z .'-]{1,39}$/),
+      // Letters (any script), a few digits and light punctuation; never a long number such as a phone.
+      area: z.string().trim().regex(/^(?!.*\d{4})[\p{L}\p{M}0-9 .,'()\/-]{2,60}$/u),
+    })
+    .optional(),
 });
 
 // --- /api/quote -----------------------------------------------------------

@@ -1,13 +1,14 @@
 import "server-only";
 import { appendConsent, hasConsent, type Purpose } from "../auth/consent";
-import { CONSENT_PURPOSES } from "../db/schema";
+import { CONSENT_KEYS, type ConsentKey } from "@/lib/accountContract";
 import type { AnyPgDb } from "../db/types";
 import { clearNudgeCooldowns } from "../nudges/service";
 import { forUser } from "./forUser";
 
-export async function consentStates(db: AnyPgDb, userId: string): Promise<Record<Purpose, boolean>> {
-  const states = await Promise.all(CONSENT_PURPOSES.map(async (p) => [p, await hasConsent(db, userId, p)] as const));
-  return Object.fromEntries(states) as Record<Purpose, boolean>;
+/** The consents that have a switch. */
+export async function consentStates(db: AnyPgDb, userId: string): Promise<Record<ConsentKey, boolean>> {
+  const states = await Promise.all(CONSENT_KEYS.map(async (p) => [p, await hasConsent(db, userId, p)] as const));
+  return Object.fromEntries(states) as Record<ConsentKey, boolean>;
 }
 
 /**

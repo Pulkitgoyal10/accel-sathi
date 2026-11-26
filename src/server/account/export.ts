@@ -3,6 +3,7 @@ import { decryptPII } from "../db/crypto";
 import type { AnyPgDb } from "../db/types";
 import { findExtractions } from "./extractions";
 import { forUser } from "./forUser";
+import { orderPlace } from "./orderPlace";
 
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 const rupees = (paise: number | null) => (paise === null ? null : paise / 100);
@@ -83,6 +84,7 @@ export async function buildExport(db: AnyPgDb, userId: string, piiKey?: Buffer, 
       id: o.id,
       status: o.status,
       totalInr: rupees(o.totalPaise),
+      ...orderPlace(o.details),
       cancelReason: o.cancelReason,
       createdAt: iso(o.createdAt),
       items: children.items.filter((i) => i.orderId === o.id).map((i) => ({ productId: i.productId, qty: i.qty, unitInr: rupees(i.unitPaise) })),

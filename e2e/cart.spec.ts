@@ -50,7 +50,7 @@ test.describe("V4a: cart", () => {
     expect(await overflow(page)).toBeLessThanOrEqual(0);
 
     await page.getByTestId("checkout-sticky").click();
-    await expect(page).toHaveURL(/\/journey$/);
+    await expect(page).toHaveURL(/\/checkout$/);
   });
 
   test("the guest cart cookie is httpOnly, and removing everything shows the empty cart @smoke", async ({ page, context }) => {

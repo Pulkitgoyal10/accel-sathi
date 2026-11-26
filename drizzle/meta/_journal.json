@@ -43,6 +43,13 @@
       "when": 1795721579639,
       "tag": "0005_premium_vampiro",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795722925988,
+      "tag": "0006_sturdy_the_santerians",
+      "breakpoints": true
     }
   ]
 }

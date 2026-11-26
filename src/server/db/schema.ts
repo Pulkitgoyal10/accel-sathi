@@ -24,7 +24,8 @@ const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull(
 const source = () => text("source").notNull().default("live");
 
 export const ORDER_STATUSES = ["PENDING", "PAID", "CONFIRMED", "INSTALLING", "LIVE", "CANCELLED"] as const;
-export const CONSENT_PURPOSES = ["save_progress", "notifications", "marketing", "analytics"] as const;
+// order_processing is recorded when an order is placed. It has no switch: deleting the account removes the orders.
+export const CONSENT_PURPOSES = ["save_progress", "notifications", "marketing", "analytics", "order_processing"] as const;
 export const PAYMENT_METHODS = ["upi_qr", "upi_id", "autopay", "card_test"] as const;
 export const KYC_STATUSES = ["PASSED", "NEEDS_REVIEW", "FAILED"] as const;
 
@@ -210,7 +211,9 @@ export const orders = pgTable(
   {
     id: id(),
     userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
-    idempotencyKey: text("idempotency_key").notNull(),
+    idempotencyKey: text("idempotency_key").notNull(), // live orders: a hash bound to the user
+    requestHash: text("request_hash"), // the same key with another body is refused
+    details: jsonb("details"), // orderDetailsSchema: billing, install city and area, enums and counts
     status: text("status", { enum: ORDER_STATUSES }).notNull().default("PENDING"),
     totalPaise: bigint("total_paise", { mode: "number" }).notNull(), // always from the recompute
     quoteTraceId: text("quote_trace_id"),
