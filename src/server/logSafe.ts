@@ -129,6 +129,19 @@ export const logSafe = {
     console.log(`[DECISION] ${JSON.stringify(line)}`);
   },
 
+  /** One line per Ask Sathi turn: IDs, tool names and guard codes. Never message or reply text. */
+  agentTurn(turn: { traceId: string; intent: string; tools: string[]; guards: string[]; source: string; failed: boolean }): void {
+    const line = {
+      traceId: safeToken(turn.traceId),
+      intent: safeToken(turn.intent),
+      tools: turn.tools.slice(0, 8).map(safeToken),
+      guards: turn.guards.slice(0, 16).map(safeToken),
+      source: safeToken(turn.source),
+      failed: turn.failed === true,
+    };
+    console.log(`[AGENT] ${JSON.stringify(line)}`);
+  },
+
   /**
    * Logs API request metadata. NEVER logs request body.
    */

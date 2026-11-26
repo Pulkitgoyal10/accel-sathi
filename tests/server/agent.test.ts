@@ -156,16 +156,15 @@ describe("layer 3: tools", () => {
   });
 
   it(`caps a tool-call loop at ${MAX_TOOL_CALLS} calls and still answers from tool results`, async () => {
-    const info = vi.spyOn(logSafe, "info");
+    const turns = vi.spyOn(logSafe, "agentTurn");
     const model = fake([callTool("get_product", { productId: "P01" })]);
     const res = await runAgent(ask("internet plan?"), deps(model));
     expect(model.step.mock.calls.length).toBeLessThanOrEqual(MAX_TOOL_CALLS + 1);
     expect(res.source).toBe("template");
     expect(res.evidence[0].tool).toBe("get_product");
-    const meta = info.mock.calls.find((c) => c[0] === "agent turn")![1]!;
-    expect(String(meta.guards)).toContain("TOOL_LIMIT");
-    expect(String(meta.tools).split(",")).toHaveLength(MAX_TOOL_CALLS);
-    info.mockRestore();
+    expect(turns.mock.calls[0][0].guards).toContain("TOOL_LIMIT");
+    expect(turns.mock.calls[0][0].tools).toHaveLength(MAX_TOOL_CALLS);
+    turns.mockRestore();
   });
 
   it("track_order is session-scoped: another user's order is not found", async () => {
@@ -210,11 +209,11 @@ describe("layer 4: output", () => {
   const grounded = (reply: (total: number) => string) =>
     fake([callTool("build_quote", quoteArgs), (c) => say(reply(toolData(c).monthlyTotalInr as number))]);
   const guardOf = async (model: ReturnType<typeof fake>) => {
-    const info = vi.spyOn(logSafe, "info");
+    const turns = vi.spyOn(logSafe, "agentTurn");
     const res = await runAgent(ask("internet plan for my kirana?"), deps(model));
-    const meta = info.mock.calls.find((c) => c[0] === "agent turn")![1]!;
-    info.mockRestore();
-    return { res, guards: String(meta.guards) };
+    const guards = turns.mock.calls[0][0].guards.join(",");
+    turns.mockRestore();
+    return { res, guards };
   };
 
   it("accepts a reply whose amount is the tool's total, with price evidence and a product card", async () => {
@@ -301,13 +300,14 @@ describe("layer 5: fallback and limits", () => {
   });
 
   it("logs one line per turn with codes only, never the message or the reply", async () => {
-    const info = vi.spyOn(logSafe, "info");
+    const log = vi.mocked(console.log);
+    log.mockClear();
     await runAgent(ask("secretword internet plan for my kirana"), deps(null));
-    const lines = info.mock.calls.filter((c) => c[0] === "agent turn");
+    const lines = log.mock.calls.map((c) => c.map(String).join(" ")).filter((l) => l.startsWith("[AGENT] "));
     expect(lines).toHaveLength(1);
-    expect(Object.keys(lines[0][1]!).sort()).toEqual(["failed", "guards", "intent", "source", "tools", "traceId"]);
-    expect(JSON.stringify(lines)).not.toMatch(/secretword|Monthly total/);
-    info.mockRestore();
+    expect(lines[0]).not.toContain("\n");
+    expect(Object.keys(JSON.parse(lines[0].slice(8))).sort()).toEqual(["failed", "guards", "intent", "source", "tools", "traceId"]);
+    expect(lines[0]).not.toMatch(/secretword|Monthly total/);
   });
 
   it("the route validates, answers in schema and is rate limited", async () => {

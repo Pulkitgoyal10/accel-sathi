@@ -105,12 +105,14 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
   const finish = (reply: string, source: "ai" | "template", extra: { refusal?: "off_topic" | "injection"; failed?: boolean } = {}): AgentResponse => {
     const failed = extra.failed ?? false;
     const offerHuman = failed && priorFailures + 1 >= HANDOFF_AFTER_FAILURES;
-    const evidence: AgentEvidence[] = dedupe(run.outcomes.map((o) => o.outcome.evidence), (e) => e.summary, 4);
+    // A search that found nothing supports no sentence, so it gets no chip.
+    const cited = run.outcomes.filter((o) => !(Array.isArray(o.outcome.data.products) && o.outcome.data.products.length === 0));
+    const evidence: AgentEvidence[] = dedupe(cited.map((o) => o.outcome.evidence), (e) => e.summary, 4);
     const cards: AgentCard[] = dedupe(run.outcomes.flatMap((o) => o.outcome.cards ?? []), (c) => c.productId, 4);
     const actions: AgentAction[] = dedupe(run.outcomes.flatMap((o) => o.outcome.actions ?? []), (a) => JSON.stringify(a), offerHuman ? 5 : 6);
     if (offerHuman) actions.push({ type: "handoff" });
     // One line per turn: codes and tool names only, never message or reply text.
-    logSafe.info("agent turn", { traceId, intent, tools: run.used.join(",") || "-", guards: run.guards.join(",") || "-", source, failed });
+    logSafe.agentTurn({ traceId, intent, tools: run.used, guards: run.guards, source, failed });
     return {
       ok: true,
       traceId,

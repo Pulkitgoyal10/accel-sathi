@@ -13,7 +13,7 @@ import type { AgentAction, AgentCard, AgentContext, AgentEvidence, AgentToolName
 import { AGENT_TOOL_NAMES, agentProfileSchema } from "@/lib/agentContract";
 import type { Product } from "@/domain/catalogue";
 import { evaluate, type BusinessProfile } from "@/domain/eligibility";
-import { buildBundle, getProductPrice, setupFeeFor } from "@/domain/bundle";
+import { buildBundle, getProductPrice } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
 import { getRule } from "@/domain/rules";
 import { evaluateOffers } from "@/domain/offers";
@@ -133,7 +133,8 @@ const quoteArgs = z.object({
 
 export const AGENT_TOOLS = {
   search_products: define({
-    description: "Search the product catalogue by words (English, Hindi or Punjabi). Returns up to 3 products with list prices.",
+    description:
+      "Look up products by name or feature words (use English words). Up to 3 matches with list prices. Results are NOT ordered by price and say nothing about what suits a business: never call one the cheapest.",
     args: z.object({ query: z.string().min(1).max(80) }),
     async run({ query }) {
       const catalogue = getCatalogue();
@@ -190,7 +191,8 @@ export const AGENT_TOOLS = {
   }),
 
   build_quote: define({
-    description: "Recommend and price a bundle with the rules engine. The only source of a bundle total.",
+    description:
+      "Recommend and price a bundle with the rules engine. Use it for every question about which plan or internet to take, what suits a shop or business, or the cheapest or total price. The only source of a bundle total.",
     args: quoteArgs,
     async run(args, ctx) {
       const profile = toDomainProfile(args.profile);

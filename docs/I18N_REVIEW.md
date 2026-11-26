@@ -1989,3 +1989,7 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 |---|---|---|---|
 | account.consent_notifications_help | Push and email messages about your orders, payments and KYC. The in-app bell shows order and quote updates without this. | आपके ऑर्डर, भुगतान और KYC के पुश और ईमेल संदेश। ऑर्डर और कोट के अपडेट ऐप की घंटी में इसके बिना भी दिखते हैं। | ਤੁਹਾਡੇ ਆਰਡਰ, ਭੁਗਤਾਨ ਅਤੇ KYC ਦੇ ਪੁਸ਼ ਅਤੇ ਈਮੇਲ ਸੁਨੇਹੇ। ਆਰਡਰ ਅਤੇ ਕੋਟ ਦੇ ਅੱਪਡੇਟ ਐਪ ਦੀ ਘੰਟੀ ਵਿੱਚ ਇਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਦਿਖਦੇ ਹਨ। |
 | account.off_notifications | Push sign-ups and KYC notices on this account are deleted now. | इस खाते के पुश साइन-अप और KYC सूचनाएँ अभी हटा दी जाएँगी। | ਇਸ ਖਾਤੇ ਦੇ ਪੁਸ਼ ਸਾਈਨ-ਅੱਪ ਅਤੇ KYC ਸੂਚਨਾਵਾਂ ਹੁਣੇ ਹਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ। |
+
+## V6b: Ask Sathi server texts
+
+Hindi and Punjabi refusals, suggestion chips and template answers are in `src/server/agent/templates.ts` (`SUGGESTIONS`, `MESSAGES`, `templateReply`). They need human review. Rule titles inside template answers are still English.
