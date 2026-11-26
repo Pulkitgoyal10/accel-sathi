@@ -1,0 +1,502 @@
+{
+ "P01": [
+  {
+   "query": "wifi router",
+   "rank": 2,
+   "imageId": "pixabay-5436144",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "fibre optic cable",
+   "rank": 1,
+   "imageId": "pixabay-4814456",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "laptop work desk",
+   "rank": 20,
+   "imageId": "pixabay-2425303",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P02": [
+  {
+   "query": "fibre optic cable",
+   "rank": 4,
+   "imageId": "pixabay-9786819",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "fibre optic cable",
+   "rank": 2,
+   "imageId": "pixabay-1515964",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "laptop work desk",
+   "rank": 27,
+   "imageId": "pixabay-1869820",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P03": [
+  {
+   "query": "fibre optic cable",
+   "rank": 3,
+   "imageId": "pixabay-2749588",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "fiber optic",
+   "rank": 6,
+   "imageId": "pixabay-7204052",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "lan cable router",
+   "rank": 2,
+   "imageId": "pixabay-1572617",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P04": [
+  {
+   "query": "cell tower",
+   "rank": 7,
+   "imageId": "pixabay-5053730",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cell tower",
+   "rank": 3,
+   "imageId": "pixabay-2817422",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "telecommunication mast",
+   "rank": 1,
+   "imageId": "pixabay-820001",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P05": [
+  {
+   "query": "fibre optic cable",
+   "rank": 5,
+   "imageId": "pixabay-2784907",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "fiber optic",
+   "rank": 8,
+   "imageId": "pixabay-4747602",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "lan cable router",
+   "rank": 4,
+   "imageId": "pixabay-4393372",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P06": [
+  {
+   "query": "fibre optic cable",
+   "rank": 6,
+   "imageId": "pixabay-4743115",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "network switch",
+   "rank": 2,
+   "imageId": "pixabay-3100049",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "server cabinet",
+   "rank": 2,
+   "imageId": "pixabay-2476782",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P07": [
+  {
+   "query": "sim card",
+   "rank": 2,
+   "imageId": "pixabay-71170",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "smartphone messaging",
+   "rank": 1,
+   "imageId": "pixabay-1851218",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cell tower",
+   "rank": 6,
+   "imageId": "pixabay-498438",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P08": [
+  {
+   "query": "sim card",
+   "rank": 4,
+   "imageId": "pixabay-4475676",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "smartphone hand",
+   "rank": 14,
+   "imageId": "pixabay-4646854",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "telecommunication mast",
+   "rank": 8,
+   "imageId": "pixabay-5506557",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P09": [
+  {
+   "query": "4g router sim",
+   "rank": 1,
+   "imageId": "pixabay-339828",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "nano sim",
+   "rank": 1,
+   "imageId": "pixabay-4475680",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "telecommunication mast",
+   "rank": 3,
+   "imageId": "pixabay-5149414",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P10": [
+  {
+   "query": "network cables switch",
+   "rank": 2,
+   "imageId": "pixabay-499792",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "lan cable router",
+   "rank": 8,
+   "imageId": "pixabay-2652991",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "data center",
+   "rank": 6,
+   "imageId": "pixabay-2588137",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P11": [
+  {
+   "query": "ethernet cable port",
+   "rank": 1,
+   "imageId": "pixabay-4393368",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "network switch",
+   "rank": 5,
+   "imageId": "pixabay-1359518",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "server cabinet",
+   "rank": 1,
+   "imageId": "pixabay-838385",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P12": [
+  {
+   "query": "desk phone",
+   "rank": 1,
+   "imageId": "pixabay-499991",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "headset",
+   "rank": 6,
+   "imageId": "pixabay-1971383",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "telephone desk",
+   "rank": 15,
+   "imageId": "pixabay-1565402",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P13": [
+  {
+   "query": "headset",
+   "rank": 11,
+   "imageId": "pixabay-1868612",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "call center",
+   "rank": 6,
+   "imageId": "pixabay-4844443",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "call center headset",
+   "rank": 4,
+   "imageId": "pixabay-5455222",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P14": [
+  {
+   "query": "mobile message notification",
+   "rank": 5,
+   "imageId": "pixabay-3597089",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "mobile message notification",
+   "rank": 3,
+   "imageId": "pixabay-6370595",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "typing smartphone",
+   "rank": 12,
+   "imageId": "pixabay-431230",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P15": [
+  {
+   "query": "chat bubbles",
+   "rank": 4,
+   "imageId": "pixabay-7108277",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "chat bubbles",
+   "rank": 6,
+   "imageId": "pixabay-898682",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "chat bubbles",
+   "rank": 11,
+   "imageId": "pixabay-3653377",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P16": [
+  {
+   "query": "email laptop",
+   "rank": 1,
+   "imageId": "pixabay-4487083",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "email laptop",
+   "rank": 4,
+   "imageId": "pixabay-3689236",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cloud computing",
+   "rank": 1,
+   "imageId": "pixabay-6181051",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P17": [
+  {
+   "query": "cloud storage backup",
+   "rank": 1,
+   "imageId": "pixabay-8598424",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "data center",
+   "rank": 1,
+   "imageId": "pixabay-2160321",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cloud computing server",
+   "rank": 2,
+   "imageId": "pixabay-2570257",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P18": [
+  {
+   "query": "web design",
+   "rank": 3,
+   "imageId": "pixabay-1867745",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "web development code",
+   "rank": 1,
+   "imageId": "pixabay-1839406",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "web development code",
+   "rank": 4,
+   "imageId": "pixabay-1076536",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P19": [
+  {
+   "query": "card payment terminal",
+   "rank": 8,
+   "imageId": "pixabay-4439375",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "barcode scanner",
+   "rank": 2,
+   "imageId": "pixabay-3616",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "barcode scanner",
+   "rank": 4,
+   "imageId": "pixabay-5983140",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P20": [
+  {
+   "query": "antivirus protection computer",
+   "rank": 1,
+   "imageId": "pixabay-7774394",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "padlock laptop",
+   "rank": 8,
+   "imageId": "pixabay-4398478",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "padlock laptop",
+   "rank": 2,
+   "imageId": "pixabay-2296269",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P21": [
+  {
+   "query": "circuit board lock",
+   "rank": 1,
+   "imageId": "pixabay-9145391",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cyber security lock",
+   "rank": 1,
+   "imageId": "pixabay-1591018",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "circuit board lock",
+   "rank": 3,
+   "imageId": "pixabay-453758",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P22": [
+  {
+   "query": "wifi router",
+   "rank": 9,
+   "imageId": "pixabay-5436146",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cafe wifi",
+   "rank": 14,
+   "imageId": "pixabay-2242213",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "laptop work desk",
+   "rank": 7,
+   "imageId": "pixabay-5517744",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P23": [
+  {
+   "query": "cctv security camera",
+   "rank": 1,
+   "imageId": "pixabay-7267551",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "surveillance camera building",
+   "rank": 1,
+   "imageId": "pixabay-10335346",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "ip camera wall",
+   "rank": 1,
+   "imageId": "pixabay-7267534",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P24": [
+  {
+   "query": "industrial machine factory",
+   "rank": 1,
+   "imageId": "pixabay-1236578",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "cnc machine",
+   "rank": 6,
+   "imageId": "pixabay-2357305",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "pressure gauge industry",
+   "rank": 1,
+   "imageId": "pixabay-3164882",
+   "note": "pinned after visual review"
+  }
+ ],
+ "P25": [
+  {
+   "query": "warehouse trucks",
+   "rank": 1,
+   "imageId": "pixabay-4408573",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "logistics truck fleet",
+   "rank": 1,
+   "imageId": "pixabay-2572786",
+   "note": "pinned after visual review"
+  },
+  {
+   "query": "warehouse trucks",
+   "rank": 5,
+   "imageId": "pixabay-4405895",
+   "note": "pinned after visual review"
+  }
+ ]
+}

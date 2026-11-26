@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -44,6 +45,14 @@ describe("product images (V2a pipeline output)", () => {
       }
     }
   }, 60_000);
+
+  it("uses 75 different photos (no image repeated across slots or products)", () => {
+    const files = ids.flatMap((id) => [1, 2, 3].map((n) => path.join(ROOT, "public", "products", id, `${n}-400.webp`)));
+    const hashes = new Set(files.map((f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex")));
+    expect(hashes.size).toBe(75);
+    const pages = ids.flatMap((id) => manifest[id].map((i) => i.credit.pageUrl).filter(Boolean));
+    expect(new Set(pages).size).toBe(pages.length);
+  });
 
   it("keeps the committed images under 15 MB", () => {
     expect(dirSize(path.join(ROOT, "public", "products"))).toBeLessThan(15 * 1024 * 1024);

@@ -16,6 +16,12 @@ import { execSync } from "child_process";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 
+/** True only when the base64 decodes to a WebP file whose RIFF length matches its real size. */
+function isWebp(b64) {
+  const b = Buffer.from(b64, "base64");
+  return b.length > 12 && b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP" && b.readUInt32LE(4) + 8 === b.length;
+}
+
 // Patterns to search for (compiled once)
 const SECRET_PATTERNS = [
   { name: "GEMINI_API_KEY", re: /AIza[0-9A-Za-z_-]{35}/g },
@@ -27,6 +33,8 @@ const SECRET_PATTERNS = [
     name: "UPSTASH_TOKEN",
     re: /[A-Za-z0-9_-]{120,}/g,
     skip: (rel) => /^docs\/lighthouse-[^/]*\.json$/.test(rel),
+    // Image blur placeholders are base64 too: removed (for THIS pattern only) when they decode to a real WebP file.
+    prepare: (text) => text.replace(/data:image\/webp;base64,([A-Za-z0-9+/]{1,1000}={0,2})(?![A-Za-z0-9+/=_-])/g, (whole, b64) => (isWebp(b64) ? "" : whole)),
   },
 ];
 
@@ -43,10 +51,10 @@ function scanFile(filePath) {
     return;
   }
   const rel = relative(ROOT, filePath).replace(/\\/g, "/");
-  for (const { name, re, skip } of SECRET_PATTERNS) {
+  for (const { name, re, skip, prepare } of SECRET_PATTERNS) {
     if (skip && skip(rel)) continue;
     re.lastIndex = 0;
-    if (re.test(content)) {
+    if (re.test(prepare ? prepare(content) : content)) {
       console.error(`[check:secrets] FAIL — Pattern "${name}" found in: ${rel}`);
       foundAny = true;
     }

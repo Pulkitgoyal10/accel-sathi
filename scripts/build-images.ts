@@ -28,6 +28,7 @@ const OUT = path.join(ROOT, "public", "products");
 const CONTENT = path.join(ROOT, "scripts", "content", "products");
 const MANIFEST = path.join(ROOT, "scripts", "content", "images.json");
 const CHOICES = path.join(ROOT, "scripts", "content", "image-choices.json");
+const PINS = path.join(ROOT, "scripts", "content", "image-pins.json");
 const SHEET = path.join(ROOT, "docs", "v2", "screens", "V2a", "images.png");
 const WIDTHS = [400, 800, 1200] as const;
 const PER_PRODUCT = 3;
@@ -74,6 +75,10 @@ const REJECT_TAGS = new Set([
   "people", "person", "man", "men", "woman", "women", "girl", "boy", "child", "children", "kid", "kids", "face", "portrait", "selfie",
   "businessman", "businesswoman", "couple", "family", "team", "customer", "student", "worker", "model", "baby",
   "logo", "brand", "trademark", "text", "typography", "sign", "advertising",
+  // brand names that show up in tags when the mark is on the device or screen
+  "apple", "iphone", "ipad", "imac", "macbook", "facebook", "whatsapp", "netgear", "linksys", "oneplus", "spacex",
+  // off-topic subjects
+  "cat", "dog", "animal", "pet",
 ]);
 const rejectedByTags = (tags: string[]) => tags.some((t) => REJECT_TAGS.has(t.trim().toLowerCase()));
 
@@ -130,6 +135,16 @@ async function openverseSearch(query: string): Promise<Candidate[]> {
     tags: (r.tags ?? []).map((t) => t.name),
     credit: { source: "Openverse", author: r.creator ?? "unknown", license: `CC ${r.license.toUpperCase()} ${r.license_version ?? ""}`.trim(), pageUrl: r.foreign_landing_url, tags: (r.tags ?? []).map((t) => t.name).join(", ") },
   }));
+}
+
+/** Downloaded originals are kept in assets/cache/ (git-ignored) by image id, so an interrupted run resumes. */
+async function downloadCached(imageId: string, url: string): Promise<Buffer> {
+  const file = path.join(CACHE, `img-${imageId.replace(/[^A-Za-z0-9_-]/g, "")}.bin`);
+  if (!refresh && fs.existsSync(file)) return fs.readFileSync(file);
+  const buf = await download(url);
+  fs.mkdirSync(CACHE, { recursive: true });
+  fs.writeFileSync(file, buf);
+  return buf;
 }
 
 async function download(url: string): Promise<Buffer> {
@@ -208,7 +223,7 @@ async function pickFromSearch(productId: string, queries: string[], search: (q: 
         continue;
       }
       try {
-        const buf = await download(hit.url);
+        const buf = await downloadCached(hit.id, hit.url);
         used.add(keyOf(hit));
         picked.push({ buf, credit: hit.credit, query: q, rank: hits.indexOf(hit) + 1 });
         log.push({ query: q, rank: hits.indexOf(hit) + 1, imageId: hit.id, note: rejected ? `${rejected} hit(s) skipped for people/logo/text tags` : undefined });
@@ -240,6 +255,28 @@ async function pickManual(productId: string): Promise<Picked[]> {
   }));
 }
 
+/** Hand-checked picks (scripts/content/image-pins.json): resolved through the same search API, so reruns give the same photos. */
+interface Pin { query: string; imageId: number }
+const pins: Record<string, Pin[]> = fs.existsSync(PINS) ? JSON.parse(fs.readFileSync(PINS, "utf8")) : {};
+
+async function pickPinned(productId: string, search: (q: string) => Promise<Candidate[]>, skipped: string[]): Promise<Picked[]> {
+  const picked: Picked[] = [];
+  const log: (typeof choiceLog)[string] = (choiceLog[productId] = []);
+  for (const pin of pins[productId]) {
+    try {
+      const hits = await search(pin.query);
+      const hit = hits.find((h) => h.id === `pixabay-${pin.imageId}`);
+      if (!hit) throw new Error(`pinned image ${pin.imageId} is no longer in the results`);
+      picked.push({ buf: await downloadCached(hit.id, hit.url), credit: hit.credit, query: pin.query, rank: hits.indexOf(hit) + 1 });
+      used.add(keyOf(hit));
+      log.push({ query: pin.query, rank: hits.indexOf(hit) + 1, imageId: hit.id, note: "pinned after visual review" });
+    } catch (e) {
+      skipped.push(`${productId} pin ${pin.imageId} "${pin.query}": ${(e as Error).message}`);
+    }
+  }
+  return picked;
+}
+
 // ---------- docs ----------
 interface ProdContent { productId: string; imageQueries: string[] }
 const products = (catalogue as { productId: string; productName: string; slot: string }[]).filter((p) => !only || only.has(p.productId));
@@ -251,15 +288,19 @@ function writeQueriesDoc() {
     "",
     "Curated search words per product. `scripts/build-images.ts` tries them in order and takes one usable photo per query,",
     "then goes back for more if a product still has fewer than three. Hits are skipped when the tags show people, faces,",
-    "logos or text, when the photo is under 1000 px wide, or when another product already uses it.",
+    "logos, brand names, text or animals, when the photo is under 1000 px wide, or when another product already uses it.",
+    "Tags miss a lot, so every pick was also checked by eye. The checked picks live in `scripts/content/image-pins.json`",
+    "(query + Pixabay image ID); a pinned product uses exactly those photos. Remove a product's pins to go back to its queries.",
+    "Rejected on visual review (V2a), although their tags passed: visible maker marks on routers, drives, servers, a laptop and a",
+    "card terminal; app logos and app screens; a cat; cafe signs and a priced menu board; and off-topic scenes.",
     "To swap a photo: add `assets/raw/<id>/*.jpg` plus `source.txt` (`author=`, `license=`, `url=`) and run with `IMAGE_SOURCE=manual`,",
-    "or edit `imageQueries` in `scripts/content/products/<id>.json` and re-run `npm.cmd run images:build -- --only <id>`.",
+    "or edit the product's pins and re-run `npm.cmd run images:build -- --only <id>`.",
     "",
     "| Product | Name | Queries (in order) |",
     "|---|---|---|",
   ];
   for (const p of catalogue as { productId: string; productName: string }[]) {
-    lines.push(`| ${p.productId} | ${p.productName} | ${contentOf(p.productId).imageQueries.map((q) => `\`${q}\``).join(", ")} |`);
+    lines.push(`| ${p.productId} | ${p.productName} | ${[...new Set([...(pins[p.productId] ?? []).map((x) => x.query), ...contentOf(p.productId).imageQueries])].map((q) => `\`${q}\``).join(", ")} |`);
   }
   if (fs.existsSync(CHOICES)) {
     const ch = JSON.parse(fs.readFileSync(CHOICES, "utf8")) as typeof choiceLog;
@@ -335,7 +376,10 @@ async function main() {
   for (const p of products) {
     const content = contentOf(p.productId);
     let picked: Picked[] = [];
-    if (source === "pixabay" || source === "openverse") {
+    if (source === "pixabay" && pins[p.productId]) {
+      picked = await pickPinned(p.productId, pixabaySearch, skipped);
+      if (picked.length < PER_PRODUCT) throw new Error(`${p.productId}: ${PER_PRODUCT - picked.length} pinned photo(s) failed: ${skipped.join("; ")}`);
+    } else if (source === "pixabay" || source === "openverse") {
       const search = source === "pixabay" ? pixabaySearch : openverseSearch;
       picked = await pickFromSearch(p.productId, content.imageQueries, search, { skipped });
     } else if (source === "manual") {
