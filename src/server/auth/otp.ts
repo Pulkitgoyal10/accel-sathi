@@ -42,7 +42,7 @@ export async function sendCode(deps: Deps, contact: Contact, headers: Headers): 
 const VERIFY_ERRORS = ["INVALID_OTP", "OTP_EXPIRED", "TOO_MANY_ATTEMPTS"] as const;
 export type VerifyErrorCode = (typeof VERIFY_ERRORS)[number];
 export type VerifyResult =
-  | { ok: true; user: { name: string; contact: string }; setCookies: string[] }
+  | { ok: true; userId: string; user: { name: string; contact: string }; setCookies: string[] }
   | { ok: false; code: VerifyErrorCode };
 
 /** The caller must already have the visitor's consent to keep an account (the route requires it). */
@@ -87,6 +87,7 @@ export async function verifyCode(
 
   return {
     ok: true,
+    userId,
     user: { name: user.name, contact: maskContact(contact.channel, contact.value) },
     setCookies: res.headers.getSetCookie(),
   };

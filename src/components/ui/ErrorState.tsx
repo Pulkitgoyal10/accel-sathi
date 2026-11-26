@@ -7,6 +7,7 @@ interface ErrorStateProps {
   title?: string;
   message?: string;
   onRetry?: () => void;
+  retryLabel?: string;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ export function ErrorState({
   title = "Something went wrong.",
   message,
   onRetry,
+  retryLabel = "Try again",
   className,
 }: ErrorStateProps) {
   return (
@@ -28,8 +30,8 @@ export function ErrorState({
       <p className="font-semibold text-sm text-[var(--color-ink)]">{title}</p>
       {message && <p className="text-xs text-[var(--color-muted)] max-w-xs">{message}</p>}
       {onRetry && (
-        <Button variant="outline" size="sm" onClick={onRetry}>
-          Try again
+        <Button variant="outline" size="sm" className="min-h-[44px]" onClick={onRetry}>
+          {retryLabel}
         </Button>
       )}
     </div>

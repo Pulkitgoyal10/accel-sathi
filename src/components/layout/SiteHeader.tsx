@@ -4,7 +4,9 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu, Search, UserRound, X } from "lucide-react";
+import { Bell, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
+import { useCart } from "@/components/cart/useCart";
+import { Badge } from "@/components/ui/Badge";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { JourneyBackButton, JourneyOverflowMenu } from "@/components/journey/JourneyHeaderControls";
 import { useLocale } from "@/context/LocaleContext";
@@ -28,6 +30,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchUsed, setSearchUsed] = useState(false);
   const onJourney = pathname === "/journey";
+  const cartCount = useCart().items.length;
 
   const openSearch = () => {
     setSearchUsed(true);
@@ -94,6 +97,22 @@ export function SiteHeader() {
           <button type="button" disabled className={cn(iconButton, "hidden opacity-50 sm:inline-flex")} aria-label={soon(t("header.notifications"))} title={soon(t("header.notifications"))} data-testid="header-bell">
             <Bell className="h-5 w-5" aria-hidden="true" />
           </button>
+          {/* Phones have the Cart tab instead. */}
+          <Link
+            href="/cart"
+            className={cn(iconButton, "relative hidden md:inline-flex")}
+            aria-label={cartCount > 0 ? t("header.cartCount", { n: cartCount }) : t("header.cart")}
+            title={t("header.cart")}
+            aria-current={pathname === "/cart" ? "page" : undefined}
+            data-testid="header-cart"
+          >
+            <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+            {cartCount > 0 && (
+              <Badge variant="count" className="absolute right-0 top-0.5" data-testid="header-cart-count" aria-hidden="true">
+                {cartCount}
+              </Badge>
+            )}
+          </Link>
           <Link
             href="/account"
             className={cn(iconButton, "hidden sm:inline-flex")}

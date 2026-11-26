@@ -1,5 +1,7 @@
 import "server-only";
 import { desc, eq } from "drizzle-orm";
+import { mergeCarts } from "@/domain/cart";
+import { getCatalogue } from "../data";
 import * as s from "../db/schema";
 import type { AnyPgDb } from "../db/types";
 
@@ -23,7 +25,7 @@ export async function linkAnonymousData(db: AnyPgDb, fromId: string, toId: strin
   await db.update(s.events).set({ userId: toId }).where(eq(s.events.userId, fromId));
 }
 
-/** One cart per account: join the guest's items into it, keeping the larger quantity of a repeat. */
+/** One cart per account: the guest's items join it by the same rule as the guest cart (mergeCarts). */
 async function moveCart(db: AnyPgDb, fromId: string, toId: string) {
   const guestCarts = await db.select().from(s.carts).where(eq(s.carts.userId, fromId));
   if (guestCarts.length === 0) return;
@@ -38,8 +40,12 @@ async function moveCart(db: AnyPgDb, fromId: string, toId: string) {
     const items = await db.select().from(s.cartItems).where(eq(s.cartItems.cartId, cart.id));
     for (const item of items) {
       const same = have.find((h) => h.productId === item.productId);
-      if (same) await db.update(s.cartItems).set({ qty: Math.max(same.qty, item.qty) }).where(eq(s.cartItems.id, same.id));
-      else await db.update(s.cartItems).set({ cartId: target.id }).where(eq(s.cartItems.id, item.id));
+      if (!same) {
+        await db.update(s.cartItems).set({ cartId: target.id }).where(eq(s.cartItems.id, item.id));
+        continue;
+      }
+      const [merged] = mergeCarts([same], [item], getCatalogue());
+      if (merged) await db.update(s.cartItems).set({ qty: merged.qty, savedForLater: merged.savedForLater }).where(eq(s.cartItems.id, same.id));
     }
     await db.delete(s.carts).where(eq(s.carts.id, cart.id));
   }

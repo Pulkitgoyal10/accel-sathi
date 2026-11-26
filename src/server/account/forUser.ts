@@ -108,6 +108,41 @@ export function forUser(db: AnyPgDb, userId: string) {
       const ids = (await db.select({ id: s.carts.id }).from(s.carts).where(eq(s.carts.userId, userId))).map((r) => r.id);
       return ids.length === 0 ? [] : db.select().from(s.cartItems).where(inArray(s.cartItems.cartId, ids));
     },
+    /** The account's one cart (V4a): the newest, should an older one exist. */
+    async cartEntries() {
+      const [cart] = await db.select().from(s.carts).where(eq(s.carts.userId, userId)).orderBy(desc(s.carts.createdAt)).limit(1);
+      if (!cart) return [];
+      const rows = await db.select().from(s.cartItems).where(eq(s.cartItems.cartId, cart.id)).orderBy(asc(s.cartItems.id));
+      return rows.map((r) => ({ productId: r.productId, qty: r.qty, savedForLater: r.savedForLater }));
+    },
+    /**
+     * Makes the cart hold exactly these entries. There is no interactive transaction, so rows are
+     * written before leftovers are removed, and new IDs are fixed so a repeat changes nothing.
+     */
+    async replaceCart(entries: readonly { productId: string; qty: number; savedForLater: boolean }[]) {
+      const newest = () => db.select().from(s.carts).where(eq(s.carts.userId, userId)).orderBy(desc(s.carts.createdAt)).limit(1);
+      let [cart] = await newest();
+      if (!cart) {
+        await db.insert(s.carts).values({ id: `cart_u_${userId}`, userId }).onConflictDoNothing();
+        [cart] = await newest();
+      }
+      const rows = await db.select().from(s.cartItems).where(eq(s.cartItems.cartId, cart.id));
+      const kept = new Set<string>();
+      for (const { productId, qty, savedForLater } of entries) {
+        const same = rows.find((r) => r.productId === productId);
+        const id = same?.id ?? `ci_${cart.id}_${productId}`;
+        kept.add(id);
+        if (same) await db.update(s.cartItems).set({ qty, savedForLater }).where(eq(s.cartItems.id, id));
+        else {
+          await db
+            .insert(s.cartItems)
+            .values({ id, cartId: cart.id, productId, qty, savedForLater })
+            .onConflictDoUpdate({ target: s.cartItems.id, set: { qty, savedForLater } });
+        }
+      }
+      const gone = rows.filter((r) => !kept.has(r.id)).map((r) => r.id);
+      if (gone.length > 0) await db.delete(s.cartItems).where(inArray(s.cartItems.id, gone));
+    },
     pushSubscriptions() {
       return db.select().from(s.pushSubscriptions).where(eq(s.pushSubscriptions.userId, userId));
     },

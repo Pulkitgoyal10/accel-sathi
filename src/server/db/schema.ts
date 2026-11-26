@@ -198,6 +198,7 @@ export const cartItems = pgTable(
     cartId: text("cart_id").notNull().references(() => carts.id, { onDelete: "cascade" }),
     productId: text("product_id").notNull(),
     qty: integer("qty").notNull().default(1),
+    savedForLater: boolean("saved_for_later").notNull().default(false),
     source: source(),
   },
   (t) => [index("cart_items_cart_idx").on(t.cartId)]

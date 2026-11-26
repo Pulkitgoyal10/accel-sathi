@@ -264,10 +264,11 @@ export default function TrustPage() {
               </p>
             </div>
             <div className="p-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] space-y-1">
-              <strong className="text-[var(--color-brand)] block">4. Storage Limitation (Zero Retention)</strong>
+              <strong className="text-[var(--color-brand)] block">4. Storage Limitation</strong>
               <p className="text-[var(--color-muted)]">
-                Zero database at rest. No user accounts, no saved carts, no customer CRM records.
-                Closing the browser tab purges all session state permanently.
+                Guest by default. A guest cart holds product IDs only, for 7 days. An account, saved
+                quotes and an account cart are kept only with your consent, and you can export or
+                delete them.
               </p>
             </div>
           </div>

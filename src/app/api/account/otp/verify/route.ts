@@ -4,6 +4,8 @@ import { getAuth, getAuthDb } from "@/server/auth/auth";
 import { parseContact } from "@/server/auth/contact";
 import { otpMode } from "@/server/auth/demo";
 import { verifyCode } from "@/server/auth/otp";
+import { mergeGuestCart } from "@/server/cart/accountCart";
+import { clearGuestCookie, readGuestId } from "@/server/cart/guestStore";
 import { checkRateLimit, rateLimitResponse } from "@/server/ratelimit";
 import { jsonResponse, validateRequest } from "@/server/routeHandler";
 import { logSafe } from "@/server/logSafe";
@@ -32,6 +34,18 @@ export async function POST(request: NextRequest) {
     );
     if (!result.ok) return jsonResponse(result, result.code === "TOO_MANY_ATTEMPTS" ? 429 : 400);
     const res = jsonResponse({ ok: true, user: result.user });
+    // The guest cart joins the account now. If that fails, sign-in still stands and the next cart
+    // request merges it.
+    const guestId = readGuestId(request);
+    if (guestId) {
+      try {
+        await mergeGuestCart(getAuthDb(), result.userId, guestId);
+        clearGuestCookie(res);
+      } catch (error) {
+        logSafe.error("Merging the guest cart at sign-in failed", error);
+      }
+    }
+    // After the cart cookie: res.cookies rewrites the Set-Cookie header.
     for (const cookie of result.setCookies) res.headers.append("Set-Cookie", cookie);
     return res;
   } catch (error) {

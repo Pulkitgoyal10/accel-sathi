@@ -1,12 +1,12 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
-import { render, screen, fireEvent, within, cleanup } from "@testing-library/react";
-import { LocaleProvider } from "@/context/LocaleContext";
+import { render, screen, fireEvent, within, cleanup, waitFor } from "@testing-library/react";
 import { ProductDetail } from "@/components/products/ProductDetail";
 import { getCatalogue } from "@/server/data";
 import { getProductMidPrice } from "@/domain/catalogue";
 import { fallbackImages, type DetailContent } from "@/lib/productDetail";
 import { JOURNEY_STATE_KEY, readBrowsePicks } from "@/lib/browsePick";
+import { fakeCartApi, Providers } from "../helpers/cartFetch";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
@@ -44,7 +44,7 @@ const contentFor = (name: string): DetailContent => ({
 function renderProduct(product = openProduct, props: Partial<React.ComponentProps<typeof ProductDetail>> = {}) {
   const content = contentFor(product.productName);
   return render(
-    <LocaleProvider>
+    <Providers>
       <ProductDetail
         product={product}
         catalogue={catalogue}
@@ -53,7 +53,7 @@ function renderProduct(product = openProduct, props: Partial<React.ComponentProp
         ordersToday={0}
         {...props}
       />
-    </LocaleProvider>
+    </Providers>
   );
 }
 const saveProfile = (profile: object) =>
@@ -64,6 +64,7 @@ describe("ProductDetail", () => {
   beforeEach(() => {
     push.mockClear();
     sessionStorage.clear();
+    fakeCartApi();
   });
 
   it("shows the catalogue mid price and setup fee on every product's page", () => {
@@ -114,9 +115,11 @@ describe("ProductDetail", () => {
     expect(screen.getByTestId("ask-sathi")).toHaveTextContent("coming soon");
   });
 
-  it("adds from the sticky bar and takes the bundle to the journey", () => {
+  it("adds from the sticky bar and takes the bundle to the journey", async () => {
     renderProduct();
     fireEvent.click(screen.getByTestId("add-sticky"));
+    await within(screen.getByTestId("sticky-bar")).findByRole("button", { name: "Get my price (1 added)" });
+    await waitFor(() => expect(readBrowsePicks()).toHaveLength(1));
     expect(readBrowsePicks()).toEqual([{ productId: openProduct.productId, productName: openProduct.productName }]);
     fireEvent.click(within(screen.getByTestId("sticky-bar")).getByRole("button", { name: "Get my price (1 added)" }));
     expect(push).toHaveBeenCalledWith("/journey");

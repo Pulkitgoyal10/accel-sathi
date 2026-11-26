@@ -1,29 +1,27 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
-import { LocaleProvider } from "@/context/LocaleContext";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { opensKeyboard } from "@/components/layout/useKeyboardOpen";
 import { isActivePath, NAV_LINKS } from "@/lib/navLinks";
 import { translations } from "@/lib/i18n";
-import { JOURNEY_STATE_KEY, readBrowsePicks, saveBrowsePicks } from "@/lib/browsePick";
+import { fakeCartApi, Providers } from "../helpers/cartFetch";
 
-const push = vi.fn();
 let path = "/products";
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => path }));
+vi.mock("next/navigation", () => ({ usePathname: () => path }));
 
 const renderBar = () =>
   render(
-    <LocaleProvider>
+    <Providers>
       <MobileTabBar />
       <input type="search" aria-label="field" />
       <input type="checkbox" aria-label="box" />
-    </LocaleProvider>
+    </Providers>
   );
 
 beforeEach(() => {
   sessionStorage.clear();
-  push.mockClear();
+  fakeCartApi();
   path = "/products";
 });
 
@@ -74,23 +72,12 @@ describe("phone tab bar", () => {
     }
   });
 
-  it("shows the bundle count, removes items and goes to the price", () => {
-    sessionStorage.setItem(JOURNEY_STATE_KEY, "{}");
+  it("shows the cart count on the Cart tab, which opens /cart", async () => {
+    fakeCartApi({ start: ["P23", "P19"] });
     renderBar();
     expect(screen.queryByTestId("cart-count")).toBeNull();
-    act(() =>
-      saveBrowsePicks([
-        { productId: "P23", productName: "Cloud CCTV" },
-        { productId: "P19", productName: "Cloud POS & Billing" },
-      ])
-    );
-    expect(screen.getByTestId("cart-count")).toHaveTextContent("2");
-    fireEvent.click(screen.getByTestId("tab-cart"));
-    fireEvent.click(screen.getByRole("button", { name: "Remove Cloud CCTV" }));
-    expect(readBrowsePicks().map((p) => p.productId)).toEqual(["P19"]);
-    fireEvent.click(screen.getByRole("button", { name: "Get my price (1 added)" }));
-    expect(sessionStorage.getItem(JOURNEY_STATE_KEY)).toBeNull();
-    expect(push).toHaveBeenCalledWith("/journey");
+    expect(await screen.findByTestId("cart-count")).toHaveTextContent("2");
+    expect(screen.getByTestId("tab-cart")).toHaveAttribute("href", "/cart");
   });
 
   it("Ask Sathi says it is coming soon; Account links to the account page", () => {

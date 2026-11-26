@@ -77,7 +77,7 @@ export async function buildExport(db: AnyPgDb, userId: string, piiKey?: Buffer, 
     carts: carts.map((c) => ({
       id: c.id,
       createdAt: iso(c.createdAt),
-      items: cartItems.filter((i) => i.cartId === c.id).map((i) => ({ productId: i.productId, qty: i.qty })),
+      items: cartItems.filter((i) => i.cartId === c.id).map((i) => ({ productId: i.productId, qty: i.qty, savedForLater: i.savedForLater })),
     })),
     orders: orders.map((o) => ({
       id: o.id,

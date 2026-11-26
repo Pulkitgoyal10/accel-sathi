@@ -70,7 +70,7 @@ export const exportSchema = z.strictObject({
       expiresAt: maybeAt,
     })
   ),
-  carts: z.array(z.strictObject({ id: text, createdAt: maybeAt, items: z.array(z.strictObject({ productId: text, qty: z.number() })) })),
+  carts: z.array(z.strictObject({ id: text, createdAt: maybeAt, items: z.array(z.strictObject({ productId: text, qty: z.number(), savedForLater: z.boolean() })) })),
   orders: z.array(order),
   notifications: z.array(notification),
   pushSubscriptions: z.array(z.strictObject({ createdAt: maybeAt })),

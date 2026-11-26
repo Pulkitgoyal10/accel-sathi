@@ -1,13 +1,13 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
-import { LocaleProvider } from "@/context/LocaleContext";
+import { render, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import { ProductsExplorer } from "@/components/products/ProductsExplorer";
 import { getCatalogue } from "@/server/data";
 import { splitByGstin } from "@/domain/browse";
 import { getProductMidPrice } from "@/domain/catalogue";
 import { catalogueOnlyExtras } from "@/server/productListing";
 import { BROWSE_PICK_KEY, JOURNEY_STATE_KEY, readBrowsePicks } from "@/lib/browsePick";
+import { fakeCartApi, Providers } from "../helpers/cartFetch";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
@@ -17,7 +17,7 @@ const split = splitByGstin(catalogue);
 
 function renderPage(props: Partial<React.ComponentProps<typeof ProductsExplorer>> = {}) {
   return render(
-    <LocaleProvider>
+    <Providers>
       <ProductsExplorer
         products={catalogue}
         extras={catalogueOnlyExtras(catalogue)}
@@ -26,7 +26,7 @@ function renderPage(props: Partial<React.ComponentProps<typeof ProductsExplorer>
         popularity={{}}
         {...props}
       />
-    </LocaleProvider>
+    </Providers>
   );
 }
 const cards = () => screen.queryAllByTestId("product-card");
@@ -37,6 +37,7 @@ describe("ProductsExplorer", () => {
   beforeEach(() => {
     push.mockClear();
     sessionStorage.clear();
+    fakeCartApi();
   });
 
   it("a guest sees only products that need no GSTIN, with a computed count", () => {
@@ -83,12 +84,13 @@ describe("ProductsExplorer", () => {
     expect(card(split.available[0].productId).getByTestId("orders-today")).toHaveTextContent("Orders today with this: 3");
   });
 
-  it("adding keeps the journey; 'Get my price' stores the picks, resets the journey and goes there", () => {
+  it("adding keeps the journey; 'Get my price' stores the picks, resets the journey and goes there", async () => {
     sessionStorage.setItem(JOURNEY_STATE_KEY, JSON.stringify({ currentStep: 4 }));
     renderPage();
     const chosen = [catalogue.find((p) => p.slot === "cctv")!, catalogue.find((p) => p.slot === "pos")!];
     for (const p of chosen) fireEvent.click(card(p.productId).getByRole("button", { name: /Add to bundle/ }));
 
+    await waitFor(() => expect(readBrowsePicks()).toHaveLength(2));
     expect(sessionStorage.getItem(JOURNEY_STATE_KEY)).not.toBeNull();
     expect(readBrowsePicks()).toEqual(chosen.map((p) => ({ productId: p.productId, productName: p.productName })));
 

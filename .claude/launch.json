@@ -4,13 +4,27 @@
     {
       "name": "accel-sathi-local",
       "runtimeExecutable": "npx.cmd",
-      "runtimeArgs": ["next", "start", "-p", "3200"],
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3200"
+      ],
       "port": 3200,
       "env": {
         "UPSTASH_REDIS_REST_URL": "",
         "UPSTASH_REDIS_REST_TOKEN": "",
         "DEMO_TODAY": "2026-07-15"
       }
+    },
+    {
+      "name": "accel-sathi-3000",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": [
+        "run",
+        "start"
+      ],
+      "port": 3000
     }
   ]
 }

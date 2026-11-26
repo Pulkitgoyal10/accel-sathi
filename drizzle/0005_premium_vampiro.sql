@@ -1,0 +1,1 @@
+ALTER TABLE "cart_items" ADD COLUMN "saved_for_later" boolean DEFAULT false NOT NULL;

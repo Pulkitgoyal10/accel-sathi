@@ -1751,3 +1751,62 @@ Removed: tabbar.accountSoon.
 | account.error_consent | The change was not saved. Try again. | बदलाव सेव नहीं हुआ। फिर कोशिश करें। | ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
 | account.error_export | The download failed. Wait a minute and try again. | डाउनलोड नहीं हो सका। एक मिनट रुककर फिर कोशिश करें। | ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
 | account.error_delete | The account was not fully deleted. Try again to finish. | खाता पूरी तरह नहीं हटा। पूरा करने के लिए फिर कोशिश करें। | ਖਾਤਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਹਟਿਆ। ਪੂਰਾ ਕਰਨ ਲਈ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+
+### V4a cart (Hindi and Punjabi pending human review)
+
+The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and `tabbar.cartNote` strings were removed with the tab bar's cart sheet.
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| header.cart | Cart | कार्ट | ਕਾਰਟ |
+| header.cartCount | Cart, {n} products | कार्ट, {n} उत्पाद | ਕਾਰਟ, {n} ਉਤਪਾਦ |
+| cart.title | Your cart | आपका कार्ट | ਤੁਹਾਡਾ ਕਾਰਟ |
+| cart.priceSource | Prices come from the catalogue and rules. | कीमतें कैटलॉग और नियमों से आती हैं। | ਕੀਮਤਾਂ ਕੈਟਾਲਾਗ ਅਤੇ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ। |
+| cart.loading | Loading your cart | आपका कार्ट लोड हो रहा है | ਤੁਹਾਡਾ ਕਾਰਟ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ |
+| cart.errorTitle | Your cart could not be loaded | आपका कार्ट लोड नहीं हो सका | ਤੁਹਾਡਾ ਕਾਰਟ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ |
+| cart.errorText | Check your connection and try again. | अपना कनेक्शन जाँचें और फिर कोशिश करें। | ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| cart.basisProfile | Priced for the business answers in this tab. | इस टैब में दिए आपके व्यवसाय के जवाबों के अनुसार कीमत। | ਇਸ ਟੈਬ ਵਿੱਚ ਦਿੱਤੇ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੇ ਜਵਾਬਾਂ ਅਨੁਸਾਰ ਕੀਮਤ। |
+| cart.basisDefault | Priced for 1 person, 1 site and no GSTIN. | 1 व्यक्ति, 1 जगह और बिना GSTIN के लिए कीमत। | 1 ਵਿਅਕਤੀ, 1 ਥਾਂ ਅਤੇ ਬਿਨਾਂ GSTIN ਲਈ ਕੀਮਤ। |
+| cart.basisAnswer | Answer a few questions for your price | अपनी कीमत के लिए कुछ सवालों के जवाब दें | ਆਪਣੀ ਕੀਮਤ ਲਈ ਕੁਝ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ |
+| cart.savingOff | Saving your progress is switched off, so this cart is not kept on your account. | प्रगति सेव करना बंद है, इसलिए यह कार्ट आपके खाते में नहीं रखा जाता। | ਤਰੱਕੀ ਸੇਵ ਕਰਨਾ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਇਹ ਕਾਰਟ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਨਹੀਂ ਰੱਖਿਆ ਜਾਂਦਾ। |
+| cart.emptyTitle | Your cart is empty | आपका कार्ट खाली है | ਤੁਹਾਡਾ ਕਾਰਟ ਖਾਲੀ ਹੈ |
+| cart.emptyText | Add products to see one price for all of them. | सबकी एक कीमत देखने के लिए उत्पाद जोड़ें। | ਸਾਰਿਆਂ ਦੀ ਇੱਕ ਕੀਮਤ ਦੇਖਣ ਲਈ ਉਤਪਾਦ ਜੋੜੋ। |
+| cart.browse | Browse products | उत्पाद देखें | ਉਤਪਾਦ ਦੇਖੋ |
+| cart.popular | Popular products | लोकप्रिय उत्पाद | ਪ੍ਰਸਿੱਧ ਉਤਪਾਦ |
+| cart.popularNote | Ordered most in this demo. They need no GSTIN. | इस डेमो में सबसे ज़्यादा ऑर्डर किए गए। इनके लिए GSTIN नहीं चाहिए। | ਇਸ ਡੈਮੋ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਆਰਡਰ ਕੀਤੇ ਗਏ। ਇਨ੍ਹਾਂ ਲਈ GSTIN ਨਹੀਂ ਚਾਹੀਦਾ। |
+| cart.startWith | Products to start with | शुरुआत के लिए उत्पाद | ਸ਼ੁਰੂਆਤ ਲਈ ਉਤਪਾਦ |
+| cart.startWithNote | These need no GSTIN. | इनके लिए GSTIN नहीं चाहिए। | ਇਨ੍ਹਾਂ ਲਈ GSTIN ਨਹੀਂ ਚਾਹੀਦਾ। |
+| cart.quantity | {qty} × {price} | {qty} × {price} | {qty} × {price} |
+| cart.lineSetup | One-time setup: {amount} | एक बार का सेटअप: {amount} | ਇੱਕ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ: {amount} |
+| cart.addedBecause | Added because {product} needs it | {product} के लिए ज़रूरी होने से जोड़ा गया | {product} ਲਈ ਜ਼ਰੂਰੀ ਹੋਣ ਕਰਕੇ ਜੋੜਿਆ ਗਿਆ |
+| cart.held | Not in your price: your business does not meet a rule. | कीमत में शामिल नहीं: आपका व्यवसाय एक नियम पूरा नहीं करता। | ਕੀਮਤ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ: ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ ਇੱਕ ਨਿਯਮ ਪੂਰਾ ਨਹੀਂ ਕਰਦਾ। |
+| cart.saveForLater | Save for later | बाद के लिए रखें | ਬਾਅਦ ਲਈ ਰੱਖੋ |
+| cart.remove | Remove | हटाएँ | ਹਟਾਓ |
+| cart.savedTitle | Saved for later | बाद के लिए रखे गए | ਬਾਅਦ ਲਈ ਰੱਖੇ ਗਏ |
+| cart.moveToCart | Move to cart | कार्ट में डालें | ਕਾਰਟ ਵਿੱਚ ਪਾਓ |
+| cart.addons | You can also add | आप ये भी जोड़ सकते हैं | ਤੁਸੀਂ ਇਹ ਵੀ ਜੋੜ ਸਕਦੇ ਹੋ |
+| cart.alsoAdds | Also adds {name} ({price}/month), which it needs. | इसके साथ ज़रूरी {name} ({price}/महीना) भी जुड़ेगा। | ਇਸ ਨਾਲ ਜ਼ਰੂਰੀ {name} ({price}/ਮਹੀਨਾ) ਵੀ ਜੁੜੇਗਾ। |
+| cart.termChanges | Contract term changes from {from} to {to} months. | अनुबंध की अवधि {from} से {to} महीने हो जाएगी। | ਇਕਰਾਰ ਦੀ ਮਿਆਦ {from} ਤੋਂ {to} ਮਹੀਨੇ ਹੋ ਜਾਵੇਗੀ। |
+| cart.billing | Billing | बिलिंग | ਬਿਲਿੰਗ |
+| cart.monthly | Monthly | मासिक | ਮਹੀਨਾਵਾਰ |
+| cart.yearly | Yearly | सालाना | ਸਾਲਾਨਾ |
+| cart.monthlyTotal | Monthly total | मासिक कुल | ਮਹੀਨਾਵਾਰ ਕੁੱਲ |
+| cart.yearlyTotal | Yearly total | सालाना कुल | ਸਾਲਾਨਾ ਕੁੱਲ |
+| cart.perYear | /year | /साल | /ਸਾਲ |
+| cart.monthlyEquivalent | That is {amount} a month. | यानी {amount} प्रति महीना। | ਯਾਨੀ {amount} ਪ੍ਰਤੀ ਮਹੀਨਾ। |
+| cart.youSave | You save {amount} a year ({percent}% off). | आप साल में {amount} बचाते हैं ({percent}% छूट)। | ਤੁਸੀਂ ਸਾਲ ਵਿੱਚ {amount} ਬਚਾਉਂਦੇ ਹੋ ({percent}% ਛੋਟ)। |
+| cart.yearlyWouldSave | Paying yearly would save {amount} a year ({percent}% off). | सालाना भुगतान से साल में {amount} बचेंगे ({percent}% छूट)। | ਸਾਲਾਨਾ ਭੁਗਤਾਨ ਨਾਲ ਸਾਲ ਵਿੱਚ {amount} ਬਚਣਗੇ ({percent}% ਛੋਟ)। |
+| cart.yearlyToConfirm | Yearly plan pricing is still to be confirmed. | सालाना प्लान की कीमत अभी पक्की होनी बाकी है। | ਸਾਲਾਨਾ ਪਲਾਨ ਦੀ ਕੀਮਤ ਹਾਲੇ ਪੱਕੀ ਹੋਣੀ ਬਾਕੀ ਹੈ। |
+| cart.setupTotal | One-time setup fee: {amount} | एक बार का सेटअप शुल्क: {amount} | ਇੱਕ ਵਾਰ ਦੀ ਸੈੱਟਅੱਪ ਫ਼ੀਸ: {amount} |
+| cart.term | Minimum term: {n} months | न्यूनतम अवधि: {n} महीने | ਘੱਟੋ-ਘੱਟ ਮਿਆਦ: {n} ਮਹੀਨੇ |
+| cart.gst | Prices exclude 18% GST | कीमतों में 18% GST शामिल नहीं है | ਕੀਮਤਾਂ ਵਿੱਚ 18% GST ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ |
+| cart.updating | Updating your total… | आपका कुल अपडेट हो रहा है… | ਤੁਹਾਡਾ ਕੁੱਲ ਅਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ… |
+| cart.tooMany | Checkout takes up to {n} products. Remove or save some for later. | चेकआउट में अधिकतम {n} उत्पाद हो सकते हैं। कुछ हटाएँ या बाद के लिए रखें। | ਚੈੱਕਆਊਟ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {n} ਉਤਪਾਦ ਹੋ ਸਕਦੇ ਹਨ। ਕੁਝ ਹਟਾਓ ਜਾਂ ਬਾਅਦ ਲਈ ਰੱਖੋ। |
+| cart.checkout | Checkout | चेकआउट | ਚੈੱਕਆਊਟ |
+| cart.checkoutNote | Checkout continues in the guided journey, which confirms your price from your business answers. | चेकआउट गाइडेड यात्रा में आगे बढ़ता है, जो आपके व्यवसाय के जवाबों से कीमत पक्की करती है। | ਚੈੱਕਆਊਟ ਗਾਈਡਡ ਸਫ਼ਰ ਵਿੱਚ ਅੱਗੇ ਵਧਦਾ ਹੈ, ਜੋ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦੇ ਜਵਾਬਾਂ ਤੋਂ ਕੀਮਤ ਪੱਕੀ ਕਰਦਾ ਹੈ। |
+| cart.signedInDone | Your cart is now kept on your account. | आपका कार्ट अब आपके खाते में रखा जाता है। | ਤੁਹਾਡਾ ਕਾਰਟ ਹੁਣ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। |
+| cart.toastAdded | {name} is in your cart | {name} आपके कार्ट में है | {name} ਤੁਹਾਡੇ ਕਾਰਟ ਵਿੱਚ ਹੈ |
+| cart.toastRemoved | {name} removed | {name} हटाया गया | {name} ਹਟਾਇਆ ਗਿਆ |
+| cart.toastSaved | {name} saved for later | {name} बाद के लिए रखा गया | {name} ਬਾਅਦ ਲਈ ਰੱਖਿਆ ਗਿਆ |
+| cart.toastFull | Your cart is full. Remove a product first. | आपका कार्ट भरा है। पहले कोई उत्पाद हटाएँ। | ਤੁਹਾਡਾ ਕਾਰਟ ਭਰਿਆ ਹੈ। ਪਹਿਲਾਂ ਕੋਈ ਉਤਪਾਦ ਹਟਾਓ। |
+| cart.toastFailed | The cart could not be updated. Your change was undone. | कार्ट अपडेट नहीं हो सका। आपका बदलाव वापस ले लिया गया। | ਕਾਰਟ ਅਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡਾ ਬਦਲਾਅ ਵਾਪਸ ਲੈ ਲਿਆ ਗਿਆ। |

@@ -38,6 +38,8 @@ export function useKeyboardOpen(): boolean {
         setOpen(false);
       }
     };
+    // A field may have taken focus before the page became interactive.
+    fromFocus();
     document.addEventListener("focusin", fromFocus);
     document.addEventListener("focusout", onFocusOut);
     viewport?.addEventListener("resize", onResize);

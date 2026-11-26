@@ -1,7 +1,6 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
-import { LocaleProvider } from "@/context/LocaleContext";
 import { CompareView } from "@/components/compare/CompareView";
 import { ProductsExplorer } from "@/components/products/ProductsExplorer";
 import { compareUrl, COMPARE_KEY, MAX_COMPARE, parseCompareIds, readCompare, saveCompare, toggleCompare } from "@/lib/compare";
@@ -9,6 +8,7 @@ import { getCatalogue } from "@/server/data";
 import { catalogueOnlyExtras } from "@/server/productListing";
 import { getProductMidPrice } from "@/domain/catalogue";
 import { productVerdict } from "@/domain/productPage";
+import { fakeCartApi, Providers } from "../helpers/cartFetch";
 
 const push = vi.fn();
 const replace = vi.fn();
@@ -21,6 +21,7 @@ const money = (n: number) => `₹${new Intl.NumberFormat("en-IN").format(n)}`;
 beforeEach(() => {
   sessionStorage.clear();
   replace.mockClear();
+  fakeCartApi();
 });
 
 describe("compare: at most 3", () => {
@@ -50,9 +51,9 @@ describe("compare: at most 3", () => {
 
   it("on the products page the 4th box is disabled and the tray links to the table", () => {
     render(
-      <LocaleProvider>
+      <Providers>
         <ProductsExplorer products={catalogue} extras={catalogueOnlyExtras(catalogue)} contentFailed={false} todayCounts={{}} popularity={{}} />
-      </LocaleProvider>
+      </Providers>
     );
     const boxes = () => screen.getAllByRole("checkbox") as HTMLInputElement[];
     fireEvent.click(boxes()[0]);
@@ -78,9 +79,9 @@ describe("compare table", () => {
   );
   const renderTable = (list = ids) =>
     render(
-      <LocaleProvider>
+      <Providers>
         <CompareView catalogue={catalogue} ids={list} specs={specs} truncated={false} unknown={false} />
-      </LocaleProvider>
+      </Providers>
     );
   const cell = (attr: string, id: string) =>
     document.querySelector(`td[data-attr="${attr}"][data-product-id="${id}"]`) as HTMLElement;

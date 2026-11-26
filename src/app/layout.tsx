@@ -4,6 +4,7 @@ import { Inter, Noto_Sans_Devanagari, Noto_Sans_Gurmukhi } from "next/font/googl
 import "./globals.css";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { AppShell } from "@/components/AppShell";
+import { CartProvider } from "@/components/cart/CartProvider";
 
 // Self-hosted via next/font — no external font requests
 const inter = Inter({
@@ -74,7 +75,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body>
         <LocaleProvider>
-          <AppShell>{children}</AppShell>
+          <CartProvider>
+            <AppShell>{children}</AppShell>
+          </CartProvider>
         </LocaleProvider>
       </body>
     </html>
