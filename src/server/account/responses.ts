@@ -27,7 +27,16 @@ const order = z.strictObject({
 });
 const notification = z.strictObject({ id: text, kind: text, title: text, body: text, link: text.nullable(), readAt: maybeAt, createdAt: maybeAt });
 
-export const orderResponseSchema = z.strictObject({ ok: z.literal(true), order });
+export const orderResponseSchema = z.strictObject({
+  ok: z.literal(true),
+  order,
+  /** Set while the order still waits for its payment. */
+  payUrl: text.nullable(),
+  /** A signed link that lets anyone holding it check the price on /verify. */
+  verifyUrl: text.nullable(),
+  /** The simulated installation timeline. */
+  milestones: z.array(z.strictObject({ stageId: text, date: text })),
+});
 export const notificationResponseSchema = z.strictObject({ ok: z.literal(true), notification });
 
 export const exportSchema = z.strictObject({

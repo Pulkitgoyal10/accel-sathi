@@ -1,5 +1,8 @@
 import { type NextRequest } from "next/server";
+import { verifyPath } from "@/lib/verifyContract";
 import { orderPlace } from "@/server/account/orderPlace";
+import { orderMilestones } from "@/server/orders/milestones";
+import { orderTokenFor } from "@/server/orders/orderToken";
 import { notFound, readLimit, RECORD_ID } from "@/server/account/readRoute";
 import { orderResponseSchema } from "@/server/account/responses";
 import { requireAccount } from "@/server/auth/session";
@@ -22,9 +25,14 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const found = RECORD_ID.test(id) ? await account.mine.order(id) : null;
     if (!found) return notFound();
     const { order, items, events, payments } = found;
+    const intent = order.status === "PENDING" ? payments.find((p) => p.status === "pending" && p.provider === "mock" && order.source === "live") : undefined;
+    const token = await orderTokenFor(order, items);
     return jsonResponse(
       orderResponseSchema.parse({
         ok: true,
+        payUrl: intent ? `/pay/mock/${intent.intentId}` : null,
+        verifyUrl: token ? verifyPath(token) : null,
+        milestones: orderMilestones(order.details, items),
         order: {
           id: order.id,
           status: order.status,

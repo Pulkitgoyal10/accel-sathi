@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { z } from "zod";
+import { CART_KEY } from "@/components/cart/useCart";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -10,39 +14,69 @@ import { Pill } from "@/components/ui/Pill";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useLocale } from "@/context/LocaleContext";
 import type { TranslationKey } from "@/lib/i18n";
+import { Confetti } from "./Confetti";
 
-const orderSchema = z.object({
-  id: z.string(),
-  status: z.string(),
-  totalInr: z.number().nullable(),
-  install: z.object({ city: z.string(), area: z.string() }).nullable(),
-  items: z.array(z.object({ productId: z.string(), qty: z.number(), unitInr: z.number().nullable() })),
+const responseSchema = z.object({
+  order: z.object({
+    id: z.string(),
+    status: z.string(),
+    totalInr: z.number().nullable(),
+    cancelReason: z.string().nullable(),
+    install: z.object({ city: z.string(), area: z.string() }).nullable(),
+    items: z.array(z.object({ productId: z.string(), qty: z.number(), unitInr: z.number().nullable() })),
+  }),
+  payUrl: z.string().nullable(),
+  verifyUrl: z.string().nullable(),
+  milestones: z.array(z.object({ stageId: z.string(), date: z.string() })),
 });
-type Order = z.infer<typeof orderSchema>;
+type Data = z.infer<typeof responseSchema>;
 
 const inr = new Intl.NumberFormat("en-IN");
 const money = (n: number) => `₹${inr.format(n)}`;
+const PAID = ["PAID", "CONFIRMED", "INSTALLING", "LIVE"];
+export const POLL_MS = 2000;
+/** Longer than the slow bank takes. After this the visitor refreshes by hand. */
+const MAX_POLLS = 45;
 
-type State = { status: "loading" | "signed_out" | "not_found" | "error" } | { status: "ready"; order: Order };
+type State = { status: "loading" | "signed_out" | "not_found" | "error" } | { status: "ready"; data: Data };
 
 /** One of this account's orders. The server answers only for the signed-in owner. */
 export function OrderView({ id, names }: { id: string; names: Record<string, string> }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const confirming = useSearchParams().get("confirming") === "1";
+  const client = useQueryClient();
   const [state, setState] = useState<State>({ status: "loading" });
+  const [polls, setPolls] = useState(0);
+  const wasPending = useRef(false);
 
   const load = useCallback(async () => {
     try {
       const res = await fetch(`/api/account/orders/${encodeURIComponent(id)}`, { cache: "no-store" });
       if (res.status === 401) return setState({ status: "signed_out" });
       if (res.status === 404) return setState({ status: "not_found" });
-      const parsed = orderSchema.safeParse(((await res.json()) as { order?: unknown }).order);
-      setState(parsed.success ? { status: "ready", order: parsed.data } : { status: "error" });
+      const parsed = responseSchema.safeParse(await res.json());
+      // A failed poll keeps what is already on screen.
+      setState((old) => (parsed.success ? { status: "ready", data: parsed.data } : old.status === "ready" ? old : { status: "error" }));
     } catch {
-      setState({ status: "error" });
+      setState((old) => (old.status === "ready" ? old : { status: "error" }));
     }
   }, [id]);
 
   useEffect(() => void load(), [load]);
+
+  const status = state.status === "ready" ? state.data.order.status : null;
+
+  useEffect(() => {
+    if (status !== "PENDING" || !confirming || polls >= MAX_POLLS) return;
+    const timer = setTimeout(() => void load().then(() => setPolls((n) => n + 1)), POLL_MS);
+    return () => clearTimeout(timer);
+  }, [status, confirming, polls, load]);
+
+  // A payment that just landed took its products out of the cart.
+  useEffect(() => {
+    if (status === "PENDING") wasPending.current = true;
+    if (status === "PAID" && (wasPending.current || confirming)) void client.invalidateQueries({ queryKey: CART_KEY });
+  }, [status, confirming, client]);
 
   if (state.status === "loading") {
     return (
@@ -75,7 +109,11 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
     );
   }
 
-  const { order } = state;
+  const { order, payUrl, verifyUrl, milestones } = state.data;
+  const paid = PAID.includes(order.status);
+  const receiptUrl = `/api/orders/${order.id}/receipt`;
+  const day = new Intl.DateTimeFormat(`${locale}-IN`, { day: "numeric", month: "short", timeZone: "UTC" });
+
   return (
     <div className="container max-w-2xl space-y-4 py-5 pb-10">
       <header className="space-y-2">
@@ -87,6 +125,56 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
           </span>
         </div>
       </header>
+
+      <div aria-live="polite">
+        {order.status === "PENDING" && confirming && (
+          <Card className="flex items-center gap-3" data-testid="confirming">
+            <Loader2 className="h-6 w-6 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            <div className="space-y-1">
+              <p className="font-bold">{t("order.confirming")}</p>
+              <p className="text-sm text-[var(--color-muted)]">{t(polls >= MAX_POLLS ? "order.stillWaiting" : "order.confirmingNote")}</p>
+              {polls >= MAX_POLLS && (
+                <button type="button" className="min-h-[44px] text-sm font-bold underline" onClick={() => setPolls(0)}>
+                  {t("general.try_again")}
+                </button>
+              )}
+            </div>
+          </Card>
+        )}
+        {order.status === "PENDING" && !confirming && payUrl && (
+          <Card className="space-y-3">
+            <p className="text-sm">{t("order.awaiting")}</p>
+            <Button asChild size="lg" className="w-full text-base">
+              <Link href={payUrl}>{t("order.payNow")}</Link>
+            </Button>
+          </Card>
+        )}
+        {paid && (
+          <Card className="space-y-2 text-center" data-testid="paid">
+            {confirming && <Confetti />}
+            <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--color-success)]" aria-hidden="true" />
+            <p className="text-lg font-extrabold">{t("order.confirmed")}</p>
+            <p className="text-xs text-[var(--color-muted)]">{t("order.testMoney")}</p>
+          </Card>
+        )}
+        {order.status === "CANCELLED" && (
+          <Card className="space-y-3 text-center" data-testid="cancelled">
+            <XCircle className="mx-auto h-10 w-10 text-[var(--color-danger)]" aria-hidden="true" />
+            <p className="text-lg font-extrabold">
+              {t(order.cancelReason === "payment_failed" ? "order.failed" : order.cancelReason === "payment_expired" ? "order.expired" : "order.status_CANCELLED")}
+            </p>
+            {(order.cancelReason === "payment_failed" || order.cancelReason === "payment_expired") && (
+              <>
+                <p className="text-sm text-[var(--color-muted)]">{t("order.retryNote")}</p>
+                <Button asChild size="lg" className="w-full text-base">
+                  <Link href="/checkout">{t("order.retry")}</Link>
+                </Button>
+              </>
+            )}
+          </Card>
+        )}
+      </div>
+
       <Card className="space-y-2">
         <h2 className="text-lg font-bold">{t("order.items")}</h2>
         <ul className="divide-y divide-[var(--color-border)]">
@@ -106,7 +194,48 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
           </p>
         )}
         {order.install && <p className="text-sm text-[var(--color-muted)]">{t("order.installAt", { area: order.install.area, city: order.install.city })}</p>}
+        {verifyUrl && (
+          <Link href={verifyUrl} className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#B30022] underline">
+            {t("receipt.verifyLink")}
+          </Link>
+        )}
       </Card>
+
+      {paid && (
+        <Card className="space-y-3" data-testid="receipt">
+          <h2 className="text-lg font-bold">{t("order.receipt")}</h2>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a private PNG drawn per order; the image optimiser must not cache it */}
+          <img src={receiptUrl} alt={t("order.receiptAlt", { id: order.id })} className="w-full rounded-xl border border-[var(--color-border)]" data-testid="receipt-image" />
+          <Button asChild variant="outline" className="min-h-[44px] w-full text-sm">
+            <a href={receiptUrl} download={`accel-sathi-receipt-${order.id}.png`}>
+              {t("order.downloadReceipt")}
+            </a>
+          </Button>
+          <Button asChild variant="secondary" className="min-h-[44px] w-full text-sm">
+            <a href="#tracker">{t("order.track")}</a>
+          </Button>
+        </Card>
+      )}
+
+      {paid && milestones.length > 0 && (
+        <Card className="scroll-mt-20 space-y-2" id="tracker" data-testid="order-tracker">
+          <h2 className="text-lg font-bold">{t("order.trackTitle")}</h2>
+          <Pill variant="simulated">{t("checkout.simulated")}</Pill>
+          <p className="text-xs text-[var(--color-muted)]">{t("order.trackNote")}</p>
+          <ol className="space-y-2">
+            {milestones.map((m) => (
+              <li key={m.stageId} className="flex justify-between gap-3 text-sm">
+                <span>{t(`order.stage_${m.stageId}` as TranslationKey)}</span>
+                <span className="shrink-0 text-[var(--color-muted)]">{day.format(new Date(`${m.date}T00:00:00Z`))}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      )}
+
+      <Button asChild variant="outline" className="min-h-[44px] w-full text-sm">
+        <Link href="/account/orders">{t("order.allOrders")}</Link>
+      </Button>
     </div>
   );
 }

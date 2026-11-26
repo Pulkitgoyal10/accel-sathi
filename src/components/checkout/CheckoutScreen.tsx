@@ -21,7 +21,7 @@ const SignInSheet = dynamic(() => import("@/components/account/SignInSheet").the
 
 const inr = new Intl.NumberFormat("en-IN");
 const money = (n: number) => `₹${inr.format(n)}`;
-const METHODS = ["upi_qr", "upi_id", "autopay", "card_test"] as const;
+const METHODS = ["upi_qr", "upi_id", "autopay"] as const;
 const PURPOSES = ["advisor", "kyc", "order_tracking"] as const;
 const field = "w-full min-h-[48px] rounded-xl border border-[var(--color-border)] bg-white px-3.5 text-base text-[var(--color-ink)]";
 const choice = "flex min-h-[44px] items-center gap-3 rounded-xl border border-[var(--color-border)] px-3 text-sm";

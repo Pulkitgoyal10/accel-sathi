@@ -43,6 +43,10 @@ interface Step5TrackerProps {
 }
 
 interface OrderResponseData {
+
+  /** Set only when the order was stored on an account: where to pay it (Simulated). */
+
+  payUrl?: string;
   orderId: string;
   orderToken: string;
   tracker: TrackerTimeline;
@@ -149,7 +153,8 @@ export function Step5Tracker({
           // Server-recomputed figures from the signed order, not the client's copy.
           monthlyTotalInr: data.monthlyTotalInr,
           setupFeeInr: data.setupFeeInr,
-          contractMonths: data.contractMonths
+          contractMonths: data.contractMonths,
+          payUrl: data.payUrl
         };
 
         setOrderData(orderSummary);
@@ -434,6 +439,16 @@ export function Step5Tracker({
           </div>
           <Pill variant="simulated" label={t("step5_tracker.simulatedTracker")} />
         </div>
+
+        {orderData.payUrl && (
+          <a
+            href={orderData.payUrl}
+            className="mt-3 flex min-h-[48px] items-center justify-center rounded-xl bg-[#E4002B] px-4 text-sm font-bold text-white"
+            data-testid="journey-pay"
+          >
+            {t("order.payNow")}
+          </a>
+        )}
 
         {/* Order Reference Badge with Copy */}
         <div className="my-4 p-3.5 rounded-xl bg-[#F4F5F8] border border-[#E3E6EC] flex items-center justify-between">

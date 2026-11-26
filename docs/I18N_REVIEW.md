@@ -1872,3 +1872,57 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 | order.status_LIVE | Live | चालू | ਚਾਲੂ |
 | order.status_CANCELLED | Cancelled | रद्द | ਰੱਦ |
 | checkout.simulated | Simulated | सिम्युलेटेड | ਸਿਮੂਲੇਟਡ |
+
+### V4c payments and orders (Hindi and Punjabi pending human review)
+
+`account.ordersSoon` and `checkout.method_card_test` were removed.
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| pay.title | Pay for your order | अपने ऑर्डर का भुगतान करें | ਆਪਣੇ ਆਰਡਰ ਦਾ ਭੁਗਤਾਨ ਕਰੋ |
+| pay.testMode | Test mode — no real money | टेस्ट मोड — कोई असली पैसा नहीं | ਟੈਸਟ ਮੋਡ — ਕੋਈ ਅਸਲੀ ਪੈਸਾ ਨਹੀਂ |
+| pay.loading | Loading the payment | भुगतान लोड हो रहा है | ਭੁਗਤਾਨ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ |
+| pay.error | The payment could not be loaded. | भुगतान लोड नहीं हो सका। | ਭੁਗਤਾਨ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। |
+| pay.yearly | Pay yearly and save {percent}% ({amount} a year) | सालाना भुगतान करें और {percent}% बचाएँ (साल में {amount}) | ਸਾਲਾਨਾ ਭੁਗਤਾਨ ਕਰੋ ਅਤੇ {percent}% ਬਚਾਓ (ਸਾਲ ਵਿੱਚ {amount}) |
+| pay.tab_upi_qr | UPI QR | UPI QR | UPI QR |
+| pay.tab_upi_id | UPI ID | UPI ID | UPI ID |
+| pay.tab_autopay | Autopay | ऑटोपे | ਆਟੋਪੇ |
+| pay.qrAlt | Test QR code. It is not a real payment code. | टेस्ट QR कोड। यह असली भुगतान कोड नहीं है। | ਟੈਸਟ QR ਕੋਡ। ਇਹ ਅਸਲੀ ਭੁਗਤਾਨ ਕੋਡ ਨਹੀਂ ਹੈ। |
+| pay.qrNote | A test code: payment apps cannot pay it. Choose the bank's answer below. | टेस्ट कोड: पेमेंट ऐप इससे भुगतान नहीं कर सकते। नीचे बैंक का जवाब चुनें। | ਟੈਸਟ ਕੋਡ: ਪੇਮੈਂਟ ਐਪ ਇਸ ਨਾਲ ਭੁਗਤਾਨ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਹੇਠਾਂ ਬੈਂਕ ਦਾ ਜਵਾਬ ਚੁਣੋ। |
+| pay.upiId | Demo UPI ID | डेमो UPI ID | ਡੈਮੋ UPI ID |
+| pay.upiNote | Any made-up ID works. It is not sent or stored. | कोई भी काल्पनिक ID चलेगी। यह भेजी या सेव नहीं की जाती। | ਕੋਈ ਵੀ ਕਾਲਪਨਿਕ ID ਚੱਲੇਗੀ। ਇਹ ਭੇਜੀ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ। |
+| pay.autopayNote | Set up UPI Autopay (monthly). First debit shown: {amount}. Nothing is set up with any bank. | UPI ऑटोपे (मासिक) सेट करें। पहली कटौती: {amount}। किसी बैंक में कुछ सेट नहीं होता। | UPI ਆਟੋਪੇ (ਮਹੀਨਾਵਾਰ) ਸੈੱਟ ਕਰੋ। ਪਹਿਲੀ ਕਟੌਤੀ: {amount}। ਕਿਸੇ ਬੈਂਕ ਵਿੱਚ ਕੁਝ ਸੈੱਟ ਨਹੀਂ ਹੁੰਦਾ। |
+| pay.outcomeTitle | What should the bank answer? | बैंक क्या जवाब दे? | ਬੈਂਕ ਕੀ ਜਵਾਬ ਦੇਵੇ? |
+| pay.outcomeNote | Simulated. Each choice sends a signed test message to the payment service. | सिम्युलेटेड। हर विकल्प भुगतान सेवा को एक साइन किया टेस्ट संदेश भेजता है। | ਸਿਮੂਲੇਟਡ। ਹਰ ਚੋਣ ਭੁਗਤਾਨ ਸੇਵਾ ਨੂੰ ਇੱਕ ਸਾਈਨ ਕੀਤਾ ਟੈਸਟ ਸੁਨੇਹਾ ਭੇਜਦੀ ਹੈ। |
+| pay.outcome_success | Success | सफल | ਸਫਲ |
+| pay.outcome_failure | Failure | विफल | ਅਸਫਲ |
+| pay.outcome_slow | Slow bank (20 s) | धीमा बैंक (20 से.) | ਹੌਲੀ ਬੈਂਕ (20 ਸਕਿੰਟ) |
+| pay.outcome_double | Double tap | दो बार टैप | ਦੋ ਵਾਰ ਟੈਪ |
+| pay.badUpi | Enter a demo UPI ID such as ramesh@upi. | ramesh@upi जैसी डेमो UPI ID लिखें। | ramesh@upi ਵਰਗੀ ਡੈਮੋ UPI ID ਲਿਖੋ। |
+| pay.failed | The test payment did not run. Please try again. | टेस्ट भुगतान नहीं चला। कृपया फिर कोशिश करें। | ਟੈਸਟ ਭੁਗਤਾਨ ਨਹੀਂ ਚੱਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| order.confirming | Confirming payment… | भुगतान की पुष्टि हो रही है… | ਭੁਗਤਾਨ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਰਹੀ ਹੈ… |
+| order.confirmingNote | The bank has not answered yet. This page checks by itself. | बैंक का जवाब अभी नहीं आया। यह पेज अपने आप जाँचता रहेगा। | ਬੈਂਕ ਦਾ ਜਵਾਬ ਹਾਲੇ ਨਹੀਂ ਆਇਆ। ਇਹ ਪੰਨਾ ਆਪਣੇ ਆਪ ਜਾਂਚਦਾ ਰਹੇਗਾ। |
+| order.stillWaiting | Still waiting. Check again in a moment. | अभी भी इंतज़ार है। थोड़ी देर में फिर जाँचें। | ਹਾਲੇ ਵੀ ਉਡੀਕ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਜਾਂਚੋ। |
+| order.awaiting | This order waits for its payment. It is cancelled if not paid within 15 minutes. | यह ऑर्डर भुगतान का इंतज़ार कर रहा है। 15 मिनट में भुगतान न होने पर रद्द हो जाएगा। | ਇਹ ਆਰਡਰ ਭੁਗਤਾਨ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹੈ। 15 ਮਿੰਟ ਵਿੱਚ ਭੁਗਤਾਨ ਨਾ ਹੋਣ 'ਤੇ ਰੱਦ ਹੋ ਜਾਵੇਗਾ। |
+| order.payNow | Pay now (test mode) | अभी भुगतान करें (टेस्ट मोड) | ਹੁਣੇ ਭੁਗਤਾਨ ਕਰੋ (ਟੈਸਟ ਮੋਡ) |
+| order.confirmed | Payment confirmed | भुगतान पक्का हो गया | ਭੁਗਤਾਨ ਪੱਕਾ ਹੋ ਗਿਆ |
+| order.testMoney | Test mode: no real money moved. | टेस्ट मोड: कोई असली पैसा नहीं कटा। | ਟੈਸਟ ਮੋਡ: ਕੋਈ ਅਸਲੀ ਪੈਸਾ ਨਹੀਂ ਕੱਟਿਆ। |
+| order.failed | Payment failed — retry | भुगतान विफल — फिर कोशिश करें | ਭੁਗਤਾਨ ਅਸਫਲ — ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ |
+| order.expired | The payment time ran out | भुगतान का समय खत्म हो गया | ਭੁਗਤਾਨ ਦਾ ਸਮਾਂ ਖਤਮ ਹੋ ਗਿਆ |
+| order.retryNote | This order is cancelled. Your cart is still there; placing it again makes a new order. | यह ऑर्डर रद्द हो गया है। आपका कार्ट मौजूद है; दोबारा ऑर्डर करने पर नया ऑर्डर बनेगा। | ਇਹ ਆਰਡਰ ਰੱਦ ਹੋ ਗਿਆ ਹੈ। ਤੁਹਾਡਾ ਕਾਰਟ ਮੌਜੂਦ ਹੈ; ਦੁਬਾਰਾ ਆਰਡਰ ਕਰਨ 'ਤੇ ਨਵਾਂ ਆਰਡਰ ਬਣੇਗਾ। |
+| order.retry | Try again | फिर कोशिश करें | ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ |
+| order.receipt | Receipt | रसीद | ਰਸੀਦ |
+| order.receiptAlt | Receipt for order {id} | ऑर्डर {id} की रसीद | ਆਰਡਰ {id} ਦੀ ਰਸੀਦ |
+| order.downloadReceipt | Download receipt | रसीद डाउनलोड करें | ਰਸੀਦ ਡਾਊਨਲੋਡ ਕਰੋ |
+| order.track | Track installation | इंस्टॉलेशन ट्रैक करें | ਇੰਸਟਾਲੇਸ਼ਨ ਟਰੈਕ ਕਰੋ |
+| order.trackTitle | Installation plan | इंस्टॉलेशन योजना | ਇੰਸਟਾਲੇਸ਼ਨ ਯੋਜਨਾ |
+| order.trackNote | Estimated dates from the demo clock. | डेमो घड़ी से अनुमानित तारीखें। | ਡੈਮੋ ਘੜੀ ਤੋਂ ਅਨੁਮਾਨਿਤ ਤਾਰੀਖਾਂ। |
+| order.stage_order_placed | Order placed | ऑर्डर हुआ | ਆਰਡਰ ਹੋਇਆ |
+| order.stage_docs_verified | Documents checked | दस्तावेज़ जाँचे गए | ਦਸਤਾਵੇਜ਼ ਜਾਂਚੇ ਗਏ |
+| order.stage_install_booked | Installation booked | इंस्टॉलेशन बुक हुआ | ਇੰਸਟਾਲੇਸ਼ਨ ਬੁੱਕ ਹੋਇਆ |
+| order.stage_line_live | Connection live | कनेक्शन चालू | ਕਨੈਕਸ਼ਨ ਚਾਲੂ |
+| order.allOrders | All my orders | मेरे सभी ऑर्डर | ਮੇਰੇ ਸਾਰੇ ਆਰਡਰ |
+| order.none | You have no orders yet. | अभी आपका कोई ऑर्डर नहीं है। | ਹਾਲੇ ਤੁਹਾਡਾ ਕੋਈ ਆਰਡਰ ਨਹੀਂ ਹੈ। |
+| order.signInList | Sign in to see your orders. | अपने ऑर्डर देखने के लिए साइन इन करें। | ਆਪਣੇ ਆਰਡਰ ਦੇਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ। |
+| account.ordersText | See the status, receipt and installation plan of each order. | हर ऑर्डर की स्थिति, रसीद और इंस्टॉलेशन योजना देखें। | ਹਰ ਆਰਡਰ ਦੀ ਸਥਿਤੀ, ਰਸੀਦ ਅਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਯੋਜਨਾ ਦੇਖੋ। |
+| account.ordersLink | View my orders | मेरे ऑर्डर देखें | ਮੇਰੇ ਆਰਡਰ ਦੇਖੋ |

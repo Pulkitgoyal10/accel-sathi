@@ -23,6 +23,7 @@ export function DemoMenuInner() {
   const [isOpen, setIsOpen] = useState(false);
   const [showRealSimulated, setShowRealSimulated] = useState(false);
   const [demoSpeedActive, setDemoSpeedActive] = useState(false);
+  const [jobsResult, setJobsResult] = useState("");
   const [isDemoModeUrl, setIsDemoModeUrl] = useState(false);
 
   useEffect(() => {
@@ -44,6 +45,18 @@ export function DemoMenuInner() {
   // Only render if demo mode has been activated
   if (!isDemoModeUrl) {
     return null;
+  }
+
+  /** Cancels unpaid orders whose 15-minute window has passed. V5a schedules the same job. */
+  async function handleRunJobs() {
+    setJobsResult("Running…");
+    try {
+      const res = await fetch("/api/jobs/run", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      const body = (await res.json()) as { ok?: boolean; expired?: number };
+      setJobsResult(body.ok ? `Done. Expired orders: ${body.expired}` : "The jobs could not run.");
+    } catch {
+      setJobsResult("The jobs could not run.");
+    }
   }
 
   // 1. Reset all state
@@ -279,6 +292,28 @@ export function DemoMenuInner() {
               >
                 <RotateCcw className="w-4 h-4 text-[#9B001D]" />
                 <span>Reset All Session State</span>
+              </button>
+
+              {/* Background jobs (V4c; scheduled in V5a) */}
+              <button
+                type="button"
+                onClick={handleRunJobs}
+                className="p-3 rounded-xl border border-[var(--color-border)] bg-white hover:bg-red-50 text-[var(--color-ink)] text-xs font-semibold flex items-center gap-2 transition-colors min-h-[44px]"
+                data-testid="demo-run-jobs"
+              >
+                <Zap className="w-4 h-4 text-[#9B001D]" />
+                <span aria-live="polite">{jobsResult || "Run jobs now"}</span>
+              </button>
+
+              {/* Background jobs (V4c; scheduled in V5a) */}
+              <button
+                type="button"
+                onClick={handleRunJobs}
+                className="p-3 rounded-xl border border-[var(--color-border)] bg-white hover:bg-red-50 text-[var(--color-ink)] text-xs font-semibold flex items-center gap-2 transition-colors min-h-[44px]"
+                data-testid="demo-run-jobs"
+              >
+                <Zap className="w-4 h-4 text-[#9B001D]" />
+                <span aria-live="polite">{jobsResult || "Run jobs now"}</span>
               </button>
 
               {/* Demo Speed */}

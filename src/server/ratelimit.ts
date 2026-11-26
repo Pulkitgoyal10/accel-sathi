@@ -12,6 +12,7 @@ export type RateLimitCategory =
   | "nudge"
   | "dataExport"
   | "cart"
+  | "webhook"
   | "otpSendIp"
   | "otpSendContact"
   | "otpVerifyIp"
@@ -34,6 +35,8 @@ export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: num
   dataExport: { max: 5, windowMs: 60 * 1000 },
   // Every page reads the cart once, so this is the roomiest limit.
   cart:    { max: 120, windowMs: 60 * 1000 },
+  // Server to server; the signature is the real check.
+  webhook: { max: 600, windowMs: 60 * 1000 },
   otpSendIp:        { max: 10, windowMs: 60 * 1000 },
   otpSendContact:   { max: 5,  windowMs: 15 * 60 * 1000 },
   otpVerifyIp:      { max: 20, windowMs: 60 * 1000 },
