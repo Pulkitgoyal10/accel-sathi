@@ -233,7 +233,7 @@ describe("expiry", () => {
     await overdue(paid.orderId);
 
     const res = await new Browser(shop.auth).call(jobsPost, "/api/jobs/run", {});
-    expect(res.body).toEqual({ ok: true, expired: 1 });
+    expect(res.body).toMatchObject({ ok: true, expired: 1, moved: 0 });
     expect(await orderRow(late.orderId)).toMatchObject({ status: "CANCELLED", cancelReason: "payment_expired" });
     expect(await paymentsOf(late.orderId)).toMatchObject([{ status: "failed" }]);
     expect(await topicsOf(late.orderId)).toContain("OrderExpired");

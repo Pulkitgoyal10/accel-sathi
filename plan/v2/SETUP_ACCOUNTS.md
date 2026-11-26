@@ -102,6 +102,10 @@ MOCK_WEBHOOK_SECRET=<value>
    QSTASH_NEXT_SIGNING_KEY=...
    ```
 3. Note: QStash calls your **deployed** URL. Locally, jobs run through a dev fallback that Claude Code builds (a "run jobs now" button in the demo drawer), so you don't need a tunnel.
+4. After deploying, create the schedules once (prints them without `--create`):
+   `npx.cmd tsx scripts/qstash-schedules.ts --url=https://<your deployment> --create` (with `QSTASH_TOKEN` set in the shell).
+   Two jobs run every minute (about 2,900 messages a day); check your QStash daily limit and add `--relay-every=5` if needed.
+5. In Vercel also set `JOBS_BASE_URL=https://<your deployment>` (without it the app uses the per-deployment `VERCEL_URL`, which Vercel deployment protection may block). Optional: `SIM_DAY_SECONDS` (default 60).
 
 ## §7 VAPID keys — web push (task V5b)
 

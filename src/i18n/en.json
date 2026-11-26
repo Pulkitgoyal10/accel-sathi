@@ -997,7 +997,9 @@
     "stage_line_live": "Connection live",
     "allOrders": "All my orders",
     "none": "You have no orders yet.",
-    "signInList": "Sign in to see your orders."
+    "signInList": "Sign in to see your orders.",
+    "updates": "Status updates",
+    "simClock": "Simulated clock: installation steps move in minutes, not days"
   },
   "pay": {
     "title": "Pay for your order",

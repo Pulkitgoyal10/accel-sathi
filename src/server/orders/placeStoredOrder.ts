@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { NextResponse } from "next/server";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { isDemandSegment, recordOrder } from "../demandSignal";
+import { kickOutboxRelay } from "../jobs/qstash";
 import { logSafe } from "../logSafe";
 import { recomputeFromQuoteToken } from "../quoteIntegrity";
 import { jsonResponse } from "../routeHandler";
@@ -34,6 +35,8 @@ export async function placeStoredOrder({ db, idempotencyKey, segment, startedAt,
     if (result.created && isDemandSegment(segment)) {
       await recordOrder({ segment, productIds: [...new Set(result.order.items.map((i) => i.productId))], ts: new Date().toISOString() });
     }
+
+    if (result.created) await kickOutboxRelay();
 
     const body = await responseFor(db, result.order, input.quote);
     logSafe.request("POST", "/api/order", 200, Date.now() - startedAt);

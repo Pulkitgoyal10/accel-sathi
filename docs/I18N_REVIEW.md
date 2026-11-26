@@ -1941,3 +1941,10 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 | offers.pickedToday | Orders today with {name}: {n} | आज {name} वाले ऑर्डर: {n} | ਅੱਜ {name} ਵਾਲੇ ਆਰਡਰ: {n} |
 | offers.priceHeld | Price held for {time} | कीमत {time} तक पक्की | ਕੀਮਤ {time} ਤੱਕ ਪੱਕੀ |
 | offers.priceExpired | This price has expired. Refresh your quote. | इस कीमत की अवधि खत्म हो गई। कोट ताज़ा करें। | ਇਸ ਕੀਮਤ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ। ਕੋਟ ਤਾਜ਼ਾ ਕਰੋ। |
+
+### V5a order updates (Hindi and Punjabi pending human review)
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| order.updates | Status updates | स्थिति के अपडेट | ਸਥਿਤੀ ਦੇ ਅੱਪਡੇਟ |
+| order.simClock | Simulated clock: installation steps move in minutes, not days | सिम्युलेटेड घड़ी: इंस्टॉलेशन के चरण दिनों में नहीं, मिनटों में बढ़ते हैं | ਸਿਮੂਲੇਟਿਡ ਘੜੀ: ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਪੜਾਅ ਦਿਨਾਂ ਵਿੱਚ ਨਹੀਂ, ਮਿੰਟਾਂ ਵਿੱਚ ਅੱਗੇ ਵਧਦੇ ਹਨ |

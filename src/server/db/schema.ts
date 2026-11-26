@@ -292,6 +292,7 @@ export const notifications = pgTable(
     title: text("title").notNull(),
     body: text("body").notNull(),
     link: text("link"),
+    vars: jsonb("vars"), // template values: the text is rendered in the reader's language
     readAt: timestamp("read_at", { withTimezone: true }),
     createdAt: createdAt(),
     source: source(),
@@ -350,6 +351,8 @@ export const outbox = pgTable(
     topic: text("topic").notNull(),
     payload: jsonb("payload").notNull(),
     publishedAt: timestamp("published_at", { withTimezone: true }),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }), // a relay's lease on the row
+    attempts: integer("attempts").notNull().default(0),
     createdAt: createdAt(),
   },
   (t) => [index("outbox_unpublished_idx").on(t.publishedAt)]

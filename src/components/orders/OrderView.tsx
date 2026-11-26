@@ -14,6 +14,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useLocale } from "@/context/LocaleContext";
 import type { TranslationKey } from "@/lib/i18n";
+import { JOBS_RAN_EVENT } from "@/lib/jobsEvent";
 import { Confetti } from "./Confetti";
 
 const responseSchema = z.object({
@@ -24,6 +25,7 @@ const responseSchema = z.object({
     cancelReason: z.string().nullable(),
     install: z.object({ city: z.string(), area: z.string() }).nullable(),
     items: z.array(z.object({ productId: z.string(), qty: z.number(), unitInr: z.number().nullable() })),
+    timeline: z.array(z.object({ status: z.string(), at: z.string(), by: z.string() })),
   }),
   payUrl: z.string().nullable(),
   verifyUrl: z.string().nullable(),
@@ -63,6 +65,16 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
   }, [id]);
 
   useEffect(() => void load(), [load]);
+
+  useEffect(() => {
+    const reload = () => void load();
+    window.addEventListener(JOBS_RAN_EVENT, reload);
+    window.addEventListener("focus", reload);
+    return () => {
+      window.removeEventListener(JOBS_RAN_EVENT, reload);
+      window.removeEventListener("focus", reload);
+    };
+  }, [load]);
 
   const status = state.status === "ready" ? state.data.order.status : null;
 
@@ -112,6 +124,7 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
   const { order, payUrl, verifyUrl, milestones } = state.data;
   const paid = PAID.includes(order.status);
   const receiptUrl = `/api/orders/${order.id}/receipt`;
+  const time = new Intl.DateTimeFormat(`${locale}-IN`, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "Asia/Kolkata" });
   const day = new Intl.DateTimeFormat(`${locale}-IN`, { day: "numeric", month: "short", timeZone: "UTC" });
 
   return (
@@ -174,6 +187,23 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
           </Card>
         )}
       </div>
+
+      {order.timeline.length > 0 && (
+        <Card className="space-y-2" data-testid="order-updates">
+          <h2 className="text-lg font-bold">{t("order.updates")}</h2>
+          {order.timeline.some((e) => e.by === "sim") && <Pill variant="simulated">{t("order.simClock")}</Pill>}
+          <ol className="space-y-2">
+            {order.timeline.map((e) => (
+              <li key={`${e.status}-${e.at}`} className="flex flex-wrap justify-between gap-x-3 text-sm">
+                <span className="font-semibold">{t(`order.status_${e.status}` as TranslationKey)}</span>
+                <time className="text-[var(--color-muted)]" dateTime={e.at}>
+                  {time.format(new Date(e.at))}
+                </time>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      )}
 
       <Card className="space-y-2">
         <h2 className="text-lg font-bold">{t("order.items")}</h2>

@@ -14,6 +14,7 @@ import {
   X,
   ExternalLink,
 } from "lucide-react";
+import { JOBS_RAN_EVENT } from "@/lib/jobsEvent";
 
 export function DemoMenuInner() {
   const searchParams = useSearchParams();
@@ -47,13 +48,14 @@ export function DemoMenuInner() {
     return null;
   }
 
-  /** Cancels unpaid orders whose 15-minute window has passed. V5a schedules the same job. */
+  /** Runs the background jobs here and now, for places the job scheduler cannot reach. */
   async function handleRunJobs() {
     setJobsResult("Running…");
     try {
       const res = await fetch("/api/jobs/run", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-      const body = (await res.json()) as { ok?: boolean; expired?: number };
-      setJobsResult(body.ok ? `Done. Expired orders: ${body.expired}` : "The jobs could not run.");
+      const body = (await res.json()) as { ok?: boolean; expired?: number; moved?: number; published?: number };
+      setJobsResult(body.ok ? `Done. Moved ${body.moved}, expired ${body.expired}, events ${body.published}` : "The jobs could not run.");
+      if (body.ok) window.dispatchEvent(new Event(JOBS_RAN_EVENT));
     } catch {
       setJobsResult("The jobs could not run.");
     }
@@ -292,17 +294,6 @@ export function DemoMenuInner() {
               >
                 <RotateCcw className="w-4 h-4 text-[#9B001D]" />
                 <span>Reset All Session State</span>
-              </button>
-
-              {/* Background jobs (V4c; scheduled in V5a) */}
-              <button
-                type="button"
-                onClick={handleRunJobs}
-                className="p-3 rounded-xl border border-[var(--color-border)] bg-white hover:bg-red-50 text-[var(--color-ink)] text-xs font-semibold flex items-center gap-2 transition-colors min-h-[44px]"
-                data-testid="demo-run-jobs"
-              >
-                <Zap className="w-4 h-4 text-[#9B001D]" />
-                <span aria-live="polite">{jobsResult || "Run jobs now"}</span>
               </button>
 
               {/* Background jobs (V4c; scheduled in V5a) */}

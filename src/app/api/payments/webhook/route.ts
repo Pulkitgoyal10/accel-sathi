@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import { getAuthDb } from "@/server/auth/auth";
+import { kickOutboxRelay } from "@/server/jobs/qstash";
 import { logSafe } from "@/server/logSafe";
 import { getProvider, WEBHOOK_SIGNATURE_HEADER } from "@/server/payments/provider";
 import { applyWebhook } from "@/server/payments/settle";
@@ -24,6 +25,7 @@ export async function POST(request: NextRequest) {
     const outcome = await applyWebhook(getAuthDb(), event);
     if (outcome === "unknown_intent") return jsonResponse({ ok: false, code: "UNKNOWN_INTENT" }, 404);
     if (outcome === "amount_mismatch") return jsonResponse({ ok: false, code: "AMOUNT_MISMATCH" }, 400);
+    if (outcome === "applied") await kickOutboxRelay();
     return jsonResponse({ ok: true, outcome });
   } catch (error) {
     logSafe.error("Payment webhook failed", error);
