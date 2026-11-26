@@ -41,7 +41,7 @@ export function normaliseDigits(s: string): string {
 }
 
 /** Nukta marks (़ ਼) are dropped so "मुफ़्त" and "मुफ्त", "ਮੁਫ਼ਤ" and "ਮੁਫਤ" match the same pattern. */
-function stripNukta(s: string): string {
+export function stripNukta(s: string): string {
   return s.replace(/[़਼]/g, "");
 }
 
@@ -79,7 +79,7 @@ export function allowedRupeeAmounts(summary: StructuredSummaryForExplanation): S
   return allowed;
 }
 
-const BANNED: Array<{ reason: GuardReason; re: RegExp }> = [
+export const BANNED_CLAIMS: Array<{ reason: GuardReason; re: RegExp }> = [
   // free / मुफ्त / ਮੁਫ਼ਤ
   // (No bare "फ्री"/"ਫਰੀ": they occur inside place names such as ਫਰੀਦਕੋਟ.)
   { reason: "BANNED_FREE", re: /\bfree\b|मुफ्त|मुफत|निःशुल्क|निशुल्क|ਮੁਫਤ/i },
@@ -112,7 +112,7 @@ export function checkExplanation(
   if (countSentences(text) > GUARD_MAX_SENTENCES) return { ok: false, reason: "TOO_MANY_SENTENCES" };
 
   const plain = stripNukta(text);
-  for (const { reason, re } of BANNED) {
+  for (const { reason, re } of BANNED_CLAIMS) {
     if (re.test(plain)) return { ok: false, reason };
   }
 

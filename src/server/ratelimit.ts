@@ -8,6 +8,7 @@ export type RateLimitCategory =
   | "lookups"
   | "ai"
   | "aiCaller"
+  | "agent"
   | "writes"
   | "feed"
   | "nudge"
@@ -32,6 +33,7 @@ export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: num
   ai:      { max: 20, windowMs: 60 * 1000 },
   // Model calls per caller (V6a). Over it the answer is the template, not a 429.
   aiCaller: { max: 10, windowMs: 60 * 1000 },
+  agent:   { max: 15, windowMs: 60 * 1000 },
   writes:  { max: 30, windowMs: 60 * 1000 },
   feed:    { max: 30, windowMs: 60 * 1000 },
   nudge:   { max: 30, windowMs: 60 * 1000 },

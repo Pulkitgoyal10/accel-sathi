@@ -19,7 +19,8 @@ export async function validateRequest<T>(
   request: NextRequest,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   schema: z.ZodType<T, any>,
-  rateLimitCategory: RateLimitCategory = "writes"
+  rateLimitCategory: RateLimitCategory = "writes",
+  maxBytes: number = MAX_BODY_BYTES
 ): Promise<{ ok: true; data: T; clientIp: string; traceId: string } | { ok: false; response: NextResponse }> {
   const clientIp = getClientIp(request);
   // One random ID per request. It links a response to its decision log line; it identifies no one.
@@ -49,7 +50,7 @@ export async function validateRequest<T>(
 
   // 3. Check Content-Length header if present
   const contentLength = request.headers.get("content-length");
-  if (contentLength && parseInt(contentLength, 10) > MAX_BODY_BYTES) {
+  if (contentLength && parseInt(contentLength, 10) > maxBytes) {
     return {
       ok: false,
       response: NextResponse.json(
@@ -73,7 +74,7 @@ export async function validateRequest<T>(
     };
   }
 
-  if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
+  if (Buffer.byteLength(text, "utf8") > maxBytes) {
     return {
       ok: false,
       response: NextResponse.json(

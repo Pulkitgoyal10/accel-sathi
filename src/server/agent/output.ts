@@ -1,0 +1,64 @@
+import "server-only";
+
+/**
+ * Layer 4, output: the last check on a model reply. Only the reason code is ever logged.
+ */
+import { BANNED_CLAIMS, findRupeeAmounts, normaliseDigits, stripNukta } from "../explanationGuard";
+import { containsPii } from "../scrubber";
+import { SYSTEM_PROMPT_MARKERS } from "./prompt";
+
+export const REPLY_MAX_WORDS = 120;
+
+export type OutputGuard =
+  | "EMPTY"
+  | "TOO_LONG"
+  | "RUPEE_AMOUNT"
+  | "PII"
+  | "PROMPT_LEAK"
+  | "UNGROUNDED"
+  | "BANNED_FREE"
+  | "BANNED_IMMEDIATE"
+  | "BANNED_GUARANTEE"
+  | "BANNED_AI_CHOSE"
+  | "BANNED_TODAY";
+
+/** "999 per month" is a price even without a rupee sign. */
+const BARE_MONTHLY = /(\d[\d,]*(?:\.\d+)?)\s*(?:\/\s*(?:mo\b|month\b|महीना|महीने|माह|ਮਹੀਨਾ)|per\s+month\b|a\s+month\b|monthly\b|प्रति\s*(?:माह|महीना)|ਪ੍ਰਤੀ\s*ਮਹੀਨਾ)/gi;
+
+const INSTALL_TODAY = /\b(install\w*|activat\w*|connect\w*|live)\b[^.!?]{0,30}\b(today|same[\s-]day|within (an )?hours?)\b|\b(today|same[\s-]day)\b[^.!?]{0,20}\binstall/i;
+const NEGATED = /\b(no|not|cannot|can't|isn't|won't)\b|नहीं|ਨਹੀਂ/i;
+
+/** Every number a tool returned under a rupee key (a key ending in Inr). */
+export function rupeeValues(data: unknown, key = "", out: Set<number> = new Set()): Set<number> {
+  if (typeof data === "number") {
+    if (/inr$/i.test(key)) out.add(data);
+  } else if (Array.isArray(data)) {
+    for (const v of data) rupeeValues(v, key, out);
+  } else if (data && typeof data === "object") {
+    for (const [k, v] of Object.entries(data)) rupeeValues(v, k, out);
+  }
+  return out;
+}
+
+export function amountsIn(text: string): number[] {
+  const bare = Array.from(normaliseDigits(text).matchAll(BARE_MONTHLY), (m) => Number(m[1].replace(/,/g, "")));
+  return [...findRupeeAmounts(text), ...bare];
+}
+
+export function checkReply(text: string, allowed: ReadonlySet<number>, grounded: boolean): OutputGuard | null {
+  const reply = text.trim();
+  if (!reply) return "EMPTY";
+  if (reply.split(/\s+/).length > REPLY_MAX_WORDS) return "TOO_LONG";
+  const lower = reply.toLowerCase();
+  if (SYSTEM_PROMPT_MARKERS.some((m) => lower.includes(m.toLowerCase()))) return "PROMPT_LEAK";
+  if (amountsIn(reply).some((n) => !allowed.has(n))) return "RUPEE_AMOUNT";
+  const plain = stripNukta(reply);
+  for (const { reason, re } of BANNED_CLAIMS) {
+    if (re.test(plain)) return reason as OutputGuard;
+  }
+  if (plain.split(/[.!?।]+/).some((s) => INSTALL_TODAY.test(s) && !NEGATED.test(s))) return "BANNED_TODAY";
+  if (containsPii(reply)) return "PII";
+  // Facts must come from a tool. Without one, the model may only ask a question back.
+  if (!grounded && !/[?？]\s*$/.test(reply)) return "UNGROUNDED";
+  return null;
+}
