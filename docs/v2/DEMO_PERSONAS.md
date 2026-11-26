@@ -5,7 +5,8 @@ Everything about them is fictional, labelled `source = 'seed'` in the database a
 
 **Sign-in (from V3a):** email `<name>@demo.test` and the **demo code `246810`**.
 The demo code works **only when `OTP_MODE=demo`**. With any other value it is rejected.
-Sign in from the journey: reach your price (step 3) and tap **Save**. The personas are found only if the data was seeded with the same `PII_ENC_KEY` the app uses.
+Sign in at `/account` (the **Account** tab on phones, the person icon on wider screens), or from the journey: reach your price (step 3) and tap **Save**. The personas are found only if the data was seeded with the same `PII_ENC_KEY` the app uses.
+Deleting a persona in the Privacy Center really deletes it; run `npm.cmd run demo:reset` to restore it.
 
 | # | Persona | Email | Business | Language | What they show |
 |---|---|---|---|---|---|
@@ -19,10 +20,10 @@ Sign in from the journey: reach your price (step 3) and tap **Save**. The person
 
 Routes marked **now** exist today. The others arrive with the task named in brackets.
 
-- **Ramesh** → sign in → `/account` (V3c): saved quote, consent centre. Start a quote from `/journey` (**now**) and compare with his saved quote.
-- **Kavya** → `/account` (V3c): order history and a LIVE order; open it for the tracker. The tracker page is `/journey` step 5 (**now**, simulated clock); the bell (V5) shows the 2 unread notifications.
+- **Ramesh** → sign in → `/account` (**now**): saved quote; `/account/privacy` for consents, download and delete. Start a quote from `/journey` (**now**) and compare with his saved quote.
+- **Kavya** → `/account` (**now**): saved quote and masked business profile. Her LIVE order is in the data download; the order list arrives with V4. The tracker page is `/journey` step 5 (**now**, simulated clock); the bell (V5) shows the 2 unread notifications.
 - **Gurpreet** → `/console` (V10): his case is in the NEEDS_REVIEW queue (about 70 such cases in total). In `/journey` (**now**), KYC specimen K07 shows the same "a person would check this" pattern.
-- **Anita** → `/account` (V3c): the PENDING order shows a failed payment and a retry button (V4c).
+- **Anita** → `/account` (V4): the PENDING order will show a failed payment and a retry button (V4c). Today it is only in the data download.
 - **Arjun** → `/console` (**now**, `/console` exists; the reviewer queue is V10): review queue, 150 handoffs, the live feed.
 
 ## Numbers behind the demo

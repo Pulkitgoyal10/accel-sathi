@@ -21,11 +21,13 @@ interface SignInSheetProps {
   onOpenChange: (open: boolean) => void;
   /** Phone sign-in is offered only when codes are shown on screen. */
   otpMode: "demo" | "live";
+  /** Replaces the journey wording on the last step, for pages that are not the journey. */
+  doneText?: string;
   /** Runs after sign-in; resolves to true if the journey was also saved to the account. */
   onSignedIn: (user: AccountUser) => Promise<boolean>;
 }
 
-export function SignInSheet({ open, onOpenChange, otpMode, onSignedIn }: SignInSheetProps) {
+export function SignInSheet({ open, onOpenChange, otpMode, onSignedIn, doneText }: SignInSheetProps) {
   const { t, locale } = useLocale();
   const [step, setStep] = useState<Step>("contact");
   const [channel, setChannel] = useState<Channel>("email");
@@ -212,7 +214,7 @@ export function SignInSheet({ open, onOpenChange, otpMode, onSignedIn }: SignInS
                 <p className="text-base font-semibold text-[var(--color-ink)]">
                   {t("signIn.signedInAs", { name: user.name || user.contact })}
                 </p>
-                <p className="text-sm text-[var(--color-muted)]">{t(saved ? "signIn.doneSaved" : "signIn.doneNotSaved")}</p>
+                <p className="text-sm text-[var(--color-muted)]">{doneText ?? t(saved ? "signIn.doneSaved" : "signIn.doneNotSaved")}</p>
                 <Button type="button" size="lg" className="text-base" onClick={() => onOpenChange(false)}>
                   {t("signIn.done")}
                 </Button>

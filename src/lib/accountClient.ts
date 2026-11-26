@@ -1,12 +1,16 @@
 /** Browser calls for sign-in. Contacts and codes go only in POST bodies, never in a URL or in storage. */
 import {
+  consentResponseSchema,
   meResponseSchema,
   nudgeResponseSchema,
+  overviewResponseSchema,
   resumeResponseSchema,
   sendResponseSchema,
   verifyResponseSchema,
   type AccountUser,
+  type ConsentKey,
   type MeResponse,
+  type Overview,
   type NudgeResponse,
   type ResumeResponse,
 } from "@/lib/accountContract";
@@ -166,13 +170,16 @@ export async function askNudge(question: NudgeQuestion): Promise<NudgeResponse["
   }
 }
 
-/** True only when the server stored the quote. `keepalive` lets it finish while the page is being left. */
-export async function saveQuoteToAccount(quoteToken: string, keepalive = false): Promise<boolean> {
+export type SaveQuoteOutcome = "saved" | "consent_off" | "failed";
+
+/** "saved" only when the server stored the quote. `keepalive` lets it finish while the page is being left. */
+export async function saveQuoteToAccount(quoteToken: string, keepalive = false): Promise<SaveQuoteOutcome> {
   try {
     const res = await fetch("/api/account/quotes", { ...json({ quoteToken }), keepalive });
-    return res.ok;
+    if (res.ok) return "saved";
+    return res.status === 403 ? "consent_off" : "failed";
   } catch {
-    return false;
+    return "failed";
   }
 }
 
@@ -183,5 +190,59 @@ export async function fetchResume(): Promise<ResumeResponse | null> {
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
+  }
+}
+
+// ---- V3c: account page and Privacy Center ----
+
+export async function fetchOverview(): Promise<{ status: "ready"; overview: Overview } | { status: "signed_out" } | { status: "error" }> {
+  try {
+    const res = await fetch("/api/account/overview", { cache: "no-store" });
+    if (res.status === 401) return { status: "signed_out" };
+    const parsed = overviewResponseSchema.safeParse(await res.json());
+    return parsed.success ? { status: "ready", overview: parsed.data } : { status: "error" };
+  } catch {
+    return { status: "error" };
+  }
+}
+
+/** The consents now in force, or null if the change failed. */
+export async function changeConsent(purpose: ConsentKey, granted: boolean): Promise<Overview["consents"] | null> {
+  try {
+    const res = await fetch("/api/account/consents", json({ purpose, granted }));
+    const parsed = consentResponseSchema.safeParse(await res.json());
+    return parsed.success ? parsed.data.consents : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Fetches the export and hands it to the browser as a file. The data never goes into a URL. */
+export async function downloadMyData(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/account/export", json({}));
+    if (!res.ok) return false;
+    const url = URL.createObjectURL(await res.blob());
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "accel-sathi-my-data.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // Give the browser time to start reading the file before releasing it.
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteMyAccount(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/account/delete", json({ confirm: "DELETE" }));
+    if (res.ok) guest = undefined;
+    return res.ok;
+  } catch {
+    return false;
   }
 }

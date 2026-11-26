@@ -60,3 +60,42 @@ export const resumeResponseSchema = z.object({
 
 export type NudgeResponse = z.infer<typeof nudgeResponseSchema>;
 export type ResumeResponse = z.infer<typeof resumeResponseSchema>;
+
+// ---- V3c: account page and Privacy Center ----
+export const CONSENT_KEYS = ["save_progress", "notifications", "analytics", "marketing"] as const;
+export type ConsentKey = (typeof CONSENT_KEYS)[number];
+const consentStatesSchema = z.strictObject({ save_progress: z.boolean(), notifications: z.boolean(), analytics: z.boolean(), marketing: z.boolean() });
+
+export const consentRequestSchema = z.strictObject({ purpose: z.enum(CONSENT_KEYS), granted: z.boolean() });
+export const consentResponseSchema = z.strictObject({ ok: z.literal(true), consents: consentStatesSchema });
+export const exportRequestSchema = z.strictObject({});
+export const deleteRequestSchema = z.strictObject({ confirm: z.literal("DELETE") });
+
+export const overviewResponseSchema = z.strictObject({
+  ok: z.literal(true),
+  user: z.strictObject({ name: z.string(), contact: z.string() }),
+  consents: consentStatesSchema,
+  quotes: z.array(
+    z.strictObject({
+      id: z.string(),
+      monthlyTotalInr: z.number(),
+      savedOn: z.string(),
+      demo: z.boolean(),
+      expired: z.boolean(),
+      items: z.array(z.strictObject({ name: z.string(), qty: z.number() })),
+    })
+  ),
+  businessProfile: z
+    .strictObject({
+      segment: z.string().nullable(),
+      employees: z.number().nullable(),
+      sites: z.number().nullable(),
+      hasGstin: z.boolean(),
+      gstinStatus: z.string().nullable(),
+      // Masked only: a full GSTIN would fail this check.
+      gstinMasked: z.string().regex(/^\d{2}•{9}[0-9A-Z]{4}$/).nullable(),
+      demo: z.boolean(),
+    })
+    .nullable(),
+});
+export type Overview = z.infer<typeof overviewResponseSchema>;

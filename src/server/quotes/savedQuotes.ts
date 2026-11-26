@@ -1,13 +1,13 @@
 import "server-only";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { ADDON_SLOTS, addonCandidates } from "@/domain/bundle";
 import { getCatalogue, getProductById } from "@/server/data";
 import { bundleOutcomes } from "@/server/decisionTrace";
 import { issueQuoteToken, recomputeFromQuoteToken, SIGNED_PRICE_MODE } from "@/server/quoteIntegrity";
 import { QuoteTokenPayloadSchema, QuoteTokenProfileSchema, verifyQuoteToken } from "@/server/tokens";
-import * as s from "../db/schema";
+import { forUser } from "../account/forUser";
+import type * as s from "../db/schema";
 import type { AnyPgDb } from "../db/types";
 import { sealSavedQuote } from "./seal";
 
@@ -36,11 +36,8 @@ export async function saveQuote(db: AnyPgDb, userId: string, token: string, key?
 
   const monthlyTotalInr = result.quote.monthlyTotalInr;
   const quoteTokenHash = createHash("sha256").update(token).digest("hex");
-  const [existing] = await db
-    .select({ id: s.savedQuotes.id })
-    .from(s.savedQuotes)
-    .where(and(eq(s.savedQuotes.userId, userId), eq(s.savedQuotes.quoteTokenHash, quoteTokenHash)))
-    .limit(1);
+  const mine = forUser(db, userId);
+  const existing = await mine.quoteByTokenHash(quoteTokenHash);
   if (existing) return { ok: true, id: existing.id, monthlyTotalInr };
 
   const fields = {
@@ -53,13 +50,13 @@ export async function saveQuote(db: AnyPgDb, userId: string, token: string, key?
     contractMonths: result.quote.contractMonths,
     expiresAt: new Date(now.getTime() + SAVED_QUOTE_DAYS * DAY_MS),
   };
-  await db.insert(s.savedQuotes).values({ ...fields, userId, createdAt: now, seal: sealSavedQuote(fields, key) });
+  await mine.addQuote({ ...fields, createdAt: now, seal: sealSavedQuote(fields, key) });
   return { ok: true, id: fields.id, monthlyTotalInr };
 }
 
 /** The newest quote of this user that has not expired. */
 export async function latestQuote(db: AnyPgDb, userId: string, now = new Date()): Promise<Row | null> {
-  const rows = await db.select().from(s.savedQuotes).where(eq(s.savedQuotes.userId, userId)).orderBy(desc(s.savedQuotes.createdAt)).limit(10);
+  const rows = await forUser(db, userId).quotes(10);
   return rows.find((r) => !isExpired(r, now)) ?? null;
 }
 
@@ -89,11 +86,7 @@ function unsealed(row: Row, key?: Buffer) {
  * it return prices, with a fresh signed quote token. Returns null when this user has no such quote.
  */
 export async function openQuote(db: AnyPgDb, userId: string, quoteId: string, traceId: string, key?: Buffer, now = new Date()) {
-  const [row] = await db
-    .select()
-    .from(s.savedQuotes)
-    .where(and(eq(s.savedQuotes.id, quoteId), eq(s.savedQuotes.userId, userId)))
-    .limit(1);
+  const row = await forUser(db, userId).quote(quoteId);
   if (!row) return null;
 
   const refused = (genuine: boolean, reason: "TAMPERED" | "EXPIRED" | "PRICES_CHANGED") =>

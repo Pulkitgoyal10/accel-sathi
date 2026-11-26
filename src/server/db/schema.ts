@@ -391,5 +391,6 @@ export const auditLog = pgTable(
     hash: text("hash").notNull(),
     source: source(),
   },
-  (t) => [uniqueIndex("audit_log_hash_uq").on(t.hash), index("audit_log_at_idx").on(t.at)]
+  // One row per predecessor: two writers cannot fork the chain.
+  (t) => [uniqueIndex("audit_log_hash_uq").on(t.hash), uniqueIndex("audit_log_prev_hash_uq").on(t.prevHash), index("audit_log_at_idx").on(t.at)]
 );

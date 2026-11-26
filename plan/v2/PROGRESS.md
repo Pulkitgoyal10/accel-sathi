@@ -16,7 +16,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V2d | Header + nav redesign, mobile tab bar, compare tray, cmdk search | V2_products | V2c | normal | A | 1.5 | — | [x] 2026-11-26 |
 | V3a | Better Auth: anonymous session, email OTP + demo code, linking | V3_accounts | V1a | PLAN FIRST | A | 2 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `OTP_MODE`, `RESEND_API_KEY` (optional), `PII_ENC_KEY` | [x] 2026-11-26 |
 | V3b | Save nudges at the 5 moments + saved quotes + journey resume | V3_accounts | V3a | normal | A | 2 | — | [x] 2026-11-27 |
-| V3c | `/account` + Privacy Center (consents, export, delete) + IDOR/OTP/CSRF/PII tests | V3_accounts | V3b | PLAN FIRST | A | 2 | — | [ ] |
+| V3c | `/account` + Privacy Center (consents, export, delete) + IDOR/OTP/CSRF/PII tests | V3_accounts | V3b | PLAN FIRST | A | 2 | — | [x] 2026-11-27 |
 | V4a | Guest cart (Redis) → merge on sign-in; `/cart` bundle page | V4_commerce | V2c, V3a | normal | A | 1.5 | — | [ ] |
 | V4b | Checkout + `createOrder` transaction (recompute, idempotency UNIQUE, outbox) | V4_commerce | V4a | PLAN FIRST | A | 1.5 | — | [ ] |
 | V4c | Mock payments: adapter, `/pay/mock`, signed webhook, expiry, receipt | V4_commerce | V4b | PLAN FIRST | A | 2 | `PAYMENT_PROVIDER`, `MOCK_WEBHOOK_SECRET` | [ ] |

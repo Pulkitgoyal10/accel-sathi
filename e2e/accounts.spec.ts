@@ -85,7 +85,7 @@ test.describe("V3a: accounts", () => {
     await page.reload();
     await expect(page.getByTestId("save-progress")).toContainText("Signed in as Ramesh Kumar");
     await page.getByTestId("save-progress").getByRole("button", { name: "Sign out" }).click();
-    await expect(page.getByTestId("save-progress").getByRole("button", { name: "Save" })).toBeVisible();
+    await expect(page.getByTestId("save-progress").getByRole("button", { name: "Save", exact: true })).toBeVisible();
   });
 
   for (const [lang, label, save, guest] of [

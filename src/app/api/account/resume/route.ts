@@ -1,8 +1,7 @@
 import { type NextRequest } from "next/server";
-import { eq } from "drizzle-orm";
 import { getAuth, getAuthDb } from "@/server/auth/auth";
 import { hasConsent } from "@/server/auth/consent";
-import * as s from "@/server/db/schema";
+import { forUser } from "@/server/account/forUser";
 import { latestQuote } from "@/server/quotes/savedQuotes";
 import { jsonResponse } from "@/server/routeHandler";
 import { logSafe } from "@/server/logSafe";
@@ -21,12 +20,12 @@ export async function GET(request: NextRequest) {
     const db = getAuthDb();
     const userId = session.user.id;
     if (!(await hasConsent(db, userId, "save_progress"))) return empty(true);
-    const [journey] = await db.select({ step: s.journeyStates.step }).from(s.journeyStates).where(eq(s.journeyStates.userId, userId));
+    const journey = await forUser(db, userId).journey();
     const quote = await latestQuote(db, userId);
     return jsonResponse({
       ok: true,
       signedIn: true,
-      journey: journey ?? null,
+      journey: journey ? { step: journey.step } : null,
       quote: quote
         ? {
             id: quote.id,

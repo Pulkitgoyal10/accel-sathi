@@ -93,12 +93,11 @@ describe("phone tab bar", () => {
     expect(push).toHaveBeenCalledWith("/journey");
   });
 
-  it("Ask Sathi and Account say they are coming soon", () => {
+  it("Ask Sathi says it is coming soon; Account links to the account page", () => {
     renderBar();
     fireEvent.click(screen.getByRole("button", { name: "Ask Sathi" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("coming soon");
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
-    fireEvent.click(screen.getByRole("button", { name: "Account" }));
-    expect(screen.getByRole("dialog")).toHaveTextContent("Your account page is coming soon");
+    expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
   });
 });

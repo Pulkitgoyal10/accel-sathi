@@ -37,6 +37,17 @@ export function _resetNudgeCooldownsForTests(): void {
   memory.clear();
 }
 
+/** Forgets one user's cooldowns (account deletion, or saved progress switched off). */
+export async function clearNudgeCooldowns(userId: string): Promise<void> {
+  const prefix = keyOf(userId, "");
+  for (const key of [...memory.keys()]) if (key.startsWith(prefix)) memory.delete(key);
+  const redis = getRedis();
+  if (!redis) return;
+  // If the rules cannot be read, the keys still expire on their own cooldown.
+  const rules = await loadRules().catch(() => []);
+  if (rules.length > 0) await redis.del(...rules.map((r) => keyOf(userId, r.id)));
+}
+
 function memoryHas(key: string): boolean {
   const until = memory.get(key);
   if (until !== undefined && until <= Date.now()) memory.delete(key);

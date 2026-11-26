@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { Bookmark, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
@@ -15,6 +16,7 @@ import {
   signOut,
   type JourneySnapshot,
   type NudgeQuestion,
+  type SaveQuoteOutcome,
 } from "@/lib/accountClient";
 import type { AccountUser, MeResponse } from "@/lib/accountContract";
 import { isSheetNudge, NudgeSheet, type SheetNudgeId } from "./NudgeSheet";
@@ -48,7 +50,7 @@ export function SaveProgressCard({ snapshot, step, locked, quoteToken, addonChan
   const [used, setUsed] = useState(false);
   const [nudge, setNudge] = useState<SheetNudgeId | null>(null);
   const [savedToken, setSavedToken] = useState<string | undefined>();
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveProblem, setSaveProblem] = useState<Exclude<SaveQuoteOutcome, "saved"> | null>(null);
   const stepRef = useRef(step);
   stepRef.current = step;
   const signedIn = me?.signedIn === true;
@@ -100,9 +102,9 @@ export function SaveProgressCard({ snapshot, step, locked, quoteToken, addonChan
   }, [signedIn, locked, step, snapshot]);
 
   const saveQuote = useCallback(async (token: string, keepalive = false) => {
-    const ok = await saveQuoteToAccount(token, keepalive);
-    if (ok) setSavedToken(token);
-    return ok;
+    const outcome = await saveQuoteToAccount(token, keepalive);
+    if (outcome === "saved") setSavedToken(token);
+    return outcome;
   }, []);
 
   // Leaving the page with a price on screen: a signed-in visitor finds it waiting next time.
@@ -136,8 +138,9 @@ export function SaveProgressCard({ snapshot, step, locked, quoteToken, addonChan
 
   async function saveNow() {
     if (!quoteToken) return;
-    setSaveFailed(false);
-    if (!(await saveQuote(quoteToken))) setSaveFailed(true);
+    setSaveProblem(null);
+    const outcome = await saveQuote(quoteToken);
+    if (outcome !== "saved") setSaveProblem(outcome);
   }
 
   async function leave() {
@@ -178,9 +181,17 @@ export function SaveProgressCard({ snapshot, step, locked, quoteToken, addonChan
                   </Button>
                 )
               )}
-              {saveFailed && (
+              {saveProblem === "failed" && (
                 <p role="alert" className="w-full text-sm text-[var(--color-danger)]">
                   {t("signIn.quoteSaveFailed")}
+                </p>
+              )}
+              {saveProblem === "consent_off" && (
+                <p role="alert" className="w-full text-sm text-[var(--color-ink)]">
+                  {t("account.savingOff")}{" "}
+                  <Link href="/account/privacy" className="font-semibold underline">
+                    {t("account.privacyLink")}
+                  </Link>
                 </p>
               )}
             </>

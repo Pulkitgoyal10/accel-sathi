@@ -1685,3 +1685,69 @@ Header, phone tab bar, compare tray and page, and the search window. `products.c
 | signIn.saveQuote | Save quote | कोट सेव करें | ਕੋਟ ਸੇਵ ਕਰੋ |
 | signIn.quoteSaved | Quote saved to your account. | कोट आपके खाते में सेव हो गया। | ਕੋਟ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ। |
 | signIn.quoteSaveFailed | This quote could not be saved. Get a fresh quote and try again. | यह कोट सेव नहीं हो सका। नया कोट लेकर फिर कोशिश करें। | ਇਹ ਕੋਟ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਨਵਾਂ ਕੋਟ ਲੈ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+
+
+## V3c: account page and Privacy Center (needs human review)
+
+Removed: tabbar.accountSoon.
+
+| Key | English | Hindi | Punjabi |
+|---|---|---|---|
+| account.title | Your account | आपका खाता | ਤੁਹਾਡਾ ਖਾਤਾ |
+| account.loading | Loading your account… | आपका खाता खुल रहा है… | ਤੁਹਾਡਾ ਖਾਤਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ… |
+| account.loadError | Your account could not be loaded just now. | आपका खाता अभी नहीं खुल सका। | ਤੁਹਾਡਾ ਖਾਤਾ ਹੁਣੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ। |
+| account.retry | Try again | फिर कोशिश करें | ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ |
+| account.signInTitle | Sign in to see your account | अपना खाता देखने के लिए साइन इन करें | ਆਪਣਾ ਖਾਤਾ ਦੇਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ |
+| account.signInBody | Your saved quotes, consents, data download and account deletion are here. You can keep using the app as a guest. | आपके सेव किए कोट, सहमतियाँ, डेटा डाउनलोड और खाता हटाना यहाँ है। आप मेहमान के रूप में ऐप चलाते रह सकते हैं। | ਤੁਹਾਡੇ ਸੇਵ ਕੀਤੇ ਕੋਟ, ਸਹਿਮਤੀਆਂ, ਡੇਟਾ ਡਾਊਨਲੋਡ ਅਤੇ ਖਾਤਾ ਹਟਾਉਣਾ ਇੱਥੇ ਹੈ। ਤੁਸੀਂ ਮਹਿਮਾਨ ਵਜੋਂ ਐਪ ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ। |
+| account.signInButton | Sign in | साइन इन करें | ਸਾਈਨ ਇਨ ਕਰੋ |
+| account.signedInDone | Your account is ready. | आपका खाता तैयार है। | ਤੁਹਾਡਾ ਖਾਤਾ ਤਿਆਰ ਹੈ। |
+| account.quotesTitle | My quotes | मेरे कोट | ਮੇਰੇ ਕੋਟ |
+| account.quotesEmpty | No saved quotes to show. | दिखाने के लिए कोई सेव किया कोट नहीं है। | ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਸੇਵ ਕੀਤਾ ਕੋਟ ਨਹੀਂ ਹੈ। |
+| account.quoteExpired | This saved quote has expired. | इस सेव किए कोट की अवधि खत्म हो गई है। | ਇਸ ਸੇਵ ਕੀਤੇ ਕੋਟ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ ਹੈ। |
+| account.savingOff | Saved progress is switched off, so quotes are not kept. | प्रगति सेव करना बंद है, इसलिए कोट नहीं रखे जाते। | ਤਰੱਕੀ ਸੇਵ ਕਰਨਾ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਕੋਟ ਨਹੀਂ ਰੱਖੇ ਜਾਂਦੇ। |
+| account.ordersTitle | My orders | मेरे ऑर्डर | ਮੇਰੇ ਆਰਡਰ |
+| account.ordersSoon | Your orders will appear here once checkout is added. | चेकआउट जुड़ने के बाद आपके ऑर्डर यहाँ दिखेंगे। | ਚੈੱਕਆਊਟ ਜੁੜਨ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਆਰਡਰ ਇੱਥੇ ਦਿਖਣਗੇ। |
+| account.notificationsTitle | Notifications | सूचनाएँ | ਸੂਚਨਾਵਾਂ |
+| account.notificationsSoon | Your notifications will appear here in a later update. | आपकी सूचनाएँ आगे के अपडेट में यहाँ दिखेंगी। | ਤੁਹਾਡੀਆਂ ਸੂਚਨਾਵਾਂ ਅਗਲੇ ਅਪਡੇਟ ਵਿੱਚ ਇੱਥੇ ਦਿਖਣਗੀਆਂ। |
+| account.profileTitle | Business profile | व्यवसाय प्रोफ़ाइल | ਕਾਰੋਬਾਰ ਪ੍ਰੋਫ਼ਾਈਲ |
+| account.profileEmpty | No business profile is saved. | कोई व्यवसाय प्रोफ़ाइल सेव नहीं है। | ਕੋਈ ਕਾਰੋਬਾਰ ਪ੍ਰੋਫ਼ਾਈਲ ਸੇਵ ਨਹੀਂ ਹੈ। |
+| account.profileType | Business type | व्यवसाय का प्रकार | ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ |
+| account.profilePeople | People | लोग | ਲੋਕ |
+| account.profileSites | Locations | स्थान | ਥਾਵਾਂ |
+| account.profileNoGstin | No GSTIN | GSTIN नहीं है | GSTIN ਨਹੀਂ ਹੈ |
+| account.privacyLink | Privacy Center | प्राइवेसी सेंटर | ਪ੍ਰਾਈਵੇਸੀ ਸੈਂਟਰ |
+| account.privacyTitle | Privacy Center | प्राइवेसी सेंटर | ਪ੍ਰਾਈਵੇਸੀ ਸੈਂਟਰ |
+| account.backToAccount | Back to your account | अपने खाते पर लौटें | ਆਪਣੇ ਖਾਤੇ 'ਤੇ ਵਾਪਸ ਜਾਓ |
+| account.consentTitle | What you agree to | आपकी सहमतियाँ | ਤੁਹਾਡੀਆਂ ਸਹਿਮਤੀਆਂ |
+| account.consentIntro | Every change is recorded with its date. You can change your mind at any time. | हर बदलाव तारीख के साथ दर्ज होता है। आप कभी भी अपना फ़ैसला बदल सकते हैं। | ਹਰ ਬਦਲਾਅ ਤਾਰੀਖ ਨਾਲ ਦਰਜ ਹੁੰਦਾ ਹੈ। ਤੁਸੀਂ ਕਦੇ ਵੀ ਆਪਣਾ ਫ਼ੈਸਲਾ ਬਦਲ ਸਕਦੇ ਹੋ। |
+| account.consent_save_progress | Save my progress | मेरी प्रगति सेव करें | ਮੇਰੀ ਤਰੱਕੀ ਸੇਵ ਕਰੋ |
+| account.consent_save_progress_help | Keeps your quotes and journey step so you can continue later. | आपके कोट और यात्रा का चरण रखता है, ताकि आप बाद में आगे बढ़ सकें। | ਤੁਹਾਡੇ ਕੋਟ ਅਤੇ ਸਫ਼ਰ ਦਾ ਕਦਮ ਰੱਖਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਅੱਗੇ ਵਧ ਸਕੋ। |
+| account.consent_notifications | Send me notifications | मुझे सूचनाएँ भेजें | ਮੈਨੂੰ ਸੂਚਨਾਵਾਂ ਭੇਜੋ |
+| account.consent_notifications_help | Lets future updates send order and install messages. None are sent yet. | आगे के अपडेट ऑर्डर और इंस्टॉल के संदेश भेज सकेंगे। अभी कोई संदेश नहीं भेजा जाता। | ਅਗਲੇ ਅਪਡੇਟ ਆਰਡਰ ਅਤੇ ਇੰਸਟਾਲ ਦੇ ਸੁਨੇਹੇ ਭੇਜ ਸਕਣਗੇ। ਹਾਲੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। |
+| account.consent_analytics | Usage analytics | उपयोग विश्लेषण | ਵਰਤੋਂ ਵਿਸ਼ਲੇਸ਼ਣ |
+| account.consent_analytics_help | Lets future updates record which steps you use, linked to your account. Nothing is recorded yet. | आगे के अपडेट आपके खाते से जोड़कर दर्ज कर सकेंगे कि आप कौन से चरण इस्तेमाल करते हैं। अभी कुछ दर्ज नहीं होता। | ਅਗਲੇ ਅਪਡੇਟ ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਜੋੜ ਕੇ ਦਰਜ ਕਰ ਸਕਣਗੇ ਕਿ ਤੁਸੀਂ ਕਿਹੜੇ ਕਦਮ ਵਰਤਦੇ ਹੋ। ਹਾਲੇ ਕੁਝ ਦਰਜ ਨਹੀਂ ਹੁੰਦਾ। |
+| account.consent_marketing | Offers and marketing | ऑफ़र और मार्केटिंग | ਆਫ਼ਰ ਅਤੇ ਮਾਰਕੀਟਿੰਗ |
+| account.consent_marketing_help | Lets us contact you about offers. None are sent in this demo. | हम ऑफ़र के बारे में आपसे संपर्क कर सकते हैं। इस डेमो में कोई ऑफ़र नहीं भेजा जाता। | ਅਸੀਂ ਆਫ਼ਰਾਂ ਬਾਰੇ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹਾਂ। ਇਸ ਡੈਮੋ ਵਿੱਚ ਕੋਈ ਆਫ਼ਰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ। |
+| account.offTitle | Switch off “{name}”? | “{name}” बंद करें? | “{name}” ਬੰਦ ਕਰੀਏ? |
+| account.off_save_progress | Your saved quotes, saved journey and cart on this account are deleted now. This cannot be undone. Your account stays until you delete it. | इस खाते के सेव किए कोट, सेव की गई यात्रा और कार्ट अभी हटा दिए जाएँगे। इसे वापस नहीं लाया जा सकता। खाता हटाने तक आपका खाता बना रहेगा। | ਇਸ ਖਾਤੇ ਦੇ ਸੇਵ ਕੀਤੇ ਕੋਟ, ਸੇਵ ਕੀਤਾ ਸਫ਼ਰ ਅਤੇ ਕਾਰਟ ਹੁਣੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਂਦਾ ਜਾ ਸਕਦਾ। ਖਾਤਾ ਹਟਾਉਣ ਤੱਕ ਤੁਹਾਡਾ ਖਾਤਾ ਬਣਿਆ ਰਹੇਗਾ। |
+| account.off_notifications | Any push sign-ups on this account are deleted now. | इस खाते के पुश साइन-अप अभी हटा दिए जाएँगे। | ਇਸ ਖਾਤੇ ਦੇ ਪੁਸ਼ ਸਾਈਨ-ਅੱਪ ਹੁਣੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ। |
+| account.off_analytics | Usage events linked to your account are deleted now. This cannot be undone. | आपके खाते से जुड़े उपयोग के रिकॉर्ड अभी हटा दिए जाएँगे। इसे वापस नहीं लाया जा सकता। | ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਜੁੜੇ ਵਰਤੋਂ ਦੇ ਰਿਕਾਰਡ ਹੁਣੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਂਦਾ ਜਾ ਸਕਦਾ। |
+| account.offConfirm | Switch off and delete | बंद करें और हटाएँ | ਬੰਦ ਕਰੋ ਅਤੇ ਮਿਟਾਓ |
+| account.keepOn | Keep it on | चालू रखें | ਚਾਲੂ ਰੱਖੋ |
+| account.exportTitle | Download my data | मेरा डेटा डाउनलोड करें | ਮੇਰਾ ਡੇਟਾ ਡਾਊਨਲੋਡ ਕਰੋ |
+| account.exportBody | A JSON file of everything held about your account. GSTIN and document fields stay masked, as stored. | आपके खाते के बारे में रखी हर जानकारी की JSON फ़ाइल। GSTIN और दस्तावेज़ की जानकारी वैसी ही छिपी रहती है जैसी स्टोर है। | ਤੁਹਾਡੇ ਖਾਤੇ ਬਾਰੇ ਰੱਖੀ ਹਰ ਜਾਣਕਾਰੀ ਦੀ JSON ਫ਼ਾਈਲ। GSTIN ਅਤੇ ਦਸਤਾਵੇਜ਼ ਦੀ ਜਾਣਕਾਰੀ ਉਸੇ ਤਰ੍ਹਾਂ ਲੁਕੀ ਰਹਿੰਦੀ ਹੈ ਜਿਵੇਂ ਸਟੋਰ ਹੈ। |
+| account.exportButton | Download my data | मेरा डेटा डाउनलोड करें | ਮੇਰਾ ਡੇਟਾ ਡਾਊਨਲੋਡ ਕਰੋ |
+| account.exportDone | Your file is ready in your downloads. | आपकी फ़ाइल डाउनलोड में तैयार है। | ਤੁਹਾਡੀ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਵਿੱਚ ਤਿਆਰ ਹੈ। |
+| account.deleteTitle | Delete my account | मेरा खाता हटाएँ | ਮੇਰਾ ਖਾਤਾ ਹਟਾਓ |
+| account.deleteBody | Removes your account and everything stored with it, including quotes and orders. | आपका खाता और उसके साथ रखा सब कुछ हटाता है, कोट और ऑर्डर भी। | ਤੁਹਾਡਾ ਖਾਤਾ ਅਤੇ ਉਸ ਨਾਲ ਰੱਖਿਆ ਸਭ ਕੁਝ ਹਟਾਉਂਦਾ ਹੈ, ਕੋਟ ਅਤੇ ਆਰਡਰ ਵੀ। |
+| account.deleteButton | Delete my account | मेरा खाता हटाएँ | ਮੇਰਾ ਖਾਤਾ ਹਟਾਓ |
+| account.deleteConfirmTitle | Delete your account for good? | अपना खाता हमेशा के लिए हटाएँ? | ਆਪਣਾ ਖਾਤਾ ਹਮੇਸ਼ਾ ਲਈ ਹਟਾਈਏ? |
+| account.deleteConfirmBody | Your account, quotes, orders, notifications and consents are deleted now. This cannot be undone. Download your data first if you want a copy. | आपका खाता, कोट, ऑर्डर, सूचनाएँ और सहमतियाँ अभी हटा दी जाएँगी। इसे वापस नहीं लाया जा सकता। कॉपी चाहिए तो पहले अपना डेटा डाउनलोड करें। | ਤੁਹਾਡਾ ਖਾਤਾ, ਕੋਟ, ਆਰਡਰ, ਸੂਚਨਾਵਾਂ ਅਤੇ ਸਹਿਮਤੀਆਂ ਹੁਣੇ ਮਿਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ। ਇਸ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਂਦਾ ਜਾ ਸਕਦਾ। ਕਾਪੀ ਚਾਹੀਦੀ ਹੈ ਤਾਂ ਪਹਿਲਾਂ ਆਪਣਾ ਡੇਟਾ ਡਾਊਨਲੋਡ ਕਰੋ। |
+| account.deleteConfirm | Yes, delete everything | हाँ, सब कुछ हटाएँ | ਹਾਂ, ਸਭ ਕੁਝ ਮਿਟਾਓ |
+| account.deleteCancel | Keep my account | मेरा खाता रखें | ਮੇਰਾ ਖਾਤਾ ਰੱਖੋ |
+| account.deletedTitle | Your account is deleted | आपका खाता हटा दिया गया है | ਤੁਹਾਡਾ ਖਾਤਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ |
+| account.deletedBody | You are signed out. A record that a deletion happened is kept, with nothing that identifies you. | आप साइन आउट हो गए हैं। खाता हटाए जाने का एक रिकॉर्ड रखा जाता है, जिसमें आपकी पहचान की कोई जानकारी नहीं है। | ਤੁਸੀਂ ਸਾਈਨ ਆਊਟ ਹੋ ਗਏ ਹੋ। ਖਾਤਾ ਹਟਾਏ ਜਾਣ ਦਾ ਇੱਕ ਰਿਕਾਰਡ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਤੁਹਾਡੀ ਪਛਾਣ ਦੀ ਕੋਈ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੈ। |
+| account.goHome | Go to the home page | होम पेज पर जाएँ | ਹੋਮ ਪੇਜ 'ਤੇ ਜਾਓ |
+| account.error_consent | The change was not saved. Try again. | बदलाव सेव नहीं हुआ। फिर कोशिश करें। | ਬਦਲਾਅ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| account.error_export | The download failed. Wait a minute and try again. | डाउनलोड नहीं हो सका। एक मिनट रुककर फिर कोशिश करें। | ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |
+| account.error_delete | The account was not fully deleted. Try again to finish. | खाता पूरी तरह नहीं हटा। पूरा करने के लिए फिर कोशिश करें। | ਖਾਤਾ ਪੂਰੀ ਤਰ੍ਹਾਂ ਨਹੀਂ ਹਟਿਆ। ਪੂਰਾ ਕਰਨ ਲਈ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। |

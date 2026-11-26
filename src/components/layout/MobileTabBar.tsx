@@ -13,7 +13,7 @@ import { beginPriceJourney } from "@/lib/journeyStorage";
 import { isActivePath } from "@/lib/navLinks";
 import { useKeyboardOpen } from "./useKeyboardOpen";
 
-type Panel = "ask" | "cart" | "account" | null;
+type Panel = "ask" | "cart" | null;
 
 const item =
   "relative flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-semibold leading-tight";
@@ -91,10 +91,14 @@ export function MobileTabBar() {
             </button>
           </li>
           <li>
-            <button type="button" className={`${item} ${tone(false)} w-full`} onClick={() => setPanel("account")}>
+            <Link
+              href="/account"
+              aria-current={pathname.startsWith("/account") ? "page" : undefined}
+              className={`${item} ${tone(pathname.startsWith("/account"))}`}
+            >
               <UserRound className="h-5 w-5" aria-hidden="true" />
               <span className="max-w-full truncate">{t("tabbar.account")}</span>
-            </button>
+            </Link>
           </li>
         </ul>
       </nav>
@@ -138,8 +142,8 @@ export function MobileTabBar() {
             )}
           </SheetContent>
         ) : (
-          <SheetContent side="bottom" title={t(panel === "account" ? "tabbar.account" : "tabbar.ask")} closeLabel={t("tabbar.close")}>
-            <p className="text-sm text-[var(--color-muted)]">{t(panel === "account" ? "tabbar.accountSoon" : "tabbar.askSoon")}</p>
+          <SheetContent side="bottom" title={t("tabbar.ask")} closeLabel={t("tabbar.close")}>
+            <p className="text-sm text-[var(--color-muted)]">{t("tabbar.askSoon")}</p>
           </SheetContent>
         )}
       </Sheet>

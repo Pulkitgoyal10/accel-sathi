@@ -153,7 +153,8 @@ test.describe("V3b: nudges, saved quotes, resume", () => {
     await expect(page.getByTestId("monthly-total")).toHaveText(total);
 
     await page.getByTestId("save-progress").getByRole("button", { name: "Sign out" }).click();
-    await expect(page.getByTestId("save-progress").getByRole("button", { name: "Save" })).toBeVisible();
+    // Exact: the signed-in card has a "Save quote" button, which must not count as signed out.
+    await expect(page.getByTestId("save-progress").getByRole("button", { name: "Save", exact: true })).toBeVisible();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.waitForLoadState("networkidle");

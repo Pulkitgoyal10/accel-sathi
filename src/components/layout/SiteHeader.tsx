@@ -90,13 +90,20 @@ export function SiteHeader() {
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
           <LanguageSwitch className="hidden md:flex" />
-          {/* Placeholders: notifications arrive in V5b, accounts in V3. */}
+          {/* Placeholder: notifications arrive in V5b. */}
           <button type="button" disabled className={cn(iconButton, "hidden opacity-50 sm:inline-flex")} aria-label={soon(t("header.notifications"))} title={soon(t("header.notifications"))} data-testid="header-bell">
             <Bell className="h-5 w-5" aria-hidden="true" />
           </button>
-          <button type="button" disabled className={cn(iconButton, "hidden opacity-50 sm:inline-flex")} aria-label={soon(t("header.account"))} title={soon(t("header.account"))} data-testid="header-account">
+          <Link
+            href="/account"
+            className={cn(iconButton, "hidden sm:inline-flex")}
+            aria-label={t("header.account")}
+            title={t("header.account")}
+            aria-current={pathname?.startsWith("/account") ? "page" : undefined}
+            data-testid="header-account"
+          >
             <UserRound className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Link>
           <JourneyOverflowMenu />
 
           <button
