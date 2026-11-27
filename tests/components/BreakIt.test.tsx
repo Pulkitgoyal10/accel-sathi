@@ -95,7 +95,7 @@ function renderPanel() {
   );
 }
 
-async function runCard(id: "a1" | "a2" | "a3" | "a4") {
+async function runCard(id: "a1" | "a2" | "a3" | "a4" | "a5" | "a6") {
   // Wait for the one page-load baseline call, so it is never confused with an attack call.
   await waitFor(() => expect(calls.some((c) => c.url === "/api/advisor")).toBe(true));
   fireEvent.click(screen.getByTestId(`run-${id}`));
@@ -113,10 +113,10 @@ afterEach(() => {
 // ── Tests ────────────────────────────────────────────────────────────────────
 
 describe("/break-it panel (R7)", () => {
-  it("renders four cards with goal, Run button, defence IDs and test file; nothing auto-runs but the baseline", async () => {
+  it("renders six cards with goal, Run button, defence IDs and test file; nothing auto-runs but the baseline", async () => {
     serve();
     renderPanel();
-    for (const id of ["a1", "a2", "a3", "a4"]) {
+    for (const id of ["a1", "a2", "a3", "a4", "a5", "a6"]) {
       const card = screen.getByTestId(`attack-${id}`);
       expect(within(card).getByRole("button", { name: /Run/ })).toBeEnabled();
       expect(within(card).getByTestId("attack-defence").textContent).toMatch(/tests\//);
@@ -309,5 +309,53 @@ describe("break-it verdict rules (pure)", () => {
     expect(judgeA4([170, 165, 172]).verdict).toBe("blocked");
     expect(judgeA4([170, 165, 240]).verdict).toBe("unexpected");
     expect(judgeA4([140, 145, 149]).verdict).toBe("unexpected");
+  });
+});
+
+describe("/break-it A5 and A6 cards (V10b)", () => {
+  const hidden: Handler = () => ({ status: 404, json: { ok: false, code: "NOT_FOUND" } });
+  const idor = { "/api/account/orders/ord_00007": hidden, "/api/account/orders/ord_99999999": hidden, "/api/orders/ord_00007/receipt": hidden };
+  const tally = { captures: 1, paidEvents: 1, status: "LIVE" };
+  const replay = (after = tally): Record<string, Handler> => ({
+    "/api/payments/webhook": () => ({ status: 400, json: { ok: false, code: "INVALID_SIGNATURE" } }),
+    "/api/break-it/replay-webhook": () => ({
+      status: 200,
+      json: { ok: true, first: { status: 200, outcome: "applied" }, replay: { status: 200, outcome: "duplicate" }, before: tally, after },
+    }),
+  });
+
+  it("A5 is Blocked when both IDs are hidden alike, and Unexpected when the order is served", async () => {
+    serve(idor);
+    renderPanel();
+    const { pill, card } = await runCard("a5");
+    expect(pill.dataset.verdict).toBe("blocked");
+    expect(card).toHaveTextContent("Nothing was served");
+    expect(card.textContent).not.toContain("breakIt.");
+  });
+
+  it("A5 turns red when the order is served", async () => {
+    serve({ ...idor, "/api/account/orders/ord_00007": () => ({ status: 200, json: { ok: true } }) });
+    renderPanel();
+    expect((await runCard("a5")).pill.dataset.verdict).toBe("unexpected");
+  });
+
+  it("A6 is Blocked when the replay is ignored and captures stay the same", async () => {
+    serve(replay());
+    renderPanel();
+    const { pill, card } = await runCard("a6");
+    expect(pill.dataset.verdict).toBe("blocked");
+    expect(within(card).getByTestId("a6-tally")).toHaveTextContent("1 before, 1 after");
+    // No raw translation key may reach the screen.
+    expect(card.textContent).not.toContain("breakIt.");
+  });
+
+  it("A6 turns red on a second capture, and Could not run when the server cannot play it", async () => {
+    serve(replay({ ...tally, captures: 2 }));
+    const first = renderPanel();
+    expect((await runCard("a6")).pill.dataset.verdict).toBe("unexpected");
+    first.unmount();
+    serve({ ...replay(), "/api/break-it/replay-webhook": () => ({ status: 503, json: { ok: false, code: "UNAVAILABLE" } }) });
+    renderPanel();
+    expect((await runCard("a6")).pill.dataset.verdict).toBe("error");
   });
 });

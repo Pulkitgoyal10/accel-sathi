@@ -35,8 +35,8 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V9b | 3D hero (R3F) with fallbacks + budget | V9_3d_motion | V9a | normal | A | 2 | — | [x] 2026-11-27 |
 | V9c | 3D product viewer (procedural models) + studio renders | V9_3d_motion | V9b, V2c | normal | A | 2 | — | [x] 2026-11-27 |
 | V9d | 3D / animated order tracker | V9_3d_motion | V9c, V5a | normal | C | 1.5 | — | [x] 2026-11-27 |
-| V10a | Console on real data (orders, payments, handoffs, demand) | V10_console_whatsapp_trust | V7b | normal | C | 1.5 | — | [ ] |
-| V10b | WhatsApp parity (agent + checkout) + Trust upgrades + 2 new break-it attacks | V10_console_whatsapp_trust | V10a, V6c | normal | C | 2.5 | — | [ ] |
+| V10a | Console on real data (orders, payments, handoffs, demand) | V10_console_whatsapp_trust | V7b | normal | C | 1.5 | — | [x] 2026-11-27 |
+| V10b | WhatsApp parity (agent + checkout) + Trust upgrades + 2 new break-it attacks | V10_console_whatsapp_trust | V10a, V6c | normal | C | 2.5 | — | [x] 2026-11-27 |
 | V11 | Scale proof: k6 load test + cache metrics + capacity sheet | V11_scale | V4c, V6c | normal | A | 3 | You: install k6 | [ ] |
 | V12 | Security pass v2: red-team new surfaces, fix, docs | V12_security | V3c, V4c, V6d | PLAN FIRST | A | 3 | — | [ ] |
 | VFINAL | Gate, phone run, docs, merge v2 → main, deploy, tag v2-demo | VFINAL_release | all in your cut line | PLAN FIRST | A | 3 | You: phone test + "go" | [ ] |

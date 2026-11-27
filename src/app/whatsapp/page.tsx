@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { AgentShopChat } from "@/components/whatsapp/AgentShopChat";
 import Image from "next/image";
 import {
   Send,
@@ -74,7 +75,7 @@ interface ChatMessage {
   payload?: ChatPayload;
 }
 
-export default function WhatsAppPage() {
+function GuidedChat() {
   const { locale, setLocale } = useLocale();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState<string>("");
@@ -983,5 +984,37 @@ export default function WhatsAppPage() {
         </form>
       </div>
     </div>
+  );
+}
+/** The scripted guided demo, or (V10b) the Ask Sathi agent in a chat skin that ends in a paid test order. */
+export default function WhatsAppPage() {
+  const { t } = useLocale();
+  const [mode, setMode] = useState<"guided" | "shop">("guided");
+  return (
+    <>
+      <div className="mx-auto flex max-w-md gap-2 px-3 pt-3" role="group">
+        {(["guided", "shop"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={mode === m}
+            onClick={() => setMode(m)}
+            data-testid={`wa-mode-${m}`}
+            className={`min-h-[44px] flex-1 rounded-full border px-3 text-sm font-semibold ${
+              mode === m ? "border-[#075E54] bg-[#075E54] text-white" : "border-[var(--color-border)] bg-white"
+            }`}
+          >
+            {t(`waShop.${m}`)}
+          </button>
+        ))}
+      </div>
+      {mode === "guided" ? (
+        <GuidedChat />
+      ) : (
+        <div className="px-3 py-3">
+          <AgentShopChat />
+        </div>
+      )}
+    </>
   );
 }

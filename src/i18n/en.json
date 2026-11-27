@@ -468,7 +468,7 @@
   },
   "breakIt": {
     "title": "Try to break it",
-    "intro": "Four attacks a tamperer would try. Each Run sends one fixed request to this same live server and shows exactly what it answered. Nothing is stored.",
+    "intro": "Six attacks a tamperer would try. Each Run sends one fixed request to this same live server and shows exactly what it answered. Nothing is stored.",
     "simulatedTag": "Simulated attacker",
     "run": "Run",
     "runAgain": "Run again",
@@ -517,7 +517,22 @@
     "footer": "Every Run calls the real API. No attack here can place an order, and nothing is sent to the console.",
     "trustLink": "How the trust model works →",
     "trustCtaTitle": "Don't take our word for it",
-    "trustCta": "Try to break it yourself: four live attacks →"
+    "trustCta": "Try to break it yourself: six live attacks →",
+    "a5Title": "A5 · Read someone else's order",
+    "a5Goal": "Ask for another person's demo order and its receipt by ID.",
+    "a5Note": "The order must stay hidden, and a real ID must get the same answer as a made-up one. As a guest you are asked to sign in for both.",
+    "a6Title": "A6 · Replay a payment webhook",
+    "a6Goal": "Fake a payment message, then deliver one correctly signed message twice.",
+    "a6Note": "Your browser cannot sign a message, so the server signs the replayed one for a demo order that is already paid. No money moves. The webhook log keeps that one test event.",
+    "a6Tally": "Captured payments on that order: {before} before, {after} after. Second delivery: {outcome}.",
+    "step_otherOrder": "Another person's order",
+    "step_madeUpOrder": "A made-up order ID",
+    "step_otherReceipt": "The other order's receipt",
+    "step_forgedWebhook": "Message with a forged signature",
+    "step_firstDelivery": "Signed message, first delivery",
+    "step_replay": "The same message again",
+    "a5Held": "Nothing was served, and the real order got the same answer as a made-up one.",
+    "a6Held": "The forged message was refused, and the repeat was ignored: nothing was captured again."
   },
   "journeyNav": {
     "back": "Go back",
@@ -1341,5 +1356,102 @@
     "moreWhatsapp": "WhatsApp-style chat (Simulated)",
     "moreImpact": "Business case and impact",
     "moreConsole": "Operations console"
+  },
+  "ops": {
+    "tab": {
+      "review": "Review queue",
+      "handoffs": "Hand-offs",
+      "orders": "Orders",
+      "payments": "Payments",
+      "demand": "Demand"
+    },
+    "kpi": {
+      "openHandoffs": "Open hand-offs",
+      "claimedHandoffs": "Claimed hand-offs",
+      "orders": "Orders",
+      "stuckPending": "Stuck unpaid orders",
+      "failedPayments": "Failed payments",
+      "reviewCases": "KYC cases to review"
+    },
+    "kpiNote": "Counts from this database, demo data included. Refreshed at most every 60 seconds, and after an action.",
+    "demo": "Demo data",
+    "live": "Live",
+    "empty": "Nothing here right now.",
+    "error": "The operations data could not be loaded.",
+    "actionFailed": "That action was not applied. The list is up to date now.",
+    "handoff": {
+      "OPEN": "Open",
+      "CLAIMED": "Claimed"
+    },
+    "claim": "Claim",
+    "resolve": "Mark resolved",
+    "filterStatus": "Status",
+    "filterSegment": "Business type",
+    "all": "All",
+    "stuck": "Unpaid for over 15 minutes",
+    "paymentsNote": "Mock payments only; no real money. A retry link is an in-app notice, sent once per order.",
+    "sendRetry": "Send retry link",
+    "retrySent": "Retry link sent",
+    "popularity": "Most ordered products"
+  },
+  "trustMap": {
+    "title": "Data map: what lives where",
+    "what": "What is there",
+    "keep": "How long",
+    "protect": "Protection",
+    "browser": {
+      "name": "Your browser",
+      "what": "Journey answers, the Ask Sathi chat, signed price, consent and order tokens; session and guest-cart cookies.",
+      "keep": "Tab data until the tab closes. Guest-cart cookie up to 7 days.",
+      "protect": "Stays on your device. Tokens are signed, so edits are rejected."
+    },
+    "redis": {
+      "name": "Redis (cache and limits only)",
+      "what": "Guest cart (product IDs only), request limits, duplicate-order guard, cached explanations, anonymous order counts.",
+      "keep": "Expires by itself: cart 7 days, order guard 2 hours, explanations 24 hours, order counts up to 7 days.",
+      "protect": "Never the record of anything. No names or contact details."
+    },
+    "postgres": {
+      "name": "Postgres (system of record)",
+      "what": "Accounts, the consent ledger, saved quotes, orders and mock payments, KYC results as rule codes, notices, the audit log.",
+      "keep": "Until you delete your account. Idle guest accounts are removed after 30 days.",
+      "protect": "Email and phone encrypted, with a separate keyed hash for lookup. GSTIN masked plus a hash. No card or UPI details."
+    },
+    "mongo": {
+      "name": "MongoDB (documents and content)",
+      "what": "Product content, message templates, and fields read from KYC documents.",
+      "keep": "Extracted fields expire after 30 days. Content stays.",
+      "protect": "Document images are never stored."
+    },
+    "consent": "Consent model: a stored purpose has an entry in the consent ledger (what, why, when, which version, withdrawn or not). One exception: a guest cart keeps product IDs for 7 days without an entry.",
+    "privacy": "Privacy Center: export or delete",
+    "verify": "Verify a price",
+    "breakIt": "Try to break it"
+  },
+  "waShop": {
+    "guided": "Guided demo",
+    "shop": "Ask Sathi and pay",
+    "tag": "Simulated chat: not the Meta WhatsApp API. No real money.",
+    "hello": "Namaste! Tell me what your business needs. I explain; fixed rules set the price.",
+    "example": "Suggest a plan for my grocery shop",
+    "input": "Type a message",
+    "send": "Send",
+    "saveIntro": "To save this price and order it, sign in with a demo email.",
+    "email": "Demo email (made up for you)",
+    "agree": "I agree that this account saves my quote and order.",
+    "save": "Save with demo code",
+    "code": "Demo code used: {code}",
+    "noDemoCode": "Demo codes are off here. Sign in from the Account page, then try again.",
+    "quoteTitle": "Your price (from the rules)",
+    "monthly": "Monthly {amount}, one-time setup {setup}",
+    "saved": "Quote saved to your account.",
+    "install": "Install at: Main Market, Ludhiana (demo address)",
+    "checkout": "Place order",
+    "pay": "Pay (Simulated)",
+    "ordered": "Order placed. Test the payment below.",
+    "paid": "Payment confirmed (test money)",
+    "openOrder": "Open the order tracker",
+    "failed": "That did not work. Please try again.",
+    "nothing": "Nothing in this plan can be ordered for your answers. Ask for another plan."
   }
 }

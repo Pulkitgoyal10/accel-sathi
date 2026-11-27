@@ -18,6 +18,8 @@ import {
   runA2,
   runA3,
   runA4,
+  runA5,
+  runA6,
   type AttackId,
   type AttackResult,
   type AttackStep,
@@ -168,6 +170,12 @@ function ResultBody({ result }: { result: AttackResult }) {
         </p>
       )}
 
+      {result.id === "a6" && result.report && (
+        <p className="text-sm font-semibold text-[var(--color-ink)]" data-testid="a6-tally">
+          {t("breakIt.a6Tally", { before: result.report.before.captures, after: result.report.after.captures, outcome: result.report.replay.outcome })}
+        </p>
+      )}
+
       <StepList steps={result.steps} />
       {result.id === "a3" && result.ruleCodes.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-xs" data-testid="a3-rule-codes">
@@ -240,6 +248,8 @@ export function BreakItPanel() {
     a2: { kind: "idle" },
     a3: { kind: "idle" },
     a4: { kind: "idle" },
+    a5: { kind: "idle" },
+    a6: { kind: "idle" },
   });
   const [baseline, setBaseline] = useState<number | null>(null);
   const mounted = useRef(true);
@@ -261,7 +271,7 @@ export function BreakItPanel() {
     if (states[id].kind === "running") return;
     setStates((s) => ({ ...s, [id]: { kind: "running" } }));
     const job: Promise<AttackResult> =
-      id === "a1" ? runA1(locale) : id === "a2" ? runA2(locale) : id === "a3" ? runA3(locale, baseline) : runA4();
+      id === "a1" ? runA1(locale) : id === "a2" ? runA2(locale) : id === "a3" ? runA3(locale, baseline) : id === "a4" ? runA4() : id === "a5" ? runA5() : runA6();
     void job.then((result) => {
       if (!mounted.current) return;
       if (result.id === "a3" && result.baselineTotalInr !== null) setBaseline(result.baselineTotalInr);
@@ -300,6 +310,19 @@ export function BreakItPanel() {
         state={states.a4}
         onRun={() => run("a4")}
         extra={<p className="text-xs text-[var(--color-muted)]" data-testid="a4-note">{t("breakIt.a4Note")}</p>}
+      />
+
+      <AttackCard
+        id="a5"
+        state={states.a5}
+        onRun={() => run("a5")}
+        extra={<p className="text-xs text-[var(--color-muted)]">{t("breakIt.a5Note")}</p>}
+      />
+      <AttackCard
+        id="a6"
+        state={states.a6}
+        onRun={() => run("a6")}
+        extra={<p className="text-xs text-[var(--color-muted)]">{t("breakIt.a6Note")}</p>}
       />
 
       <p className="flex items-start gap-2 text-xs text-[var(--color-muted)] leading-relaxed">

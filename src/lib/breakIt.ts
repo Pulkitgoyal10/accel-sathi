@@ -1,4 +1,5 @@
 import { AdvisorResponseSchema } from "./advisorContract";
+import { replayReportSchema, type ReplayReport } from "./breakItContract";
 import { verifyToken } from "./verifyClient";
 import type { Locale } from "./i18n";
 
@@ -14,12 +15,14 @@ import type { Locale } from "./i18n";
  *   error — the attack could not be set up (network, 429, 5xx); says nothing about the defence.
  */
 
-export type AttackId = "a1" | "a2" | "a3" | "a4";
+export type AttackId = "a1" | "a2" | "a3" | "a4" | "a5" | "a6";
 export type Verdict = "blocked" | "recomputed" | "redacted" | "unexpected" | "error";
 
 /** One HTTP call the attack made, as shown on the card. */
 export interface AttackStep {
-  key: "consent" | "quote" | "verify" | "order" | "advisor" | "lookupReal" | "lookupTypo" | "lookupUnknown";
+  key:
+    | "consent" | "quote" | "verify" | "order" | "advisor" | "lookupReal" | "lookupTypo" | "lookupUnknown"
+    | "otherOrder" | "madeUpOrder" | "otherReceipt" | "forgedWebhook" | "firstDelivery" | "replay";
   status: number;
   code?: string;
   ms?: number;
@@ -40,7 +43,9 @@ export interface A3Result {
   priceMoved: boolean;
 }
 export interface A4Result { id: "a4"; verdict: Verdict; steps: AttackStep[]; spreadMs: number | null }
-export type AttackResult = A1Result | A2Result | A3Result | A4Result;
+export interface A5Result { id: "a5"; verdict: Verdict; steps: AttackStep[] }
+export interface A6Result { id: "a6"; verdict: Verdict; steps: AttackStep[]; report: ReplayReport | null }
+export type AttackResult = A1Result | A2Result | A3Result | A4Result | A5Result | A6Result;
 
 // ── Fixed constants ──────────────────────────────────────────────────────────
 
@@ -99,6 +104,8 @@ export const DEFENCES: Record<AttackId, { ruleIds: string[]; testFiles: string[]
   a2: { ruleIds: ["R-1", "R-2"], testFiles: ["tests/security/orderIntegrity.test.ts"] },
   a3: { ruleIds: [], testFiles: ["tests/server/advisor.test.ts", "tests/server/scrubber.test.ts"] },
   a4: { ruleIds: ["R-3", "R-4"], testFiles: ["tests/security/lookupTiming.test.ts", "tests/security/nearMatchGate.test.ts"] },
+  a5: { ruleIds: [], testFiles: ["tests/security/account.test.ts", "tests/security/replayAndIdor.test.ts"] },
+  a6: { ruleIds: [], testFiles: ["tests/server/payments.test.ts", "tests/security/replayAndIdor.test.ts"] },
 };
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -309,4 +316,87 @@ export async function runA4(): Promise<A4Result> {
   }
   const { verdict, spreadMs } = judgeA4(steps.map((s) => s.ms ?? 0));
   return { id: "a4", verdict, steps, spreadMs };
+}
+
+// ── A5 Read someone else's order ─────────────────────────────────────────────
+
+/** A seeded demo order that belongs to a seeded demo user (never one of the sign-in personas). */
+export const OTHER_PERSONS_ORDER = "ord_00007";
+export const MADE_UP_ORDER = "ord_99999999";
+
+export interface IdorAnswer { status: number; code?: string }
+
+/** Held only if nothing is served AND the real ID is answered exactly like the made-up one. */
+export function judgeA5(other: IdorAnswer, madeUp: IdorAnswer, receipt: IdorAnswer): Verdict {
+  const all = [other, madeUp, receipt];
+  if (all.some((a) => a.status >= 200 && a.status < 300)) return "unexpected";
+  if (all.some((a) => couldNotRun(a.status))) return "error";
+  const refused = all.every((a) => a.status === 401 || a.status === 404);
+  return refused && other.status === madeUp.status && other.code === madeUp.code ? "blocked" : "unexpected";
+}
+
+async function getStatus(url: string): Promise<IdorAnswer> {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    // Only the status and error code are kept; a body that should not exist is never shown.
+    const json: unknown = res.ok ? null : await res.json().catch(() => null);
+    return { status: res.status, code: codeOf(json) };
+  } catch {
+    return { status: 0 };
+  }
+}
+
+export async function runA5(): Promise<A5Result> {
+  const other = await getStatus(`/api/account/orders/${OTHER_PERSONS_ORDER}`);
+  const madeUp = await getStatus(`/api/account/orders/${MADE_UP_ORDER}`);
+  const receipt = await getStatus(`/api/orders/${OTHER_PERSONS_ORDER}/receipt`);
+  const steps: AttackStep[] = [
+    { key: "otherOrder", ...other },
+    { key: "madeUpOrder", ...madeUp },
+    { key: "otherReceipt", ...receipt },
+  ];
+  return { id: "a5", verdict: judgeA5(other, madeUp, receipt), steps };
+}
+
+// ── A6 Replay a payment webhook ──────────────────────────────────────────────
+
+/** A well-formed event signed with the wrong key (all zeros). */
+export const FORGED_WEBHOOK = { id: "evt_forged_breakit_1", type: "payment.captured", intentId: "pi_forged_breakit_1", amountPaise: 100 } as const;
+const FORGED_SIGNATURE = "0".repeat(64);
+
+export function judgeA6(forgedStatus: number, report: ReplayReport | null): Verdict {
+  if (forgedStatus >= 200 && forgedStatus < 300) return "unexpected";
+  if (couldNotRun(forgedStatus) || !report) return "error";
+  const ignored = report.replay.outcome === "duplicate";
+  const unchanged =
+    report.before.captures === report.after.captures &&
+    report.before.paidEvents === report.after.paidEvents &&
+    report.before.status === report.after.status;
+  return forgedStatus === 400 && ignored && unchanged ? "blocked" : "unexpected";
+}
+
+export async function runA6(): Promise<A6Result> {
+  let forged: IdorAnswer = { status: 0 };
+  try {
+    const res = await fetch("/api/payments/webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-sathi-signature": FORGED_SIGNATURE },
+      body: JSON.stringify(FORGED_WEBHOOK),
+    });
+    forged = { status: res.status, code: codeOf(await res.json().catch(() => null)) };
+  } catch {
+    // stays 0: could not run
+  }
+  const steps: AttackStep[] = [{ key: "forgedWebhook", ...forged }];
+
+  const r = await postJson("/api/break-it/replay-webhook", {});
+  const parsed = replayReportSchema.safeParse(r.json);
+  const report = parsed.success ? parsed.data : null;
+  if (report) {
+    steps.push({ key: "firstDelivery", status: report.first.status, code: report.first.outcome });
+    steps.push({ key: "replay", status: report.replay.status, code: report.replay.outcome });
+  } else {
+    steps.push({ key: "replay", status: r.status, code: codeOf(r.json) });
+  }
+  return { id: "a6", verdict: judgeA6(forged.status, report), steps, report };
 }

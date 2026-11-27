@@ -15,12 +15,13 @@ import { Button } from "@/components/ui/Button";
 import { RegistryTables } from "@/components/trust/RegistryTables";
 import { AiEvalCard } from "@/components/trust/AiEvalCard";
 import { AuditChainCard } from "@/components/trust/AuditChainCard";
+import { DataMap } from "@/components/trust/DataMap";
 import { useLocale } from "@/context/LocaleContext";
 
 export default function TrustPage() {
   const { t } = useLocale();
   useEffect(() => {
-    document.title = "Zero-Storage Trust & DPDP Architecture · Accel Sathi";
+    document.title = "Trust and privacy · Accel Sathi";
   }, []);
 
   return (
@@ -34,13 +35,16 @@ export default function TrustPage() {
           <Pill variant="valid">DPDP Act 2023 Compliant</Pill>
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[var(--color-ink)]">
-          Zero-Storage Architecture & Trust Model
+          Privacy and Trust Model
         </h1>
         <p className="text-sm sm:text-base text-[var(--color-muted)] max-w-2xl leading-relaxed">
-          How Accel Sathi re-architects enterprise telecom onboarding: replacing permanent
-          customer databases with stateless, cryptographically signed tokens and pure domain logic.
+          How Accel Sathi works: AI explains, pure domain rules decide, signed tokens protect
+          prices, and data is kept only for a purpose you agreed to.
         </p>
       </div>
+
+      {/* V10b: what lives where, how long and how it is protected. */}
+      <DataMap />
 
       {/* R7: the attack panel, at the top so a judge can test the claims below. */}
       <Link
@@ -56,13 +60,13 @@ export default function TrustPage() {
       </Link>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* A. DATA-FLOW DIAGRAM: EXPLAIN, DECIDE, FORGET */}
+      {/* A. DATA-FLOW DIAGRAM: EXPLAIN, DECIDE, REMEMBER WITH CONSENT */}
       {/* ─────────────────────────────────────────────────────────────────── */}
       <Card className="p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-border)] pb-4">
           <div>
             <h2 className="text-lg font-bold text-[var(--color-ink)]">
-              Architecture: The &ldquo;Explain, Decide, Forget&rdquo; Loop
+              Architecture: Explain, Decide, Remember only with consent
             </h2>
             <p className="text-xs text-[var(--color-muted)]">
               End-to-end data trajectory through our zero-storage server pipeline
@@ -145,13 +149,13 @@ export default function TrustPage() {
               {/* Arrow 7 -> 8 */}
               <path d="M175 215 L175 240" stroke="#E4002B" strokeWidth="2" markerEnd="url(#arrow)" />
 
-              {/* 8. Server Forgets */}
+              {/* 8. What is kept */}
               <rect x="50" y="240" width="670" height="50" rx="10" fill="#0F1A2E" stroke="#0F1A2E" />
               <text x="385" y="265" textAnchor="middle" fontSize="12" fontWeight="800" fill="#FFFFFF">
-                FORGET: Zero Database, Zero User Tables, Zero Logs of Request Bodies
+                REMEMBER ONLY WITH CONSENT: no logs of request bodies
               </text>
               <text x="385" y="280" textAnchor="middle" fontSize="10" fill="#94A3B8">
-                The server processes requests statelessly and retains nothing in persistent storage.
+                Guest by default. See the data map for what is stored, how long, and how to delete it.
               </text>
 
               {/* Arrow Marker */}
@@ -188,10 +192,10 @@ export default function TrustPage() {
             </p>
           </div>
           <div className="p-3 bg-[var(--color-background)] rounded-xl border border-[var(--color-border)]">
-            <span className="font-bold text-[var(--color-ink)] block mb-1">3. Forget</span>
+            <span className="font-bold text-[var(--color-ink)] block mb-1">3. Remember with consent</span>
             <p className="text-[var(--color-muted)] leading-relaxed">
-              Server retains zero customer PII. Orders and consents are signed, expiring cryptographic
-              tokens. When the merchant closes the browser tab, all session state vanishes.
+              Guests need no account. With consent, an account keeps minimal data (email and phone
+              encrypted), which you can export or delete. Orders and consents use signed, expiring tokens.
             </p>
           </div>
         </div>
@@ -449,8 +453,8 @@ export default function TrustPage() {
           </div>
 
           <div className="p-3 bg-[var(--color-background)] rounded-xl border border-[var(--color-border)]">
-            <strong className="text-[var(--color-ink)] block font-semibold mb-0.5">14. Zero Database at Rest</strong>
-            <span className="text-[var(--color-muted)]">No MongoDB, no PostgreSQL, no SQLite. Ephemeral browser storage handles the journey; the server holds zero persistent customer state.</span>
+            <strong className="text-[var(--color-ink)] block font-semibold mb-0.5">14. Minimal Data at Rest</strong>
+            <span className="text-[var(--color-muted)]">Postgres is the system of record, MongoDB holds content and expiring extracted fields, Redis only cache and limits. Email and phone are encrypted; document images are never stored.</span>
           </div>
 
           <div className="p-3 bg-[var(--color-background)] rounded-xl border border-[var(--color-border)]">
@@ -485,11 +489,11 @@ export default function TrustPage() {
         <div className="space-y-3 text-xs">
           <div className="p-3.5 rounded-xl bg-[var(--color-background)] border border-[var(--color-border)]">
             <h3 className="font-bold text-[var(--color-ink)] mb-1">
-              1. Explain, Decide, Forget
+              1. Explain, Decide, Remember with consent
             </h3>
             <p className="text-[var(--color-muted)] leading-relaxed">
               AI explains and extracts structured data; pure TypeScript rules decide pricing, eligibility,
-              and KYC outcomes; the server stores zero personal records.
+              and KYC outcomes; personal data is stored only for a purpose the user agreed to.
             </p>
           </div>
 

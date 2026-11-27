@@ -185,3 +185,15 @@ Still to do:
 - Not built: shared card-to-detail transition; 3D version of the order route; AI-written milestone text.
 - Changed test expectation: ProductDetail "3D placeholder is disabled" -> "View in 3D opens the viewer".
 - Hindi and Punjabi strings: docs/I18N_REVIEW.md, sections V9a and V9c/V9d.
+
+## V10 (built 2026-11-27, fast-track session)
+- New routes: /api/console/ops (reviewer only), /api/break-it/replay-webhook (no input; each run adds one webhook_events
+  row; picks a seeded LIVE order's captured payment). V12 should red-team both.
+- No schema change. Hand-off statuses are OPEN -> CLAIMED -> CLOSED. "handoff_closed" is now a live notification kind.
+- Changed test expectations: Break It "four cards" -> "six cards". Intro and Trust link text "four" -> "six".
+- /trust: removed the pre-v2 "Zero Database" and "retains zero customer PII" claims.
+- Still stale (not changed): the "forget"/"zero personal data" wording in the S4 KYC screen, the demo drawer and the
+  social share image; the "DPDP Act 2023 Compliant" pill on /trust is a legal claim for you to confirm or remove.
+- In the chat shop, "Place order" uses a fixed demo install place (Main Market, Ludhiana), shown before ordering,
+  and orders whatever is in the account cart (a returning user's older cart items are listed and included).
+- Not tried with the live Gemini model. Hindi and Punjabi: docs/I18N_REVIEW.md, sections V10a and V10b.

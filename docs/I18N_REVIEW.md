@@ -1216,3 +1216,110 @@
 | `order.narrate_docs_verified` | Documents checked. Next, your installation visit is booked. | दस्तावेज़ जाँच लिए गए। अब इंस्टॉलेशन की विज़िट बुक होगी। | ਦਸਤਾਵੇਜ਼ ਜਾਂਚ ਲਏ ਗਏ। ਹੁਣ ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਫੇਰੀ ਬੁੱਕ ਹੋਵੇਗੀ। | no |
 | `order.narrate_install_booked` | Installation is booked. The van is on its way to your business. | इंस्टॉलेशन बुक हो गया है। वैन आपके कारोबार की ओर आ रही है। | ਇੰਸਟਾਲੇਸ਼ਨ ਬੁੱਕ ਹੋ ਗਈ ਹੈ। ਵੈਨ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਵੱਲ ਆ ਰਹੀ ਹੈ। | no |
 | `order.narrate_line_live` | Your line is live. | आपकी लाइन चालू है। | ਤੁਹਾਡੀ ਲਾਈਨ ਚਾਲੂ ਹੈ। | no |
+
+## V10a console operations
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Reviewed |
+|---|---|---|---|---|
+| `ops.tab.review` | Review queue | समीक्षा कतार | ਸਮੀਖਿਆ ਕਤਾਰ | no |
+| `ops.tab.handoffs` | Hand-offs | हैंड-ऑफ़ | ਹੈਂਡ-ਆਫ਼ | no |
+| `ops.tab.orders` | Orders | ऑर्डर | ਆਰਡਰ | no |
+| `ops.tab.payments` | Payments | भुगतान | ਭੁਗਤਾਨ | no |
+| `ops.tab.demand` | Demand | माँग | ਮੰਗ | no |
+| `ops.kpi.openHandoffs` | Open hand-offs | खुले हैंड-ऑफ़ | ਖੁੱਲ੍ਹੇ ਹੈਂਡ-ਆਫ਼ | no |
+| `ops.kpi.claimedHandoffs` | Claimed hand-offs | लिए गए हैंड-ऑफ़ | ਲਏ ਗਏ ਹੈਂਡ-ਆਫ਼ | no |
+| `ops.kpi.orders` | Orders | ऑर्डर | ਆਰਡਰ | no |
+| `ops.kpi.stuckPending` | Stuck unpaid orders | अटके बिना भुगतान ऑर्डर | ਅਟਕੇ ਬਿਨਾਂ ਭੁਗਤਾਨ ਆਰਡਰ | no |
+| `ops.kpi.failedPayments` | Failed payments | विफल भुगतान | ਅਸਫਲ ਭੁਗਤਾਨ | no |
+| `ops.kpi.reviewCases` | KYC cases to review | समीक्षा के KYC मामले | ਸਮੀਖਿਆ ਵਾਲੇ KYC ਮਾਮਲੇ | no |
+| `ops.kpiNote` | Counts from this database, demo data included. Refreshed at most every 60 seconds, and after an action. | इस डेटाबेस की गिनती, डेमो डेटा सहित। ज़्यादा से ज़्यादा हर 60 सेकंड में और किसी कार्रवाई के बाद ताज़ा। | ਇਸ ਡਾਟਾਬੇਸ ਦੀ ਗਿਣਤੀ, ਡੈਮੋ ਡਾਟਾ ਸਮੇਤ। ਵੱਧ ਤੋਂ ਵੱਧ ਹਰ 60 ਸਕਿੰਟ ਅਤੇ ਕਿਸੇ ਕਾਰਵਾਈ ਮਗਰੋਂ ਤਾਜ਼ਾ। | no |
+| `ops.demo` | Demo data | डेमो डेटा | ਡੈਮੋ ਡਾਟਾ | no |
+| `ops.live` | Live | लाइव | ਲਾਈਵ | no |
+| `ops.empty` | Nothing here right now. | अभी यहाँ कुछ नहीं है। | ਇਸ ਵੇਲੇ ਇੱਥੇ ਕੁਝ ਨਹੀਂ। | no |
+| `ops.error` | The operations data could not be loaded. | संचालन डेटा लोड नहीं हो सका। | ਸੰਚਾਲਨ ਡਾਟਾ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। | no |
+| `ops.actionFailed` | That action was not applied. The list is up to date now. | वह कार्रवाई लागू नहीं हुई। सूची अब ताज़ा है। | ਉਹ ਕਾਰਵਾਈ ਲਾਗੂ ਨਹੀਂ ਹੋਈ। ਸੂਚੀ ਹੁਣ ਤਾਜ਼ਾ ਹੈ। | no |
+| `ops.handoff.OPEN` | Open | खुला | ਖੁੱਲ੍ਹਾ | no |
+| `ops.handoff.CLAIMED` | Claimed | लिया गया | ਲਿਆ ਗਿਆ | no |
+| `ops.claim` | Claim | इसे लें | ਇਸਨੂੰ ਲਓ | no |
+| `ops.resolve` | Mark resolved | हल हुआ चिह्नित करें | ਹੱਲ ਹੋਇਆ ਨਿਸ਼ਾਨ ਲਾਓ | no |
+| `ops.filterStatus` | Status | स्थिति | ਸਥਿਤੀ | no |
+| `ops.filterSegment` | Business type | कारोबार का प्रकार | ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ | no |
+| `ops.all` | All | सभी | ਸਾਰੇ | no |
+| `ops.stuck` | Unpaid for over 15 minutes | 15 मिनट से ज़्यादा से भुगतान बाकी | 15 ਮਿੰਟ ਤੋਂ ਵੱਧ ਤੋਂ ਭੁਗਤਾਨ ਬਾਕੀ | no |
+| `ops.paymentsNote` | Mock payments only; no real money. A retry link is an in-app notice, sent once per order. | केवल नकली भुगतान; कोई असली पैसा नहीं। दोबारा कोशिश का लिंक ऐप के अंदर की सूचना है, हर ऑर्डर पर एक बार। | ਸਿਰਫ਼ ਨਕਲੀ ਭੁਗਤਾਨ; ਕੋਈ ਅਸਲੀ ਪੈਸਾ ਨਹੀਂ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਦਾ ਲਿੰਕ ਐਪ ਅੰਦਰਲੀ ਸੂਚਨਾ ਹੈ, ਹਰ ਆਰਡਰ ਲਈ ਇੱਕ ਵਾਰ। | no |
+| `ops.sendRetry` | Send retry link | दोबारा कोशिश का लिंक भेजें | ਮੁੜ ਕੋਸ਼ਿਸ਼ ਦਾ ਲਿੰਕ ਭੇਜੋ | no |
+| `ops.retrySent` | Retry link sent | लिंक भेज दिया गया | ਲਿੰਕ ਭੇਜ ਦਿੱਤਾ ਗਿਆ | no |
+| `ops.popularity` | Most ordered products | सबसे ज़्यादा ऑर्डर वाले उत्पाद | ਸਭ ਤੋਂ ਵੱਧ ਆਰਡਰ ਵਾਲੇ ਉਤਪਾਦ | no |
+
+## V10b Trust data map, attacks A5/A6, WhatsApp shop
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Reviewed |
+|---|---|---|---|---|
+| `breakIt.a5Title` | A5 · Read someone else's order | A5 · किसी और का ऑर्डर पढ़ें | A5 · ਕਿਸੇ ਹੋਰ ਦਾ ਆਰਡਰ ਪੜ੍ਹੋ | no |
+| `breakIt.a5Goal` | Ask for another person's demo order and its receipt by ID. | किसी और व्यक्ति का डेमो ऑर्डर और रसीद ID से माँगें। | ਕਿਸੇ ਹੋਰ ਵਿਅਕਤੀ ਦਾ ਡੈਮੋ ਆਰਡਰ ਅਤੇ ਰਸੀਦ ID ਨਾਲ ਮੰਗੋ। | no |
+| `breakIt.a5Note` | The order must stay hidden, and a real ID must get the same answer as a made-up one. As a guest you are asked to sign in for both. | ऑर्डर छिपा रहना चाहिए, और असली ID को भी वही जवाब मिले जो बनावटी ID को। मेहमान को दोनों के लिए साइन-इन माँगा जाता है। | ਆਰਡਰ ਲੁਕਿਆ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਅਸਲੀ ID ਨੂੰ ਉਹੀ ਜਵਾਬ ਮਿਲੇ ਜੋ ਬਣਾਵਟੀ ID ਨੂੰ। ਮਹਿਮਾਨ ਤੋਂ ਦੋਵਾਂ ਲਈ ਸਾਈਨ-ਇਨ ਮੰਗਿਆ ਜਾਂਦਾ ਹੈ। | no |
+| `breakIt.a6Title` | A6 · Replay a payment webhook | A6 · भुगतान वेबहुक दोबारा भेजें | A6 · ਭੁਗਤਾਨ ਵੈੱਬਹੁੱਕ ਦੁਬਾਰਾ ਭੇਜੋ | no |
+| `breakIt.a6Goal` | Fake a payment message, then deliver one correctly signed message twice. | नकली भुगतान संदेश भेजें, फिर सही हस्ताक्षर वाला एक संदेश दो बार पहुँचाएँ। | ਨਕਲੀ ਭੁਗਤਾਨ ਸੁਨੇਹਾ ਭੇਜੋ, ਫਿਰ ਸਹੀ ਦਸਤਖ਼ਤ ਵਾਲਾ ਇੱਕ ਸੁਨੇਹਾ ਦੋ ਵਾਰ ਪਹੁੰਚਾਓ। | no |
+| `breakIt.a6Note` | Your browser cannot sign a message, so the server signs the replayed one for a demo order that is already paid. No money moves. The webhook log keeps that one test event. | आपका ब्राउज़र संदेश पर हस्ताक्षर नहीं कर सकता, इसलिए सर्वर पहले से भुगतान हुए डेमो ऑर्डर के लिए उस पर हस्ताक्षर करता है। कोई पैसा नहीं जाता। वेबहुक लॉग में केवल वह एक टेस्ट घटना रहती है। | ਤੁਹਾਡਾ ਬ੍ਰਾਊਜ਼ਰ ਸੁਨੇਹੇ 'ਤੇ ਦਸਤਖ਼ਤ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਇਸ ਲਈ ਸਰਵਰ ਪਹਿਲਾਂ ਹੀ ਭੁਗਤਾਨ ਹੋਏ ਡੈਮੋ ਆਰਡਰ ਲਈ ਦਸਤਖ਼ਤ ਕਰਦਾ ਹੈ। ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਜਾਂਦਾ। ਵੈੱਬਹੁੱਕ ਲਾਗ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਇੱਕ ਟੈਸਟ ਘਟਨਾ ਰਹਿੰਦੀ ਹੈ। | no |
+| `breakIt.a6Tally` | Captured payments on that order: {before} before, {after} after. Second delivery: {outcome}. | उस ऑर्डर पर लिए गए भुगतान: पहले {before}, बाद में {after}। दूसरी डिलीवरी: {outcome}। | ਉਸ ਆਰਡਰ 'ਤੇ ਲਏ ਭੁਗਤਾਨ: ਪਹਿਲਾਂ {before}, ਬਾਅਦ ਵਿੱਚ {after}। ਦੂਜੀ ਡਿਲੀਵਰੀ: {outcome}। | no |
+| `breakIt.step_otherOrder` | Another person's order | किसी और का ऑर्डर | ਕਿਸੇ ਹੋਰ ਦਾ ਆਰਡਰ | no |
+| `breakIt.step_madeUpOrder` | A made-up order ID | बनावटी ऑर्डर ID | ਬਣਾਵਟੀ ਆਰਡਰ ID | no |
+| `breakIt.step_otherReceipt` | The other order's receipt | उस ऑर्डर की रसीद | ਉਸ ਆਰਡਰ ਦੀ ਰਸੀਦ | no |
+| `breakIt.step_forgedWebhook` | Message with a forged signature | नकली हस्ताक्षर वाला संदेश | ਨਕਲੀ ਦਸਤਖ਼ਤ ਵਾਲਾ ਸੁਨੇਹਾ | no |
+| `breakIt.step_firstDelivery` | Signed message, first delivery | हस्ताक्षरित संदेश, पहली डिलीवरी | ਦਸਤਖ਼ਤ ਵਾਲਾ ਸੁਨੇਹਾ, ਪਹਿਲੀ ਡਿਲੀਵਰੀ | no |
+| `breakIt.step_replay` | The same message again | वही संदेश दोबारा | ਉਹੀ ਸੁਨੇਹਾ ਦੁਬਾਰਾ | no |
+| `trustMap.title` | Data map: what lives where | डेटा नक्शा: क्या कहाँ रहता है | ਡਾਟਾ ਨਕਸ਼ਾ: ਕੀ ਕਿੱਥੇ ਰਹਿੰਦਾ ਹੈ | no |
+| `trustMap.what` | What is there | वहाँ क्या है | ਉੱਥੇ ਕੀ ਹੈ | no |
+| `trustMap.keep` | How long | कितने समय | ਕਿੰਨਾ ਚਿਰ | no |
+| `trustMap.protect` | Protection | सुरक्षा | ਸੁਰੱਖਿਆ | no |
+| `trustMap.browser.name` | Your browser | आपका ब्राउज़र | ਤੁਹਾਡਾ ਬ੍ਰਾਊਜ਼ਰ | no |
+| `trustMap.browser.what` | Journey answers, the Ask Sathi chat, signed price, consent and order tokens; session and guest-cart cookies. | यात्रा के जवाब, Ask Sathi चैट, हस्ताक्षरित कीमत, सहमति और ऑर्डर टोकन; सेशन और मेहमान कार्ट कुकी। | ਸਫ਼ਰ ਦੇ ਜਵਾਬ, Ask Sathi ਚੈਟ, ਦਸਤਖ਼ਤ ਵਾਲੇ ਕੀਮਤ, ਸਹਿਮਤੀ ਅਤੇ ਆਰਡਰ ਟੋਕਨ; ਸੈਸ਼ਨ ਅਤੇ ਮਹਿਮਾਨ ਕਾਰਟ ਕੁਕੀ। | no |
+| `trustMap.browser.keep` | Tab data until the tab closes. Guest-cart cookie up to 7 days. | टैब का डेटा टैब बंद होने तक। मेहमान कार्ट कुकी 7 दिन तक। | ਟੈਬ ਦਾ ਡਾਟਾ ਟੈਬ ਬੰਦ ਹੋਣ ਤੱਕ। ਮਹਿਮਾਨ ਕਾਰਟ ਕੁਕੀ 7 ਦਿਨ ਤੱਕ। | no |
+| `trustMap.browser.protect` | Stays on your device. Tokens are signed, so edits are rejected. | आपके डिवाइस पर रहता है। टोकन हस्ताक्षरित हैं, इसलिए बदलाव ठुकराए जाते हैं। | ਤੁਹਾਡੇ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦਾ ਹੈ। ਟੋਕਨ ਦਸਤਖ਼ਤ ਵਾਲੇ ਹਨ, ਇਸ ਲਈ ਬਦਲਾਅ ਰੱਦ ਹੁੰਦੇ ਹਨ। | no |
+| `trustMap.redis.name` | Redis (cache and limits only) | Redis (केवल कैश और सीमाएँ) | Redis (ਸਿਰਫ਼ ਕੈਸ਼ ਅਤੇ ਸੀਮਾਵਾਂ) | no |
+| `trustMap.redis.what` | Guest cart (product IDs only), request limits, duplicate-order guard, cached explanations, anonymous order counts. | मेहमान कार्ट (केवल उत्पाद ID), अनुरोध सीमाएँ, दोहरे ऑर्डर से बचाव, कैश की गई व्याख्याएँ, बिना नाम की ऑर्डर गिनती। | ਮਹਿਮਾਨ ਕਾਰਟ (ਸਿਰਫ਼ ਉਤਪਾਦ ID), ਬੇਨਤੀ ਸੀਮਾਵਾਂ, ਦੋਹਰੇ ਆਰਡਰ ਤੋਂ ਬਚਾਅ, ਕੈਸ਼ ਕੀਤੀਆਂ ਵਿਆਖਿਆਵਾਂ, ਬਿਨਾਂ ਨਾਮ ਆਰਡਰ ਗਿਣਤੀ। | no |
+| `trustMap.redis.keep` | Expires by itself: cart 7 days, order guard 2 hours, explanations 24 hours, order counts up to 7 days. | अपने आप मिटता है: कार्ट 7 दिन, ऑर्डर बचाव 2 घंटे, व्याख्याएँ 24 घंटे, ऑर्डर गिनती 7 दिन तक। | ਆਪਣੇ ਆਪ ਮਿਟਦਾ ਹੈ: ਕਾਰਟ 7 ਦਿਨ, ਆਰਡਰ ਬਚਾਅ 2 ਘੰਟੇ, ਵਿਆਖਿਆਵਾਂ 24 ਘੰਟੇ, ਆਰਡਰ ਗਿਣਤੀ 7 ਦਿਨ ਤੱਕ। | no |
+| `trustMap.redis.protect` | Never the record of anything. No names or contact details. | किसी चीज़ का स्थायी रिकॉर्ड नहीं। कोई नाम या संपर्क विवरण नहीं। | ਕਿਸੇ ਚੀਜ਼ ਦਾ ਪੱਕਾ ਰਿਕਾਰਡ ਨਹੀਂ। ਕੋਈ ਨਾਮ ਜਾਂ ਸੰਪਰਕ ਵੇਰਵੇ ਨਹੀਂ। | no |
+| `trustMap.postgres.name` | Postgres (system of record) | Postgres (मुख्य रिकॉर्ड) | Postgres (ਮੁੱਖ ਰਿਕਾਰਡ) | no |
+| `trustMap.postgres.what` | Accounts, the consent ledger, saved quotes, orders and mock payments, KYC results as rule codes, notices, the audit log. | खाते, सहमति बही, सेव किए कोट, ऑर्डर और नकली भुगतान, नियम कोड के रूप में KYC नतीजे, सूचनाएँ, ऑडिट लॉग। | ਖਾਤੇ, ਸਹਿਮਤੀ ਵਹੀ, ਸੇਵ ਕੀਤੇ ਕੋਟ, ਆਰਡਰ ਅਤੇ ਨਕਲੀ ਭੁਗਤਾਨ, ਨਿਯਮ ਕੋਡ ਵਜੋਂ KYC ਨਤੀਜੇ, ਸੂਚਨਾਵਾਂ, ਆਡਿਟ ਲਾਗ। | no |
+| `trustMap.postgres.keep` | Until you delete your account. Idle guest accounts are removed after 30 days. | आपके खाता मिटाने तक। निष्क्रिय मेहमान खाते 30 दिन बाद हटाए जाते हैं। | ਤੁਹਾਡੇ ਖਾਤਾ ਮਿਟਾਉਣ ਤੱਕ। ਸੁਸਤ ਮਹਿਮਾਨ ਖਾਤੇ 30 ਦਿਨਾਂ ਬਾਅਦ ਹਟਾਏ ਜਾਂਦੇ ਹਨ। | no |
+| `trustMap.postgres.protect` | Email and phone encrypted, with a separate keyed hash for lookup. GSTIN masked plus a hash. No card or UPI details. | ईमेल और फ़ोन एन्क्रिप्टेड, खोज के लिए अलग कुंजी वाला हैश। GSTIN छिपा हुआ और हैश। कार्ड या UPI विवरण नहीं। | ਈਮੇਲ ਅਤੇ ਫ਼ੋਨ ਇਨਕ੍ਰਿਪਟਡ, ਖੋਜ ਲਈ ਵੱਖਰਾ ਕੁੰਜੀ ਵਾਲਾ ਹੈਸ਼। GSTIN ਲੁਕਿਆ ਅਤੇ ਹੈਸ਼। ਕੋਈ ਕਾਰਡ ਜਾਂ UPI ਵੇਰਵੇ ਨਹੀਂ। | no |
+| `trustMap.mongo.name` | MongoDB (documents and content) | MongoDB (दस्तावेज़ और सामग्री) | MongoDB (ਦਸਤਾਵੇਜ਼ ਅਤੇ ਸਮੱਗਰੀ) | no |
+| `trustMap.mongo.what` | Product content, message templates, and fields read from KYC documents. | उत्पाद सामग्री, संदेश टेम्पलेट, और KYC दस्तावेज़ों से पढ़े गए खाने। | ਉਤਪਾਦ ਸਮੱਗਰੀ, ਸੁਨੇਹਾ ਟੈਂਪਲੇਟ, ਅਤੇ KYC ਦਸਤਾਵੇਜ਼ਾਂ ਤੋਂ ਪੜ੍ਹੇ ਖਾਨੇ। | no |
+| `trustMap.mongo.keep` | Extracted fields expire after 30 days. Content stays. | निकाले गए खाने 30 दिन बाद मिट जाते हैं। सामग्री रहती है। | ਕੱਢੇ ਖਾਨੇ 30 ਦਿਨਾਂ ਬਾਅਦ ਮਿਟ ਜਾਂਦੇ ਹਨ। ਸਮੱਗਰੀ ਰਹਿੰਦੀ ਹੈ। | no |
+| `trustMap.mongo.protect` | Document images are never stored. | दस्तावेज़ों की तस्वीरें कभी नहीं रखी जातीं। | ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਕਦੇ ਨਹੀਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ। | no |
+| `trustMap.consent` | Consent model: a stored purpose has an entry in the consent ledger (what, why, when, which version, withdrawn or not). One exception: a guest cart keeps product IDs for 7 days without an entry. | सहमति मॉडल: रखे गए हर उद्देश्य की सहमति बही में प्रविष्टि होती है (क्या, क्यों, कब, कौन सा संस्करण, वापस ली या नहीं)। एक अपवाद: मेहमान कार्ट बिना प्रविष्टि 7 दिन तक उत्पाद ID रखता है। | ਸਹਿਮਤੀ ਮਾਡਲ: ਰੱਖੇ ਹਰ ਮਕਸਦ ਦੀ ਸਹਿਮਤੀ ਵਹੀ ਵਿੱਚ ਐਂਟਰੀ ਹੁੰਦੀ ਹੈ (ਕੀ, ਕਿਉਂ, ਕਦੋਂ, ਕਿਹੜਾ ਸੰਸਕਰਣ, ਵਾਪਸ ਲਈ ਜਾਂ ਨਹੀਂ)। ਇੱਕ ਅਪਵਾਦ: ਮਹਿਮਾਨ ਕਾਰਟ ਬਿਨਾਂ ਐਂਟਰੀ 7 ਦਿਨ ਉਤਪਾਦ ID ਰੱਖਦਾ ਹੈ। | no |
+| `trustMap.privacy` | Privacy Center: export or delete | प्राइवेसी सेंटर: निकालें या मिटाएँ | ਪ੍ਰਾਈਵੇਸੀ ਸੈਂਟਰ: ਡਾਊਨਲੋਡ ਜਾਂ ਮਿਟਾਓ | no |
+| `trustMap.verify` | Verify a price | कीमत जाँचें | ਕੀਮਤ ਜਾਂਚੋ | no |
+| `trustMap.breakIt` | Try to break it | इसे तोड़कर देखें | ਇਸਨੂੰ ਤੋੜ ਕੇ ਦੇਖੋ | no |
+| `waShop.guided` | Guided demo | मार्गदर्शित डेमो | ਗਾਈਡਿਡ ਡੈਮੋ | no |
+| `waShop.shop` | Ask Sathi and pay | Ask Sathi से पूछें और भुगतान करें | Ask Sathi ਨੂੰ ਪੁੱਛੋ ਅਤੇ ਭੁਗਤਾਨ ਕਰੋ | no |
+| `waShop.tag` | Simulated chat: not the Meta WhatsApp API. No real money. | सिम्युलेटेड चैट: यह Meta WhatsApp API नहीं है। कोई असली पैसा नहीं। | ਸਿਮੂਲੇਟਿਡ ਚੈਟ: ਇਹ Meta WhatsApp API ਨਹੀਂ ਹੈ। ਕੋਈ ਅਸਲੀ ਪੈਸਾ ਨਹੀਂ। | no |
+| `waShop.hello` | Namaste! Tell me what your business needs. I explain; fixed rules set the price. | नमस्ते! बताइए आपके कारोबार को क्या चाहिए। मैं समझाता हूँ; कीमत तय नियम लगाते हैं। | ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਦੱਸੋ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ। ਮੈਂ ਸਮਝਾਉਂਦਾ ਹਾਂ; ਕੀਮਤ ਪੱਕੇ ਨਿਯਮ ਤੈਅ ਕਰਦੇ ਹਨ। | no |
+| `waShop.example` | Suggest a plan for my grocery shop | मेरी किराना दुकान के लिए प्लान सुझाएँ | ਮੇਰੀ ਕਰਿਆਨੇ ਦੀ ਦੁਕਾਨ ਲਈ ਪਲਾਨ ਸੁਝਾਓ | no |
+| `waShop.input` | Type a message | संदेश लिखें | ਸੁਨੇਹਾ ਲਿਖੋ | no |
+| `waShop.send` | Send | भेजें | ਭੇਜੋ | no |
+| `waShop.saveIntro` | To save this price and order it, sign in with a demo email. | यह कीमत सेव करने और ऑर्डर करने के लिए डेमो ईमेल से साइन इन करें। | ਇਹ ਕੀਮਤ ਸੇਵ ਕਰਨ ਅਤੇ ਆਰਡਰ ਕਰਨ ਲਈ ਡੈਮੋ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ। | no |
+| `waShop.email` | Demo email (made up for you) | डेमो ईमेल (आपके लिए बनाया गया) | ਡੈਮੋ ਈਮੇਲ (ਤੁਹਾਡੇ ਲਈ ਬਣਾਈ ਗਈ) | no |
+| `waShop.agree` | I agree that this account saves my quote and order. | मैं सहमत हूँ कि यह खाता मेरा कोट और ऑर्डर सेव करे। | ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਇਹ ਖਾਤਾ ਮੇਰਾ ਕੋਟ ਅਤੇ ਆਰਡਰ ਸੇਵ ਕਰੇ। | no |
+| `waShop.save` | Save with demo code | डेमो कोड से सेव करें | ਡੈਮੋ ਕੋਡ ਨਾਲ ਸੇਵ ਕਰੋ | no |
+| `waShop.code` | Demo code used: {code} | इस्तेमाल किया डेमो कोड: {code} | ਵਰਤਿਆ ਡੈਮੋ ਕੋਡ: {code} | no |
+| `waShop.noDemoCode` | Demo codes are off here. Sign in from the Account page, then try again. | यहाँ डेमो कोड बंद हैं। अकाउंट पेज से साइन इन करें, फिर कोशिश करें। | ਇੱਥੇ ਡੈਮੋ ਕੋਡ ਬੰਦ ਹਨ। ਅਕਾਊਂਟ ਪੰਨੇ ਤੋਂ ਸਾਈਨ ਇਨ ਕਰੋ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | no |
+| `waShop.quoteTitle` | Your price (from the rules) | आपकी कीमत (नियमों से) | ਤੁਹਾਡੀ ਕੀਮਤ (ਨਿਯਮਾਂ ਤੋਂ) | no |
+| `waShop.monthly` | Monthly {amount}, one-time setup {setup} | मासिक {amount}, एक बार सेटअप {setup} | ਮਹੀਨਾਵਾਰ {amount}, ਇੱਕ ਵਾਰ ਸੈੱਟਅੱਪ {setup} | no |
+| `waShop.saved` | Quote saved to your account. | कोट आपके खाते में सेव हो गया। | ਕੋਟ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ। | no |
+| `waShop.install` | Install at: Main Market, Ludhiana (demo address) | इंस्टॉलेशन: मेन मार्केट, लुधियाना (डेमो पता) | ਇੰਸਟਾਲੇਸ਼ਨ: ਮੇਨ ਮਾਰਕੀਟ, ਲੁਧਿਆਣਾ (ਡੈਮੋ ਪਤਾ) | no |
+| `waShop.checkout` | Place order | ऑर्डर करें | ਆਰਡਰ ਕਰੋ | no |
+| `waShop.pay` | Pay (Simulated) | भुगतान करें (सिम्युलेटेड) | ਭੁਗਤਾਨ ਕਰੋ (ਸਿਮੂਲੇਟਿਡ) | no |
+| `waShop.ordered` | Order placed. Test the payment below. | ऑर्डर हो गया। नीचे टेस्ट भुगतान करें। | ਆਰਡਰ ਹੋ ਗਿਆ। ਹੇਠਾਂ ਟੈਸਟ ਭੁਗਤਾਨ ਕਰੋ। | no |
+| `waShop.paid` | Payment confirmed (test money) | भुगतान पक्का (टेस्ट पैसा) | ਭੁਗਤਾਨ ਪੱਕਾ (ਟੈਸਟ ਪੈਸਾ) | no |
+| `waShop.openOrder` | Open the order tracker | ऑर्डर ट्रैकर खोलें | ਆਰਡਰ ਟ੍ਰੈਕਰ ਖੋਲ੍ਹੋ | no |
+| `waShop.failed` | That did not work. Please try again. | यह नहीं हो पाया। फिर कोशिश करें। | ਇਹ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | no |
+| `waShop.nothing` | Nothing in this plan can be ordered for your answers. Ask for another plan. | आपके जवाबों पर इस प्लान में कुछ ऑर्डर नहीं हो सकता। दूसरा प्लान पूछें। | ਤੁਹਾਡੇ ਜਵਾਬਾਂ ਲਈ ਇਸ ਪਲਾਨ ਵਿੱਚੋਂ ਕੁਝ ਆਰਡਰ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਹੋਰ ਪਲਾਨ ਪੁੱਛੋ। | no |
+
+## V10b attack results
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Reviewed |
+|---|---|---|---|---|
+| `breakIt.a5Held` | Nothing was served, and the real order got the same answer as a made-up one. | कुछ नहीं दिया गया, और असली ऑर्डर को वही जवाब मिला जो बनावटी ऑर्डर को। | ਕੁਝ ਨਹੀਂ ਦਿੱਤਾ ਗਿਆ, ਅਤੇ ਅਸਲੀ ਆਰਡਰ ਨੂੰ ਉਹੀ ਜਵਾਬ ਮਿਲਿਆ ਜੋ ਬਣਾਵਟੀ ਆਰਡਰ ਨੂੰ। | no |
+| `breakIt.a6Held` | The forged message was refused, and the repeat was ignored: nothing was captured again. | नकली संदेश ठुकराया गया, और दोहराया संदेश अनदेखा हुआ: दोबारा कोई भुगतान नहीं लिया गया। | ਨਕਲੀ ਸੁਨੇਹਾ ਰੱਦ ਹੋਇਆ, ਅਤੇ ਦੁਹਰਾਇਆ ਸੁਨੇਹਾ ਅਣਡਿੱਠਾ ਹੋਇਆ: ਦੁਬਾਰਾ ਕੋਈ ਭੁਗਤਾਨ ਨਹੀਂ ਲਿਆ ਗਿਆ। | no |

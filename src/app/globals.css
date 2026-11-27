@@ -116,7 +116,8 @@ body {
 
 /* ── Motion system (V9a). Timings match src/components/motion/tokens.ts. ───── */
 :root { --motion-fast: 150ms; --motion-base: 200ms; --motion-sheet: 300ms; --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
-@keyframes motion-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Movement only: text that starts see-through fails contrast while it fades, and paints late. */
+@keyframes motion-fade-up { from { transform: translateY(12px); } to { transform: none; } }
 @keyframes motion-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes motion-bump { 50% { transform: scale(1.35); } }
 @keyframes motion-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

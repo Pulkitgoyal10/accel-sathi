@@ -16,6 +16,7 @@ export const NOTIFICATION_KINDS = [
   "install_booked",
   "line_live",
   "offer_yearly",
+  "handoff_closed",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

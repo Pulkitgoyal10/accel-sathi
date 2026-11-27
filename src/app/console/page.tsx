@@ -14,8 +14,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
-import { LiveNowPanel } from "@/components/console/LiveNowPanel";
-import { ReviewQueue } from "@/components/console/ReviewQueue";
+import { OpsDashboard } from "@/components/console/OpsDashboard";
 import { rankedDemoLeads } from "@/domain/leadScore";
 import aggregates from "@/data/aggregates.json";
 
@@ -117,11 +116,8 @@ export default function ConsolePage() {
         </p>
       </div>
 
-      {/* Live demand feed: orders from this demo deployment */}
-      <LiveNowPanel />
-
-      {/* V7b: KYC human review. The server answers only a reviewer. */}
-      <ReviewQueue />
+      {/* V10a: a reviewer gets the operations tabs; others the live demo feed and the sign-in note. */}
+      <OpsDashboard />
 
       {/* Navigation Tabs */}
       <div className="flex border-b border-[var(--color-border)] gap-2">
