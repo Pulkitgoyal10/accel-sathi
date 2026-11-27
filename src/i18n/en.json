@@ -1401,7 +1401,7 @@
     "protect": "Protection",
     "browser": {
       "name": "Your browser",
-      "what": "Journey answers, the Ask Sathi chat, signed price, consent and order tokens; session and guest-cart cookies.",
+      "what": "Journey answers, the Ask Sathi chat, signed price, consent and order tokens; sign-in, guest-cart and \"analytics question answered\" cookies.",
       "keep": "Tab data until the tab closes. Guest-cart cookie up to 7 days.",
       "protect": "Stays on your device. Tokens are signed, so edits are rejected."
     },

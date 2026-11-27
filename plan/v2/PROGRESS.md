@@ -31,7 +31,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V7b | Console review queue + reviewer sign-in + hash-chained audit log | V7_kyc_documents | V7a | normal | B | 2.5 | — | [x] 2026-11-27 |
 | V8a | First-party events (consent-gated) + rollups | V8_impact | V5a | normal | B | 1.5 | — | [x] 2026-11-27 |
 | V8b | Dynamic `/impact`: simulated live stream, real panel, scenario lab, charts | V8_impact | V8a | normal | B | 2.5 | — | [x] 2026-11-27 |
-| V9a | Motion system + landing redesign | V9_3d_motion | V2d | normal | A | 2 | — | [ ] built 2026-11-27; open: Lighthouse performance below 85 |
+| V9a | Motion system + landing redesign | V9_3d_motion | V2d | normal | A | 2 | — | [ ] built 2026-11-27; open: Lighthouse performance below 85 on /products/P04 and /journey |
 | V9b | 3D hero (R3F) with fallbacks + budget | V9_3d_motion | V9a | normal | A | 2 | — | [x] 2026-11-27 |
 | V9c | 3D product viewer (procedural models) + studio renders | V9_3d_motion | V9b, V2c | normal | A | 2 | — | [x] 2026-11-27 |
 | V9d | 3D / animated order tracker | V9_3d_motion | V9c, V5a | normal | C | 1.5 | — | [x] 2026-11-27 |

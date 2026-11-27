@@ -5,6 +5,7 @@
  * accepted analytics, and the server drops anything without that consent in its ledger.
  */
 import { ensureGuestSession } from "./accountClient";
+import { ANALYTICS_ASKED_COOKIE } from "./analyticsCookie";
 import { allowedProps, MAX_BATCH, type FunnelEvent, type FunnelProps } from "./funnel";
 
 const CHOICE_KEY = "accel_analytics";
@@ -20,6 +21,11 @@ export function analyticsChoice(): AnalyticsChoice {
   } catch {
     return "denied"; // no storage: never ask, never track
   }
+}
+
+/** Tells the server only that the question was answered, not what the answer was. */
+export function rememberAsked(): void {
+  document.cookie = `${ANALYTICS_ASKED_COOKIE}=1; path=/; max-age=31536000; samesite=lax`;
 }
 
 const queue: { name: FunnelEvent; props: FunnelProps }[] = [];
@@ -64,6 +70,7 @@ export async function chooseAnalytics(granted: boolean): Promise<boolean> {
       if (!res.ok) return false;
     }
     localStorage.setItem(CHOICE_KEY, granted ? "granted" : "denied");
+    rememberAsked();
     return true;
   } catch {
     return false;

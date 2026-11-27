@@ -197,3 +197,18 @@ Still to do:
 - In the chat shop, "Place order" uses a fixed demo install place (Main Market, Ludhiana), shown before ordering,
   and orders whatever is in the account cart (a returning user's older cart items are listed and included).
 - Not tried with the live Gemini model. Hindi and Punjabi: docs/I18N_REVIEW.md, sections V10a and V10b.
+
+## V9a speed pass (2026-11-27)
+Done: Hindi and Punjabi words load only when chosen (first-load JS down about 55 to 60 KB); Indic fonts no longer
+download on English pages; the analytics banner is in the server HTML, which removed the /journey layout shift
+(0.146 -> 0), with a new cookie "accel_analytics_asked=1" (says only that the question was answered).
+Six Lighthouse mobile runs on the final code, local machine (two sets of three):
+  /             96 90 96 | 97 96 93   median 96   passes
+  /products/P04 69 76 66 | 68 66 63   median 67   below 85, no measurable gain
+  /journey      83 81 86 | 76 72 76   median 78.5 below 85
+Identical code moved about 10 points between sets, so single runs (including the earlier 75/76/70) are weak evidence.
+The saved report in docs/v2/lighthouse/ is the last single run.
+Tried and reverted: extra React Suspense boundaries (no measurable gain).
+Next ideas, not tried: render the journey's first step on the server (its largest text waits for the browser; needs
+care for visitors resuming a later step); take zod out of the code every page loads; split the product page so the
+lower sections are server components; measure on the deployed site.

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-27T05:51:58.736Z",
+  "ranAt": "2026-11-27T06:13:15.633Z",
   "base": "http://localhost:3000",
   "formFactor": "mobile",
   "budget": {
@@ -9,19 +9,19 @@
   "pages": [
     {
       "page": "/",
-      "performance": 75,
+      "performance": 93,
       "accessibility": 100,
-      "pass": false
+      "pass": true
     },
     {
       "page": "/products/P04",
-      "performance": 76,
+      "performance": 63,
       "accessibility": 100,
       "pass": false
     },
     {
       "page": "/journey",
-      "performance": 70,
+      "performance": 76,
       "accessibility": 100,
       "pass": false
     }

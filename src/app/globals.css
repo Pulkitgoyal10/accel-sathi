@@ -133,3 +133,8 @@ body {
 .motion-flow { stroke-dasharray: 6 6; animation: motion-flow 1.2s linear infinite; }
 .motion-lift { transition: transform var(--motion-fast) ease-out, box-shadow var(--motion-fast) ease-out; }
 .motion-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(15 26 46 / 0.1); }
+
+/* The language names on the switch use the phone's own fonts, so an English page downloads no Indic font. */
+.lang-label[lang] { font-family: system-ui, "Nirmala UI", sans-serif; }
+/* The analytics question, for a visitor who has already answered (the root layout marks the page). */
+html[data-analytics-answered] .analytics-banner { display: none; }

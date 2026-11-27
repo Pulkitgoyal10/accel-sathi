@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { ANALYTICS_ASKED_COOKIE } from "@/lib/analyticsCookie";
 import { Inter, Noto_Sans_Devanagari, Noto_Sans_Gurmukhi } from "next/font/google";
 import "./globals.css";
 import { LocaleProvider } from "@/context/LocaleContext";
@@ -18,6 +19,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
   variable: "--font-noto-devanagari",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  preload: false, // fetched only when Hindi text is on screen
 });
 
 const notoGurmukhi = Noto_Sans_Gurmukhi({
@@ -25,6 +27,7 @@ const notoGurmukhi = Noto_Sans_Gurmukhi({
   variable: "--font-noto-gurmukhi",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -67,10 +70,13 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const _nonce = headersList.get("x-nonce") ?? undefined;
+  const asked = (await cookies()).has(ANALYTICS_ASKED_COOKIE);
 
   return (
     <html
       lang="en"
+      // A visitor who has answered the analytics question never sees it in the first paint.
+      data-analytics-answered={asked ? "1" : undefined}
       className={`${inter.variable} ${notoDevanagari.variable} ${notoGurmukhi.variable}`}
     >
       <body>
