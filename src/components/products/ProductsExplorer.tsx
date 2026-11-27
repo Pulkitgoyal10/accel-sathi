@@ -43,6 +43,8 @@ interface ProductsExplorerProps {
   popularity: Record<string, Record<string, number>>;
   /** ?nogstin=1 or 0. Without it the filter is on for guests and off with an active GSTIN. */
   noGstinParam?: "1" | "0";
+  /** ?category= from the home page carousel; only catalogue categories reach here. */
+  initialCategory?: string;
 }
 
 const chip =
@@ -52,13 +54,13 @@ const chipOff = "border-[var(--color-border)] bg-white text-[var(--color-ink)]";
 const select =
   "min-h-[44px] w-full rounded-xl border border-[var(--color-border)] bg-white px-3 text-base text-[var(--color-ink)]";
 
-export function ProductsExplorer({ products, extras, contentFailed, todayCounts, popularity, noGstinParam }: ProductsExplorerProps) {
+export function ProductsExplorer({ products, extras, contentFailed, todayCounts, popularity, noGstinParam, initialCategory }: ProductsExplorerProps) {
   const { t, locale } = useLocale();
   const router = useRouter();
   const bundle = useBundlePicks(products);
   const { picks } = bundle;
 
-  const [filters, setFilters] = useState<ListingFilters>({ ...NO_FILTERS, noGstinOnly: noGstinParam !== "0" });
+  const [filters, setFilters] = useState<ListingFilters>({ ...NO_FILTERS, noGstinOnly: noGstinParam !== "0", category: initialCategory ?? null });
   const [sort, setSort] = useState<SortKey>("fit");
   const [query, setQuery] = useState("");
   const [savedProfile, setSavedProfile] = useState<BusinessProfile | undefined>(undefined);

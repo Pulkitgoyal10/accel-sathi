@@ -40,7 +40,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
       title: meta.title,
       description: meta.description,
       locale: `${lang}_IN`,
-      images: [`/products/${product.productId}/1.webp`],
+      images: [{ url: `/products/${product.productId}/studio.webp`, width: 1200, height: 900 }],
     },
   };
 }

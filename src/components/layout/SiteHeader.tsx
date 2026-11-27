@@ -104,7 +104,7 @@ export function SiteHeader() {
           >
             <ShoppingCart className="h-5 w-5" aria-hidden="true" />
             {cartCount > 0 && (
-              <Badge variant="count" className="absolute right-0 top-0.5" data-testid="header-cart-count" aria-hidden="true">
+              <Badge key={cartCount} variant="count" className="motion-bump absolute right-0 top-0.5" data-testid="header-cart-count" aria-hidden="true">
                 {cartCount}
               </Badge>
             )}

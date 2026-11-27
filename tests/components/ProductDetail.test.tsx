@@ -108,9 +108,12 @@ describe("ProductDetail", () => {
     expect(screen.getByTestId("rating-average")).toHaveTextContent("4.5");
   });
 
-  it("the 3D placeholder is visibly not working yet", () => {
+  it("'View in 3D' opens a sheet with the product's viewer", async () => {
     renderProduct();
-    expect(screen.getByTestId("view-3d")).toBeDisabled();
+    const open = screen.getByTestId("view-3d");
+    expect(open).toBeEnabled();
+    fireEvent.click(open);
+    expect(await screen.findByTestId("model-viewer")).toBeInTheDocument();
   });
 
   it("'Ask about this product' opens Ask Sathi with the product as context and a prefilled question", () => {

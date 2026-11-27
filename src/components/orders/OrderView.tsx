@@ -19,6 +19,8 @@ import { JOBS_RAN_EVENT } from "@/lib/jobsEvent";
 import { openAskSathi } from "@/components/ask/askStore";
 import { track } from "@/lib/track";
 import { Confetti } from "./Confetti";
+import { RouteTracker } from "./RouteTracker";
+import { PROGRESS_STEPS, routeStage } from "@/domain/progress";
 
 const responseSchema = z.object({
   order: z.object({
@@ -134,6 +136,7 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
   const { order, payUrl, verifyUrl, milestones } = state.data;
   const paid = PAID.includes(order.status);
   const receiptUrl = `/api/orders/${order.id}/receipt`;
+  const stage = routeStage(order.status);
   const time = new Intl.DateTimeFormat(`${locale}-IN`, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit", timeZone: "Asia/Kolkata" });
   const day = new Intl.DateTimeFormat(`${locale}-IN`, { day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -276,6 +279,15 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
           <h2 className="text-lg font-bold">{t("order.trackTitle")}</h2>
           <Pill variant="simulated">{t("checkout.simulated")}</Pill>
           <p className="text-xs text-[var(--color-muted)]">{t("order.trackNote")}</p>
+          {stage !== null && (
+            <RouteTracker
+              stage={stage}
+              times={["PAID", ...PROGRESS_STEPS.map((p) => p.to)].map((reached) => {
+                const event = order.timeline.find((e) => e.status === reached);
+                return event && time.format(new Date(event.at));
+              })}
+            />
+          )}
           <ol className="space-y-2">
             {milestones.map((m) => (
               <li key={m.stageId} className="flex justify-between gap-3 text-sm">

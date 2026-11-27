@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useTransition } from "react";
+import { RouteTracker } from "@/components/orders/RouteTracker";
 import {
   CheckCircle2,
   Clock,
@@ -548,6 +549,10 @@ export function Step5Tracker({
           <span className="text-xs font-semibold text-[#12805C]">
             {t("step5_tracker.target", { range: orderData.tracker.rangeLabel })}
           </span>
+        </div>
+
+        <div className="mb-5">
+          <RouteTracker stage={activeMilestoneIndex} />
         </div>
 
         <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-[#E3E6EC]">

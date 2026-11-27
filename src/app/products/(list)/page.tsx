@@ -43,7 +43,7 @@ export default async function ProductsPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const { nogstin } = await searchParams;
+  const { nogstin, category } = await searchParams;
   // Live counts are read on every request; getPopularity never throws.
   const [{ extras, contentFailed }, todayCounts, ...bySegment] = await Promise.all([
     getExtras(),
@@ -62,6 +62,7 @@ export default async function ProductsPage({
       contentFailed={contentFailed}
       todayCounts={todayCounts}
       popularity={popularity}
+      initialCategory={typeof category === "string" && getCatalogue().some((p) => p.category === category) ? category : undefined}
       noGstinParam={nogstin === "1" || nogstin === "0" ? nogstin : undefined}
     />
   );

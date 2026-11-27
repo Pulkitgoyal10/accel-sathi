@@ -7,6 +7,9 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Box, ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import type { DetailImage } from "@/lib/productDetail";
+import { PRODUCT_MODEL_KIND } from "@/lib/three/models";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/Sheet";
+import { ModelViewer } from "./ModelViewer";
 
 const round =
   "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-ink)] shadow-sm focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] disabled:opacity-40";
@@ -14,7 +17,8 @@ const round =
 const reducedMotion = () =>
   typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export function ProductGallery({ images, productName }: { images: DetailImage[]; productName: string }) {
+export function ProductGallery({ productId, images, productName }: { productId: string; images: DetailImage[]; productName: string }) {
+  const kind = PRODUCT_MODEL_KIND[productId];
   const { t } = useLocale();
   const [viewport, embla] = useEmblaCarousel({ loop: false });
   const [index, setIndex] = useState(0);
@@ -87,16 +91,20 @@ export function ProductGallery({ images, productName }: { images: DetailImage[];
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        {/* Wired to the 3D viewer in V9c. */}
-        <button
-          type="button"
-          disabled
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-dashed border-[var(--color-border)] px-3 text-xs font-semibold text-[var(--color-muted)]"
-          data-testid="view-3d"
-        >
-          <Box className="h-4 w-4" aria-hidden="true" />
-          {t("pdp.view3d")}
-        </button>
+        {kind && (
+          <Sheet>
+            <SheetTrigger
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--color-brand)] bg-white px-3 text-xs font-semibold text-[#B30022]"
+              data-testid="view-3d"
+            >
+              <Box className="h-4 w-4" aria-hidden="true" />
+              {t("pdp.view3d")}
+            </SheetTrigger>
+            <SheetContent side="bottom" title={productName} closeLabel={t("pdp.close")}>
+              <ModelViewer productId={productId} productName={productName} kind={kind} />
+            </SheetContent>
+          </Sheet>
+        )}
       </div>
       <p className="text-xs text-[var(--color-muted)]">{t("products.photoNote")}</p>
 

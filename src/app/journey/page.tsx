@@ -1,5 +1,6 @@
 "use client";
 
+import { fadeIn } from "@/components/motion/presets";
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Stepper } from "@/components/ui/Stepper";
@@ -392,13 +393,16 @@ function JourneyFlow() {
           </div>
         )}
 
-        {locked && currentStep < 5 ? (
-          <div inert aria-disabled="true" data-testid="journey-readonly">
-            {stepBody}
-          </div>
-        ) : (
-          stepBody
-        )}
+        {/* V9a: each step fades in. Opacity only, so the fixed bottom button is not trapped. */}
+        <div key={currentStep} className={fadeIn}>
+          {locked && currentStep < 5 ? (
+            <div inert aria-disabled="true" data-testid="journey-readonly">
+              {stepBody}
+            </div>
+          ) : (
+            stepBody
+          )}
+        </div>
 
         {/* Step 5: Live Installation Tracker & UPI Autopay */}
         {currentStep === 5 && (quoteSelection?.bundle ?? advisorResult?.bundle) && (

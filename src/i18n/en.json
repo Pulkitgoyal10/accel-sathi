@@ -621,7 +621,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "close": "Close",
-    "view3d": "3D view (coming soon)",
+    "view3d": "View in 3D",
     "askSathi": "Ask Sathi about this product",
     "setupFee": "One-time setup fee: {amount}",
     "noSetupFee": "No setup fee",
@@ -677,7 +677,12 @@
     "reviewsNote": "These are made-up examples for the demo, not reviews from real customers.",
     "ratingSummary": "out of 5, average of {n} sample ratings",
     "starsLabel": "{n} stars",
-    "sample": "Sample"
+    "sample": "Sample",
+    "studioAlt": "{name}: studio picture of a simple model",
+    "modelAlt": "{name}: 3D model you can turn",
+    "modelHint": "Drag to turn, pinch or scroll to zoom. A simple illustration, not the exact device.",
+    "modelStill": "Still picture, to respect your motion, data or device settings. A simple illustration, not the exact device.",
+    "modelReset": "Reset view"
   },
   "header": {
     "nav": {
@@ -999,7 +1004,12 @@
     "none": "You have no orders yet.",
     "signInList": "Sign in to see your orders.",
     "updates": "Status updates",
-    "simClock": "Simulated clock: installation steps move in minutes, not days"
+    "simClock": "Simulated clock: installation steps move in minutes, not days",
+    "routeLabel": "Installation progress",
+    "narrate_order_placed": "Your order is in. Next, your documents are checked.",
+    "narrate_docs_verified": "Documents checked. Next, your installation visit is booked.",
+    "narrate_install_booked": "Installation is booked. The van is on its way to your business.",
+    "narrate_line_live": "Your line is live."
   },
   "pay": {
     "title": "Pay for your order",
@@ -1299,5 +1309,37 @@
       "gstinExtra": "of which GSTIN uplift: {n}",
       "source": "Source: model on aggregates.json, constant budget {budget}. Presets are the targets in the scenario table. The GSTIN gap is a correlation, so its uplift is 0 in every preset and may overlap the other sliders."
     }
+  },
+  "home": {
+    "pitch": "Accel Sathi helps a small business pick a telecom bundle, see one clear price and order it in one sitting.",
+    "getPrice": "Get your price in 3 minutes",
+    "getPriceNote": "3 minutes is our design target. No GSTIN needed to see a price.",
+    "browse": "Browse products",
+    "valuesTitle": "Why this matters",
+    "valuesSource": "Source: offline totals of {leads} synthetic leads (aggregates.json). Today's baseline, not a result of this product.",
+    "statConversion": "Leads that become customers today",
+    "statInstall": "Average days to get a line live",
+    "statCalls": "Average status calls per customer",
+    "statAvoidable": "Drop-offs a self-serve journey could avoid",
+    "ofDrops": "of {n} drop-offs",
+    "categoriesTitle": "Shop by category",
+    "categoryCount": "Products: {n}",
+    "how": {
+      "title": "How Sathi decides",
+      "explainTitle": "Explain",
+      "explain": "AI turns your words into checked fields and explains results. It never sets a price.",
+      "decideTitle": "Decide",
+      "decide": "Fixed rules decide price and eligibility. Each result shows its rule ID and reason.",
+      "rememberTitle": "Remember with consent",
+      "remember": "Nothing is kept for a purpose you did not agree to. You can export or delete it."
+    },
+    "trustTitle": "Check it yourself",
+    "trustVerify": "Verify any price",
+    "trustBreak": "Try to break it",
+    "trustPrivacy": "Privacy Center",
+    "moreTitle": "More of the prototype",
+    "moreWhatsapp": "WhatsApp-style chat (Simulated)",
+    "moreImpact": "Business case and impact",
+    "moreConsole": "Operations console"
   }
 }

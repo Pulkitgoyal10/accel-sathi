@@ -175,3 +175,13 @@ Still to do:
 - Vercel: set GEMINI_VISION_MODEL. With OTP_MODE=demo anyone can sign in as the reviewer.
 - A real phone: camera upload, and a live PDF upload.
 - The vision model was over-confident on the blurry K04 sample and misread one character.
+
+## V9 (built 2026-11-27, fast-track session)
+- 3D size 141.6 KB gzipped (limit 150). React Three Fiber and drei were not used: they load all of three.js.
+- OPEN (V9a stays unticked): Lighthouse mobile performance on a local build is / 76, /products/P04 67, /journey 61
+  (budget 85). Accessibility is 100 on all three. /journey loads no 3D code. No pre-V9 baseline was measured.
+  /journey also shows layout shift 0.146. Reports: docs/v2/lighthouse/.
+- In Lighthouse's headless browser the home page may keep the poster (software 3D now counts as no 3D).
+- Not built: shared card-to-detail transition; 3D version of the order route; AI-written milestone text.
+- Changed test expectation: ProductDetail "3D placeholder is disabled" -> "View in 3D opens the viewer".
+- Hindi and Punjabi strings: docs/I18N_REVIEW.md, sections V9a and V9c/V9d.

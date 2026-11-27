@@ -1169,3 +1169,50 @@
 | `impact.lab.rates` | Stage rates (%): | चरण दरें (%): | ਪੜਾਅ ਦਰਾਂ (%): | no |
 | `impact.lab.gstinExtra` | of which GSTIN uplift: {n} | इसमें GSTIN बढ़त: {n} | ਇਸ ਵਿੱਚ GSTIN ਵਾਧਾ: {n} | no |
 | `impact.lab.source` | Source: model on aggregates.json, constant budget {budget}. Presets are the targets in the scenario table. The GSTIN gap is a correlation, so its uplift is 0 in every preset and may overlap the other sliders. | स्रोत: aggregates.json पर मॉडल, स्थिर बजट {budget}। प्रीसेट परिदृश्य तालिका के लक्ष्य हैं। GSTIN अंतर केवल सह-संबंध है, इसलिए हर प्रीसेट में इसकी बढ़त 0 है और यह दूसरे स्लाइडरों से मिल सकती है। | ਸਰੋਤ: aggregates.json 'ਤੇ ਮਾਡਲ, ਸਥਿਰ ਬਜਟ {budget}। ਪ੍ਰੀਸੈੱਟ ਦ੍ਰਿਸ਼ ਸਾਰਣੀ ਦੇ ਟੀਚੇ ਹਨ। GSTIN ਫਰਕ ਸਿਰਫ਼ ਸਹਿ-ਸੰਬੰਧ ਹੈ, ਇਸ ਲਈ ਹਰ ਪ੍ਰੀਸੈੱਟ ਵਿੱਚ ਇਸਦਾ ਵਾਧਾ 0 ਹੈ ਅਤੇ ਇਹ ਹੋਰ ਸਲਾਈਡਰਾਂ ਨਾਲ ਰਲ ਸਕਦਾ ਹੈ। | no |
+## V9a landing
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Reviewed |
+|---|---|---|---|---|
+| `home.pitch` | Accel Sathi helps a small business pick a telecom bundle, see one clear price and order it in one sitting. | Accel Sathi छोटे कारोबार को टेलीकॉम बंडल चुनने, एक साफ़ कीमत देखने और एक ही बैठक में ऑर्डर करने में मदद करता है। | Accel Sathi ਛੋਟੇ ਕਾਰੋਬਾਰ ਨੂੰ ਟੈਲੀਕਾਮ ਬੰਡਲ ਚੁਣਨ, ਇੱਕ ਸਾਫ਼ ਕੀਮਤ ਦੇਖਣ ਅਤੇ ਇੱਕੋ ਬੈਠਕ ਵਿੱਚ ਆਰਡਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। | no |
+| `home.getPrice` | Get your price in 3 minutes | 3 मिनट में अपनी कीमत पाएँ | 3 ਮਿੰਟ ਵਿੱਚ ਆਪਣੀ ਕੀਮਤ ਲਓ | no |
+| `home.getPriceNote` | 3 minutes is our design target. No GSTIN needed to see a price. | 3 मिनट हमारा डिज़ाइन लक्ष्य है। कीमत देखने के लिए GSTIN ज़रूरी नहीं। | 3 ਮਿੰਟ ਸਾਡਾ ਡਿਜ਼ਾਈਨ ਟੀਚਾ ਹੈ। ਕੀਮਤ ਦੇਖਣ ਲਈ GSTIN ਦੀ ਲੋੜ ਨਹੀਂ। | no |
+| `home.browse` | Browse products | उत्पाद देखें | ਉਤਪਾਦ ਦੇਖੋ | no |
+| `home.valuesTitle` | Why this matters | यह क्यों ज़रूरी है | ਇਹ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ | no |
+| `home.valuesSource` | Source: offline totals of {leads} synthetic leads (aggregates.json). Today's baseline, not a result of this product. | स्रोत: {leads} काल्पनिक लीड के ऑफ़लाइन जोड़ (aggregates.json)। यह आज की स्थिति है, इस उत्पाद का नतीजा नहीं। | ਸਰੋਤ: {leads} ਕਾਲਪਨਿਕ ਲੀਡਾਂ ਦੇ ਆਫ਼ਲਾਈਨ ਜੋੜ (aggregates.json)। ਇਹ ਅੱਜ ਦੀ ਸਥਿਤੀ ਹੈ, ਇਸ ਉਤਪਾਦ ਦਾ ਨਤੀਜਾ ਨਹੀਂ। | no |
+| `home.statConversion` | Leads that become customers today | आज ग्राहक बनने वाली लीड | ਅੱਜ ਗਾਹਕ ਬਣਨ ਵਾਲੀਆਂ ਲੀਡਾਂ | no |
+| `home.statInstall` | Average days to get a line live | लाइन चालू होने के औसत दिन | ਲਾਈਨ ਚਾਲੂ ਹੋਣ ਦੇ ਔਸਤ ਦਿਨ | no |
+| `home.statCalls` | Average status calls per customer | प्रति ग्राहक स्थिति पूछने वाली औसत कॉल | ਪ੍ਰਤੀ ਗਾਹਕ ਸਥਿਤੀ ਪੁੱਛਣ ਵਾਲੀਆਂ ਔਸਤ ਕਾਲਾਂ | no |
+| `home.statAvoidable` | Drop-offs a self-serve journey could avoid | वे ड्रॉप-ऑफ़ जिन्हें सेल्फ़-सर्व से रोका जा सकता है | ਉਹ ਡ੍ਰੌਪ-ਆਫ਼ ਜੋ ਸੈਲਫ਼-ਸਰਵ ਨਾਲ ਰੋਕੇ ਜਾ ਸਕਦੇ ਹਨ | no |
+| `home.ofDrops` | of {n} drop-offs | {n} ड्रॉप-ऑफ़ में से | {n} ਡ੍ਰੌਪ-ਆਫ਼ ਵਿੱਚੋਂ | no |
+| `home.categoriesTitle` | Shop by category | श्रेणी के अनुसार देखें | ਸ਼੍ਰੇਣੀ ਮੁਤਾਬਕ ਦੇਖੋ | no |
+| `home.categoryCount` | Products: {n} | उत्पाद: {n} | ਉਤਪਾਦ: {n} | no |
+| `home.how.title` | How Sathi decides | साथी कैसे तय करता है | ਸਾਥੀ ਕਿਵੇਂ ਫ਼ੈਸਲਾ ਕਰਦਾ ਹੈ | no |
+| `home.how.explainTitle` | Explain | समझाना | ਸਮਝਾਉਣਾ | no |
+| `home.how.explain` | AI turns your words into checked fields and explains results. It never sets a price. | AI आपके शब्दों को जाँचे हुए खानों में बदलता है और नतीजे समझाता है। वह कीमत कभी तय नहीं करता। | AI ਤੁਹਾਡੇ ਸ਼ਬਦਾਂ ਨੂੰ ਜਾਂਚੇ ਹੋਏ ਖਾਨਿਆਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ ਅਤੇ ਨਤੀਜੇ ਸਮਝਾਉਂਦਾ ਹੈ। ਉਹ ਕਦੇ ਕੀਮਤ ਤੈਅ ਨਹੀਂ ਕਰਦਾ। | no |
+| `home.how.decideTitle` | Decide | तय करना | ਤੈਅ ਕਰਨਾ | no |
+| `home.how.decide` | Fixed rules decide price and eligibility. Each result shows its rule ID and reason. | तय नियम कीमत और पात्रता तय करते हैं। हर नतीजे के साथ नियम ID और कारण दिखता है। | ਪੱਕੇ ਨਿਯਮ ਕੀਮਤ ਅਤੇ ਯੋਗਤਾ ਤੈਅ ਕਰਦੇ ਹਨ। ਹਰ ਨਤੀਜੇ ਨਾਲ ਨਿਯਮ ID ਅਤੇ ਕਾਰਨ ਦਿਖਦਾ ਹੈ। | no |
+| `home.how.rememberTitle` | Remember with consent | सहमति से याद रखना | ਸਹਿਮਤੀ ਨਾਲ ਯਾਦ ਰੱਖਣਾ | no |
+| `home.how.remember` | Nothing is kept for a purpose you did not agree to. You can export or delete it. | जिस काम की आपने सहमति नहीं दी, उसके लिए कुछ नहीं रखा जाता। आप उसे निकाल या मिटा सकते हैं। | ਜਿਸ ਕੰਮ ਲਈ ਤੁਸੀਂ ਸਹਿਮਤੀ ਨਹੀਂ ਦਿੱਤੀ, ਉਸ ਲਈ ਕੁਝ ਨਹੀਂ ਰੱਖਿਆ ਜਾਂਦਾ। ਤੁਸੀਂ ਉਸਨੂੰ ਡਾਊਨਲੋਡ ਜਾਂ ਮਿਟਾ ਸਕਦੇ ਹੋ। | no |
+| `home.trustTitle` | Check it yourself | खुद जाँचें | ਆਪ ਜਾਂਚੋ | no |
+| `home.trustVerify` | Verify any price | कोई भी कीमत जाँचें | ਕੋਈ ਵੀ ਕੀਮਤ ਜਾਂਚੋ | no |
+| `home.trustBreak` | Try to break it | इसे तोड़कर देखें | ਇਸਨੂੰ ਤੋੜ ਕੇ ਦੇਖੋ | no |
+| `home.trustPrivacy` | Privacy Center | प्राइवेसी सेंटर | ਪ੍ਰਾਈਵੇਸੀ ਸੈਂਟਰ | no |
+| `home.moreTitle` | More of the prototype | प्रोटोटाइप में और | ਪ੍ਰੋਟੋਟਾਈਪ ਵਿੱਚ ਹੋਰ | no |
+| `home.moreWhatsapp` | WhatsApp-style chat (Simulated) | व्हाट्सएप जैसी चैट (सिम्युलेटेड) | ਵਟਸਐਪ ਵਰਗੀ ਚੈਟ (ਸਿਮੂਲੇਟਿਡ) | no |
+| `home.moreImpact` | Business case and impact | व्यापार तर्क और प्रभाव | ਕਾਰੋਬਾਰੀ ਤਰਕ ਅਤੇ ਪ੍ਰਭਾਵ | no |
+| `home.moreConsole` | Operations console | संचालन कंसोल | ਸੰਚਾਲਨ ਕੰਸੋਲ | no |
+
+## V9c 3D viewer and V9d route tracker
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ | Reviewed |
+|---|---|---|---|---|
+| `pdp.studioAlt` | {name}: studio picture of a simple model | {name}: साधारण मॉडल की स्टूडियो तस्वीर | {name}: ਸਧਾਰਨ ਮਾਡਲ ਦੀ ਸਟੂਡੀਓ ਤਸਵੀਰ | no |
+| `pdp.modelAlt` | {name}: 3D model you can turn | {name}: घुमाया जा सकने वाला 3D मॉडल | {name}: ਘੁਮਾਇਆ ਜਾ ਸਕਣ ਵਾਲਾ 3D ਮਾਡਲ | no |
+| `pdp.modelHint` | Drag to turn, pinch or scroll to zoom. A simple illustration, not the exact device. | घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें। यह साधारण चित्रण है, असली उपकरण नहीं। | ਘੁਮਾਉਣ ਲਈ ਖਿੱਚੋ, ਜ਼ੂਮ ਲਈ ਪਿੰਚ ਜਾਂ ਸਕ੍ਰੋਲ ਕਰੋ। ਇਹ ਸਧਾਰਨ ਚਿੱਤਰ ਹੈ, ਅਸਲ ਯੰਤਰ ਨਹੀਂ। | no |
+| `pdp.modelStill` | Still picture, to respect your motion, data or device settings. A simple illustration, not the exact device. | आपकी मोशन, डेटा या डिवाइस सेटिंग के कारण स्थिर तस्वीर। यह साधारण चित्रण है, असली उपकरण नहीं। | ਤੁਹਾਡੀ ਮੋਸ਼ਨ, ਡਾਟਾ ਜਾਂ ਡਿਵਾਈਸ ਸੈਟਿੰਗ ਕਰਕੇ ਸਥਿਰ ਤਸਵੀਰ। ਇਹ ਸਧਾਰਨ ਚਿੱਤਰ ਹੈ, ਅਸਲ ਯੰਤਰ ਨਹੀਂ। | no |
+| `pdp.modelReset` | Reset view | दृश्य रीसेट करें | ਦ੍ਰਿਸ਼ ਰੀਸੈੱਟ ਕਰੋ | no |
+| `order.routeLabel` | Installation progress | इंस्टॉलेशन की प्रगति | ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਪ੍ਰਗਤੀ | no |
+| `order.narrate_order_placed` | Your order is in. Next, your documents are checked. | आपका ऑर्डर मिल गया है। अब आपके दस्तावेज़ जाँचे जाएँगे। | ਤੁਹਾਡਾ ਆਰਡਰ ਮਿਲ ਗਿਆ ਹੈ। ਹੁਣ ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਜਾਂਚੇ ਜਾਣਗੇ। | no |
+| `order.narrate_docs_verified` | Documents checked. Next, your installation visit is booked. | दस्तावेज़ जाँच लिए गए। अब इंस्टॉलेशन की विज़िट बुक होगी। | ਦਸਤਾਵੇਜ਼ ਜਾਂਚ ਲਏ ਗਏ। ਹੁਣ ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਫੇਰੀ ਬੁੱਕ ਹੋਵੇਗੀ। | no |
+| `order.narrate_install_booked` | Installation is booked. The van is on its way to your business. | इंस्टॉलेशन बुक हो गया है। वैन आपके कारोबार की ओर आ रही है। | ਇੰਸਟਾਲੇਸ਼ਨ ਬੁੱਕ ਹੋ ਗਈ ਹੈ। ਵੈਨ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਵੱਲ ਆ ਰਹੀ ਹੈ। | no |
+| `order.narrate_line_live` | Your line is live. | आपकी लाइन चालू है। | ਤੁਹਾਡੀ ਲਾਈਨ ਚਾਲੂ ਹੈ। | no |

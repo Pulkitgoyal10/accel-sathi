@@ -182,7 +182,7 @@ export function ProductDetail({ product, catalogue, content, popularity, ordersT
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="min-w-0">
-          <ProductGallery images={images} productName={product.productName} />
+          <ProductGallery productId={product.productId} images={images} productName={product.productName} />
         </div>
 
         <div className="min-w-0 space-y-3">
