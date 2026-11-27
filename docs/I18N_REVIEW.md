@@ -4,7 +4,7 @@
 > All translations use the natural, respectful register of a Kirana store or small business owner.
 > Status: `reviewed: no` for native speaker audit.
 
-**Total localized strings**: 1090
+**Total localized strings**: 1161
 
 | Key | English | Hindi | Punjabi | Reviewed |
 |:---|:---|:---|:---|:---:|
@@ -1098,3 +1098,74 @@
 | `analytics.yes` | Allow | अनुमति दें | ਇਜਾਜ਼ਤ ਦਿਓ | no |
 | `analytics.no` | No thanks | नहीं, धन्यवाद | ਨਹੀਂ, ਧੰਨਵਾਦ | no |
 | `analytics.failed` | Your choice could not be saved. Try again. | आपकी पसंद सेव नहीं हुई। फिर कोशिश करें। | ਤੁਹਾਡੀ ਚੋਣ ਸੇਵ ਨਹੀਂ ਹੋਈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | no |
+| `impact.title` | Impact | असर | ਅਸਰ | no |
+| `impact.subtitle` | Three views, each labelled: a simulated stream, this demo deployment, and a model you can move. Below them, the problem in today's data. | तीन दृश्य, हर एक पर लेबल: सिम्युलेटेड प्रवाह, यह डेमो और एक मॉडल जिसे आप बदल सकते हैं। नीचे आज के डेटा में समस्या। | ਤਿੰਨ ਦ੍ਰਿਸ਼, ਹਰ ਇੱਕ 'ਤੇ ਲੇਬਲ: ਸਿਮੂਲੇਟਿਡ ਪ੍ਰਵਾਹ, ਇਹ ਡੈਮੋ ਅਤੇ ਇੱਕ ਮਾਡਲ ਜਿਸਨੂੰ ਤੁਸੀਂ ਬਦਲ ਸਕਦੇ ਹੋ। ਹੇਠਾਂ ਅੱਜ ਦੇ ਡਾਟਾ ਵਿੱਚ ਸਮੱਸਿਆ। | no |
+| `impact.caseTitle` | The problem today | आज की समस्या | ਅੱਜ ਦੀ ਸਮੱਸਿਆ | no |
+| `impact.caseSource` | Source: aggregates.json, computed offline from the 5,000 synthetic leads. | स्रोत: aggregates.json, 5,000 कृत्रिम लीड से ऑफ़लाइन गणना। | ਸਰੋਤ: aggregates.json, 5,000 ਬਣਾਵਟੀ ਲੀਡਾਂ ਤੋਂ ਆਫ਼ਲਾਈਨ ਗਣਨਾ। | no |
+| `impact.sim.title` | Simulated live funnel | सिम्युलेटेड लाइव फ़नल | ਸਿਮੂਲੇਟਿਡ ਲਾਈਵ ਫਨਲ | no |
+| `impact.sim.intro` | Synthetic leads arrive every 2 seconds and pass each stage at the Conservative target rates. Nothing here is a real customer. | हर 2 सेकंड में कृत्रिम लीड आती हैं और Conservative लक्ष्य दरों पर हर चरण पार करती हैं। इनमें कोई असली ग्राहक नहीं है। | ਹਰ 2 ਸਕਿੰਟ ਵਿੱਚ ਬਣਾਵਟੀ ਲੀਡਾਂ ਆਉਂਦੀਆਂ ਹਨ ਅਤੇ Conservative ਟੀਚਾ ਦਰਾਂ 'ਤੇ ਹਰ ਪੜਾਅ ਪਾਰ ਕਰਦੀਆਂ ਹਨ। ਇਨ੍ਹਾਂ ਵਿੱਚ ਕੋਈ ਅਸਲੀ ਗਾਹਕ ਨਹੀਂ। | no |
+| `impact.sim.leads` | Leads | लीड | ਲੀਡਾਂ | no |
+| `impact.sim.live` | Activated | चालू हुए | ਚਾਲੂ ਹੋਏ | no |
+| `impact.sim.rate` | Lead to active | लीड से चालू | ਲੀਡ ਤੋਂ ਚਾਲੂ | no |
+| `impact.sim.pause` | Pause | रोकें | ਰੋਕੋ | no |
+| `impact.sim.play` | Play | चलाएँ | ਚਲਾਓ | no |
+| `impact.sim.step` | One step | एक कदम | ਇੱਕ ਕਦਮ | no |
+| `impact.sim.flowAria` | Flow of simulated leads through the stages, with the main drop reason at each | चरणों में सिम्युलेटेड लीड का प्रवाह, हर चरण पर मुख्य छूटने का कारण | ਪੜਾਵਾਂ ਵਿੱਚ ਸਿਮੂਲੇਟਿਡ ਲੀਡਾਂ ਦਾ ਪ੍ਰਵਾਹ, ਹਰ ਪੜਾਅ 'ਤੇ ਮੁੱਖ ਛੱਡਣ ਦਾ ਕਾਰਨ | no |
+| `impact.sim.source` | Simulated (seed {seed}). Pass rates: Conservative target. Drop reasons: drawn in the proportions of today's reasons in aggregates.json. | सिम्युलेटेड (सीड {seed})। पार होने की दर: Conservative लक्ष्य। छूटने के कारण: aggregates.json में आज के कारणों के अनुपात में। | ਸਿਮੂਲੇਟਿਡ (ਸੀਡ {seed})। ਪਾਸ ਦਰਾਂ: Conservative ਟੀਚਾ। ਛੱਡਣ ਦੇ ਕਾਰਨ: aggregates.json ਵਿੱਚ ਅੱਜ ਦੇ ਕਾਰਨਾਂ ਦੇ ਅਨੁਪਾਤ ਵਿੱਚ। | no |
+| `impact.stage.0` | Leads | लीड | ਲੀਡਾਂ | no |
+| `impact.stage.1` | Contacted | संपर्क | ਸੰਪਰਕ | no |
+| `impact.stage.2` | Needs assessed | ज़रूरत समझी | ਲੋੜ ਸਮਝੀ | no |
+| `impact.stage.3` | Quote accepted | कोटेशन स्वीकार | ਕੋਟੇਸ਼ਨ ਮਨਜ਼ੂਰ | no |
+| `impact.stage.4` | KYC complete | KYC पूरा | KYC ਪੂਰਾ | no |
+| `impact.stage.5` | Activated | चालू | ਚਾਲੂ | no |
+| `impact.funnel.landing` | Visits | विज़िट | ਵਿਜ਼ਿਟ | no |
+| `impact.funnel.advisor` | Advisor | सलाहकार | ਸਲਾਹਕਾਰ | no |
+| `impact.funnel.quote` | Quote | कोटेशन | ਕੋਟੇਸ਼ਨ | no |
+| `impact.funnel.kyc_start` | KYC started | KYC शुरू | KYC ਸ਼ੁਰੂ | no |
+| `impact.funnel.kyc` | KYC passed | KYC पास | KYC ਪਾਸ | no |
+| `impact.funnel.order` | Order | ऑर्डर | ਆਰਡਰ | no |
+| `impact.funnel.paid` | Paid | भुगतान | ਭੁਗਤਾਨ | no |
+| `impact.funnel.live` | Live | लाइव | ਲਾਈਵ | no |
+| `impact.segment.micro` | Micro | सूक्ष्म | ਸੂਖਮ | no |
+| `impact.segment.prof` | Professional | पेशेवर | ਪੇਸ਼ੇਵਰ | no |
+| `impact.segment.multi` | Multi-site | कई शाखाएँ | ਕਈ ਸ਼ਾਖਾਵਾਂ | no |
+| `impact.segment.mfg` | Manufacturing | निर्माण | ਨਿਰਮਾਣ | no |
+| `impact.dep.title` | This deployment | यह डेमो | ਇਹ ਡੈਮੋ | no |
+| `impact.dep.pill` | Demo data + live | डेमो डेटा + लाइव | ਡੈਮੋ ਡਾਟਾ + ਲਾਈਵ | no |
+| `impact.dep.intro` | 90 days of seeded demo data, plus today's live steps from visitors who allowed analytics. | 90 दिन का सीड किया डेमो डेटा, और आज के लाइव कदम उन आगंतुकों के जिन्होंने अनुमति दी। | 90 ਦਿਨਾਂ ਦਾ ਸੀਡ ਕੀਤਾ ਡੈਮੋ ਡਾਟਾ, ਅਤੇ ਅੱਜ ਦੇ ਲਾਈਵ ਕਦਮ ਉਨ੍ਹਾਂ ਦੇ ਜਿਨ੍ਹਾਂ ਨੇ ਇਜਾਜ਼ਤ ਦਿੱਤੀ। | no |
+| `impact.dep.loading` | Loading counts… | गिनती लोड हो रही है… | ਗਿਣਤੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ… | no |
+| `impact.dep.error` | The counts are not available right now. | गिनती अभी उपलब्ध नहीं है। | ਗਿਣਤੀ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। | no |
+| `impact.dep.retry` | Try again | फिर कोशिश करें | ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ | no |
+| `impact.dep.empty` | No seeded funnel data in this database. | इस डेटाबेस में सीड किया फ़नल डेटा नहीं है। | ਇਸ ਡਾਟਾਬੇਸ ਵਿੱਚ ਸੀਡ ਕੀਤਾ ਫਨਲ ਡਾਟਾ ਨਹੀਂ ਹੈ। | no |
+| `impact.dep.ordersToday` | Live orders today | आज के लाइव ऑर्डर | ਅੱਜ ਦੇ ਲਾਈਵ ਆਰਡਰ | no |
+| `impact.dep.stepsToday` | Live steps today (UTC) | आज के लाइव कदम (UTC) | ਅੱਜ ਦੇ ਲਾਈਵ ਕਦਮ (UTC) | no |
+| `impact.dep.line` | Visit to live, by day | विज़िट से लाइव, दिन के अनुसार | ਵਿਜ਼ਿਟ ਤੋਂ ਲਾਈਵ, ਦਿਨ ਅਨੁਸਾਰ | no |
+| `impact.dep.conversion` | Visit to live | विज़िट से लाइव | ਵਿਜ਼ਿਟ ਤੋਂ ਲਾਈਵ | no |
+| `impact.dep.boundary` | with Sathi (simulated) → | साथी के साथ (सिम्युलेटेड) → | ਸਾਥੀ ਨਾਲ (ਸਿਮੂਲੇਟਿਡ) → | no |
+| `impact.dep.boundaryNote` | Before {day}: today's baseline rates. From {day}: simulated with the Conservative target rates, not measured results. | {day} से पहले: आज की आधार दरें। {day} से: Conservative लक्ष्य दरों से सिम्युलेटेड, मापे गए नतीजे नहीं। | {day} ਤੋਂ ਪਹਿਲਾਂ: ਅੱਜ ਦੀਆਂ ਆਧਾਰ ਦਰਾਂ। {day} ਤੋਂ: Conservative ਟੀਚਾ ਦਰਾਂ ਨਾਲ ਸਿਮੂਲੇਟਿਡ, ਮਾਪੇ ਨਤੀਜੇ ਨਹੀਂ। | no |
+| `impact.dep.segments` | Visit to live, by business type | विज़िट से लाइव, कारोबार के प्रकार के अनुसार | ਵਿਜ਼ਿਟ ਤੋਂ ਲਾਈਵ, ਕਾਰੋਬਾਰ ਦੀ ਕਿਸਮ ਅਨੁਸਾਰ | no |
+| `impact.dep.nps` | Install days and NPS (today) | इंस्टॉलेशन के दिन और NPS (आज) | ਇੰਸਟਾਲੇਸ਼ਨ ਦੇ ਦਿਨ ਅਤੇ NPS (ਅੱਜ) | no |
+| `impact.dep.payments` | Payments by status | स्थिति के अनुसार भुगतान | ਸਥਿਤੀ ਅਨੁਸਾਰ ਭੁਗਤਾਨ | no |
+| `impact.dep.sourceSeed` | Source: seeded demo data (daily rollup). | स्रोत: सीड किया डेमो डेटा (दैनिक सार)। | ਸਰੋਤ: ਸੀਡ ਕੀਤਾ ਡੈਮੋ ਡਾਟਾ (ਰੋਜ਼ਾਨਾ ਸਾਰ)। | no |
+| `impact.dep.sourceAggregates` | Source: aggregates.json. Small bands are weak evidence. | स्रोत: aggregates.json। छोटे समूह कमज़ोर प्रमाण हैं। | ਸਰੋਤ: aggregates.json। ਛੋਟੇ ਸਮੂਹ ਕਮਜ਼ੋਰ ਸਬੂਤ ਹਨ। | no |
+| `impact.dep.sourcePayments` | Source: payments table (seeded demo data and mock payments; no real money). | स्रोत: भुगतान तालिका (सीड डेटा और नकली भुगतान; कोई असली पैसा नहीं)। | ਸਰੋਤ: ਭੁਗਤਾਨ ਸਾਰਣੀ (ਸੀਡ ਡਾਟਾ ਤੇ ਨਕਲੀ ਭੁਗਤਾਨ; ਕੋਈ ਅਸਲੀ ਪੈਸਾ ਨਹੀਂ)। | no |
+| `impact.lab.title` | Scenario lab | परिदृश्य लैब | ਦ੍ਰਿਸ਼ ਲੈਬ | no |
+| `impact.lab.pill` | Model | मॉडल | ਮਾਡਲ | no |
+| `impact.lab.intro` | Move a slider to see what the model gives for 5,000 leads on the same budget. These are targets and assumptions, not results. | स्लाइडर हिलाकर देखें कि उसी बजट में 5,000 लीड पर मॉडल क्या देता है। ये लक्ष्य और अनुमान हैं, नतीजे नहीं। | ਸਲਾਈਡਰ ਹਿਲਾ ਕੇ ਦੇਖੋ ਕਿ ਉਸੇ ਬਜਟ ਵਿੱਚ 5,000 ਲੀਡਾਂ 'ਤੇ ਮਾਡਲ ਕੀ ਦਿੰਦਾ ਹੈ। ਇਹ ਟੀਚੇ ਤੇ ਅੰਦਾਜ਼ੇ ਹਨ, ਨਤੀਜੇ ਨਹੀਂ। | no |
+| `impact.lab.presets` | Presets | प्रीसेट | ਪ੍ਰੀਸੈੱਟ | no |
+| `impact.lab.preset_Today` | Today | आज | ਅੱਜ | no |
+| `impact.lab.preset_Conservative` | Conservative | सतर्क | ਸਾਵਧਾਨ | no |
+| `impact.lab.preset_Base` | Base | आधार | ਆਧਾਰ | no |
+| `impact.lab.preset_Stretch` | Stretch | ऊँचा | ਉੱਚਾ | no |
+| `impact.lab.customers` | Customers | ग्राहक | ਗਾਹਕ | no |
+| `impact.lab.cac` | Cost per customer | प्रति ग्राहक लागत | ਪ੍ਰਤੀ ਗਾਹਕ ਲਾਗਤ | no |
+| `impact.lab.lift` | Change from {n} | {n} से बदलाव | {n} ਤੋਂ ਬਦਲਾਅ | no |
+| `impact.lab.s_visitDropCutPct` | Visit drop-offs removed | विज़िट वाली छूट हटाई | ਵਿਜ਼ਿਟ ਵਾਲੀ ਛੱਡ ਹਟਾਈ | no |
+| `impact.lab.s_quoteDropCutPct` | Slow or unclear quote drop-offs removed | धीमे या उलझे कोटेशन वाली छूट हटाई | ਹੌਲੀ ਜਾਂ ਉਲਝੇ ਕੋਟੇਸ਼ਨ ਵਾਲੀ ਛੱਡ ਹਟਾਈ | no |
+| `impact.lab.s_kycFailurePct` | KYC failure rate | KYC विफलता दर | KYC ਅਸਫਲਤਾ ਦਰ | no |
+| `impact.lab.s_gstinGapClosedPct` | GSTIN-optional uplift (assumption) | GSTIN-वैकल्पिक बढ़त (अनुमान) | GSTIN-ਵਿਕਲਪਿਕ ਵਾਧਾ (ਅੰਦਾਜ਼ਾ) | no |
+| `impact.lab.s_contactRate` | Leads contacted | संपर्क हुई लीड | ਸੰਪਰਕ ਹੋਈਆਂ ਲੀਡਾਂ | no |
+| `impact.lab.s_activationRate` | KYC to live | KYC से लाइव | KYC ਤੋਂ ਲਾਈਵ | no |
+| `impact.lab.rates` | Stage rates (%): | चरण दरें (%): | ਪੜਾਅ ਦਰਾਂ (%): | no |
+| `impact.lab.gstinExtra` | of which GSTIN uplift: {n} | इसमें GSTIN बढ़त: {n} | ਇਸ ਵਿੱਚ GSTIN ਵਾਧਾ: {n} | no |
+| `impact.lab.source` | Source: model on aggregates.json, constant budget {budget}. Presets are the targets in the scenario table. The GSTIN gap is a correlation, so its uplift is 0 in every preset and may overlap the other sliders. | स्रोत: aggregates.json पर मॉडल, स्थिर बजट {budget}। प्रीसेट परिदृश्य तालिका के लक्ष्य हैं। GSTIN अंतर केवल सह-संबंध है, इसलिए हर प्रीसेट में इसकी बढ़त 0 है और यह दूसरे स्लाइडरों से मिल सकती है। | ਸਰੋਤ: aggregates.json 'ਤੇ ਮਾਡਲ, ਸਥਿਰ ਬਜਟ {budget}। ਪ੍ਰੀਸੈੱਟ ਦ੍ਰਿਸ਼ ਸਾਰਣੀ ਦੇ ਟੀਚੇ ਹਨ। GSTIN ਫਰਕ ਸਿਰਫ਼ ਸਹਿ-ਸੰਬੰਧ ਹੈ, ਇਸ ਲਈ ਹਰ ਪ੍ਰੀਸੈੱਟ ਵਿੱਚ ਇਸਦਾ ਵਾਧਾ 0 ਹੈ ਅਤੇ ਇਹ ਹੋਰ ਸਲਾਈਡਰਾਂ ਨਾਲ ਰਲ ਸਕਦਾ ਹੈ। | no |

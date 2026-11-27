@@ -117,6 +117,8 @@ test.describe("V2d: phone tab bar, compare and search", () => {
 
   test("the end of the page is not hidden behind the tab bar", async ({ page }) => {
     await page.goto("/trust");
+    // The audit card fills in after load and makes the page taller: wait for it before scrolling.
+    await expect(page.getByTestId("audit-chain")).not.toContainText("Checking", { timeout: 20000 });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const footer = (await page.locator("footer").boundingBox())!;
     const bar = (await page.getByTestId("tabbar").boundingBox())!;

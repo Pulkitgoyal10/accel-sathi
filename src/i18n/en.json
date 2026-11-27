@@ -1214,5 +1214,90 @@
     "yes": "Allow",
     "no": "No thanks",
     "failed": "Your choice could not be saved. Try again."
+  },
+  "impact": {
+    "title": "Impact",
+    "subtitle": "Three views, each labelled: a simulated stream, this demo deployment, and a model you can move. Below them, the problem in today's data.",
+    "caseTitle": "The problem today",
+    "caseSource": "Source: aggregates.json, computed offline from the 5,000 synthetic leads.",
+    "sim": {
+      "title": "Simulated live funnel",
+      "intro": "Synthetic leads arrive every 2 seconds and pass each stage at the Conservative target rates. Nothing here is a real customer.",
+      "leads": "Leads",
+      "live": "Activated",
+      "rate": "Lead to active",
+      "pause": "Pause",
+      "play": "Play",
+      "step": "One step",
+      "flowAria": "Flow of simulated leads through the stages, with the main drop reason at each",
+      "source": "Simulated (seed {seed}). Pass rates: Conservative target. Drop reasons: drawn in the proportions of today's reasons in aggregates.json."
+    },
+    "stage": {
+      "0": "Leads",
+      "1": "Contacted",
+      "2": "Needs assessed",
+      "3": "Quote accepted",
+      "4": "KYC complete",
+      "5": "Activated"
+    },
+    "funnel": {
+      "landing": "Visits",
+      "advisor": "Advisor",
+      "quote": "Quote",
+      "kyc_start": "KYC started",
+      "kyc": "KYC passed",
+      "order": "Order",
+      "paid": "Paid",
+      "live": "Live"
+    },
+    "segment": {
+      "micro": "Micro",
+      "prof": "Professional",
+      "multi": "Multi-site",
+      "mfg": "Manufacturing"
+    },
+    "dep": {
+      "title": "This deployment",
+      "pill": "Demo data + live",
+      "intro": "90 days of seeded demo data, plus today's live steps from visitors who allowed analytics.",
+      "loading": "Loading counts…",
+      "error": "The counts are not available right now.",
+      "retry": "Try again",
+      "empty": "No seeded funnel data in this database.",
+      "ordersToday": "Live orders today",
+      "stepsToday": "Live steps today (UTC)",
+      "line": "Visit to live, by day",
+      "conversion": "Visit to live",
+      "boundary": "with Sathi (simulated) →",
+      "boundaryNote": "Before {day}: today's baseline rates. From {day}: simulated with the Conservative target rates, not measured results.",
+      "segments": "Visit to live, by business type",
+      "nps": "Install days and NPS (today)",
+      "payments": "Payments by status",
+      "sourceSeed": "Source: seeded demo data (daily rollup).",
+      "sourceAggregates": "Source: aggregates.json. Small bands are weak evidence.",
+      "sourcePayments": "Source: payments table (seeded demo data and mock payments; no real money)."
+    },
+    "lab": {
+      "title": "Scenario lab",
+      "pill": "Model",
+      "intro": "Move a slider to see what the model gives for 5,000 leads on the same budget. These are targets and assumptions, not results.",
+      "presets": "Presets",
+      "preset_Today": "Today",
+      "preset_Conservative": "Conservative",
+      "preset_Base": "Base",
+      "preset_Stretch": "Stretch",
+      "customers": "Customers",
+      "cac": "Cost per customer",
+      "lift": "Change from {n}",
+      "s_visitDropCutPct": "Visit drop-offs removed",
+      "s_quoteDropCutPct": "Slow or unclear quote drop-offs removed",
+      "s_kycFailurePct": "KYC failure rate",
+      "s_gstinGapClosedPct": "GSTIN-optional uplift (assumption)",
+      "s_contactRate": "Leads contacted",
+      "s_activationRate": "KYC to live",
+      "rates": "Stage rates (%):",
+      "gstinExtra": "of which GSTIN uplift: {n}",
+      "source": "Source: model on aggregates.json, constant budget {budget}. Presets are the targets in the scenario table. The GSTIN gap is a correlation, so its uplift is 0 in every preset and may overlap the other sliders."
+    }
   }
 }

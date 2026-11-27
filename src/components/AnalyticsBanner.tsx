@@ -48,7 +48,7 @@ export function AnalyticsBanner() {
         <Button type="button" variant="outline" className="min-h-[44px] text-xs" onClick={() => void answer(false)}>
           {t("analytics.no")}
         </Button>
-        <Button type="button" variant="secondary" className="min-h-[44px] text-xs" onClick={() => void answer(true)}>
+        <Button type="button" variant="outline" className="min-h-[44px] text-xs" onClick={() => void answer(true)}>
           {t("analytics.yes")}
         </Button>
       </div>
