@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
 import type { AgentAction, AgentCard, AgentResponse } from "@/lib/agentContract";
 import { speechLang } from "@/domain/voice";
+import { unitKey } from "@/components/products/labels";
+import type { TranslationKey } from "@/lib/i18n";
 import { EvidenceChips } from "./EvidenceChips";
 
 export interface ReplyHandlers {
@@ -86,7 +88,7 @@ export function AskReply({ answer, on }: { answer: AgentResponse; on: ReplyHandl
         <div key={card.productId} className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-3" data-testid="ask-card">
           <p className="text-sm font-bold text-[var(--color-ink)]">{card.name}</p>
           <p className="text-xs text-[var(--color-muted)]">
-            {t("ask.listPrice", { price: `₹${card.monthlyInr.toLocaleString("en-IN")}`, unit: card.unit })}
+            {t("ask.listPrice", { price: `₹${card.monthlyInr.toLocaleString("en-IN")}`, unit: t(unitKey(card.unit) as TranslationKey) })}
           </p>
           {cardActions(card)}
         </div>

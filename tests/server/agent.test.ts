@@ -4,8 +4,9 @@ import type { Content } from "@google/genai";
 import { POST as agentRoute } from "@/app/api/agent/route";
 import { runAgent, MAX_TOOL_CALLS, type AgentDeps } from "@/server/agent/run";
 import { scriptedModel, type AgentModel, type ModelStep } from "@/server/agent/model";
-import { runTool, toolDeclarations, HANDOFF_BRIEFS, type ToolContext } from "@/server/agent/tools";
-import { checkReply } from "@/server/agent/output";
+import { runTool, toolDeclarations, HANDOFF_BRIEFS, AGENT_CATEGORIES, type ToolContext } from "@/server/agent/tools";
+import { getCatalogue } from "@/server/data";
+import { checkReply, tidyReply } from "@/server/agent/output";
 import { classifyTopic, looksLikeInjection } from "@/server/agent/input";
 import { agentRequestSchema, AGENT_TOOL_NAMES, type AgentRequest, type AgentContext } from "@/lib/agentContract";
 import { resetDailyUsageForTesting } from "@/server/ai";
@@ -149,6 +150,14 @@ describe("layer 3: tools", () => {
     expect(JSON.stringify(declared)).not.toMatch(/userId|create_order|pay_|set_price/);
   });
 
+  it("every need category the quote tool accepts is a real catalogue category", async () => {
+    expect(new Set(AGENT_CATEGORIES)).toEqual(new Set(getCatalogue().map((p) => p.category)));
+    const res = await runTool("build_quote", { needs: ["Security"], profile: { employees: 5, sites: 1 } }, ctx());
+    const items = (res.ok ? res.outcome.data.items : []) as { productId: string }[];
+    expect(items.length).toBeGreaterThan(0);
+    for (const i of items) expect(["Security", "Connectivity"]).toContain(getCatalogue().find((p) => p.productId === i.productId)!.category);
+  });
+
   it("rejects unknown tools and invalid arguments", async () => {
     expect(await runTool("create_order", {}, ctx())).toEqual({ ok: false, error: "unknown_tool" });
     expect(await runTool("get_product", { productId: "'; drop table" }, ctx())).toEqual({ ok: false, error: "invalid_arguments" });
@@ -247,6 +256,12 @@ describe("layer 4: output", () => {
     );
     expect(res.source).toBe("template");
     expect(res.reply).not.toContain("₹5 a month");
+  });
+
+  it("drops a leftover label such as 'Preferences:' from the start of a reply", () => {
+    expect(tidyReply("Preferences: यह डेमो अनुमान है।")).toBe("यह डेमो अनुमान है।");
+    expect(tidyReply("**Biz Fibre**: details")).toBe("Biz Fibre: details");
+    expect(tidyReply("Note this: it stays")).toBe("Note this: it stays");
   });
 
   const allowed = new Set([999]);

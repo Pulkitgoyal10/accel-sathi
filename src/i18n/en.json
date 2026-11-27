@@ -622,7 +622,7 @@
     "zoomOut": "Zoom out",
     "close": "Close",
     "view3d": "3D view (coming soon)",
-    "askSathi": "Ask Sathi about this (coming soon)",
+    "askSathi": "Ask Sathi about this product",
     "setupFee": "One-time setup fee: {amount}",
     "noSetupFee": "No setup fee",
     "priceNote": "Middle of the catalogue range {low} to {high}. Your quote shows the exact total.",
@@ -703,8 +703,7 @@
     "ask": "Ask Sathi",
     "cart": "Cart",
     "account": "Account",
-    "close": "Close",
-    "askSoon": "Ask Sathi is coming soon. For now, use search or the journey."
+    "close": "Close"
   },
   "compare": {
     "title": "Compare products",
@@ -1060,5 +1059,46 @@
     "pushOn": "Notifications are on for this phone.",
     "pushDenied": "Notifications stay off. You can still see every update in the bell.",
     "pushFailed": "We could not turn notifications on. Your updates are still in the bell."
+  },
+  "ask": {
+    "evidenceLabel": "Where this answer came from",
+    "tool": {
+      "search_products": "Catalogue search",
+      "get_product": "Product · catalogue",
+      "check_eligibility": "Eligibility · rule engine",
+      "build_quote": "Price · rule engine",
+      "explain_rule": "Rule",
+      "compare_products": "Comparison · catalogue",
+      "get_offers": "Offers · rules",
+      "track_order": "Your order · Simulated",
+      "start_handoff": "Advisor request · Simulated"
+    },
+    "trace": "trace {id}",
+    "viewProduct": "View product",
+    "addToBundle": "Add to bundle",
+    "openQuote": "Open quote",
+    "openOrder": "Open my order",
+    "signIn": "Sign in",
+    "talkToPerson": "Talk to a person",
+    "readAloud": "Read this answer aloud",
+    "voiceUnsupported": "Voice is not supported in this browser",
+    "listPrice": "List price {price} a month · {unit} · before GST",
+    "note": "Prices and checks come from the app's rules. This chat stays in this tab. Personal numbers are removed before any AI reads your question.",
+    "empty": "Ask about a plan, a product, verification or your order.",
+    "typing": "Sathi is typing…",
+    "error": "That did not go through. Please send it again.",
+    "micStart": "Speak your question",
+    "micStop": "Stop listening",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "starterPlan": "Cheapest internet plan for my shop?",
+    "starterKyc": "Which documents does verification need?",
+    "starterOrder": "Where is my installation?",
+    "prefillProduct": "Tell me about the product {name}",
+    "whyFailed": "Why did my document fail?",
+    "whereInstall": "Where is my installation?",
+    "s2Title": "Ask Sathi in your own words",
+    "s2Body": "Type or speak. Sathi answers with prices from the rule engine and shows where each answer came from.",
+    "basicAdvisor": "Or describe your business in one box (basic advisor)"
   }
 }

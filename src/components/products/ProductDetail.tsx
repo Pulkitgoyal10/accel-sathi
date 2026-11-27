@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Check, CircleHelp, MessageCircle, Plus, Star, XCircle } from "lucide-react";
+import { openAskSathi } from "@/components/ask/askStore";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -221,8 +222,18 @@ export function ProductDetail({ product, catalogue, content, popularity, ordersT
 
           <VerdictCard verdict={verdict} catalogue={catalogue} />
 
-          {/* Wired to the Ask Sathi agent in V6c. */}
-          <Button type="button" variant="outline" className="w-full min-h-[44px] text-sm" disabled data-testid="ask-sathi">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full min-h-[44px] text-sm"
+            data-testid="ask-sathi"
+            onClick={() =>
+              openAskSathi({
+                context: { page: "product", productId: product.productId },
+                prefill: t("ask.prefillProduct", { name: product.productName }),
+              })
+            }
+          >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             {t("pdp.askSathi")}
           </Button>

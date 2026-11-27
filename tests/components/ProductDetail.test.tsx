@@ -108,11 +108,21 @@ describe("ProductDetail", () => {
     expect(screen.getByTestId("rating-average")).toHaveTextContent("4.5");
   });
 
-  it("the 3D and Ask Sathi placeholders are visibly not working yet", () => {
+  it("the 3D placeholder is visibly not working yet", () => {
     renderProduct();
     expect(screen.getByTestId("view-3d")).toBeDisabled();
-    expect(screen.getByTestId("ask-sathi")).toBeDisabled();
-    expect(screen.getByTestId("ask-sathi")).toHaveTextContent("coming soon");
+  });
+
+  it("'Ask about this product' opens Ask Sathi with the product as context and a prefilled question", () => {
+    renderProduct();
+    const opened = vi.fn();
+    window.addEventListener("accel:ask-sathi", opened);
+    fireEvent.click(screen.getByTestId("ask-sathi"));
+    window.removeEventListener("accel:ask-sathi", opened);
+    expect((opened.mock.calls[0][0] as CustomEvent).detail).toEqual({
+      context: { page: "product", productId: openProduct.productId },
+      prefill: expect.stringContaining(openProduct.productName),
+    });
   });
 
   it("adds from the sticky bar and takes the bundle to the journey", async () => {

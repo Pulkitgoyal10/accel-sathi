@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LayoutGrid, MessageCircle, ShoppingCart, UserRound } from "lucide-react";
 import { useCart } from "@/components/cart/useCart";
 import { Badge } from "@/components/ui/Badge";
-import { Sheet, SheetContent } from "@/components/ui/Sheet";
+import { openAskSathi } from "@/components/ask/askStore";
 import { useLocale } from "@/context/LocaleContext";
 import { isActivePath } from "@/lib/navLinks";
 import { useKeyboardOpen } from "./useKeyboardOpen";
@@ -19,10 +19,7 @@ export function MobileTabBar() {
   const { t } = useLocale();
   const pathname = usePathname();
   const keyboardOpen = useKeyboardOpen();
-  const [askOpen, setAskOpen] = useState(false);
   const count = useCart().items.length;
-
-  useEffect(() => setAskOpen(false), [pathname]);
 
   const tone = (active: boolean) => (active ? "text-[#9B001D]" : "text-[var(--color-muted)]");
 
@@ -53,8 +50,7 @@ export function MobileTabBar() {
             </Link>
           </li>
           <li>
-            {/* Wired to the Ask Sathi agent in V6c. */}
-            <button type="button" className={`${item} ${tone(false)} w-full`} onClick={() => setAskOpen(true)}>
+            <button type="button" className={`${item} ${tone(false)} w-full`} onClick={() => openAskSathi()} data-testid="tab-ask">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span className="max-w-full truncate">{t("tabbar.ask")}</span>
             </button>
@@ -87,12 +83,6 @@ export function MobileTabBar() {
           </li>
         </ul>
       </nav>
-
-      <Sheet open={askOpen} onOpenChange={setAskOpen}>
-        <SheetContent side="bottom" title={t("tabbar.ask")} closeLabel={t("tabbar.close")}>
-          <p className="text-sm text-[var(--color-muted)]">{t("tabbar.askSoon")}</p>
-        </SheetContent>
-      </Sheet>
     </>
   );
 }

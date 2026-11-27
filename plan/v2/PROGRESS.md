@@ -25,7 +25,7 @@ Claude Code ticks a box only after the task's Definition of Done passed, the sit
 | V5b | Notifications: bell centre, Web Push (consent), email | V5_notifications | V5a | normal | B | 2 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | [x] 2026-11-27 |
 | V6a | AI diagnosis + Gemini key + Redis daily cap + explanation cache | V6_ai_agent | V1c | normal | A | 1 | **`GEMINI_API_KEY`, `GEMINI_MODEL`** (you give these here) | [x] 2026-11-27 |
 | V6b | Agent backend: read-only tools + 5 guardrail layers | V6_ai_agent | V6a, V2c | PLAN FIRST | A | 2.5 | — | [x] 2026-11-27 |
-| V6c | Ask Sathi UI: bottom sheet, voice, evidence chips, on every page | V6_ai_agent | V6b | normal | A | 1.5 | — | [ ] |
+| V6c | Ask Sathi UI: bottom sheet, voice, evidence chips, on every page | V6_ai_agent | V6b | normal | A | 1.5 | — | [x] 2026-11-27 |
 | V6d | AI evals: 60+ cases, CI (mocked) + live runner + report | V6_ai_agent | V6c | normal | A | 1 | — | [ ] |
 | V7a | KYC document extraction (Gemini vision) → Mongo TTL → rules → `kyc_cases` | V7_kyc_documents | V3c, V6a | PLAN FIRST | B | 2.5 | `GEMINI_VISION_MODEL` | [ ] |
 | V7b | Console review queue + reviewer sign-in + hash-chained audit log | V7_kyc_documents | V7a | normal | B | 2.5 | — | [ ] |

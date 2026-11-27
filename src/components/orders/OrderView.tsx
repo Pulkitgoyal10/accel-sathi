@@ -16,6 +16,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useLocale } from "@/context/LocaleContext";
 import type { TranslationKey } from "@/lib/i18n";
 import { JOBS_RAN_EVENT } from "@/lib/jobsEvent";
+import { openAskSathi } from "@/components/ask/askStore";
 import { Confetti } from "./Confetti";
 
 const responseSchema = z.object({
@@ -190,6 +191,18 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
       </div>
 
       {order.status !== "CANCELLED" && <PushPrompt />}
+
+      {order.status !== "CANCELLED" && (
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full min-h-[44px] text-sm"
+          data-testid="order-ask-sathi"
+          onClick={() => openAskSathi({ context: { page: "order", orderId: order.id }, send: t("ask.whereInstall") })}
+        >
+          {t("ask.whereInstall")}
+        </Button>
+      )}
 
       {order.timeline.length > 0 && (
         <Card className="space-y-2" data-testid="order-updates">

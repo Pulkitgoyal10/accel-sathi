@@ -28,6 +28,13 @@ const BARE_MONTHLY = /(\d[\d,]*(?:\.\d+)?)\s*(?:\/\s*(?:mo\b|month\b|मही�
 const INSTALL_TODAY = /\b(install\w*|activat\w*|connect\w*|live)\b[^.!?]{0,30}\b(today|same[\s-]day|within (an )?hours?)\b|\b(today|same[\s-]day)\b[^.!?]{0,20}\binstall/i;
 const NEGATED = /\b(no|not|cannot|can't|isn't|won't)\b|नहीं|ਨਹੀਂ/i;
 
+const STRAY_LABEL = /^\s*(?:preferences?|thoughts?|thinking|analysis|answer|reply|response|assistant|sathi|assumptions?)\s*:\s*/i;
+
+/** The live model has opened replies with a leftover label such as "Preferences:". Drop it and markdown bold. */
+export function tidyReply(text: string): string {
+  return text.replace(/\*\*/g, "").replace(STRAY_LABEL, "").trim();
+}
+
 /** Every number a tool returned under a rupee key (a key ending in Inr). */
 export function rupeeValues(data: unknown, key = "", out: Set<number> = new Set()): Set<number> {
   if (typeof data === "number") {

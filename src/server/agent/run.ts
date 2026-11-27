@@ -19,7 +19,7 @@ import { logSafe } from "../logSafe";
 import { classifyTopic, cleanTurns, type CleanTurn } from "./input";
 import { systemPrompt } from "./prompt";
 import { runTool, toolDeclarations, type ToolContext, type ToolOutcome } from "./tools";
-import { checkReply, rupeeValues } from "./output";
+import { checkReply, rupeeValues, tidyReply } from "./output";
 import { MESSAGES, suggestionsFor, templateReply, templateToolCall } from "./templates";
 import type { AgentModel } from "./model";
 
@@ -170,7 +170,7 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
   // Layers 2 to 4: instruction, tools, output.
   if (model) {
     try {
-      const reply = await modelLoop(model, turns, ctx, run);
+      const reply = tidyReply(await modelLoop(model, turns, ctx, run));
       const allowed = new Set<number>();
       for (const { outcome } of run.outcomes) rupeeValues(outcome.data, "", allowed);
       const blocked = checkReply(reply, allowed, run.outcomes.length > 0);

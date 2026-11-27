@@ -1993,3 +1993,46 @@ The `tabbar.cartTitle`, `tabbar.cartEmpty`, `tabbar.browse`, `tabbar.remove` and
 ## V6b: Ask Sathi server texts
 
 Hindi and Punjabi refusals, suggestion chips and template answers are in `src/server/agent/templates.ts` (`SUGGESTIONS`, `MESSAGES`, `templateReply`). They need human review. Rule titles inside template answers are still English.
+
+## V6c: Ask Sathi screens
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| ask.evidenceLabel | Where this answer came from | यह जवाब कहाँ से आया | ਇਹ ਜਵਾਬ ਕਿੱਥੋਂ ਆਇਆ |
+| ask.tool.search_products | Catalogue search | सूची में खोज | ਸੂਚੀ ਵਿੱਚ ਖੋਜ |
+| ask.tool.get_product | Product · catalogue | प्रोडक्ट · सूची | ਪ੍ਰੋਡਕਟ · ਸੂਚੀ |
+| ask.tool.check_eligibility | Eligibility · rule engine | पात्रता · नियम इंजन | ਯੋਗਤਾ · ਨਿਯਮ ਇੰਜਣ |
+| ask.tool.build_quote | Price · rule engine | कीमत · नियम इंजन | ਕੀਮਤ · ਨਿਯਮ ਇੰਜਣ |
+| ask.tool.explain_rule | Rule | नियम | ਨਿਯਮ |
+| ask.tool.compare_products | Comparison · catalogue | तुलना · सूची | ਤੁਲਨਾ · ਸੂਚੀ |
+| ask.tool.get_offers | Offers · rules | ऑफ़र · नियम | ਆਫ਼ਰ · ਨਿਯਮ |
+| ask.tool.track_order | Your order · Simulated | आपका ऑर्डर · Simulated | ਤੁਹਾਡਾ ਆਰਡਰ · Simulated |
+| ask.tool.start_handoff | Advisor request · Simulated | सलाहकार अनुरोध · Simulated | ਸਲਾਹਕਾਰ ਬੇਨਤੀ · Simulated |
+| ask.trace | trace {id} | trace {id} | trace {id} |
+| ask.viewProduct | View product | प्रोडक्ट देखें | ਪ੍ਰੋਡਕਟ ਦੇਖੋ |
+| ask.addToBundle | Add to bundle | बंडल में जोड़ें | ਬੰਡਲ ਵਿੱਚ ਜੋੜੋ |
+| ask.openQuote | Open quote | कोट खोलें | ਕੋਟ ਖੋਲ੍ਹੋ |
+| ask.openOrder | Open my order | मेरा ऑर्डर खोलें | ਮੇਰਾ ਆਰਡਰ ਖੋਲ੍ਹੋ |
+| ask.signIn | Sign in | साइन इन करें | ਸਾਈਨ ਇਨ ਕਰੋ |
+| ask.talkToPerson | Talk to a person | सलाहकार से बात करें | ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ |
+| ask.readAloud | Read this answer aloud | यह जवाब सुनें | ਇਹ ਜਵਾਬ ਸੁਣੋ |
+| ask.voiceUnsupported | Voice is not supported in this browser | इस ब्राउज़र में आवाज़ उपलब्ध नहीं है | ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਉਪਲਬਧ ਨਹੀਂ ਹੈ |
+| ask.listPrice | List price {price} a month · {unit} · before GST | सूची कीमत {price} प्रति माह · {unit} · GST अलग | ਸੂਚੀ ਕੀਮਤ {price} ਪ੍ਰਤੀ ਮਹੀਨਾ · {unit} · GST ਵੱਖਰਾ |
+| ask.note | Prices and checks come from the app's rules. This chat stays in this tab. Personal numbers are removed before any AI reads your question. | कीमत और जाँच ऐप के नियमों से आती हैं। यह चैट सिर्फ़ इसी टैब में रहती है। AI के पढ़ने से पहले निजी नंबर हटा दिए जाते हैं। | ਕੀਮਤ ਅਤੇ ਜਾਂਚ ਐਪ ਦੇ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀ ਹੈ। ਇਹ ਚੈਟ ਸਿਰਫ਼ ਇਸੇ ਟੈਬ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। AI ਦੇ ਪੜ੍ਹਨ ਤੋਂ ਪਹਿਲਾਂ ਨਿੱਜੀ ਨੰਬਰ ਹਟਾਏ ਜਾਂਦੇ ਹਨ। |
+| ask.empty | Ask about a plan, a product, verification or your order. | प्लान, प्रोडक्ट, सत्यापन या ऑर्डर के बारे में पूछें। | ਪਲਾਨ, ਪ੍ਰੋਡਕਟ, ਤਸਦੀਕ ਜਾਂ ਆਰਡਰ ਬਾਰੇ ਪੁੱਛੋ। |
+| ask.typing | Sathi is typing… | साथी लिख रहा है… | ਸਾਥੀ ਲਿਖ ਰਿਹਾ ਹੈ… |
+| ask.error | That did not go through. Please send it again. | संदेश नहीं पहुँचा। कृपया दोबारा भेजें। | ਸੁਨੇਹਾ ਨਹੀਂ ਪਹੁੰਚਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਭੇਜੋ। |
+| ask.micStart | Speak your question | सवाल बोलें | ਸਵਾਲ ਬੋਲੋ |
+| ask.micStop | Stop listening | सुनना बंद करें | ਸੁਣਨਾ ਬੰਦ ਕਰੋ |
+| ask.placeholder | Type your question | अपना सवाल लिखें | ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ |
+| ask.send | Send | भेजें | ਭੇਜੋ |
+| ask.starterPlan | Cheapest internet plan for my shop? | मेरी दुकान के लिए सबसे सस्ता इंटरनेट? | ਮੇਰੀ ਦੁਕਾਨ ਲਈ ਸਭ ਤੋਂ ਸਸਤਾ ਇੰਟਰਨੈੱਟ? |
+| ask.starterKyc | Which documents does verification need? | सत्यापन के लिए कौन से दस्तावेज़ चाहिए? | ਤਸਦੀਕ ਲਈ ਕਿਹੜੇ ਦਸਤਾਵੇਜ਼ ਚਾਹੀਦੇ ਹਨ? |
+| ask.starterOrder | Where is my installation? | मेरा इंस्टॉलेशन कहाँ तक पहुँचा? | ਮੇਰੀ ਇੰਸਟਾਲੇਸ਼ਨ ਕਿੱਥੇ ਪਹੁੰਚੀ? |
+| ask.prefillProduct | Tell me about the product {name} | {name} प्रोडक्ट के बारे में बताएँ | {name} ਪ੍ਰੋਡਕਟ ਬਾਰੇ ਦੱਸੋ |
+| ask.whyFailed | Why did my document fail? | मेरा दस्तावेज़ क्यों अस्वीकार हुआ? | ਮੇਰਾ ਦਸਤਾਵੇਜ਼ ਕਿਉਂ ਰੱਦ ਹੋਇਆ? |
+| ask.whereInstall | Where is my installation? | मेरा इंस्टॉलेशन कहाँ तक पहुँचा? | ਮੇਰੀ ਇੰਸਟਾਲੇਸ਼ਨ ਕਿੱਥੇ ਪਹੁੰਚੀ? |
+| ask.s2Title | Ask Sathi in your own words | साथी से अपने शब्दों में पूछें | ਸਾਥੀ ਤੋਂ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਪੁੱਛੋ |
+| ask.s2Body | Type or speak. Sathi answers with prices from the rule engine and shows where each answer came from. | लिखें या बोलें। साथी नियम इंजन की कीमतों से जवाब देता है और बताता है कि हर जवाब कहाँ से आया। | ਲਿਖੋ ਜਾਂ ਬੋਲੋ। ਸਾਥੀ ਨਿਯਮ ਇੰਜਣ ਦੀਆਂ ਕੀਮਤਾਂ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਅਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਹਰ ਜਵਾਬ ਕਿੱਥੋਂ ਆਇਆ। |
+| ask.basicAdvisor | Or describe your business in one box (basic advisor) | या एक बॉक्स में अपने कारोबार के बारे में लिखें (साधारण सलाहकार) | ਜਾਂ ਇੱਕ ਡੱਬੇ ਵਿੱਚ ਆਪਣੇ ਕਾਰੋਬਾਰ ਬਾਰੇ ਲਿਖੋ (ਸਧਾਰਨ ਸਲਾਹਕਾਰ) |
+| pdp.askSathi | Ask Sathi about this product | इस प्रोडक्ट के बारे में साथी से पूछें | ਇਸ ਪ੍ਰੋਡਕਟ ਬਾਰੇ ਸਾਥੀ ਤੋਂ ਪੁੱਛੋ |

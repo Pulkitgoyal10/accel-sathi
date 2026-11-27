@@ -50,7 +50,8 @@ test.describe("Web Speech API Voice Input (Phase C E2E)", () => {
     const continueBtn = page.getByRole("button", { name: /Continue to Advisor|सलाहकार के पास जाएं/i });
     await continueBtn.click();
 
-    // Now on Step 2 (Sathi Advises)
+    // Now on Step 2 (Sathi Advises). The one-box advisor is the fallback under Ask Sathi.
+    await page.getByTestId("basic-advisor").locator("summary").click();
     // Find the mic button
     const micBtn = page.getByRole("button", { name: /Speak requirements|Speak your requirements/i });
     await expect(micBtn).toBeVisible();
@@ -103,6 +104,7 @@ test.describe("Web Speech API Voice Input (Phase C E2E)", () => {
     await skipBtn.click();
     const continueBtn = page.getByRole("button", { name: /Continue to Advisor|सलाहकार के पास जाएं/i });
     await continueBtn.click();
+    await page.getByTestId("basic-advisor").locator("summary").click();
 
     const micBtn = page.getByRole("button", { name: /Speak requirements|Speak your requirements/i });
     await expect(micBtn).toBeVisible();
@@ -128,6 +130,7 @@ test.describe("Web Speech API Voice Input (Phase C E2E)", () => {
     await skipBtn.click();
     const continueBtn = page.getByRole("button", { name: /Continue to Advisor|सलाहकार के पास जाएं/i });
     await continueBtn.click();
+    await page.getByTestId("basic-advisor").locator("summary").click();
 
     // The mic button should be disabled with tooltip
     const disabledMicBtn = page.locator('button[title*="Voice typing works in Chrome, Edge or Safari"]');

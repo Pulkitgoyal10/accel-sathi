@@ -56,7 +56,9 @@ interface Tool<A> {
 const define = <A>(tool: Tool<A>) => tool;
 
 const productId = z.string().regex(/^P\d{2}$/);
-const categoryList = z.array(z.enum(["Connectivity", "Mobile", "Voice & Calling", "Security & CCTV", "Cloud & SaaS", "IoT"])).max(6);
+/** The catalogue's own category names: the rules engine matches them exactly. */
+export const AGENT_CATEGORIES = ["Connectivity", "Communication", "Cloud & Productivity", "Security", "IoT & Physical"] as const;
+const categoryList = z.array(z.enum(AGENT_CATEGORIES)).max(5);
 export const HANDOFF_REASONS = ["USER_ASKED", "AGENT_COULD_NOT_ANSWER", "KYC_HELP", "ORDER_HELP"] as const;
 
 /** Fixed sentences: nothing the user typed is ever stored. */
@@ -127,7 +129,9 @@ function priceBundle(profile: BusinessProfile, categories: string[], productIds:
 
 const quoteArgs = z.object({
   profile: agentProfileSchema.optional(),
-  needs: categoryList.optional().describe("Categories the business needs. Default: Connectivity."),
+  needs: categoryList
+    .optional()
+    .describe("Categories needed. Communication covers mobile SIMs and calling; Security covers CCTV. Default: Connectivity."),
   productIds: z.array(productId).max(8).optional().describe("Price exactly these products instead."),
 });
 

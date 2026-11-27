@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DemoBanner } from "@/components/ui/DemoBanner";
 import { DemoMenu } from "@/components/demo/DemoMenu";
+import { AskSathi } from "@/components/ask/AskSathi";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -43,6 +44,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </footer>
 
       {showTabBar && <MobileTabBar />}
+
+      <AskSathi />
     </div>
   );
 }

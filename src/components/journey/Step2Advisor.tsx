@@ -18,6 +18,8 @@ import type { BundleResult } from "@/domain/bundle";
 import type { QuoteResult } from "@/domain/quote";
 import type { BusinessProfile } from "@/domain/eligibility";
 import { speechLang, sanitizeVoiceTranscript } from "@/domain/voice";
+import { openAskSathi } from "@/components/ask/askStore";
+import { MessageCircle } from "lucide-react";
 
 export interface AdvisorAnswers {
   businessType?: string;
@@ -338,6 +340,23 @@ export function Step2Advisor({
 
         {/* Free text / Speech input */}
         <div className="mt-3 pt-3 border-t border-[var(--color-border)]">
+          <p className="text-xs font-semibold text-[var(--color-ink)]">{t("ask.s2Title")}</p>
+          <p className="mb-2 text-xs text-[var(--color-muted)]">{t("ask.s2Body")}</p>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full min-h-[44px] text-sm"
+            data-testid="s2-ask-sathi"
+            onClick={() => openAskSathi({ context: { page: "advisor" } })}
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            {t("tabbar.ask")}
+          </Button>
+          {/* The earlier one-box advisor stays as the fallback. */}
+          <details className="mt-2" data-testid="basic-advisor">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-xs font-semibold text-[var(--color-muted)]">
+            {t("ask.basicAdvisor")}
+          </summary>
           <label htmlFor="freetext-input" className="block text-xs font-semibold text-[var(--color-ink)] mb-1.5">
             {t("advisorQuestions.q6_free_text_title")}
           </label>
@@ -406,6 +425,7 @@ export function Step2Advisor({
               {t("voice.privacy_notice" as Parameters<typeof t>[0])}
             </p>
           )}
+          </details>
         </div>
       </div>
 

@@ -78,11 +78,11 @@ export const MESSAGES: Record<"off_topic" | "injection" | "greeting" | "no_answe
 
 const NEED_WORDS: Record<string, string> = {
   connectivity: "Connectivity",
-  mobile: "Mobile",
-  calling: "Voice & Calling",
-  cctv: "Security & CCTV",
-  cloud: "Cloud & SaaS",
-  iot: "IoT",
+  mobile: "Communication",
+  calling: "Communication",
+  cctv: "Security",
+  cloud: "Cloud & Productivity",
+  iot: "IoT & Physical",
 };
 
 /** The tool a question needs when no model is choosing. null = nothing to look up. */
@@ -97,7 +97,7 @@ export function templateToolCall(intent: AgentIntent, text: string, context: Age
     ...(found.employees ? { employees: found.employees } : {}),
     ...(found.sites ? { sites: found.sites } : {}),
   };
-  const needs = found.needs.map((n) => NEED_WORDS[n]).filter(Boolean);
+  const needs = Array.from(new Set(found.needs.map((n) => NEED_WORDS[n]).filter(Boolean)));
   const quoteArgs = { profile, ...(needs.length ? { needs } : {}) };
   switch (intent) {
     case "handoff":

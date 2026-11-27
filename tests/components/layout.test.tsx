@@ -80,11 +80,13 @@ describe("phone tab bar", () => {
     expect(screen.getByTestId("tab-cart")).toHaveAttribute("href", "/cart");
   });
 
-  it("Ask Sathi says it is coming soon; Account links to the account page", () => {
+  it("the Ask Sathi tab asks the sheet to open; Account links to the account page", () => {
     renderBar();
+    const opened = vi.fn();
+    window.addEventListener("accel:ask-sathi", opened);
     fireEvent.click(screen.getByRole("button", { name: "Ask Sathi" }));
-    expect(screen.getByRole("dialog")).toHaveTextContent("coming soon");
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    window.removeEventListener("accel:ask-sathi", opened);
+    expect(opened).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
   });
 });

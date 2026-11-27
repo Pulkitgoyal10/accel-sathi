@@ -1,5 +1,6 @@
 "use client";
 
+import { openAskSathi } from "@/components/ask/askStore";
 import React, { useState, useEffect, useTransition } from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
@@ -633,6 +634,26 @@ export function Step4Kyc({
               </div>
             </div>
           </div>
+
+          {evalResult.overallStatus !== "Verified" && (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full min-h-[44px] text-sm"
+              data-testid="s4-ask-sathi"
+              onClick={() =>
+                openAskSathi({
+                  context: {
+                    page: "kyc",
+                    ruleIds: Array.from(new Set(evalResult.documentChecks.filter((c) => c.status !== "Valid").map((c) => c.ruleId))).slice(0, 8),
+                  },
+                  send: t("ask.whyFailed"),
+                })
+              }
+            >
+              {t("ask.whyFailed")}
+            </Button>
+          )}
 
           {/* Document Checks List */}
           <div className="bg-white rounded-2xl border border-[#E3E6EC] divide-y divide-[#E3E6EC] overflow-hidden shadow-sm">
