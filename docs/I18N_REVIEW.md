@@ -4,7 +4,7 @@
 > All translations use the natural, respectful register of a Kirana store or small business owner.
 > Status: `reviewed: no` for native speaker audit.
 
-**Total localized strings**: 1036
+**Total localized strings**: 1085
 
 | Key | English | Hindi | Punjabi | Reviewed |
 |:---|:---|:---|:---|:---:|
@@ -1044,3 +1044,52 @@
 | `docReader.field_idType` | ID type | पहचान का प्रकार | ਪਛਾਣ ਦੀ ਕਿਸਮ | no |
 | `docReader.field_idNumber` | ID number (last 4) | पहचान संख्या (आखिरी 4) | ਪਛਾਣ ਨੰਬਰ (ਆਖਰੀ 4) | no |
 | `docReader.field_validTill` | Valid till | कब तक मान्य | ਕਦੋਂ ਤੱਕ ਵੈਧ | no |
+| `docReader.field_state` | State | राज्य | ਰਾਜ | no |
+| `review.title` | KYC review queue | KYC समीक्षा कतार | KYC ਸਮੀਖਿਆ ਕਤਾਰ | no |
+| `review.demoData` | Demo data | डेमो डेटा | ਡੈਮੋ ਡਾਟਾ | no |
+| `review.live` | Live | लाइव | ਲਾਈਵ | no |
+| `review.loading` | Loading… | लोड हो रहा है… | ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… | no |
+| `review.loadError` | The queue could not be loaded. | कतार लोड नहीं हो सकी। | ਕਤਾਰ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। | no |
+| `review.retry` | Try again | फिर कोशिश करें | ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ | no |
+| `review.locked` | Only a signed-in reviewer can see and decide cases. | केवल साइन-इन किया हुआ समीक्षक ही मामले देख और तय कर सकता है। | ਸਿਰਫ਼ ਸਾਈਨ-ਇਨ ਸਮੀਖਿਅਕ ਹੀ ਮਾਮਲੇ ਦੇਖ ਤੇ ਤੈਅ ਕਰ ਸਕਦਾ ਹੈ। | no |
+| `review.demoLogin` | Demo reviewer: arjun@demo.test, code 246810 | डेमो समीक्षक: arjun@demo.test, कोड 246810 | ਡੈਮੋ ਸਮੀਖਿਅਕ: arjun@demo.test, ਕੋਡ 246810 | no |
+| `review.signIn` | Sign in as reviewer | समीक्षक के रूप में साइन इन करें | ਸਮੀਖਿਅਕ ਵਜੋਂ ਸਾਈਨ ਇਨ ਕਰੋ | no |
+| `review.signedIn` | Signed in. | साइन इन हो गया। | ਸਾਈਨ ਇਨ ਹੋ ਗਿਆ। | no |
+| `review.empty` | No cases are waiting. | कोई मामला बाकी नहीं है। | ਕੋਈ ਮਾਮਲਾ ਬਾਕੀ ਨਹੀਂ ਹੈ। | no |
+| `review.order` | Oldest first. The demo persona's case is pinned on top. | सबसे पुराना पहले। डेमो व्यक्ति का मामला सबसे ऊपर है। | ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਪਹਿਲਾਂ। ਡੈਮੋ ਵਿਅਕਤੀ ਦਾ ਮਾਮਲਾ ਸਭ ਤੋਂ ਉੱਪਰ ਹੈ। | no |
+| `review.personaCase` | {name}'s case (demo persona) | {name} का मामला (डेमो व्यक्ति) | {name} ਦਾ ਮਾਮਲਾ (ਡੈਮੋ ਵਿਅਕਤੀ) | no |
+| `review.age` | {n} days old | {n} दिन पुराना | {n} ਦਿਨ ਪੁਰਾਣਾ | no |
+| `review.brief` | Why it is here (written from the rule codes, no personal data) | यह यहाँ क्यों है (नियम कोड से लिखा गया, कोई निजी जानकारी नहीं) | ਇਹ ਇੱਥੇ ਕਿਉਂ ਹੈ (ਨਿਯਮ ਕੋਡਾਂ ਤੋਂ ਲਿਖਿਆ, ਕੋਈ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਹੀਂ) | no |
+| `review.rule_KYC_NAME_MATCH` | The names differ across documents. Compare the trade name. | दस्तावेज़ों में नाम अलग हैं। व्यापार नाम का मिलान करें। | ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਨਾਮ ਵੱਖਰੇ ਹਨ। ਵਪਾਰਕ ਨਾਮ ਮਿਲਾਓ। | no |
+| `review.rule_KYC_ADDRESS_FRESH` | Check the date on the address proof (90 days or less). | पते के प्रमाण की तारीख जाँचें (90 दिन या कम)। | ਪਤੇ ਦੇ ਸਬੂਤ ਦੀ ਤਾਰੀਖ ਜਾਂਚੋ (90 ਦਿਨ ਜਾਂ ਘੱਟ)। | no |
+| `review.rule_KYC_DOC_PRESENT` | Something could not be read clearly or is missing. | कुछ साफ़ नहीं पढ़ा गया या गायब है। | ਕੁਝ ਸਾਫ਼ ਨਹੀਂ ਪੜ੍ਹਿਆ ਗਿਆ ਜਾਂ ਗੁੰਮ ਹੈ। | no |
+| `review.rule_KYC_PINCODE_MATCH` | The PIN codes on two documents differ. | दो दस्तावेज़ों के पिन कोड अलग हैं। | ਦੋ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਪਿੰਨ ਕੋਡ ਵੱਖਰੇ ਹਨ। | no |
+| `review.rule_KYC_UDYAM_FORMAT_REGISTRY` | Check the Udyam number against the registry. | उद्यम संख्या को रजिस्ट्री से मिलाएँ। | ਉਦਯਮ ਨੰਬਰ ਨੂੰ ਰਜਿਸਟਰੀ ਨਾਲ ਮਿਲਾਓ। | no |
+| `review.rule_KYC_GSTIN_REGISTRY` | Check the GSTIN against the registry. | GSTIN को रजिस्ट्री से मिलाएँ। | GSTIN ਨੂੰ ਰਜਿਸਟਰੀ ਨਾਲ ਮਿਲਾਓ। | no |
+| `review.rule_KYC_ID_VALID` | Check the signatory ID and its expiry date. | हस्ताक्षरकर्ता पहचान और उसकी समाप्ति तारीख जाँचें। | ਹਸਤਾਖਰਕਰਤਾ ਪਛਾਣ ਤੇ ਉਸਦੀ ਮਿਆਦ ਜਾਂਚੋ। | no |
+| `review.noFields` | No extracted fields are kept for this case (they expire after 30 days). | इस मामले की कोई पढ़ी गई जानकारी सेव नहीं है (30 दिन बाद हट जाती है)। | ਇਸ ਮਾਮਲੇ ਦੀ ਕੋਈ ਪੜ੍ਹੀ ਜਾਣਕਾਰੀ ਸੇਵ ਨਹੀਂ ਹੈ (30 ਦਿਨਾਂ ਬਾਅਦ ਹਟ ਜਾਂਦੀ ਹੈ)। | no |
+| `review.history` | History | इतिहास | ਇਤਿਹਾਸ | no |
+| `review.by_system` | system | सिस्टम | ਸਿਸਟਮ | no |
+| `review.by_reviewer` | reviewer | समीक्षक | ਸਮੀਖਿਅਕ | no |
+| `review.reasonLabel` | Reason (for a fix or a rejection) | कारण (सुधार या अस्वीकार के लिए) | ਕਾਰਨ (ਸੁਧਾਰ ਜਾਂ ਰੱਦ ਕਰਨ ਲਈ) | no |
+| `review.chooseReason` | Choose a reason | कारण चुनें | ਕਾਰਨ ਚੁਣੋ | no |
+| `review.reason_unclear_image` | Unclear image | धुंधली छवि | ਧੁੰਦਲੀ ਤਸਵੀਰ | no |
+| `review.reason_name_mismatch` | Names differ | नाम अलग हैं | ਨਾਮ ਵੱਖਰੇ ਹਨ | no |
+| `review.reason_old_address_proof` | Address proof too old | पते का प्रमाण बहुत पुराना | ਪਤੇ ਦਾ ਸਬੂਤ ਬਹੁਤ ਪੁਰਾਣਾ | no |
+| `review.reason_wrong_document` | Wrong document | गलत दस्तावेज़ | ਗਲਤ ਦਸਤਾਵੇਜ਼ | no |
+| `review.approve` | Approve | मंज़ूर करें | ਮਨਜ਼ੂਰ ਕਰੋ | no |
+| `review.requestFix` | Request fix | सुधार माँगें | ਸੁਧਾਰ ਮੰਗੋ | no |
+| `review.reject` | Reject | अस्वीकार करें | ਰੱਦ ਕਰੋ | no |
+| `review.needReason` | Choose a reason first. | पहले कारण चुनें। | ਪਹਿਲਾਂ ਕਾਰਨ ਚੁਣੋ। | no |
+| `review.done_approve` | Case approved. | मामला मंज़ूर हुआ। | ਮਾਮਲਾ ਮਨਜ਼ੂਰ ਹੋਇਆ। | no |
+| `review.done_request_fix` | Fix requested. | सुधार माँगा गया। | ਸੁਧਾਰ ਮੰਗਿਆ ਗਿਆ। | no |
+| `review.done_reject` | Case rejected. | मामला अस्वीकार हुआ। | ਮਾਮਲਾ ਰੱਦ ਹੋਇਆ। | no |
+| `review.notOpen` | Someone has already decided this case. | इस मामले पर पहले ही फ़ैसला हो चुका है। | ਇਸ ਮਾਮਲੇ ਦਾ ਫੈਸਲਾ ਪਹਿਲਾਂ ਹੀ ਹੋ ਚੁੱਕਾ ਹੈ। | no |
+| `review.actionFailed` | The decision was not saved. Try again. | फ़ैसला सेव नहीं हुआ। फिर कोशिश करें। | ਫੈਸਲਾ ਸੇਵ ਨਹੀਂ ਹੋਇਆ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | no |
+| `review.more` | Show more | और दिखाएँ | ਹੋਰ ਦਿਖਾਓ | no |
+| `review.chainTitle` | Audit log | ऑडिट लॉग | ਆਡਿਟ ਲਾਗ | no |
+| `review.chainChecking` | Checking the audit chain… | ऑडिट श्रृंखला जाँची जा रही है… | ਆਡਿਟ ਲੜੀ ਜਾਂਚੀ ਜਾ ਰਹੀ ਹੈ… | no |
+| `review.chainIntact` | Audit chain intact · {n} entries · checked {time} | ऑडिट श्रृंखला सही है · {n} प्रविष्टियाँ · जाँच {time} | ਆਡਿਟ ਲੜੀ ਠੀਕ ਹੈ · {n} ਐਂਟਰੀਆਂ · ਜਾਂਚ {time} | no |
+| `review.chainBroken` | Audit chain broken · {n} entries · checked {time} | ऑडिट श्रृंखला टूटी है · {n} प्रविष्टियाँ · जाँच {time} | ਆਡਿਟ ਲੜੀ ਟੁੱਟੀ ਹੈ · {n} ਐਂਟਰੀਆਂ · ਜਾਂਚ {time} | no |
+| `review.chainUnavailable` | The audit check is not available right now. | ऑडिट जाँच अभी उपलब्ध नहीं है। | ਆਡਿਟ ਜਾਂਚ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। | no |
+| `review.chainHow` | Each entry's hash covers the one before it, so changing or removing an old entry breaks the chain. | हर प्रविष्टि का हैश पिछली प्रविष्टि को भी शामिल करता है, इसलिए पुरानी प्रविष्टि बदलने या हटाने से श्रृंखला टूट जाती है। | ਹਰ ਐਂਟਰੀ ਦਾ ਹੈਸ਼ ਪਿਛਲੀ ਐਂਟਰੀ ਨੂੰ ਵੀ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਪੁਰਾਣੀ ਐਂਟਰੀ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਨਾਲ ਲੜੀ ਟੁੱਟ ਜਾਂਦੀ ਹੈ। | no |

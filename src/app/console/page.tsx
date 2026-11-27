@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { LiveNowPanel } from "@/components/console/LiveNowPanel";
+import { ReviewQueue } from "@/components/console/ReviewQueue";
 
 // Seeded PRNG (Mulberry32) for deterministic 40 synthetic demo leads
 function mulberry32(seed: number) {
@@ -265,6 +266,9 @@ export default function ConsolePage() {
 
       {/* Live demand feed: orders from this demo deployment */}
       <LiveNowPanel />
+
+      {/* V7b: KYC human review. The server answers only a reviewer. */}
+      <ReviewQueue />
 
       {/* Navigation Tabs */}
       <div className="flex border-b border-[var(--color-border)] gap-2">

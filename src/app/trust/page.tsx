@@ -14,6 +14,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { RegistryTables } from "@/components/trust/RegistryTables";
 import { AiEvalCard } from "@/components/trust/AiEvalCard";
+import { AuditChainCard } from "@/components/trust/AuditChainCard";
 import { useLocale } from "@/context/LocaleContext";
 
 export default function TrustPage() {
@@ -464,6 +465,9 @@ export default function TrustPage() {
 
       {/* V6d: the latest live eval run of the Ask Sathi guardrails. */}
       <AiEvalCard />
+
+      {/* V7b: live check of the hash-chained audit log. */}
+      <AuditChainCard />
 
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* E. FIVE CORE DESIGN PRINCIPLES */}
