@@ -4,7 +4,7 @@
 > All translations use the natural, respectful register of a Kirana store or small business owner.
 > Status: `reviewed: no` for native speaker audit.
 
-**Total localized strings**: 1085
+**Total localized strings**: 1090
 
 | Key | English | Hindi | Punjabi | Reviewed |
 |:---|:---|:---|:---|:---:|
@@ -1093,3 +1093,8 @@
 | `review.chainBroken` | Audit chain broken · {n} entries · checked {time} | ऑडिट श्रृंखला टूटी है · {n} प्रविष्टियाँ · जाँच {time} | ਆਡਿਟ ਲੜੀ ਟੁੱਟੀ ਹੈ · {n} ਐਂਟਰੀਆਂ · ਜਾਂਚ {time} | no |
 | `review.chainUnavailable` | The audit check is not available right now. | ऑडिट जाँच अभी उपलब्ध नहीं है। | ਆਡਿਟ ਜਾਂਚ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। | no |
 | `review.chainHow` | Each entry's hash covers the one before it, so changing or removing an old entry breaks the chain. | हर प्रविष्टि का हैश पिछली प्रविष्टि को भी शामिल करता है, इसलिए पुरानी प्रविष्टि बदलने या हटाने से श्रृंखला टूट जाती है। | ਹਰ ਐਂਟਰੀ ਦਾ ਹੈਸ਼ ਪਿਛਲੀ ਐਂਟਰੀ ਨੂੰ ਵੀ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਪੁਰਾਣੀ ਐਂਟਰੀ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਨਾਲ ਲੜੀ ਟੁੱਟ ਜਾਂਦੀ ਹੈ। | no |
+| `analytics.title` | Help us improve? | हमें बेहतर बनाने में मदद करेंगे? | ਸਾਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰੋਗੇ? | no |
+| `analytics.body` | Allow step counts without your name (which step, language, plan type). No numbers or typed text. Off until you allow it. | बिना नाम वाली चरण गिनती की अनुमति दें (कौन सा चरण, भाषा, प्लान का प्रकार)। कोई नंबर या लिखा हुआ टेक्स्ट नहीं। अनुमति तक बंद। | ਬਿਨਾਂ ਨਾਮ ਵਾਲੀ ਪੜਾਅ ਗਿਣਤੀ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ (ਕਿਹੜਾ ਪੜਾਅ, ਭਾਸ਼ਾ, ਪਲਾਨ ਦੀ ਕਿਸਮ)। ਕੋਈ ਨੰਬਰ ਜਾਂ ਲਿਖਿਆ ਟੈਕਸਟ ਨਹੀਂ। ਇਜਾਜ਼ਤ ਤੱਕ ਬੰਦ। | no |
+| `analytics.yes` | Allow | अनुमति दें | ਇਜਾਜ਼ਤ ਦਿਓ | no |
+| `analytics.no` | No thanks | नहीं, धन्यवाद | ਨਹੀਂ, ਧੰਨਵਾਦ | no |
+| `analytics.failed` | Your choice could not be saved. Try again. | आपकी पसंद सेव नहीं हुई। फिर कोशिश करें। | ਤੁਹਾਡੀ ਚੋਣ ਸੇਵ ਨਹੀਂ ਹੋਈ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ। | no |

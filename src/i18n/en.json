@@ -1207,5 +1207,12 @@
     "chainBroken": "Audit chain broken · {n} entries · checked {time}",
     "chainUnavailable": "The audit check is not available right now.",
     "chainHow": "Each entry's hash covers the one before it, so changing or removing an old entry breaks the chain."
+  },
+  "analytics": {
+    "title": "Help us improve?",
+    "body": "Allow step counts without your name (which step, language, plan type). No numbers or typed text. Off until you allow it.",
+    "yes": "Allow",
+    "no": "No thanks",
+    "failed": "Your choice could not be saved. Try again."
   }
 }

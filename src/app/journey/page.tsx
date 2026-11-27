@@ -10,6 +10,7 @@ import { Step2Advisor, type AdvisorAnswers, type AdvisorResultPayload } from "@/
 import { Step3Quote, type LiveQuote, type QuoteSelectionPayload } from "@/components/journey/Step3Quote";
 import { Step4Kyc } from "@/components/journey/Step4Kyc";
 import { Step5Tracker } from "@/components/journey/Step5Tracker";
+import { track } from "@/lib/track";
 import { HandoffModal } from "@/components/journey/HandoffModal";
 import { SaveProgressCard } from "@/components/account/SaveProgressCard";
 import { ensureGuestSession, type JourneySnapshot } from "@/lib/accountClient";
@@ -148,6 +149,15 @@ function JourneyFlow() {
 
   const currentStep: JourneyStep = resolveStep(requestedStep, navState);
   const locked = isOrderLocked(navState);
+
+  // Consent-gated funnel counts: the step reached, the language and the segment code only.
+  useEffect(() => {
+    if (!isLoaded) return;
+    const props = { step: currentStep, lang: locale, segment: advisorAnswers?.segment };
+    const name = ([undefined, undefined, "advisor", "quote", "kyc_start", "kyc"] as const)[currentStep];
+    if (name) track(name, props);
+    if (hasOrder) track("order", props);
+  }, [isLoaded, currentStep, hasOrder, locale, advisorAnswers?.segment]);
 
   // Deep links, stale history entries and a missing ?step= all settle on an allowed step.
   // This runs on mount and on every URL change, which includes the phone's Back button (popstate).

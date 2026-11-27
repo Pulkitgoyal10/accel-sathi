@@ -1,5 +1,5 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { hasConsent } from "../auth/consent";
 import * as s from "../db/schema";
@@ -12,12 +12,22 @@ const eventSchema = z.strictObject({
 });
 
 /**
- * The only way the app may write an analytics event (V8a will call it). Without an account that
- * switched analytics on, nothing is stored. Returns whether the event was stored.
+ * The only way the app may write analytics events. Without an account (anonymous is enough) that
+ * switched analytics on, nothing is stored. Returns how many were stored.
  */
+export async function recordEvents(db: AnyPgDb, userId: string | null, batch: z.input<typeof eventSchema>[]): Promise<number> {
+  if (!userId || batch.length === 0 || !(await hasConsent(db, userId, "analytics"))) return 0;
+  // One stable, meaningless ID per account, so one visitor's steps can be counted together.
+  const anonId = `a_${createHash("sha256").update(userId).digest("hex").slice(0, 24)}`;
+  await db.insert(s.events).values(
+    batch.map((event) => {
+      const { name, props } = eventSchema.parse(event);
+      return { id: `evt_${randomUUID()}`, anonId, userId, name, props };
+    })
+  );
+  return batch.length;
+}
+
 export async function recordEvent(db: AnyPgDb, userId: string | null, event: z.input<typeof eventSchema>): Promise<boolean> {
-  if (!userId || !(await hasConsent(db, userId, "analytics"))) return false;
-  const { name, props } = eventSchema.parse(event);
-  await db.insert(s.events).values({ id: `evt_${randomUUID()}`, anonId: `a_${randomUUID()}`, userId, name, props });
-  return true;
+  return (await recordEvents(db, userId, [event])) === 1;
 }

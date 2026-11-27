@@ -6,6 +6,7 @@ import { DemoMenu } from "@/components/demo/DemoMenu";
 import { AskSathi } from "@/components/ask/AskSathi";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AnalyticsBanner } from "@/components/AnalyticsBanner";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   // The WhatsApp page is a full-screen chat mock-up; a tab bar would cover its message box.
@@ -19,7 +20,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SiteHeader />
 
       {/* Main content */}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <AnalyticsBanner />
+        {children}
+      </main>
 
       {/* Demo Controls (Active via ?demo=1) */}
       <DemoMenu />

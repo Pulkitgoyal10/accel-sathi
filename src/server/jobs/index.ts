@@ -5,6 +5,7 @@ import { relayOutbox } from "./outboxRelay";
 import { progressOrders } from "./progressOrders";
 import { runReminders } from "./reminders";
 import { runRetention } from "./retention";
+import { rollupRecent } from "../rollup";
 
 /** Every scheduled job. Each one is safe to run twice, or twice at once. */
 export const JOBS = {
@@ -12,7 +13,7 @@ export const JOBS = {
   "expire-pending": async (db: AnyPgDb) => ({ expired: (await expirePendingOrders(db)).length }),
   "progress-orders": (db: AnyPgDb) => progressOrders(db),
   reminders: (db: AnyPgDb) => runReminders(db),
-  rollups: async () => ({ skipped: "filled in by V8a" }),
+  rollups: (db: AnyPgDb) => rollupRecent(db),
   retention: (db: AnyPgDb) => runRetention(db),
 } as const;
 

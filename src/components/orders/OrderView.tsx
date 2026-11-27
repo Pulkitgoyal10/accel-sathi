@@ -17,6 +17,7 @@ import { useLocale } from "@/context/LocaleContext";
 import type { TranslationKey } from "@/lib/i18n";
 import { JOBS_RAN_EVENT } from "@/lib/jobsEvent";
 import { openAskSathi } from "@/components/ask/askStore";
+import { track } from "@/lib/track";
 import { Confetti } from "./Confetti";
 
 const responseSchema = z.object({
@@ -79,6 +80,13 @@ export function OrderView({ id, names }: { id: string; names: Record<string, str
   }, [load]);
 
   const status = state.status === "ready" ? state.data.order.status : null;
+
+  useEffect(() => {
+    if (!status || status === "CANCELLED") return;
+    track("order");
+    if (status !== "PENDING") track("paid");
+    if (status === "LIVE") track("live");
+  }, [status]);
 
   useEffect(() => {
     if (status !== "PENDING" || !confirming || polls >= MAX_POLLS) return;
