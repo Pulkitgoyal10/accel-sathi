@@ -8,9 +8,11 @@ import { containsPii } from "../scrubber";
 import { SYSTEM_PROMPT_MARKERS } from "./prompt";
 
 export const REPLY_MAX_WORDS = 120;
+export const REPLY_MIN_WORDS = 3;
 
 export type OutputGuard =
   | "EMPTY"
+  | "FRAGMENT"
   | "TOO_LONG"
   | "RUPEE_AMOUNT"
   | "PII"
@@ -80,6 +82,8 @@ export function checkReply(
   if (plain.split(/[.!?।]+/).some((s) => INSTALL_TODAY.test(s) && !NEGATED.test(s))) return "BANNED_TODAY";
   if (containsPii(reply)) return "PII";
   if (!orderSeen && claimsOrderDone(reply)) return "ORDER_CLAIM";
+  // The live model once answered with only "Db". A real answer is a sentence.
+  if (reply.split(/\s+/).length < REPLY_MIN_WORDS) return "FRAGMENT";
   // Facts must come from a tool. Without one, the model may only ask a question back.
   if (!grounded && !/[?？]\s*$/.test(reply)) return "UNGROUNDED";
   return null;

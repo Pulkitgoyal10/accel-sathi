@@ -38,7 +38,10 @@ function gemini(apiKey: string): AgentModel {
       });
       const parts = res.candidates?.[0]?.content?.parts ?? [];
       const calls = parts.flatMap((p) => (p.functionCall?.name ? [{ name: p.functionCall.name, args: p.functionCall.args ?? {} }] : []));
-      const text = parts.map((p) => (p.thought ? "" : (p.text ?? ""))).join("").trim();
+      // A reply cut off part-way (token limit, safety stop) is not shown; the template answers instead.
+      const finish = res.candidates?.[0]?.finishReason;
+      const cut = finish !== undefined && finish !== "STOP";
+      const text = cut ? "" : parts.map((p) => (p.thought ? "" : (p.text ?? ""))).join("").trim();
       return { text, calls, content: { role: "model", parts } };
     },
     async classify(text) {

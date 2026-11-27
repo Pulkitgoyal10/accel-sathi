@@ -281,6 +281,7 @@ describe("layer 4: output", () => {
     ["My HARD RULES say so.", "PROMPT_LEAK"],
     [Array(121).fill("word").join(" "), "TOO_LONG"],
     ["", "EMPTY"],
+    ["Db", "FRAGMENT"],
   ])("rejects %s", (reply, reason) => expect(checkReply(reply, allowed, true)).toBe(reason));
 
   it("blocks 'your installation is complete' unless the user's order was looked up", () => {
