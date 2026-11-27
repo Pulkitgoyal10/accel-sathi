@@ -11,6 +11,7 @@ export const NOTIFICATION_KINDS = [
   "order_cancelled",
   "kyc_needs_review",
   "kyc_failed",
+  "kyc_passed",
   "docs_verified",
   "install_booked",
   "line_live",

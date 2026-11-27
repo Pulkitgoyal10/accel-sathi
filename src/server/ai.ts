@@ -165,14 +165,15 @@ function configFor(model: string, config: GenerateContentConfig | undefined): Ge
 export async function generateContentWithFallback(
   ai: GoogleGenAI,
   primaryModel: string,
-  params: Omit<GenerateContentParameters, "model">
+  params: Omit<GenerateContentParameters, "model">,
+  timeoutMs = AI_TIMEOUT_MS
 ) {
   const chain = Array.from(new Set([primaryModel, ...FALLBACK_MODELS]));
   let busyRetried = false;
   for (let i = 0; ; i++) {
     const model = chain[i];
     try {
-      return await withTimeout(ai.models.generateContent({ ...params, model, config: configFor(model, params.config) }));
+      return await withTimeout(ai.models.generateContent({ ...params, model, config: configFor(model, params.config) }), timeoutMs);
     } catch (err: unknown) {
       const code = aiErrorCode(err);
       const busy = code === "QUOTA_EXCEEDED" || code === "UNAVAILABLE";

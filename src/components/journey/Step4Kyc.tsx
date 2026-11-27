@@ -7,6 +7,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { Pill, type PillVariant } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { HandoffModal } from "./HandoffModal";
+import { DocReader } from "./DocReader";
 import type { KycEvaluationResult, PillStatus } from "@/domain/kyc";
 import {
   FileText,
@@ -477,6 +478,8 @@ export function Step4Kyc({
           })}
         </div>
       </div>
+
+      <DocReader sampleId={selectedApplicant} consentToken={consentToken} />
 
       {/* Simulated Document Scanning Progress */}
       {isLoadingSpecimen ? (

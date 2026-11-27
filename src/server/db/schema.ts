@@ -25,7 +25,8 @@ const source = () => text("source").notNull().default("live");
 
 export const ORDER_STATUSES = ["PENDING", "PAID", "CONFIRMED", "INSTALLING", "LIVE", "CANCELLED"] as const;
 // order_processing is recorded when an order is placed. It has no switch: deleting the account removes the orders.
-export const CONSENT_PURPOSES = ["save_progress", "notifications", "marketing", "analytics", "order_processing"] as const;
+// kyc_review is recorded the same way when a signed-in user has a document read: it has no switch either.
+export const CONSENT_PURPOSES = ["save_progress", "notifications", "marketing", "analytics", "order_processing", "kyc_review"] as const;
 export const PAYMENT_METHODS = ["upi_qr", "upi_id", "autopay", "card_test"] as const;
 export const KYC_STATUSES = ["PASSED", "NEEDS_REVIEW", "FAILED"] as const;
 
