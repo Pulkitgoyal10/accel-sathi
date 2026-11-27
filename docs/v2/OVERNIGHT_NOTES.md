@@ -93,3 +93,68 @@ For you in the morning (V5):
 - [ ] Production database: apply migration `0007` too, and run `demo:reset` there for the new notification rows.
 - [ ] On a real phone (deployed site): place an order, tap Allow, press "Run jobs now" and check the push.
 - [ ] Optional: `RESEND_API_KEY` for email. Review the new Hindi and Punjabi strings in `docs/I18N_REVIEW.md`.
+
+## V6 (done 2026-11-27: V6a, V6b, V6c, V6d, pushed to `v2`)
+Checks at the end of V6: 1219 unit/integration tests, `npm.cmd run eval` 63/63 (mocked), typecheck, lint,
+build and check:secrets pass; Playwright Mobile-390x844 85/85 (full run), then @smoke 21/21 on the final build
+(the last changes after the full run: one tool description, a keyword map and /trust card text).
+
+Built:
+- V6a: root causes in `docs/ai/DIAGNOSIS.md`. The primary model `gemini-3.7-flash` was over its free **daily**
+  quota (429), which the app misreported as "model not found". Fixed error mapping, fallback model list, one
+  retry on a lighter model, Redis daily cap + 10 model calls/min per caller, 24 h explanation cache, and AI
+  explanations for button-only journeys (they always showed "Template" before).
+- V6b: `POST /api/agent` (`src/server/agent/`), 9 read-only tools (one write: a handoff reason code), 5 layers.
+- V6c: Ask Sathi bottom sheet on every page, voice, evidence chips, product cards, entry points, tab session only.
+- V6d: 60 eval cases, `npm.cmd run eval` / `eval:live`, `docs/ai/EVAL_REPORT.md`, a card on /trust.
+  Live run (once): 60/60, 0 rupee amounts not from a tool. 31 showed the model's own reply, 21 were decided by
+  rules, 6 were replaced by a guard, 1 timed out, 1 only used the model classifier. All model calls were served
+  by `gemini-3.5-flash-lite` (primary over quota). Same author wrote cases and guards: not an independent test;
+  passing replies were not read one by one.
+- No schema change, no new package. New optional env: `AGENT_MOCK=1` (scripted model, set only by Playwright;
+  never set it in Vercel). New script entries `eval`, `eval:live`.
+
+Decisions made on your behalf (please confirm):
+- Evidence chips, product cards, buttons and suggestion chips are built by the server from tool calls; the model
+  writes only the reply text, so it cannot make up a citation.
+- A reply with no tool call is allowed only if it ends by asking a question.
+- Extra output guards beyond the task: "install today", "your installation is complete" without a found order,
+  prompt leak. A leftover label ("Preferences:") the live model once produced is stripped.
+- The floating button is desktop/tablet only; phones use the tab-bar item (a second button would cover the
+  sticky bottom buttons).
+- S2: Ask Sathi is the main free-text entry; the old one-box advisor is kept under a closed "basic advisor" row.
+- "2 failed turns" is counted by the browser (the server stores no chat); a refusal counts as a failed turn.
+- The explanation cache key also includes staff, sites and segment, because the text mentions them.
+- The daily cap counts logical calls for the advisor and each model step for the agent. A 429 retry is not
+  counted separately.
+- A handoff row stores the signed-in user ID (or nothing for a guest), a reason code and a fixed sentence.
+
+Changed test expectations (old -> new, reason):
+- `ProductDetail.test`: Ask Sathi button disabled "coming soon" -> enabled, opens the chat with the product.
+- `layout.test`: tab opens a "coming soon" dialog -> tab asks the chat sheet to open.
+- `e2e/voice.spec.ts` (3 tests): first opens the "basic advisor" row, then uses the same mic.
+- `playwright.config.ts`: the E2E server now also sets `AGENT_MOCK=1`.
+
+Unverified / known gaps:
+- Real Upstash cap, cache and rate limits (no local keys). Real microphone and speech output on a phone.
+- Hindi/Punjabi strings (`docs/I18N_REVIEW.md`); some rule titles and reasons inside answers stay English.
+- The injection and topic filters are patterns: a rephrased attack can pass them and then relies on the tool and
+  output layers (V12 should red-team this). The live model's Hindi wording was spot-checked on one question.
+- The live eval ran before the last wording fix of one tool description; it was not repeated.
+- While running V6a's Playwright checks I had left the real server on port 3000, which Playwright reused, so
+  that run made some extra live Gemini calls. Later E2E runs used Playwright's own server with the key blank.
+- **Found, not fixed (outside V6):** the older `/api/advisor` maps needs to category names the catalogue does
+  not have ("Mobile", "Security & CCTV", "Cloud & SaaS", "IoT"), and `buildBundle` matches exactly. Verified:
+  connectivity, connectivity+cctv and connectivity+mobile+cloud all return the same two products. Fix
+  `normalizeCategoryNames` in `src/app/api/advisor/route.ts` (CCTV is in "IoT & Physical", SIMs in
+  "Connectivity") and review the changed quotes. Ask Sathi uses the correct names.
+- Older, still open: S3 stepper labels are English in Hindi; /trust still says "Zero Database at Rest".
+- A leftover WIP branch `origin/task/V6c-ask-sathi-ui` (made while waiting for the usage reset) is fully merged
+  into `v2` and can be deleted.
+
+For you in the morning (V6):
+- [ ] Set `GEMINI_MODEL=gemini-3.5-flash-lite` (locally and in Vercel) or enable billing for the current model.
+      Today every request first gets a 429 from it. Check the free daily limit before a jury demo.
+- [ ] Vercel: `AI_DAILY_CAP` set; `AGENT_MOCK` must NOT be set.
+- [ ] On a phone: open Ask Sathi, try the mic and the speaker button in Hindi.
+- [ ] Decide when to fix the advisor category bug above.

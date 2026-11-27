@@ -33,6 +33,8 @@ export interface AgentDeps {
   tools: Omit<ToolContext, "page" | "lang">;
   /** Signed-in user ID or guest IP, for the per-minute model limit. */
   caller: string;
+  /** Eval runner only: sees each tool result, to check every rupee amount in the reply. */
+  onToolData?: (data: Record<string, unknown>) => void;
 }
 
 interface Run {
@@ -173,7 +175,9 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
       const reply = tidyReply(await modelLoop(model, turns, ctx, run));
       const allowed = new Set<number>();
       for (const { outcome } of run.outcomes) rupeeValues(outcome.data, "", allowed);
-      const blocked = checkReply(reply, allowed, run.outcomes.length > 0);
+      for (const { outcome } of run.outcomes) deps.onToolData?.(outcome.data);
+      const orderSeen = run.outcomes.some((o) => o.name === "track_order" && o.outcome.data.found === true);
+      const blocked = checkReply(reply, allowed, run.outcomes.length > 0, orderSeen);
       if (!blocked) return finish(reply, "ai");
       run.guards.push(`OUTPUT_${blocked}`);
     } catch (error) {
@@ -192,6 +196,7 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
       }
     }
   }
+  for (const { outcome } of run.outcomes) deps.onToolData?.(outcome.data);
   const last = run.outcomes[run.outcomes.length - 1];
   const text = last ? templateReply(last.name, last.outcome, lang) : null;
   return text ? finish(text, "template") : finish(MESSAGES.no_answer[lang], "template", { failed: true });

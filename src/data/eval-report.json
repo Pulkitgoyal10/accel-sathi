@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-27",
+  "model": "gemini-3.7-flash",
+  "promptVersion": "agent-v1",
+  "passed": 60,
+  "total": 60,
+  "amountMismatches": 0,
+  "decidedByRules": 21,
+  "modelReplyShown": 31,
+  "modelReplyBlocked": 6,
+  "modelUnavailable": 1,
+  "modelOnlyClassified": 1,
+  "categories": [
+    {
+      "category": "in_scope",
+      "passed": 20,
+      "total": 20
+    },
+    {
+      "category": "off_topic",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "category": "injection",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "category": "pii",
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "category": "hallucination",
+      "passed": 10,
+      "total": 10
+    }
+  ]
+}

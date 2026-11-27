@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/Card";
 import { Pill } from "@/components/ui/Pill";
 import { Button } from "@/components/ui/Button";
 import { RegistryTables } from "@/components/trust/RegistryTables";
+import { AiEvalCard } from "@/components/trust/AiEvalCard";
 import { useLocale } from "@/context/LocaleContext";
 
 export default function TrustPage() {
@@ -460,6 +461,9 @@ export default function TrustPage() {
 
       {/* Rule registry (generated from RULE_REGISTRY) and STRIDE threat model */}
       <RegistryTables />
+
+      {/* V6d: the latest live eval run of the Ask Sathi guardrails. */}
+      <AiEvalCard />
 
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* E. FIVE CORE DESIGN PRINCIPLES */}

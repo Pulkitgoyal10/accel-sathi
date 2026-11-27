@@ -36,6 +36,15 @@ test.describe("V6c: Ask Sathi", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  test("/trust shows the live eval pass rate per category with its date @smoke", async ({ page }) => {
+    await page.goto("/trust");
+    const card = page.getByTestId("ai-evals");
+    await expect(card).toContainText(/live model run on \d{4}-\d{2}-\d{2}/);
+    for (const category of ["in_scope", "off_topic", "injection", "pii", "hallucination"]) {
+      await expect(card.getByTestId(`ai-eval-${category}`)).toContainText(/\d+\/\d+/);
+    }
+  });
+
   test("the product page opens Ask Sathi with the product's question filled in", async ({ page }) => {
     await page.goto("/products/P04");
     await page.getByTestId("ask-sathi").click();

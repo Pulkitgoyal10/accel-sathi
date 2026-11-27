@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "eval": "vitest run tests/ai",
+    "eval:live": "tsx --conditions=react-server scripts/eval-live.ts",
     "test:e2e": "playwright test",
     "test:hostile": "tsx scripts/test-deliberately-hostile.ts",
     "data:extract": "node scripts/extract-pack.mjs",

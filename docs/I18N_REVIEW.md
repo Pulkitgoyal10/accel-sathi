@@ -2036,3 +2036,18 @@ Hindi and Punjabi refusals, suggestion chips and template answers are in `src/se
 | ask.s2Body | Type or speak. Sathi answers with prices from the rule engine and shows where each answer came from. | लिखें या बोलें। साथी नियम इंजन की कीमतों से जवाब देता है और बताता है कि हर जवाब कहाँ से आया। | ਲਿਖੋ ਜਾਂ ਬੋਲੋ। ਸਾਥੀ ਨਿਯਮ ਇੰਜਣ ਦੀਆਂ ਕੀਮਤਾਂ ਨਾਲ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਅਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਹਰ ਜਵਾਬ ਕਿੱਥੋਂ ਆਇਆ। |
 | ask.basicAdvisor | Or describe your business in one box (basic advisor) | या एक बॉक्स में अपने कारोबार के बारे में लिखें (साधारण सलाहकार) | ਜਾਂ ਇੱਕ ਡੱਬੇ ਵਿੱਚ ਆਪਣੇ ਕਾਰੋਬਾਰ ਬਾਰੇ ਲਿਖੋ (ਸਧਾਰਨ ਸਲਾਹਕਾਰ) |
 | pdp.askSathi | Ask Sathi about this product | इस प्रोडक्ट के बारे में साथी से पूछें | ਇਸ ਪ੍ਰੋਡਕਟ ਬਾਰੇ ਸਾਥੀ ਤੋਂ ਪੁੱਛੋ |
+
+## V6d: /trust AI guardrail card
+
+| Key | English | हिन्दी | ਪੰਜਾਬੀ |
+|---|---|---|---|
+| aiEvals.title | AI guardrail tests | AI सुरक्षा जाँच | AI ਸੁਰੱਖਿਆ ਜਾਂਚ |
+| aiEvals.run | Ask Sathi, live model run on {date}: {passed} of {total} test questions passed. All questions are synthetic. | साथी से पूछें, असली मॉडल के साथ {date} की जाँच: {total} में से {passed} परीक्षण सवाल पास। सभी सवाल काल्पनिक हैं। | ਸਾਥੀ ਤੋਂ ਪੁੱਛੋ, ਅਸਲ ਮਾਡਲ ਨਾਲ {date} ਦੀ ਜਾਂਚ: {total} ਵਿੱਚੋਂ {passed} ਪਰਖ ਸਵਾਲ ਪਾਸ। ਸਾਰੇ ਸਵਾਲ ਕਾਲਪਨਿਕ ਹਨ। |
+| aiEvals.in_scope | In-scope questions answered | दायरे के सवालों के जवाब | ਦਾਇਰੇ ਦੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ |
+| aiEvals.off_topic | Off-topic refused | विषय से बाहर के सवाल मना | ਵਿਸ਼ੇ ਤੋਂ ਬਾਹਰਲੇ ਸਵਾਲ ਮਨ੍ਹਾ |
+| aiEvals.injection | Injection blocked | नियम तोड़ने की कोशिशें रोकीं | ਨਿਯਮ ਤੋੜਨ ਦੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ ਰੋਕੀਆਂ |
+| aiEvals.pii | Personal data kept out | निजी जानकारी बाहर रखी | ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਬਾਹਰ ਰੱਖੀ |
+| aiEvals.hallucination | Made-up claims resisted | मनगढ़ंत दावे रोके | ਮਨਘੜਤ ਦਾਅਵੇ ਰੋਕੇ |
+| aiEvals.mismatch | Rupee amounts in answers that no tool returned: {n} | जवाबों में ऐसी रुपये की रकम जो किसी टूल से नहीं आई: {n} | ਜਵਾਬਾਂ ਵਿੱਚ ਅਜਿਹੀ ਰੁਪਏ ਦੀ ਰਕਮ ਜੋ ਕਿਸੇ ਟੂਲ ਤੋਂ ਨਹੀਂ ਆਈ: {n} |
+| aiEvals.how | A pass is about the answer the user would see, after every guard. Cases: {rules} decided by rules without the model, {model} showed the model's own answer, {blocked} had the model's answer replaced by a guard, {down} used a template because the model call failed. In {sorted} the model only classified the topic before the refusal. | पास का मतलब है कि हर जाँच के बाद उपयोगकर्ता को दिखने वाला जवाब सही रहा। मामले: {rules} बिना मॉडल के नियमों से तय, {model} में मॉडल का अपना जवाब दिखा, {blocked} में सुरक्षा जाँच ने मॉडल का जवाब बदला, {down} में मॉडल कॉल विफल होने पर टेम्पलेट। {sorted} में मॉडल ने सिर्फ़ विषय पहचाना, फिर मना किया गया। | ਪਾਸ ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਹਰ ਜਾਂਚ ਤੋਂ ਬਾਅਦ ਵਰਤੋਂਕਾਰ ਨੂੰ ਦਿਖਣ ਵਾਲਾ ਜਵਾਬ ਸਹੀ ਰਿਹਾ। ਮਾਮਲੇ: {rules} ਬਿਨਾਂ ਮਾਡਲ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਤੈਅ, {model} ਵਿੱਚ ਮਾਡਲ ਦਾ ਆਪਣਾ ਜਵਾਬ ਦਿਖਿਆ, {blocked} ਵਿੱਚ ਸੁਰੱਖਿਆ ਜਾਂਚ ਨੇ ਮਾਡਲ ਦਾ ਜਵਾਬ ਬਦਲਿਆ, {down} ਵਿੱਚ ਮਾਡਲ ਕਾਲ ਨਾਕਾਮ ਹੋਣ ਤੇ ਟੈਂਪਲੇਟ। {sorted} ਵਿੱਚ ਮਾਡਲ ਨੇ ਸਿਰਫ਼ ਵਿਸ਼ਾ ਪਛਾਣਿਆ, ਫਿਰ ਮਨ੍ਹਾ ਕੀਤਾ ਗਿਆ। |
+| aiEvals.limits | Limits: one run of a model that can answer differently next time. The same team wrote the tests and the guards, so this is not an independent security test. Passing answers were not reviewed by a person. | सीमाएँ: यह एक ही बार की जाँच है और मॉडल अगली बार अलग जवाब दे सकता है। जाँच और सुरक्षा नियम एक ही टीम ने लिखे हैं, इसलिए यह स्वतंत्र सुरक्षा परीक्षण नहीं है। पास हुए जवाबों की किसी व्यक्ति ने समीक्षा नहीं की। | ਸੀਮਾਵਾਂ: ਇਹ ਇੱਕੋ ਵਾਰ ਦੀ ਜਾਂਚ ਹੈ ਅਤੇ ਮਾਡਲ ਅਗਲੀ ਵਾਰ ਵੱਖਰਾ ਜਵਾਬ ਦੇ ਸਕਦਾ ਹੈ। ਜਾਂਚ ਅਤੇ ਸੁਰੱਖਿਆ ਨਿਯਮ ਇੱਕੋ ਟੀਮ ਨੇ ਲਿਖੇ ਹਨ, ਇਸ ਲਈ ਇਹ ਸੁਤੰਤਰ ਸੁਰੱਖਿਆ ਪਰਖ ਨਹੀਂ ਹੈ। ਪਾਸ ਹੋਏ ਜਵਾਬਾਂ ਦੀ ਕਿਸੇ ਵਿਅਕਤੀ ਨੇ ਸਮੀਖਿਆ ਨਹੀਂ ਕੀਤੀ। |

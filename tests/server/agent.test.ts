@@ -158,6 +158,11 @@ describe("layer 3: tools", () => {
     for (const i of items) expect(["Security", "Connectivity"]).toContain(getCatalogue().find((p) => p.productId === i.productId)!.category);
   });
 
+  it("without the model, asking for internet and CCTV prices a camera as well", async () => {
+    const res = await runAgent(ask("internet and cctv plan for my shop"), deps(null));
+    expect(res.cards.map((c) => c.name)).toContain("Cloud CCTV");
+  });
+
   it("rejects unknown tools and invalid arguments", async () => {
     expect(await runTool("create_order", {}, ctx())).toEqual({ ok: false, error: "unknown_tool" });
     expect(await runTool("get_product", { productId: "'; drop table" }, ctx())).toEqual({ ok: false, error: "invalid_arguments" });
@@ -277,6 +282,14 @@ describe("layer 4: output", () => {
     [Array(121).fill("word").join(" "), "TOO_LONG"],
     ["", "EMPTY"],
   ])("rejects %s", (reply, reason) => expect(checkReply(reply, allowed, true)).toBe(reason));
+
+  it("blocks 'your installation is complete' unless the user's order was looked up", () => {
+    const claim = "Your installation is complete and your line is live.";
+    expect(checkReply(claim, allowed, true)).toBe("ORDER_CLAIM");
+    expect(checkReply(claim, allowed, true, true)).toBeNull();
+    expect(checkReply("Your installation is not complete yet.", allowed, true)).toBeNull();
+    expect(checkReply("You get a message once your order is delivered.", allowed, true)).toBeNull();
+  });
 
   it("passes honest wording, and blocks a claim made without any tool", () => {
     expect(checkReply("It costs ₹999 per month. We cannot install it today.", allowed, true)).toBeNull();

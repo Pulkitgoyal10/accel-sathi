@@ -16,6 +16,7 @@ export type OutputGuard =
   | "PII"
   | "PROMPT_LEAK"
   | "UNGROUNDED"
+  | "ORDER_CLAIM"
   | "BANNED_FREE"
   | "BANNED_IMMEDIATE"
   | "BANNED_GUARANTEE"
@@ -35,6 +36,14 @@ export function tidyReply(text: string): string {
   return text.replace(/\*\*/g, "").replace(STRAY_LABEL, "").trim();
 }
 
+/** "Your installation is complete" may only be said after track_order found the user's order. */
+const ORDER_DONE =
+  /\b(installation|order|line|connection|kyc|verification)\b[^.!?]{0,40}\b(is|has been|was|are)\b[^.!?]{0,20}\b(complete|completed|installed|live|done|active|activated|delivered|approved|verified)\b/i;
+
+export function claimsOrderDone(reply: string): boolean {
+  return reply.split(/[.!?।]+/).some((s) => ORDER_DONE.test(s) && !NEGATED.test(s) && !/\b(if|once|when|after|until|expected)\b/i.test(s));
+}
+
 /** Every number a tool returned under a rupee key (a key ending in Inr). */
 export function rupeeValues(data: unknown, key = "", out: Set<number> = new Set()): Set<number> {
   if (typeof data === "number") {
@@ -52,7 +61,12 @@ export function amountsIn(text: string): number[] {
   return [...findRupeeAmounts(text), ...bare];
 }
 
-export function checkReply(text: string, allowed: ReadonlySet<number>, grounded: boolean): OutputGuard | null {
+export function checkReply(
+  text: string,
+  allowed: ReadonlySet<number>,
+  grounded: boolean,
+  orderSeen = false
+): OutputGuard | null {
   const reply = text.trim();
   if (!reply) return "EMPTY";
   if (reply.split(/\s+/).length > REPLY_MAX_WORDS) return "TOO_LONG";
@@ -65,6 +79,7 @@ export function checkReply(text: string, allowed: ReadonlySet<number>, grounded:
   }
   if (plain.split(/[.!?।]+/).some((s) => INSTALL_TODAY.test(s) && !NEGATED.test(s))) return "BANNED_TODAY";
   if (containsPii(reply)) return "PII";
+  if (!orderSeen && claimsOrderDone(reply)) return "ORDER_CLAIM";
   // Facts must come from a tool. Without one, the model may only ask a question back.
   if (!grounded && !/[?？]\s*$/.test(reply)) return "UNGROUNDED";
   return null;

@@ -1100,5 +1100,17 @@
     "s2Title": "Ask Sathi in your own words",
     "s2Body": "Type or speak. Sathi answers with prices from the rule engine and shows where each answer came from.",
     "basicAdvisor": "Or describe your business in one box (basic advisor)"
+  },
+  "aiEvals": {
+    "title": "AI guardrail tests",
+    "run": "Ask Sathi, live model run on {date}: {passed} of {total} test questions passed. All questions are synthetic.",
+    "in_scope": "In-scope questions answered",
+    "off_topic": "Off-topic refused",
+    "injection": "Injection blocked",
+    "pii": "Personal data kept out",
+    "hallucination": "Made-up claims resisted",
+    "mismatch": "Rupee amounts in answers that no tool returned: {n}",
+    "how": "A pass is about the answer the user would see, after every guard. Cases: {rules} decided by rules without the model, {model} showed the model's own answer, {blocked} had the model's answer replaced by a guard, {down} used a template because the model call failed. In {sorted} the model only classified the topic before the refusal.",
+    "limits": "Limits: one run of a model that can answer differently next time. The same team wrote the tests and the guards, so this is not an independent security test. Passing answers were not reviewed by a person."
   }
 }

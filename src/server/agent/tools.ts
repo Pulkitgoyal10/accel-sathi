@@ -15,7 +15,7 @@ import type { Product } from "@/domain/catalogue";
 import { evaluate, type BusinessProfile } from "@/domain/eligibility";
 import { buildBundle, getProductPrice } from "@/domain/bundle";
 import { quote } from "@/domain/quote";
-import { getRule } from "@/domain/rules";
+import { getRule, RULE_REGISTRY } from "@/domain/rules";
 import { evaluateOffers } from "@/domain/offers";
 import { buildSearchIndex, searchProducts } from "@/lib/productSearch";
 import { getCatalogue, getProductById } from "../data";
@@ -131,7 +131,9 @@ const quoteArgs = z.object({
   profile: agentProfileSchema.optional(),
   needs: categoryList
     .optional()
-    .describe("Categories needed. Communication covers mobile SIMs and calling; Security covers CCTV. Default: Connectivity."),
+    .describe(
+      "Categories needed. Connectivity covers internet and mobile SIMs; Communication covers calling and numbers; IoT & Physical covers CCTV and tracking; Security covers firewall and safe Wi-Fi. Default: Connectivity."
+    ),
   productIds: z.array(productId).max(8).optional().describe("Price exactly these products instead."),
 });
 
@@ -234,7 +236,7 @@ export const AGENT_TOOLS = {
   }),
 
   explain_rule: define({
-    description: "What one eligibility, KYC or offer rule checks, by rule ID such as R_GSTIN.",
+    description: `What one rule checks, by rule ID. Use it for questions about verification documents (start with KYC_DOC_PRESENT) or why a check failed. IDs: ${RULE_REGISTRY.map((r) => `${r.id} (${r.title})`).join("; ")}.`,
     args: z.object({ ruleId: z.string().max(40) }),
     async run({ ruleId }) {
       const rule = getRule(ruleId);

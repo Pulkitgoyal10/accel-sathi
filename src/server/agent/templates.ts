@@ -78,9 +78,9 @@ export const MESSAGES: Record<"off_topic" | "injection" | "greeting" | "no_answe
 
 const NEED_WORDS: Record<string, string> = {
   connectivity: "Connectivity",
-  mobile: "Communication",
+  mobile: "Connectivity",
   calling: "Communication",
-  cctv: "Security",
+  cctv: "IoT & Physical",
   cloud: "Cloud & Productivity",
   iot: "IoT & Physical",
 };
@@ -108,7 +108,7 @@ export function templateToolCall(intent: AgentIntent, text: string, context: Age
       return { name: "get_offers", args: quoteArgs };
     case "kyc":
     case "rule": {
-      const ruleId = ruleInText ?? context.ruleIds?.[0] ?? (/udyam|उद्यम|ਉੱਦਮ|gst|जीएसटी|ਜੀਐਸਟੀ/i.test(text) ? "R_GSTIN" : undefined);
+      const ruleId = ruleInText ?? context.ruleIds?.[0] ?? (/udyam|उद्यम|ਉੱਦਮ|gst|जीएसटी|ਜੀਐਸਟੀ/i.test(text) ? "R_GSTIN" : intent === "kyc" ? "KYC_DOC_PRESENT" : undefined);
       return ruleId ? { name: "explain_rule", args: { ruleId } } : null;
     }
     case "eligibility":
