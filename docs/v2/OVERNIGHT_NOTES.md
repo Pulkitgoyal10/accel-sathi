@@ -158,3 +158,20 @@ For you in the morning (V6):
 - [ ] Vercel: `AI_DAILY_CAP` set; `AGENT_MOCK` must NOT be set.
 - [ ] On a phone: open Ask Sathi, try the mic and the speaker button in Hindi.
 - [ ] Decide when to fix the advisor category bug above.
+
+## V7 and V8 (done 2026-11-27: V7a, V7b, V8a, V8b, pushed to `v2`)
+Checks: 1246 unit/integration tests, typecheck, lint, build, check:secrets and mocked eval 63/63 pass;
+Playwright Mobile-390x844 89/89.
+
+Found and fixed:
+- Ask Sathi showed a two-letter live reply ("Db") and, later, a junk "nsatyi:" opening. Both are guarded now.
+- V8a had been ticked by mistake in the V5a commit and did not exist. It is built now.
+- /impact claimed things aggregates.json does not support (micro payback 20 months, data says 8; digital
+  channels converting 3x; CAC under 6,000 after Sathi). Removed or replaced with the data.
+
+Still to do:
+- /console lead-ranking tab has the same kind of unsupported figures (for example "WhatsApp 12.4% conversion";
+  the data says 2.8%). Not changed.
+- Vercel: set GEMINI_VISION_MODEL. With OTP_MODE=demo anyone can sign in as the reviewer.
+- A real phone: camera upload, and a live PDF upload.
+- The vision model was over-confident on the blurry K04 sample and misread one character.

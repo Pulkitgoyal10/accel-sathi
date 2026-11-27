@@ -269,6 +269,12 @@ describe("layer 4: output", () => {
     expect(tidyReply("Note this: it stays")).toBe("Note this: it stays");
   });
 
+  it("drops a broken lowercase opening token, and leaves normal text alone", () => {
+    expect(tidyReply("nsatyi: As we had no details, we assumed some values.")).toBe("As we had no details, we assumed some values.");
+    expect(tidyReply("Note: prices are before GST.")).toBe("Note: prices are before GST.");
+    expect(tidyReply("The total is: ₹999 per month.")).toBe("The total is: ₹999 per month.");
+  });
+
   const allowed = new Set([999]);
   it.each([
     ["Fibre is 499 per month.", "RUPEE_AMOUNT"],
