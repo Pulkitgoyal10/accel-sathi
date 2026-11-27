@@ -170,8 +170,8 @@ Found and fixed:
   channels converting 3x; CAC under 6,000 after Sathi). Removed or replaced with the data.
 
 Still to do:
-- /console lead-ranking tab has the same kind of unsupported figures (for example "WhatsApp 12.4% conversion";
-  the data says 2.8%). Not changed.
+- Fixed afterwards: the /console lead-ranking tab now takes every segment, channel and rate from
+  aggregates.json (src/domain/leadScore.ts); city is no longer scored.
 - Vercel: set GEMINI_VISION_MODEL. With OTP_MODE=demo anyone can sign in as the reviewer.
 - A real phone: camera upload, and a live PDF upload.
 - The vision model was over-confident on the blurry K04 sample and misread one character.
