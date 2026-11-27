@@ -58,7 +58,7 @@ Not included: SMS or email for sign-in codes (no provider is connected yet), a r
 domain, error monitoring, support, taxes. The vision model for documents is assumed to be inside the Gemini cap.
 
 ## Upgrade path
-1. Put Vercel functions in Singapore, next to Neon, then load test the preview (see `LOAD_TEST.md`).
+1. Load test the preview, now that `vercel.json` places the functions in Singapore, next to Neon (see `LOAD_TEST.md`).
 2. Move to Vercel Pro and Neon Launch. Whether Vercel Hobby allows commercial use was not stated on the pages read.
 3. Connect Upstash Redis in the load test and measure real commands per session; pick the fixed or per-command plan.
 4. Set `AI_DAILY_CAP` from a budget. Over the cap, users get template answers, not errors.

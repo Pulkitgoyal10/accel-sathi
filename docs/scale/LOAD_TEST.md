@@ -62,9 +62,9 @@ made 0 database queries and Mongo saw 11 commands in 16,708 requests. A Redis hi
    another, and each took roughly 90 to 140 ms from this laptop to Singapore. Pages and quotes, which make no
    queries, are fast. Latency stayed in the same range one request at a time as under load, so this is distance,
    not saturation.
-2. **Action before launch:** run the Vercel functions in the same region as Neon (Singapore, `sin1`). The repo has
-   no `vercel.json`, and the project's dashboard setting was **not checked**. At an assumed 5 ms per query, a
-   10-query step would spend about 50 ms on the database (**estimate, not measured**). Then run the preview test.
+2. **Fix applied after the test:** `vercel.json` now asks Vercel to run the functions in Singapore (`sin1`), the
+   same region as Neon. Its effect is **not measured**: the test was local and the preview has not been load tested.
+   At an assumed 5 ms per query, a 10-query step would spend about 50 ms on the database (**estimate**).
 3. Not changed in this round: cutting repeated session lookups in checkout (some steps read the session twice).
    The payment and order code was left as security-tested. The test was **not re-run** after any change.
 4. The mocked Ask Sathi calls still count against `AI_DAILY_CAP` (300). After 300, 177 log lines show the template
