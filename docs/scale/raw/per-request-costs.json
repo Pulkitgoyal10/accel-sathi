@@ -1,0 +1,74 @@
+[
+  {
+    "name": "GET /",
+    "ms": 45,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "GET /products",
+    "ms": 48,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "GET /products/[id]",
+    "ms": 41,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/quote",
+    "ms": 16,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/agent (mocked model)",
+    "ms": 12,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/account/otp/send",
+    "ms": 383,
+    "postgres": 5,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/account/otp/verify",
+    "ms": 1317,
+    "postgres": 15,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/cart (add)",
+    "ms": 824,
+    "postgres": 10,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/checkout/review",
+    "ms": 1110,
+    "postgres": 9,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/consent",
+    "ms": 11,
+    "postgres": 1,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/order",
+    "ms": 838,
+    "postgres": 9,
+    "mongo": 2
+  },
+  {
+    "name": "POST /api/payments/intent/[id]",
+    "ms": 1114,
+    "postgres": 11,
+    "mongo": 2
+  }
+]

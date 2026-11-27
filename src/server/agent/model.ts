@@ -3,6 +3,7 @@ import "server-only";
 /** The model behind the agent: Gemini, or a scripted stand-in for CI (AGENT_MOCK=1). */
 import { GoogleGenAI, type Content, type FunctionDeclaration, type FunctionCallingConfigMode } from "@google/genai";
 import { DEFAULT_MODEL, MAX_OUTPUT_TOKENS, generateContentWithFallback, getAiApiKey } from "../ai";
+import { loadTestEnabled } from "../loadtest";
 import { intentOf } from "./input";
 import { templateReply, templateToolCall } from "./templates";
 import type { AgentContext, AgentToolName } from "@/lib/agentContract";
@@ -94,7 +95,9 @@ export function scriptedModel(lang: "en" | "hi" | "pa", context: AgentContext): 
 }
 
 export function getAgentModel(lang: "en" | "hi" | "pa", context: AgentContext): AgentModel | null {
-  if (process.env.AGENT_MOCK === "1") return scriptedModel(lang, context);
+  // A load test must not burn model quota (LOADTEST_AI=mock, honoured only with LOADTEST=1).
+  const loadTestMock = loadTestEnabled() && process.env.LOADTEST_AI === "mock";
+  if (process.env.AGENT_MOCK === "1" || loadTestMock) return scriptedModel(lang, context);
   const key = getAiApiKey();
   return key ? gemini(key) : null;
 }

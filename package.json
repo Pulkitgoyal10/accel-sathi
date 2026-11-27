@@ -31,7 +31,11 @@
     "db:seed": "tsx --conditions=react-server scripts/seed/index.ts",
     "demo:reset": "tsx --conditions=react-server scripts/demo-reset.ts",
     "images:build": "tsx scripts/build-images.ts",
-    "seed:report": "tsx --conditions=react-server scripts/seed-report.ts"
+    "seed:report": "tsx --conditions=react-server scripts/seed-report.ts",
+    "loadtest": "node scripts/loadtest.mjs",
+    "loadtest:clean": "tsx --conditions=react-server scripts/loadtest-clean.ts",
+    "loadtest:costs": "node scripts/loadtest-costs.mjs",
+    "security:probe": "node scripts/security-probe.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",

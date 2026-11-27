@@ -5,6 +5,7 @@ import { getDb as getPg } from "./db/client";
 import { getDb as getMongo } from "./mongo/client";
 import { getRedis } from "./redis";
 import { getCacheStats } from "./cache";
+import { loadTestEnabled, storeOps } from "./loadtest";
 
 /** The token a caller must send in x-health-token: sha256 hex of TOKEN_SECRET. Null if unset. */
 export function expectedHealthToken(): string | null {
@@ -68,6 +69,7 @@ export async function deepHealth() {
     mongo,
     redis,
     cache: { ...stats, hitRate: stats.hitRate === null ? null : Math.round(stats.hitRate * 1000) / 1000 },
+    ...(loadTestEnabled() ? { storeOps: { ...storeOps } } : {}),
     versions: { app: "0.1.0", node: process.version, next: process.env.NEXT_RUNTIME ?? "nodejs" },
   };
 }

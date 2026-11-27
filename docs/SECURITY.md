@@ -8,6 +8,22 @@
 
 ---
 
+## 0. v2 security pass (V12, 2026-11-27)
+
+The v2 surfaces (accounts, databases, cart, checkout, mock payments, jobs, uploads, Ask Sathi, console) were
+tested on a **local** build: see [audit/V2_SECURITY_AUDIT.md](audit/V2_SECURITY_AUDIT.md). No critical finding.
+Two medium findings (query parameters in logs; unbounded upload without `Content-Length`) were fixed with tests in
+`tests/security/v2/`. **One high finding is open by design:** in `OTP_MODE=demo` the sign-in code is shown to
+whoever asks, so any demo account, and the reviewer role, can be opened. Use made-up data only.
+"Tested" does not mean "secure". Not covered: production, the Vercel preview, real Redis, live-model jailbreaks,
+denial of service, and an external penetration test.
+
+> **Sections 1 to 3 below describe the Round 2 build (2026-11-25), before v2.** Where they say there is no
+> database, no cookies, no analytics or no real uploads, that is **no longer true**: v2 added Postgres, MongoDB,
+> session and cart cookies, consent-gated first-party events and in-memory document uploads.
+
+---
+
 ## 1. Executive Summary
 
 This document reports the end-to-end security posture of **Accel Sathi**. The project adheres strictly to the **&ldquo;Explain, Decide, Forget&rdquo;** architectural standard:

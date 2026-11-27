@@ -24,6 +24,27 @@ export const maxDuration = 60;
 
 const fail = (status: number, code: string) => NextResponse.json({ ok: false, code }, { status, headers: NO_STORE_HEADERS });
 
+/** Room for the multipart boundaries and the three short fields beside the file. */
+const MAX_FORM_BYTES = MAX_DOC_BYTES + 20_000;
+
+/** The whole body, or null once it passes `max`. Content-Length can be absent, so bytes are counted. */
+async function readCapped(request: NextRequest, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const stream = request.body?.getReader();
+  while (stream) {
+    const { done, value } = await stream.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await stream.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+  return new Uint8Array(Buffer.concat(chunks));
+}
+
 /** The first bytes must match the declared type, whatever the file is named. */
 function looksLike(bytes: Buffer, mime: string): boolean {
   if (mime === "image/png") return bytes.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
@@ -43,11 +64,13 @@ export async function POST(request: NextRequest) {
   if (!limit.success) return rateLimitResponse(limit);
 
   if (!(request.headers.get("content-type") ?? "").startsWith("multipart/form-data")) return fail(415, "UNSUPPORTED_MEDIA_TYPE");
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_DOC_BYTES + 20_000) return fail(413, "PAYLOAD_TOO_LARGE");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_FORM_BYTES) return fail(413, "PAYLOAD_TOO_LARGE");
 
   let form: FormData;
   try {
-    form = await request.formData();
+    const body = await readCapped(request, MAX_FORM_BYTES);
+    if (!body) return fail(413, "PAYLOAD_TOO_LARGE");
+    form = await new Response(body, { headers: { "content-type": request.headers.get("content-type")! } }).formData();
   } catch {
     return fail(400, "INVALID_REQUEST");
   }

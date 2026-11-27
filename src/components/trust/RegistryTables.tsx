@@ -18,6 +18,11 @@ const STRIDE_ROWS: { id: string; letter: string; status: "built" | "roadmap" }[]
   { id: "i", letter: "I", status: "built" },
   { id: "d", letter: "D", status: "built" },
   { id: "e", letter: "E", status: "built" },
+  // V12: the surfaces v2 added. Evidence: docs/audit/V2_SECURITY_AUDIT.md.
+  { id: "acc", letter: "S", status: "built" },
+  { id: "pay", letter: "T", status: "built" },
+  { id: "upl", letter: "D", status: "built" },
+  { id: "agt", letter: "E", status: "built" },
 ];
 
 export function RegistryTables() {

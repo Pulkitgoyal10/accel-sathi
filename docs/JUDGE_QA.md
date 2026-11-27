@@ -93,3 +93,28 @@ Four fixed attacks a judge can run against this same server: forge a price, send
 
 ### Q25: Can one consent be reused, or an order be placed without KYC?
 Yes, today: a consent token is valid for two hours and can authorise more than one order, and `/api/order` does not require a KYC result (finding R-6 in our own audit). Orders are synthetic and nothing personal is stored, so we state it as a limitation rather than hide it. The fix is to bind each order to a signed KYC result and a one-time consent ID in the shared store; that needs new server state, so it was left out of this round.
+
+## Part E — v2 security and scale (2026-11-27)
+
+> Parts A to D were written before v2. Answers there that say "no database" or "nothing personal is stored" describe
+> the Round 2 build; v2 stores consented data (see Q26).
+
+### Q26: What do you store now, and how is it protected?
+Only what a consent covers: email or phone encrypted (with a separate lookup hash), GSTIN masked, orders, and
+extracted document fields (masked, expiring). Never document images. Export and delete are in the product.
+
+### Q27: Did you security-test v2?
+Yes, ourselves, on a local build (`docs/audit/V2_SECURITY_AUDIT.md`): sign-in, record access, CSRF, price tampering,
+payment-message forgery and replay, uploads, the agent, logs, headers and dependencies. We found and fixed two medium
+issues. It is not an independent audit.
+
+### Q28: What is the biggest security hole today?
+Demo sign-in. No SMS or email provider is connected, so the code is shown on screen and anyone who knows an address
+can open that demo account, including the reviewer's. That is acceptable only with made-up data. With
+`OTP_MODE=live` no codes are issued until a provider is added.
+
+### Q29: Does it scale to 1 lakh users a month?
+We have evidence, not proof. A local load test reached 100 virtual users, 16,708 requests and no errors; pages p95
+113 ms. Checkout p95 was 1.37 s, over our 1.2 s limit, because of round trips from our laptop to the database in
+Singapore. The Vercel preview was not load tested. Free tiers would not carry 1 lakh users: our estimate is
+₹4,500 – ₹27,000 a month (`docs/scale/CAPACITY.md`).

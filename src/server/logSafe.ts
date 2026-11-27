@@ -23,6 +23,10 @@ const SENSITIVE_KEYS = new Set([
  */
 function redactString(str: string): string {
   return str
+    // A failed database query's message ends with its parameter values (tokens, addresses): drop them all.
+    .replace(/\bparams:[\s\S]*$/, "params: [REDACTED]")
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[REDACTED_EMAIL]")
+    .replace(/\+91[\s-]?\d{5}[\s-]?\d{5}\b/g, "[REDACTED_PHONE]")
     .replace(/\b\d{9,}\b/g, "[REDACTED_NUMBER]")
     .replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gi, "[REDACTED_GSTIN]")
     .replace(/\bUDYAM-[A-Z]{2}-\d{2}-\d{7}\b/gi, "[REDACTED_UDYAM]");

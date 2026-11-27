@@ -3,6 +3,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getRatelimit } from "./redis";
+import { isLoadTestRequest } from "./loadtest";
 
 export type RateLimitCategory =
   | "lookups"
@@ -87,6 +88,8 @@ export function hashClientKey(ip: string, category: RateLimitCategory): string {
  * x-vercel-forwarded-for) to get a fresh bucket per test, which only works off Vercel.
  */
 export function getClientIp(request: NextRequest): string {
+  // Load tests only (off unless LOADTEST=1): one bucket per request. See src/server/loadtest.ts.
+  if (isLoadTestRequest(request.headers)) return `loadtest:${crypto.randomUUID()}`;
   const firstEntry = (value: string | null): string | null => {
     const first = value?.split(",")[0]?.trim();
     return first ? first : null;

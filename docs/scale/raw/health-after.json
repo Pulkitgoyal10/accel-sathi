@@ -1,0 +1,1 @@
+{"ok":true,"postgres":{"status":"ok","latencyMs":117,"version":"17.12"},"mongo":{"status":"ok","latencyMs":84,"version":"8.0.39-patch-a3d00565977"},"redis":{"status":"not_configured"},"cache":{"hits":12,"misses":40,"fallbacks":0,"loads":11,"hitRate":0.231},"storeOps":{"postgresRequests":21790,"mongoCommands":15},"versions":{"app":"0.1.0","node":"v26.13.1","next":"nodejs"}}

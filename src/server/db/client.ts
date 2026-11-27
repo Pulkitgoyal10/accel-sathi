@@ -1,12 +1,15 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
+import { loadTestEnabled, storeOps } from "../loadtest";
 import * as schema from "./schema";
 
 export type Db = ReturnType<typeof createDb>;
 
 function createDb(url: string) {
-  return drizzle(neon(url), { schema });
+  // While load testing, count Postgres queries.
+  const logger = loadTestEnabled() ? { logQuery: () => void storeOps.postgresRequests++ } : undefined;
+  return drizzle(neon(url), { schema, logger });
 }
 
 let cached: Db | undefined;
