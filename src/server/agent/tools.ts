@@ -18,6 +18,7 @@ import { quote } from "@/domain/quote";
 import { getRule, RULE_REGISTRY } from "@/domain/rules";
 import { evaluateOffers } from "@/domain/offers";
 import { buildSearchIndex, searchProducts } from "@/lib/productSearch";
+import { findProducts } from "@/domain/productTerms";
 import { getCatalogue, getProductById } from "../data";
 import { getOffers } from "../offers";
 import { bundleOutcomes } from "../decisionTrace";
@@ -141,11 +142,13 @@ export const AGENT_TOOLS = {
   search_products: define({
     description:
       "Look up products by name or feature words (use English words). Up to 3 matches with list prices. Results are NOT ordered by price and say nothing about what suits a business: never call one the cheapest.",
-    args: z.object({ query: z.string().min(1).max(80) }),
+    args: z.object({ query: z.string().min(1).max(500) }),
     async run({ query }) {
       const catalogue = getCatalogue();
       const index = buildSearchIndex(catalogue.map((p) => ({ productId: p.productId, name: p.productName, category: p.category, highlights: [p.description] })));
-      const ids = (searchProducts(index, query) ?? []).slice(0, 3);
+      // The shop vocabulary first (it keeps its best match first), fuzzy catalogue search second.
+      const named = findProducts(query).productIds;
+      const ids = (named.length ? named : (searchProducts(index, query) ?? [])).slice(0, 3);
       const found = ids.map(mustProduct);
       return {
         data: { products: found.map(productFacts) },

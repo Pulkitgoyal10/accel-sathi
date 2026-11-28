@@ -48,11 +48,11 @@ export function getAiApiKey(): string | null {
 })();
 
 export const ExtractedProfileSchema = z.object({
-  businessType: z.string().nullable().default(null),
-  employees: z.number().int().positive().nullable().default(null),
-  sites: z.number().int().positive().nullable().default(null),
-  needs: z.array(z.string()).default([]),
-  currentSetup: z.string().nullable().default(null),
+  businessType: z.string().max(40).nullable().default(null),
+  employees: z.number().int().positive().max(10000).nullable().default(null),
+  sites: z.number().int().positive().max(1000).nullable().default(null),
+  needs: z.array(z.string().max(40)).max(8).default([]),
+  currentSetup: z.string().max(40).nullable().default(null),
   languageDetected: z.enum(["en", "hi", "pa"]).default("en"),
 });
 
@@ -198,7 +198,7 @@ export function extractProfileFromRules(
   let businessType: string | null = null;
   if (/किराना|दुकान|retail|shop|store|स्टोर|ਵਪਾਰ|ਦੁਕਾਨ/i.test(lower)) {
     businessType = "micro";
-  } else if (/ऑफिस|office|ca|clinic|lawyer|डॉक्टर|ਦਫ਼ਤਰ|ਕਲੀਨਿਕ/i.test(lower)) {
+  } else if (/ऑफिस|office|\bca\b|clinic|lawyer|डॉक्टर|ਦਫ਼ਤਰ|ਕਲੀਨਿਕ/i.test(lower)) {
     businessType = "prof";
   } else if (/फैक्ट्री|factory|workshop|manufacturing|ਮੈਨੂਫੈਕਚਰਿੰਗ|ਕਾਰਖਾਨਾ/i.test(lower)) {
     businessType = "mfg";
@@ -237,10 +237,8 @@ export function extractProfileFromRules(
 
   // Current setup
   let currentSetup: string | null = null;
-  if (/airtel|jio|bsnl|vodafone|vi|local cable|fiber/i.test(lower)) {
-    const match = lower.match(/(airtel|jio|bsnl|vodafone|vi|local cable)/i);
-    currentSetup = match ? match[1] : null;
-  }
+  const provider = lower.match(/\b(airtel|jio|bsnl|vodafone|vi|local cable)\b/i);
+  if (provider) currentSetup = provider[1];
 
   // Language detection heuristic
   let languageDetected: "en" | "hi" | "pa" = languageHint;
@@ -324,8 +322,9 @@ CRITICAL SAFETY & INTEGRITY RULES:
 5. Do not include markdown codeblocks or any commentary outside the JSON object.`;
 
     const response = await generateContentWithFallback(ai, model, {
-      contents: `${systemPrompt}\n\nUSER DATA:\n"""\n${scrubbed}\n"""`,
+      contents: `USER DATA:\n"""\n${scrubbed.replace(/"""/g, '"')}\n"""`,
       config: {
+        systemInstruction: systemPrompt,
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         temperature: 0.1,
         responseMimeType: "application/json",

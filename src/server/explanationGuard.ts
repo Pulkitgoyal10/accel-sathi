@@ -82,7 +82,7 @@ export function allowedRupeeAmounts(summary: StructuredSummaryForExplanation): S
 export const BANNED_CLAIMS: Array<{ reason: GuardReason; re: RegExp }> = [
   // free / मुफ्त / ਮੁਫ਼ਤ
   // (No bare "फ्री"/"ਫਰੀ": they occur inside place names such as ਫਰੀਦਕੋਟ.)
-  { reason: "BANNED_FREE", re: /\bfree\b|मुफ्त|मुफत|निःशुल्क|निशुल्क|ਮੁਫਤ/i },
+  { reason: "BANNED_FREE", re: /(?<!\btoll[\s-]?)\bfree\b|मुफ्त|मुफत|निःशुल्क|निशुल्क|ਮੁਫਤ/i },
   // immediate / instant / तुरंत / ਤੁਰੰਤ
   { reason: "BANNED_IMMEDIATE", re: /\bimmediate(?:ly)?\b|\binstant(?:ly)?\b|तुरंत|तुरन्त|फौरन|ਤੁਰੰਤ|ਫੌਰਨ/i },
   // guarantee / गारंटी / ਗਾਰੰਟੀ

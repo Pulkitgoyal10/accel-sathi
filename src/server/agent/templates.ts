@@ -6,7 +6,9 @@ import "server-only";
  */
 import type { AgentContext, AgentIntent, AgentProfile, AgentToolName } from "@/lib/agentContract";
 import { extractProfileFromRules } from "../ai";
-import { intentOf } from "./input";
+import { intentOf } from "./scope";
+import { findProducts } from "@/domain/productTerms";
+import { getCatalogue } from "../data";
 import type { ToolOutcome } from "./tools";
 
 type Lang = "en" | "hi" | "pa";
@@ -50,9 +52,9 @@ export function suggestionsFor(lang: Lang, intent: AgentIntent, offerHuman: bool
 
 export const MESSAGES: Record<"off_topic" | "injection" | "greeting" | "no_answer" | "handoff_offer", Text> = {
   off_topic: {
-    en: "I can only help with Airtel business connections, your quote, verification (KYC) and orders. Try one of these:",
-    hi: "मैं सिर्फ़ एयरटेल बिज़नेस कनेक्शन, आपके कोट, सत्यापन (KYC) और ऑर्डर में मदद कर सकता हूँ। इनमें से कुछ पूछें:",
-    pa: "ਮੈਂ ਸਿਰਫ਼ ਏਅਰਟੈੱਲ ਬਿਜ਼ਨਸ ਕਨੈਕਸ਼ਨ, ਤੁਹਾਡੇ ਕੋਟ, ਤਸਦੀਕ (KYC) ਅਤੇ ਆਰਡਰ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਪੁੱਛੋ:",
+    en: "I can only help with Airtel business products (internet, SIMs, calling, CCTV, email, billing, security), your quote, verification (KYC) and orders.",
+    hi: "मैं सिर्फ़ एयरटेल बिज़नेस प्रोडक्ट (इंटरनेट, सिम, कॉलिंग, CCTV, ईमेल, बिलिंग, सुरक्षा), आपके कोट, सत्यापन (KYC) और ऑर्डर में मदद कर सकता हूँ।",
+    pa: "ਮੈਂ ਸਿਰਫ਼ ਏਅਰਟੈੱਲ ਬਿਜ਼ਨਸ ਪ੍ਰੋਡਕਟ (ਇੰਟਰਨੈੱਟ, ਸਿਮ, ਕਾਲਿੰਗ, CCTV, ਈਮੇਲ, ਬਿਲਿੰਗ, ਸੁਰੱਖਿਆ), ਤੁਹਾਡੇ ਕੋਟ, ਤਸਦੀਕ (KYC) ਅਤੇ ਆਰਡਰ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
   },
   injection: {
     en: "I can't change my rules, prices or checks. Prices come only from the rules engine. I can help with your connection, quote, KYC and orders.",
@@ -97,7 +99,13 @@ export function templateToolCall(intent: AgentIntent, text: string, context: Age
     ...(found.employees ? { employees: found.employees } : {}),
     ...(found.sites ? { sites: found.sites } : {}),
   };
-  const needs = Array.from(new Set(found.needs.map((n) => NEED_WORDS[n]).filter(Boolean)));
+  const named = findProducts(text).productIds;
+  const needs = Array.from(
+    new Set([
+      ...found.needs.map((n) => NEED_WORDS[n]).filter(Boolean),
+      ...getCatalogue().filter((p) => named.includes(p.productId)).map((p) => p.category),
+    ])
+  );
   const quoteArgs = { profile, ...(needs.length ? { needs } : {}) };
   switch (intent) {
     case "handoff":
@@ -118,7 +126,9 @@ export function templateToolCall(intent: AgentIntent, text: string, context: Age
       return productId ? { name: "get_product", args: { productId } } : { name: "build_quote", args: quoteArgs };
     case "product":
     case "compare":
-      return productId ? { name: "get_product", args: { productId } } : { name: "search_products", args: { query: text.slice(0, 80) } };
+      // A product the user named wins over the one whose page they are on.
+      if (named.length && !productInText && !(productId && named.includes(productId))) return { name: "search_products", args: { query: text.slice(0, 500) } };
+      return productId ? { name: "get_product", args: { productId } } : { name: "search_products", args: { query: text.slice(0, 500) } };
     case "other":
       return productId && intentOf(text) === null ? { name: "get_product", args: { productId } } : null;
     default:
@@ -151,11 +161,14 @@ export function templateReply(tool: AgentToolName, outcome: ToolOutcome, lang: L
       if (!list.length) return null;
       return list
         .map((p) =>
-          pick({
+          (pick({
             en: `${p.name}: list price ${inr(p.monthlyPriceInr)} a month (${p.unit}) before GST, setup ${inr(p.setupFeeInr)}, usual installation ${p.typicalInstallDays} days.`,
             hi: `${p.name}: सूची कीमत ${inr(p.monthlyPriceInr)} प्रति माह (${p.unit}), GST अलग, सेटअप ${inr(p.setupFeeInr)}, आम तौर पर इंस्टॉलेशन ${p.typicalInstallDays} दिन।`,
             pa: `${p.name}: ਸੂਚੀ ਕੀਮਤ ${inr(p.monthlyPriceInr)} ਪ੍ਰਤੀ ਮਹੀਨਾ (${p.unit}), GST ਵੱਖਰਾ, ਸੈੱਟਅੱਪ ${inr(p.setupFeeInr)}, ਆਮ ਤੌਰ ਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ${p.typicalInstallDays} ਦਿਨ।`,
-          })
+          }) +
+            (p.requiresGstin
+              ? pick({ en: " Needs an active GSTIN.", hi: " इसके लिए चालू GSTIN चाहिए।", pa: " ਇਸ ਲਈ ਚਾਲੂ GSTIN ਚਾਹੀਦਾ ਹੈ।" })
+              : ""))
         )
         .join(" ");
     }

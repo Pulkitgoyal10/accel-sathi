@@ -172,3 +172,11 @@ Updated 2026-11-25 (R-final). Closed by Round 2 (local evidence; see section 1):
 | V12 Security pass v2 | Self red-team of the v2 surfaces, tests in tests/security/v2, local probe (npm run security:probe), /trust threat rows | VALIDATED locally (self-review, not independent) · 2 medium found and fixed · 1 high OPEN by design: demo sign-in codes are shown on screen · Sentry not built |
 
 Known gaps: payments, order_items, order_events and notifications land 6 to 17 percent from the spec's approximate figures (exact counts and all shares match). Personas sign in from V3a (demo code, OTP_MODE=demo). Seeded phone numbers are never stored: only a hash and a masked form.
+
+## Scope guard v2 (2026-11-28)
+
+| Item | What changed | Status |
+|:---|:---|:---|
+| Ask Sathi scope guard | Allow list decided by rules: sums, general knowledge, writing tasks and attack requests are blocked before any model call; mixed messages are cut to the shop part; off-topic follow-ups no longer inherit the previous topic; fixed fact-based answers for about, catalogue, payment, cancellation, privacy, install time, sign-in and GST; one product vocabulary (English, Hinglish, Hindi, Punjabi, one-letter typos) for chat, search and the journey text box | VALIDATED by tests/server/scopeGuard.test.ts without a model, and one live run 60/60 (agent-v2) · limits: the lists are hand-written, so a new phrasing can still be refused without the model, or reach the model classifier with it; same author wrote the guard and its tests; Hindi/Punjabi words and answers not reviewed |
+| Journey free text | Fixed: typed needs mapped to category names the catalogue does not have (HTTP 500 for "CCTV camera" or "billing software"); typed products were ignored behind the preselected buttons; a calling-only request without a GSTIN returned HTTP 500 | VALIDATED by route tests |
+| Input hardening | Advisor strings, lists, numbers and `state` are bounded; extraction instructions moved to the system slot; PII scrubber catches dots and brackets; injection patterns see through invisible and full-width characters, with fewer false positives; client chat history is filtered | VALIDATED by tests and the local security probe (all pass) · self-review, not independent · demo sign-in codes on screen remain OPEN by design · npm audit: 6 moderate findings, left (fixes are breaking upgrades) |

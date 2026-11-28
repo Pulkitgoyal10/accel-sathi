@@ -3,6 +3,7 @@
  * plus a small Hinglish synonym table. It only finds products; it never filters by eligibility.
  */
 import Fuse from "fuse.js";
+import { findProducts } from "@/domain/productTerms";
 
 export interface SearchDoc {
   productId: string;
@@ -42,7 +43,7 @@ export function expandTerm(term: string): string[] {
 }
 
 export function buildSearchIndex(docs: readonly SearchDoc[]) {
-  return new Fuse(
+  const fuse = new Fuse(
     docs.map((d) => ({
       productId: d.productId,
       name: normalizeText(d.name),
@@ -61,17 +62,30 @@ export function buildSearchIndex(docs: readonly SearchDoc[]) {
       ],
     }
   );
+  return Object.assign(fuse, { productIds: new Set(docs.map((d) => d.productId)) });
 }
 
 export type SearchIndex = ReturnType<typeof buildSearchIndex>;
 
+/** Words that say nothing about which product is wanted. */
+const FILLER = new Set(
+  "i we a an the my our me for of to in is are do you need needs want wants show tell about give looking buy get new best some any please mujhe chahiye ke liye hai ka ki".split(" ")
+);
+
 /**
- * Product IDs that match every word of the query (through the word itself or a synonym),
+ * Product IDs for a query. A product named in the shop vocabulary wins, so whole sentences work.
+ * Otherwise: product IDs that match every word of the query (through the word itself or a synonym),
  * best first. An empty query returns null, which means "do not filter".
  */
 export function searchProducts(index: SearchIndex, query: string): string[] | null {
-  const words = normalizeText(query).split(/\s+/).filter(Boolean);
-  if (words.length === 0) return null;
+  const typed = normalizeText(query).split(/\s+/).filter(Boolean);
+  if (typed.length === 0) return null;
+
+  const named = findProducts(query).narrowedIds.filter((id) => index.productIds.has(id));
+  if (named.length) return named;
+
+  const meaningful = typed.filter((w) => !FILLER.has(w));
+  const words = meaningful.length ? meaningful : typed;
 
   let scores: Map<string, number> | null = null;
   for (const word of words) {

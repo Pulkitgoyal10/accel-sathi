@@ -17,6 +17,7 @@ export const AGENT_INTENTS = [
   "order",
   "offer",
   "handoff",
+  "info",
   "other",
 ] as const;
 export type AgentIntent = (typeof AGENT_INTENTS)[number];

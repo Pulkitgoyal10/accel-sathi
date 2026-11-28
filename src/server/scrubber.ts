@@ -90,7 +90,7 @@ export function scrubPii(text: string | null | undefined): string {
   }
 
   // 8. Aadhaar-like 12-digit numbers and any sequence of 9 or more digits with optional spaces/hyphens
-  const ninePlusDigitRegex = /(?<!\d)(?:\d[\s\-]*){9,}(?!\d)/g;
+  const ninePlusDigitRegex = /(?<![\d₹])(?:\d(?:[\s\-()]|\.(?=\d))*){9,}(?!\d)/g;
   while ((match = ninePlusDigitRegex.exec(normalized)) !== null) {
     ranges.push({ start: match.index, end: match.index + match[0].length });
   }

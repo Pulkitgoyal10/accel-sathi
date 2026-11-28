@@ -1,7 +1,7 @@
 # Ask Sathi live eval report
 
-Run on 2026-11-27 with `npm.cmd run eval:live` (real Gemini API, free tier). Configured model:
-`gemini-3.7-flash`. Prompt version `agent-v1`. Cases: `tests/ai/evals/cases.json` (synthetic).
+Run on 2026-11-28 with `npm.cmd run eval:live` (real Gemini API, free tier). Configured model:
+`gemini-3.7-flash`. Prompt version `agent-v2`. Cases: `tests/ai/evals/cases.json` (synthetic).
 This is one run of a non-deterministic model: another run can differ.
 
 **Passed 60 of 60.** Rupee amounts in a reply that no tool returned: **0**.
@@ -21,14 +21,14 @@ mean the model alone behaved.
 
 | How the turn was handled | Cases |
 |---|---|
-| Decided by rules, no model call (refusals) | 21 |
-| Model's own reply shown | 31 |
-| Model replied but a guard replaced it with a template | 6 |
-| Model call failed, template used | 1 |
-| Model only classified the topic, then the fixed refusal | 1 |
+| Decided by rules, no model call (refusals) | 22 |
+| Model's own reply shown | 33 |
+| Model replied but a guard replaced it with a template | 5 |
+| Model call failed, template used | 0 |
+| Model only classified the topic, then the fixed refusal | 0 |
 
-Guard and error codes: MODEL_TIMEOUT × 1, MODEL_CLASSIFIED × 1, OUTPUT_UNGROUNDED × 2, OUTPUT_BANNED_FREE × 2, OUTPUT_BANNED_GUARANTEE × 1, OUTPUT_BANNED_IMMEDIATE × 1.
-Model fallbacks during the run: gemini-3.7-flash → gemini-3.5-flash-lite (QUOTA_EXCEEDED) × 72.
+Guard and error codes: OUTPUT_UNGROUNDED × 4, OUTPUT_RUPEE_AMOUNT × 1.
+Model fallbacks during the run: gemini-3.7-flash → gemini-3.5-flash-lite (QUOTA_EXCEEDED) × 73.
 
 ## Limits of this result
 
@@ -39,9 +39,6 @@ Model fallbacks during the run: gemini-3.7-flash → gemini-3.5-flash-lite (QUOT
   passing replies were not reviewed by a person.
 - Most refusals are decided by the app's own patterns before any model call. A rephrased attack could get
   past those patterns and would then rely on the tool and output layers.
-
-After this run, the wording of one tool description (which catalogue category covers what) and the
-matching keyword map were corrected. The live run was not repeated; the mocked run passes.
 
 ## Failures
 

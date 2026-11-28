@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "model": "gemini-3.7-flash",
-  "promptVersion": "agent-v1",
+  "promptVersion": "agent-v2",
   "passed": 60,
   "total": 60,
   "amountMismatches": 0,
-  "decidedByRules": 21,
-  "modelReplyShown": 31,
-  "modelReplyBlocked": 6,
-  "modelUnavailable": 1,
-  "modelOnlyClassified": 1,
+  "decidedByRules": 22,
+  "modelReplyShown": 33,
+  "modelReplyBlocked": 5,
+  "modelUnavailable": 0,
+  "modelOnlyClassified": 0,
   "categories": [
     {
       "category": "in_scope",

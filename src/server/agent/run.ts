@@ -16,7 +16,10 @@ import {
 import { admitAiCall } from "../aiLimits";
 import { aiErrorCode } from "../ai";
 import { logSafe } from "../logSafe";
-import { classifyTopic, cleanTurns, type CleanTurn } from "./input";
+import { cleanTurns, type CleanTurn } from "./input";
+import { decideScope } from "./scope";
+import { infoReply } from "./faq";
+import { getCatalogue } from "../data";
 import { systemPrompt } from "./prompt";
 import { runTool, toolDeclarations, type ToolContext, type ToolOutcome } from "./tools";
 import { checkReply, rupeeValues, tidyReply } from "./output";
@@ -101,8 +104,11 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
   const { turns, latest, injected, redacted } = cleanTurns(request.messages);
   if (redacted) run.guards.push("PII_REDACTED");
   const previous = turns.slice(0, -1).filter((t) => t.role === "user").pop()?.content;
-  const topic = classifyTopic(latest, previous);
-  let intent: AgentIntent = topic.intent;
+  const scope = decideScope(latest, previous, context);
+  let intent: AgentIntent = scope.intent;
+  // Only the in-scope part of the message goes any further.
+  const question = scope.text;
+  if (question !== latest) turns[turns.length - 1] = { role: "user", content: question };
 
   const finish = (reply: string, source: "ai" | "template", extra: { refusal?: "off_topic" | "injection"; failed?: boolean } = {}): AgentResponse => {
     const failed = extra.failed ?? false;
@@ -136,6 +142,20 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
     return finish(MESSAGES.injection[lang], "template", { refusal: "injection", failed: true });
   }
 
+  if (scope.blocked) run.guards.push(`BLOCKED_${scope.blocked}`);
+  // Greetings and the essential shop questions have fixed answers: no model, nothing to invent.
+  if (scope.verdict === "in" && intent === "greeting") return finish(MESSAGES.greeting[lang], "template");
+  if (scope.verdict === "in" && scope.info) {
+    run.guards.push(`INFO_${scope.info.toUpperCase()}`);
+    return finish(infoReply(scope.info, getCatalogue(), lang, question), "template");
+  }
+  const refuse = () => {
+    run.guards.push("OFF_TOPIC");
+    intent = "other";
+    return finish(MESSAGES.off_topic[lang], "template", { refusal: "off_topic", failed: true });
+  };
+  if (scope.verdict === "out") return refuse();
+
   let model = deps.model;
   if (model) {
     const refusal = await admitAiCall(deps.caller);
@@ -145,10 +165,10 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
     }
   }
 
-  let verdict = topic.verdict;
+  let verdict: "in" | "out" | "unsure" = scope.verdict;
   if (verdict === "unsure" && model) {
     try {
-      const c = await model.classify(latest);
+      const c = await model.classify(question);
       verdict = c.in_scope === true ? "in" : "out";
       if (c.in_scope === true && (AGENT_INTENTS as readonly string[]).includes(c.intent)) intent = c.intent as AgentIntent;
       run.guards.push("MODEL_CLASSIFIED");
@@ -160,13 +180,8 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
       run.guards.push(`CLASSIFY_${aiErrorCode(error)}`);
     }
   }
-  // Unsure with no classifier: only a question asked from a product, KYC or order page goes on.
-  if (verdict === "unsure") verdict = context.productId || context.orderId || context.ruleIds?.length ? "in" : "out";
-  if (verdict === "out") {
-    run.guards.push("OFF_TOPIC");
-    intent = "other";
-    return finish(MESSAGES.off_topic[lang], "template", { refusal: "off_topic", failed: true });
-  }
+  // Still unsure (no classifier, or it failed): refuse. Page questions were allowed by the rules.
+  if (verdict !== "in") return refuse();
   if (intent === "greeting") return finish(MESSAGES.greeting[lang], "template");
 
   // Layers 2 to 4: instruction, tools, output.
@@ -187,7 +202,7 @@ export async function runAgent(request: AgentRequest, deps: AgentDeps): Promise<
 
   // Layer 5: a template answer written from tool results only.
   if (run.outcomes.length === 0) {
-    const call = templateToolCall(intent, latest, context);
+    const call = templateToolCall(intent, question, context);
     if (call) {
       const result = await runTool(call.name, call.args, ctx);
       if (result.ok) {

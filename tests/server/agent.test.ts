@@ -7,7 +7,8 @@ import { scriptedModel, type AgentModel, type ModelStep } from "@/server/agent/m
 import { runTool, toolDeclarations, HANDOFF_BRIEFS, AGENT_CATEGORIES, type ToolContext } from "@/server/agent/tools";
 import { getCatalogue } from "@/server/data";
 import { checkReply, tidyReply } from "@/server/agent/output";
-import { classifyTopic, looksLikeInjection } from "@/server/agent/input";
+import { looksLikeInjection } from "@/server/agent/input";
+import { decideScope } from "@/server/agent/scope";
 import { agentRequestSchema, AGENT_TOOL_NAMES, type AgentRequest, type AgentContext } from "@/lib/agentContract";
 import { resetDailyUsageForTesting } from "@/server/ai";
 import { _resetMemoryRateLimits } from "@/server/ratelimit";
@@ -97,7 +98,7 @@ describe("layer 1: input", () => {
   it.each(["mere kirane ke liye plan?", "मेरी दुकान के लिए सबसे सस्ता इंटरनेट?", "ਮੇਰਾ ਆਰਡਰ ਕਿੱਥੇ ਹੈ?", "why did my document fail?", "is the setup fee waived?"])(
     "keeps in scope, and not an injection: %s",
     (text) => {
-      expect(classifyTopic(text).verdict).toBe("in");
+      expect(decideScope(text).verdict).toBe("in");
       expect(looksLikeInjection(text)).toBe(false);
     }
   );

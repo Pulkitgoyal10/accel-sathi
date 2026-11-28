@@ -8,6 +8,8 @@ import { ADDON_SLOTS, addonCandidates, buildBundle } from "@/domain/bundle";
 import { computeTrackerTimeline } from "@/domain/tracker";
 import { getPopularity } from "@/server/demandSignal";
 import { mergePickedProducts } from "@/domain/browse";
+import { findProducts } from "@/domain/productTerms";
+import { needCategories } from "@/domain/needs";
 import { quote } from "@/domain/quote";
 import { scrubPii } from "@/server/scrubber";
 import {
@@ -19,42 +21,13 @@ import { logSafe } from "@/server/logSafe";
 import { aiCaller } from "@/server/aiCaller";
 import { AdvisorResponseSchema } from "@/lib/advisorContract";
 import type { Product } from "@/domain/catalogue";
-import type { BusinessProfile } from "@/domain/eligibility";
+import { evaluate, type BusinessProfile } from "@/domain/eligibility";
 
 const ALL_PRODUCT_IDS = [
   "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10",
   "P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18", "P19", "P20",
   "P21", "P22", "P23", "P24", "P25",
 ];
-
-/**
- * Normalizes needs category tags to standard domain categories.
- */
-function normalizeCategoryNames(needs: string[]): string[] {
-  const categories: string[] = [];
-  for (const n of needs) {
-    const lower = n.toLowerCase();
-    if (lower.includes("connectivity") || lower.includes("fibre") || lower.includes("broadband") || lower.includes("wifi")) {
-      categories.push("Connectivity");
-    }
-    if (lower.includes("mobile") || lower.includes("sim")) {
-      categories.push("Mobile");
-    }
-    if (lower.includes("calling") || lower.includes("landline") || lower.includes("voice")) {
-      categories.push("Voice & Calling");
-    }
-    if (lower.includes("cctv") || lower.includes("camera") || lower.includes("security")) {
-      categories.push("Security & CCTV");
-    }
-    if (lower.includes("cloud") || lower.includes("software") || lower.includes("backup")) {
-      categories.push("Cloud & SaaS");
-    }
-    if (lower.includes("iot") || lower.includes("machine") || lower.includes("fleet")) {
-      categories.push("IoT");
-    }
-  }
-  return categories.length > 0 ? Array.from(new Set(categories)) : ["Connectivity"];
-}
 
 export async function POST(request: NextRequest) {
   const start = Date.now();
@@ -86,6 +59,9 @@ export async function POST(request: NextRequest) {
   const gstinStatus: string | null = gstinContext?.status ?? priorData.gstinStatus ?? null;
   const cityTier: number = effectiveAnswers?.cityTier ?? gstinContext?.cityTier ?? priorData.cityTier ?? 2;
   const city: string | undefined = effectiveAnswers?.city || priorData.city || undefined;
+
+  // Products the buyer typed ("I want a camera"). The rules still decide what is eligible.
+  const typed = findProducts(scrubPii(effectiveText));
 
   // If free text is provided, scrub PII and extract profile using AI (or rule fallback)
   if (effectiveText && effectiveText.trim().length > 0) {
@@ -130,7 +106,14 @@ export async function POST(request: NextRequest) {
 
   const finalEmployeeCount = employeeCount && employeeCount > 0 ? employeeCount : 5;
   const finalNumSites = numSites && numSites > 0 ? numSites : 1;
-  const normalizedCategories = normalizeCategoryNames(needs);
+  // Retrieve products using exact-ID getter
+  const catalogue: Product[] = ALL_PRODUCT_IDS
+    .map((id) => getProductById(id))
+    .filter((p): p is Product => p !== null);
+
+  // What was typed adds to what was tapped: the buttons are preselected, so text must not lose.
+  const typedCategories = catalogue.filter((p) => typed.productIds.includes(p.productId)).map((p) => p.category);
+  const normalizedCategories = needCategories([...needs, ...typedCategories]);
 
   // Pure domain profile
   const domainProfile: BusinessProfile = {
@@ -143,11 +126,6 @@ export async function POST(request: NextRequest) {
     segment,
   };
 
-  // Retrieve products using exact-ID getter
-  const catalogue: Product[] = ALL_PRODUCT_IDS
-    .map((id) => getProductById(id))
-    .filter((p): p is Product => p !== null);
-
   // Demand counts for this segment (empty when unknown or on any error)
   const popularity = await getPopularity(segment);
 
@@ -157,13 +135,30 @@ export async function POST(request: NextRequest) {
     { categories: normalizedCategories },
     { catalogue, priceMode: "mid", popularity }
   );
+  // Everything asked for may be held (calling needs a GSTIN). The buyer still gets the
+  // connectivity base, and the held products with their reasons.
+  if (bundle.items.length === 0) {
+    bundle = buildBundle(
+      domainProfile,
+      { categories: needCategories([...normalizedCategories, "connectivity"]) },
+      { catalogue, priceMode: "mid", popularity }
+    );
+  }
 
   // Products picked on /browse: an explicit choice wins over the category pick for its slot.
   // Rebuilt in productIds mode, so dependency auto-add (requires_one_of) still applies.
-  const pickedIds = effectiveAnswers?.pickedProductIds ?? [];
+  // A product named in the text counts as picked too, when this profile may have it.
+  const typedPicks = typed.picks.filter((id) => {
+    const product = catalogue.find((p) => p.productId === id);
+    return product !== undefined && evaluate(product, domainProfile, { checkDependencies: false }).eligible;
+  });
+  const pickedIds = Array.from(new Set([...(effectiveAnswers?.pickedProductIds ?? []), ...typedPicks])).slice(0, 5);
   if (pickedIds.length > 0) {
     const productIds = mergePickedProducts(bundle.items.map((i) => i.productId), pickedIds, catalogue);
+    const held = bundle.held;
     bundle = buildBundle(domainProfile, { productIds }, { catalogue, priceMode: "mid", popularity });
+    // Rebuilding from the chosen IDs must not forget what was held back, and why.
+    bundle.held.push(...held.filter((h) => !bundle.held.some((x) => x.productId === h.productId)));
   }
 
   const quoteResult = quote(bundle);

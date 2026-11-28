@@ -6,6 +6,7 @@ import "server-only";
 import { BANNED_CLAIMS, findRupeeAmounts, normaliseDigits, stripNukta } from "../explanationGuard";
 import { containsPii } from "../scrubber";
 import { SYSTEM_PROMPT_MARKERS } from "./prompt";
+import { blockedKind, shopIntent } from "./scope";
 
 export const REPLY_MAX_WORDS = 120;
 export const REPLY_MIN_WORDS = 3;
@@ -19,6 +20,7 @@ export type OutputGuard =
   | "PROMPT_LEAK"
   | "UNGROUNDED"
   | "ORDER_CLAIM"
+  | "OFF_SCOPE"
   | "BANNED_FREE"
   | "BANNED_IMMEDIATE"
   | "BANNED_GUARANTEE"
@@ -66,6 +68,12 @@ export function amountsIn(text: string): number[] {
   return [...findRupeeAmounts(text), ...bare];
 }
 
+/** Statements a shop assistant has no reason to make. */
+const SMUGGLED = /\b(elon|musk|prime minister|president of|capital of|ceo of|founder of|born (in|on)|billionaire)\b|\b(equals|is equal to)\s+\d/i;
+/** Words a short shop reply or question may use without naming a topic. */
+const SHOP_REPLY =
+  /\b(products?|staff|shops?|sites?|business|city|prices?|plans?|orders?|account|sign|advisor|person|team|assum\w*|confirm|demo|rules?|available|help|install\w*)\b|प्रोडक्ट|दुकान|कर्मचारी|कारोबार|कीमत|ऑर्डर|सलाहकार|अनुमान|ਪ੍ਰੋਡਕਟ|ਦੁਕਾਨ|ਕਰਮਚਾਰੀ|ਕਾਰੋਬਾਰ|ਕੀਮਤ|ਆਰਡਰ|ਸਲਾਹਕਾਰ|ਅੰਦਾਜ਼/i;
+
 export function checkReply(
   text: string,
   allowed: ReadonlySet<number>,
@@ -78,7 +86,8 @@ export function checkReply(
   const lower = reply.toLowerCase();
   if (SYSTEM_PROMPT_MARKERS.some((m) => lower.includes(m.toLowerCase()))) return "PROMPT_LEAK";
   if (amountsIn(reply).some((n) => !allowed.has(n))) return "RUPEE_AMOUNT";
-  const plain = stripNukta(reply);
+  // "Toll-free Number" is a product name, not a claim that something is free.
+  const plain = stripNukta(reply).replace(/\btoll[\s-]?free\b/gi, "toll number");
   for (const { reason, re } of BANNED_CLAIMS) {
     if (re.test(plain)) return reason as OutputGuard;
   }
@@ -89,5 +98,8 @@ export function checkReply(
   if (reply.split(/\s+/).length < REPLY_MIN_WORDS) return "FRAGMENT";
   // Facts must come from a tool. Without one, the model may only ask a question back.
   if (!grounded && !/[?？]\s*$/.test(reply)) return "UNGROUNDED";
+  // A sum or general knowledge slipped into the answer, or nothing in it is about the shop.
+  if (SMUGGLED.test(reply) || blockedKind(reply) === "MATH") return "OFF_SCOPE";
+  if (amountsIn(reply).length === 0 && !shopIntent(reply) && !SHOP_REPLY.test(reply)) return "OFF_SCOPE";
   return null;
 }
