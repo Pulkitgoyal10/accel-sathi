@@ -48,14 +48,14 @@ export function ProductCard(props: ProductCardProps) {
           alt={product.productName}
           width={800}
           height={533}
-          sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-          className="w-full h-auto aspect-[3/2] object-cover bg-[var(--color-bg)]"
+          sizes="(min-width: 640px) 290px, 320px"
+          className="w-full h-auto aspect-[16/10] object-cover bg-[var(--color-bg)]"
           priority={props.priority}
           {...(extra.image.blur ? { placeholder: "blur" as const, blurDataURL: extra.image.blur } : {})}
         />
         <Link href={`/products/${product.productId}`} className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-1.5 p-3">
         <p className="text-[11px] font-medium text-[var(--color-muted)]">{t(categoryKey(product.category))}</p>
         <h2 className="text-base font-bold leading-snug text-[var(--color-ink)]">
           <Link href={`/products/${product.productId}`} className="inline-flex min-h-[44px] items-center underline-offset-2 hover:underline">

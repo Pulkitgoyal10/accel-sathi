@@ -302,10 +302,11 @@ export function ProductsExplorer({ products, extras, contentFailed, todayCounts,
           </Button>
         </Card>
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
           {visible.map((p, i) => {
             return (
-              <li key={p.productId}>
+              // On a phone the single column stops at 320px, so the photo does not fill the screen.
+              <li key={p.productId} className="mx-auto w-full max-w-xs sm:max-w-none">
                 <ProductCard
                   product={p}
                   extra={extras[p.productId]}
