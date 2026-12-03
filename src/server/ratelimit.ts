@@ -11,6 +11,7 @@ export type RateLimitCategory =
   | "aiCaller"
   | "agent"
   | "writes"
+  | "accountRead"
   | "feed"
   | "nudge"
   | "dataExport"
@@ -36,6 +37,9 @@ export const RATE_LIMITS: Record<RateLimitCategory, { max: number; windowMs: num
   aiCaller: { max: 10, windowMs: 60 * 1000 },
   agent:   { max: 15, windowMs: 60 * 1000 },
   writes:  { max: 30, windowMs: 60 * 1000 },
+  // Background GETs (notifications, orders, payment status). Their own bucket, so browsing never
+  // uses up the budget for verify, cart and orders when many people share one address.
+  accountRead: { max: 120, windowMs: 60 * 1000 },
   feed:    { max: 30, windowMs: 60 * 1000 },
   nudge:   { max: 30, windowMs: 60 * 1000 },
   dataExport: { max: 5, windowMs: 60 * 1000 },

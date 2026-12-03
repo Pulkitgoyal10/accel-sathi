@@ -10,6 +10,6 @@ export const RECORD_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** The rate limit for account GET routes, which have no body to validate. */
 export async function readLimit(request: NextRequest): Promise<NextResponse | null> {
-  const limit = await checkRateLimit(getClientIp(request), "writes");
+  const limit = await checkRateLimit(getClientIp(request), "accountRead");
   return limit.success ? null : rateLimitResponse(limit);
 }
